@@ -1,1 +1,16 @@
 /* You can add global styles to this file, and also import other style files */
+@charset "UTF-8";
+
+*,
+*:before,
+*:after {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  -webkit-box-sizing: border-box;
+  box-sizing: box;
+}
+
+// body {
+//   background-color: #00000066;
+// }
