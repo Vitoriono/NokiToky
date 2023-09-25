@@ -2,11 +2,11 @@ import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
 import { RegistComponent } from './regist/regist.component';
 import { AuthComponent } from './auth/auth.component';
-import { LanguagesComponent } from './wizards/languages/languages.component';
-import { LevelsComponent } from './wizards/levels/levels.component';
-import { GoalsComponent } from './wizards/goals/goals.component';
-import { InterestsComponent } from './wizards/interests/interests.component';
-import { MainPageComponent } from '../main-page/main-page.component';
+import { LanguagesComponent } from '../components/wizards/languages/languages.component';
+import { LevelsComponent } from '../components/wizards/levels/levels.component';
+import { GoalsComponent } from '../components/wizards/goals/goals.component';
+import { InterestsComponent } from '../components/wizards/interests/interests.component';
+import { MainPageComponent } from '../pages/main-page/main-page.component';
 
 const routes: Routes = [
   // {

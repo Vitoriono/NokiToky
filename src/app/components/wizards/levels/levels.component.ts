@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AuthService } from '../../auth.service';
+import { AuthService } from '../../../auth-module/auth.service';
 
 @Component({
   selector: 'app-levels',
