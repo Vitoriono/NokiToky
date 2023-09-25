@@ -6,12 +6,12 @@ import { LanguagesComponent } from './wizards/languages/languages.component';
 import { LevelsComponent } from './wizards/levels/levels.component';
 import { GoalsComponent } from './wizards/goals/goals.component';
 import { InterestsComponent } from './wizards/interests/interests.component';
-// import { PersonalAreaComponent } from '../personal-area/personal-area.component';
+import { MainPageComponent } from '../main-page/main-page.component';
 
 const routes: Routes = [
   // {
-  //   path: 'main',
-  //   component: PersonalAreaComponent,
+  //   path: '',
+  //   component: MainPageComponent,
   //   children: [
   //     { path: 'auth', component: AuthComponent },
   //     { path: 'regist', component: RegistComponent },

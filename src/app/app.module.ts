@@ -13,6 +13,7 @@ import { ReviewsComponent } from './reviews/reviews.component';
 import { TeachersComponent } from './teachers/teachers.component';
 import { FaqComponent } from './faq/faq.component';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { MainPageComponent } from './main-page/main-page.component';
 
 @NgModule({
   declarations: [
@@ -22,11 +23,11 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     ReviewsComponent,
     TeachersComponent,
     FaqComponent,
+    MainPageComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    BrowserModule,
     AuthModule,
     FormsModule,
     ReactiveFormsModule,
