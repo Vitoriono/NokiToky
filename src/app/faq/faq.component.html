@@ -1,0 +1,18 @@
+<section class="faq">
+    <div class="container">
+        <div class="faq-inner">
+            <h2>Questions and answers</h2>
+            <ul class="faq-list">
+                <li class="faq-item" *ngFor="let faq of faqList">
+                    <p class="faq-item__question" (click)="toggleAnswer(faq)">
+                      {{ faq.question }}
+                      <a class="arrow-btn" [ngClass]="{'up': faq.showAnswer}"></a>
+                    </p>
+                    <p class="faq-item__answer" [ngClass]="{'show': faq.showAnswer}">
+                      {{ faq.answer }}
+                    </p>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
