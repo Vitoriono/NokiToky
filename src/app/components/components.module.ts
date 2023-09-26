@@ -13,6 +13,8 @@ import {
   LanguagesComponent,
   LevelsComponent,
 } from './index';
+import { AuthModule } from '../auth-module/auth.module';
+import { PagesModule } from '../pages/pages.module';
 
 @NgModule({
   exports: [
@@ -37,6 +39,6 @@ import {
     LanguagesComponent,
     LevelsComponent,
   ],
-  imports: [CommonModule, ComponentsRoutingModule],
+  imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })
 export class ComponentsModule {}

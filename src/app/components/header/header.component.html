@@ -1,85 +1,91 @@
 <header class="header">
-    <div class="container">
-        <nav class="header-nav">
-            <a href="#" class="header-logo">
-                <img src="../../assets/images/header-logo.svg" alt="">
-            </a>
-            <div class="header-menu">
-                <ul class="header-menu__list">
-                    <li class="header-menu__item has-children">
-                        <a href="#">English</a>
-                        <ul class="header-submenu__list">
-                            <li class="header-submenu__item active-item">
-                                <a href="#">English</a>
-                            </li>
-                            <li class="header-submenu__item">
-                                <a href="#">Українська</a>
-                            </li>
-                            <li class="header-submenu__item">
-                                <a href="#">Русский</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="header-menu__item has-children">
-                        <a href="#">USD</a>
-                        <ul class="header-submenu__list">
-                            <li class="header-submenu__item active-item">
-                                <a href="#">USD</a>
-                            </li>
-                            <li class="header-submenu__item">
-                                <a href="#">UAH</a>
-                            </li>
-                            <li class="header-submenu__item">
-                                <a href="#">EUR</a>
-                            </li>
-                            <li class="header-submenu__item">
-                                <a href="#">GBP</a>
-                            </li>
-                        </ul>
-                    </li>
-                    <li class="header-menu__item">
-                        <a href="#">Find teacher</a>
-                    </li>
-                    <li class="header-menu__item">
-                        <a href="#">Become Teacher</a>
-                    </li>
-                </ul>
-                <a href="#" class="account-btn">Log in<span class="animated-el-1"></span></a>
-                <div class="header-account">
-                    <div class="header-account__balance">
-                        <img src="../../assets/images/balance-icon.svg" alt="" class="header-account__balance-img">
-                        Balance:
-                        <span class="header-account__balance-currency">$</span>
-                        <span class="header-account__balance-sum">40.59</span>
-                    </div>
-                    <div class="header-account__data">
-                        <div class="header-account__messages"></div>
-                        <div class="header-account__likes"></div>
-                        <div class="header-account__avatar">
-                            <ul class="header-submenu__list header-submenu__list-account">
-                                <li class="header-submenu__item">
-                                    <a href="#">Home</a>
-                                </li>
-                                <li class="header-submenu__item">
-                                    <a href="#">Messages</a>
-                                </li>
-                                <li class="header-submenu__item">
-                                    <a href="#">My lessons</a>
-                                </li>
-                                <li class="header-submenu__item">
-                                    <a href="#">Saved tuttors</a>
-                                </li>
-                                <li class="header-submenu__item">
-                                    <a href="#">Settings</a>
-                                </li>
-                                <li class="header-submenu__item">
-                                    <a href="#">Log out</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
+  <div class="container">
+    <nav class="header-nav">
+      <a href="#" class="header-logo">
+        <img src="../../assets/images/header-logo.svg" alt="" />
+      </a>
+      <div class="header-menu">
+        <ul class="header-menu__list">
+          <li class="header-menu__item has-children">
+            <a href="#">English</a>
+            <ul class="header-submenu__list">
+              <li class="header-submenu__item active-item">
+                <a href="#">English</a>
+              </li>
+              <li class="header-submenu__item">
+                <a href="#">Українська</a>
+              </li>
+              <li class="header-submenu__item">
+                <a href="#">Русский</a>
+              </li>
+            </ul>
+          </li>
+          <li class="header-menu__item has-children">
+            <a href="#">USD</a>
+            <ul class="header-submenu__list">
+              <li class="header-submenu__item active-item">
+                <a href="#">USD</a>
+              </li>
+              <li class="header-submenu__item">
+                <a href="#">UAH</a>
+              </li>
+              <li class="header-submenu__item">
+                <a href="#">EUR</a>
+              </li>
+              <li class="header-submenu__item">
+                <a href="#">GBP</a>
+              </li>
+            </ul>
+          </li>
+          <li class="header-menu__item">
+            <a href="#">Find teacher</a>
+          </li>
+          <li class="header-menu__item">
+            <a href="#">Become Teacher</a>
+          </li>
+        </ul>
+        <a [routerLink]="['', 'auth']" class="account-btn"
+          >Log in<span class="animated-el-1"></span
+        ></a>
+        <div class="header-account">
+          <div class="header-account__balance">
+            <img
+              src="../../assets/images/balance-icon.svg"
+              alt=""
+              class="header-account__balance-img"
+            />
+            Balance:
+            <span class="header-account__balance-currency">$</span>
+            <span class="header-account__balance-sum">40.59</span>
+          </div>
+          <div class="header-account__data">
+            <div class="header-account__messages"></div>
+            <div class="header-account__likes"></div>
+            <div class="header-account__avatar">
+              <ul class="header-submenu__list header-submenu__list-account">
+                <li class="header-submenu__item">
+                  <a href="#">Home</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a href="#">Messages</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a href="#">My lessons</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a href="#">Saved tuttors</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a href="#">Settings</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a href="#">Log out</a>
+                </li>
+              </ul>
             </div>
-        </nav>
-    </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
 </header>
