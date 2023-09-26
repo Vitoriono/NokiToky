@@ -1,0 +1,67 @@
+<div class="form-container">
+  <section class="header">
+    <h2>Sign up as a student</h2>
+    <p>Already have an account?<a href=""> Log in</a></p>
+    <div class="buttons">
+      <button type="button" class="btn btn-google">
+        <img
+          style="margin-right: 90px"
+          src="assets/images/bi_google.svg"
+          alt="google logo"
+        />
+        Continue with Google
+      </button>
+      <button type="button" class="btn btn-facebook">
+        <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
+        Continue with Facebook
+      </button>
+    </div>
+  </section>
+  <section class="auth-block">
+    <h3>Log in with E-mail</h3>
+    <div class="form">
+      <form class="some" action="">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          type="text"
+          class="form-control form-item form-email"
+        />
+        <label for="email">E-mail</label>
+        <input
+          id="email"
+          type="email"
+          class="form-control form-item form-email"
+        />
+        <label for="password">Password</label>
+        <input id="password" type="password" class="form-control form-item" />
+      </form>
+      <div (click)="swap = !swap" id="closed-eye">
+        <img
+          *ngIf="!swap"
+          src="assets/images/iconamoon_eye-off-fill.svg"
+          alt=""
+        />
+        <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
+      </div>
+    </div>
+    <div class="form-check">
+      <input
+        class="form-check-input"
+        type="checkbox"
+        value=""
+        id="radio-check"
+      />
+      <label class="form-check-label" for="radio-check"> Remember me </label>
+    </div>
+    <button [routerLink]="['../languages']" type="submit" class="btn submit">
+      Sign up
+    </button>
+  </section>
+  <section class="footer">
+    <p>
+      By clicking Log in or Continue with, you agree to Noki <br />
+      Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
+    </p>
+  </section>
+</div>

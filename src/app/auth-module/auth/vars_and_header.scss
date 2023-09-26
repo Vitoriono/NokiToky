@@ -1,0 +1,76 @@
+$fontFamily: "Montserrat", sans-serif;
+$baseColor: #323f51;
+
+a {
+  text-decoration: none;
+  color: #ff345a;
+}
+
+.form-container {
+  height: 738px;
+  width: 470px;
+
+  border-radius: 20px;
+  padding-top: 30px;
+
+  background-color: #ffffff;
+}
+
+.header {
+  height: 223px;
+  width: 100%;
+  border-bottom: 2px solid rgba($color: #5b6574, $alpha: 0.1);
+}
+
+h2 {
+  font-family: Montserrat;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  margin: 1px 0 17px 30px;
+  color: $baseColor;
+}
+
+.header > a {
+  font-family: $fontFamily;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin: 0 0 0 30px;
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 110px;
+  margin-top: 20px;
+}
+
+.btn {
+  font-family: Montserrat;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: justify;
+
+  height: 50px;
+  width: 410px;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+.btn-google {
+  background-color: #3e7ced;
+}
+
+.btn-facebook {
+  background-color: #36518c;
+}
+
+img {
+  float: left;
+  margin-right: 80px;
+  margin-left: 2px;
+}

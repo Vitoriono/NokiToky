@@ -1,0 +1,110 @@
+$fontFamily: "Montserrat", sans-serif;
+$baseColor: #323f51;
+
+.form-container {
+  height: 531px;
+  width: 470px;
+  margin: 209px auto;
+  border-radius: 20px;
+  padding: 30px 0 0 0;
+  background-color: #ffffff;
+}
+
+a {
+  font-family: $fontFamily;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  margin: 2px 0 0 2px;
+
+  text-decoration: none;
+  text-align: center;
+  color: #ff345a;
+}
+
+h2 {
+  font-family: $fontFamily;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 23px;
+  margin: 1px 0 28px 30px;
+  color: $baseColor;
+}
+
+.list {
+  height: 270px;
+  display: flex;
+  flex-direction: row;
+  padding-left: 0px;
+  margin-bottom: 37px;
+}
+
+.list-svg {
+  height: 50px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.list-items {
+  height: 50px;
+  width: 410px;
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  cursor: pointer;
+}
+
+img {
+  margin: 0 0 1px 30px;
+}
+
+.high-light:hover {
+  background-color: #f2f4f8;
+}
+
+span {
+  font-family: $fontFamily;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: $baseColor;
+}
+
+ul {
+  padding: 0px;
+  margin: 0px;
+}
+
+li {
+  list-style-type: none;
+}
+
+.btn {
+  font-family: Montserrat;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: justify;
+
+  height: 50px;
+  width: 410px;
+  border-radius: 10px;
+  color: #ffffff;
+}
+
+.submit-block {
+  display: flex;
+  flex-direction: column;
+  margin-left: 1px;
+}
+
+.submit {
+  height: 48px;
+  font-family: $fontFamily;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 23px;
+  margin: 24px 0 17px 29px;
+  text-align: center;
+  background-color: #ff345a;
+}

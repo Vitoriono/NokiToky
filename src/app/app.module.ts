@@ -3,29 +3,28 @@ import { BrowserModule } from '@angular/platform-browser';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { HeaderComponent } from './header/header.component';
-import { FooterComponent } from './footer/footer.component';
-import { ReviewsComponent } from './reviews/reviews.component';
-import { TeachersComponent } from './teachers/teachers.component';
-import { FaqComponent } from './faq/faq.component';
+
+import { AuthModule } from './auth-module/auth.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
+import { ComponentsModule } from './components/components.module';
+import { PagesModule } from './pages/pages.module';
+
 @NgModule({
-  declarations: [
-    AppComponent,
-    HeaderComponent,
-    FooterComponent,
-    ReviewsComponent,
-    TeachersComponent,
-    FaqComponent,
-  ],
+  declarations: [AppComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    BrowserModule,
+    AuthModule,
+    FormsModule,
+    ReactiveFormsModule,
     BrowserAnimationsModule,
+    ComponentsModule,
+    PagesModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}
