@@ -5,7 +5,7 @@ import { RegistComponent } from './regist/regist.component';
 
 import { AuthRoutingModule } from './auth-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { ComponentsModule } from '../components/components.module';
+// import { ComponentsModule } from '../components/components.module';
 
 @NgModule({
   exports: [AuthComponent, RegistComponent],
@@ -14,7 +14,7 @@ import { ComponentsModule } from '../components/components.module';
 
   imports: [
     CommonModule,
-    ComponentsModule,
+    // ComponentsModule,
     AuthRoutingModule,
     FormsModule,
     ReactiveFormsModule,
