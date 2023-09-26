@@ -13,6 +13,7 @@ import {
   LanguagesComponent,
   LevelsComponent,
 } from './index';
+import { TeacherPageComponent } from '../pages/teacher-page/teacher-page.component';
 
 @NgModule({
   exports: [
@@ -36,6 +37,7 @@ import {
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherPageComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule],
 })
