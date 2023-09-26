@@ -1,0 +1,188 @@
+@import "../../pages/teacher-page/teacher-page.component.scss";
+
+.teacher-schedule {
+  width: 770px;
+  min-height: 456px;
+  border-radius: 20px;
+  background: #fff;
+  margin-bottom: 30px;
+}
+
+.teacher-schedule-block {
+  min-height: 386px;
+  width: 710px;
+  padding: 30px;
+}
+
+.teacher-schedule_date-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 32px;
+}
+
+.teacher-schedule_img-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background-color: $color-light;
+  border-radius: 50%;
+  margin-right: 10px;
+  transition: all 0.2s;
+}
+
+.teacher-schedule_img-container:hover {
+  background-color: $color-rose;
+  cursor: pointer;
+  border: 1px solid $color-rose;
+}
+
+.teacher-schedule_img-container:active {
+  background-color: $color-light;
+
+  border: 1px solid $color-grey;
+}
+
+.teacher-schedule_date-view {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+}
+
+.teacher-schedule_back-arrow {
+  width: 20px;
+  height: 18px;
+  transform: rotate(-180deg);
+}
+
+.teacher-next-arrow {
+  width: 20px;
+  height: 18px;
+}
+
+.teacher-schedule_date {
+  display: inline-block;
+  margin: 0 0 0 17px;
+
+  color: $color-grey;
+  line-height: 140%;
+}
+
+.teacher-schedule-timezone {
+  display: flex;
+  justify-content: flex-end;
+  gap: 74px;
+  align-items: center;
+  height: 40px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(91, 101, 116, 0.5);
+}
+
+.teacher-schedule-timezone_select {
+  margin-right: auto;
+  color: $color-grey;
+  font-size: 14px;
+  font-style: normal;
+  min-width: 180px;
+  font-weight: 500;
+}
+
+.gmt-list {
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  visibility: hidden;
+  position: absolute;
+  transition: all 0.2s;
+  border-radius: 10px;
+  border: 2px solid $color-light;
+  width: 300px;
+  margin-top: 230px;
+  opacity: 0.3;
+}
+
+.teacher-schedule-timezone:hover .gmt-list {
+  visibility: visible;
+  opacity: 1;
+}
+
+.gmt-list-item {
+  width: 100%;
+  padding: 5px;
+  text-align: center;
+  border-bottom: 2px solid $color-light;
+}
+
+.gmt-list-item:nth-child(1) {
+  border-radius: 10px 10px 0 0;
+}
+
+.gmt-list-item:last-child {
+  border-radius: 0 0 10px 10px;
+  border: none;
+}
+
+.gmt-list-item:hover {
+  cursor: pointer;
+  background-color: #f2f4f8e1;
+}
+
+.teacher-schedule__img-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.teacher-schedule-timezone_img {
+  width: 20px;
+  height: 18px;
+  transform: rotate(90deg);
+}
+
+.teacher-schedule-table {
+  margin-top: 20px;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: center;
+}
+
+.teacher_underline {
+  margin-bottom: 10px;
+}
+
+.teacher_underline_passive {
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+
+.teacher-table_day-numb {
+  color: $color-grey;
+  text-align: center;
+  font-size: 18px;
+}
+
+.teacher-table_time {
+  color: $color-rose;
+  text-align: center;
+  font-weight: 600;
+  line-height: 140%;
+  padding-top: 10px;
+}
+
+.full-schedule-btn {
+  margin: 0 auto;
+}
+
+.full-schedule-block {
+  margin-top: 30px;
+  display: flex;
+}

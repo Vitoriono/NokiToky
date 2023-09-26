@@ -15,6 +15,8 @@ import {
 } from './index';
 import { AuthModule } from '../auth-module/auth.module';
 import { PagesModule } from '../pages/pages.module';
+import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
+import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
 
 @NgModule({
   exports: [
@@ -27,6 +29,8 @@ import { PagesModule } from '../pages/pages.module';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
   ],
   declarations: [
     FaqComponent,
@@ -38,6 +42,8 @@ import { PagesModule } from '../pages/pages.module';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

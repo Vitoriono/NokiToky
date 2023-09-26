@@ -3,10 +3,11 @@ import { CommonModule } from '@angular/common';
 import { MainPageComponent } from './main-page/main-page.component';
 import { PagesRoutingModule } from './pages-routing.module';
 import { ComponentsModule } from '../components/components.module';
+import { TeacherPageComponent } from './teacher-page/teacher-page.component';
 
 @NgModule({
   exports: [MainPageComponent],
-  declarations: [MainPageComponent],
+  declarations: [MainPageComponent, TeacherPageComponent],
   imports: [CommonModule, PagesRoutingModule, ComponentsModule],
 })
 export class PagesModule {}
