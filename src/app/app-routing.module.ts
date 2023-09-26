@@ -1,10 +1,34 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { MainPageComponent } from './pages/main-page/main-page.component';
+import { AuthComponent } from './auth-module/auth/auth.component';
+import { RegistComponent } from './auth-module/regist/regist.component';
+import {
+  GoalsComponent,
+  InterestsComponent,
+  LanguagesComponent,
+  LevelsComponent,
+} from './components';
 
-const routes: Routes = [];
+const routes: Routes = [
+  { path: '', component: MainPageComponent },
+
+  {
+    path: '',
+    component: MainPageComponent,
+    children: [
+      { path: 'auth', component: AuthComponent },
+      { path: 'regist', component: RegistComponent },
+      { path: 'languages', component: LanguagesComponent },
+      { path: 'levels', component: LevelsComponent },
+      { path: 'goals', component: GoalsComponent },
+      { path: 'interests', component: InterestsComponent },
+    ],
+  },
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}
