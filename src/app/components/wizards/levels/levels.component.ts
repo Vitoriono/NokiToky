@@ -10,9 +10,10 @@ export class LevelsComponent {
   constructor(private authServ: AuthService) {}
   ngOnInit(): void {}
 
+  level!: string;
   index!: number | undefined;
 
-  goals: Array<string> = [
+  levels: Array<string> = [
     'Beginner elementary',
     'Pre Intermidiate',
     'Intermediate',
@@ -30,15 +31,19 @@ export class LevelsComponent {
     'assets/images/Frame 163.svg',
   ];
 
-  getGoal(goal: string) {
-    console.log(goal);
-  }
-
   getIndex(index: any) {
     this.index = index;
   }
 
   dropIndex() {
     this.index = undefined;
+  }
+
+  getLevel(level: string) {
+    this.level = level;
+  }
+
+  saveLevel() {
+    localStorage.setItem('level', this.level);
   }
 }

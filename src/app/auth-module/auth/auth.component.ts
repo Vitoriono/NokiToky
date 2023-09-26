@@ -1,6 +1,7 @@
 import { Component, OnChanges, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-auth',
@@ -11,7 +12,7 @@ export class AuthComponent implements OnInit {
   declare authForm: FormGroup;
   swap: boolean = false;
 
-  constructor(private route: Router) {}
+  constructor(private route: Router, private authServ: AuthService) {}
 
   ngOnInit(): void {
     this.getForm();
@@ -25,8 +26,7 @@ export class AuthComponent implements OnInit {
   }
 
   onSubmit(authForm: FormGroup) {
-    const auths = authForm.value;
+    const auth = authForm.value;
     this.route.navigate(['../']);
-    console.log(auths);
   }
 }

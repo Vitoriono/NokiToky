@@ -9,6 +9,7 @@ export class GoalsComponent implements OnInit {
   constructor() {}
   ngOnInit(): void {}
 
+  goal!: string;
   index!: number | undefined;
 
   goals: Array<string> = [
@@ -29,15 +30,18 @@ export class GoalsComponent implements OnInit {
     'assets/images/category-svgrepo-com.svg',
   ];
 
-  getGoal(goal: string) {
-    console.log(goal);
-  }
-
   getIndex(index: any) {
     this.index = index;
   }
-
   dropIndex() {
     this.index = undefined;
+  }
+
+  getGoal(goal: string) {
+    this.goal = goal;
+  }
+
+  saveGoal() {
+    localStorage.setItem('goal', this.goal);
   }
 }

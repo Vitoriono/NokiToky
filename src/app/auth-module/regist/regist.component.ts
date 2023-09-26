@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-regist',
@@ -11,7 +12,7 @@ export class RegistComponent {
   declare registForm: FormGroup;
   swap: boolean = false;
 
-  constructor(private route: Router) {}
+  constructor(private route: Router, private authServ: AuthService) {}
 
   ngOnInit(): void {
     this.getForm();
@@ -26,7 +27,8 @@ export class RegistComponent {
   }
 
   onSubmit(registForm: FormGroup) {
-    const auths = registForm.value;
-    console.log(auths);
+    const regist = registForm.value;
+    this.route.navigate(['../languages']);
+    this.authServ.setRegistration(regist);
   }
 }

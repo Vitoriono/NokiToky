@@ -2,7 +2,7 @@
   <div class="form-container">
     <div class="header">
       <h2>I'm interested ...</h2>
-      <p>Selected {{ select }}/5</p>
+      <p>Selected {{ selected }}/5</p>
     </div>
     <section>
       <div class="buttons">
@@ -23,7 +23,9 @@
         </div>
       </div>
       <div class="submit-block">
-        <button type="submit" class="btn submit">Finish</button>
+        <button (click)="complete()" type="submit" class="btn submit">
+          Finish
+        </button>
       </div>
     </section>
   </div>
