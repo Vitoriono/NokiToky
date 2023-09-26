@@ -14,6 +14,8 @@ import {
   LevelsComponent,
 } from './index';
 import { TeacherPageComponent } from '../pages/teacher-page/teacher-page.component';
+import { TeachersScheduleComponent } from './teachers-schedule/teachers-schedule.component';
+import { TeachersReviewsComponent } from './teachers-reviews/teachers-reviews.component';
 
 @NgModule({
   exports: [
@@ -38,6 +40,8 @@ import { TeacherPageComponent } from '../pages/teacher-page/teacher-page.compone
     LanguagesComponent,
     LevelsComponent,
     TeacherPageComponent,
+    TeachersScheduleComponent,
+    TeachersReviewsComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule],
 })
