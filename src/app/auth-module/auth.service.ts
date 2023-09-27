@@ -1,18 +1,23 @@
 import { Injectable } from '@angular/core';
+import { IRegistration } from '../interfaces/auth.interfaces';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  registData: any;
+  registData: IRegistration | undefined = undefined;
 
   constructor() {}
 
-  setRegistration(regist: any) {
+  setRegistration(regist: IRegistration): void {
     this.registData = regist;
   }
 
-  getRegistration() {
+  getRegistration(): IRegistration | undefined {
     return this.registData;
+  }
+
+  clearRegistration(): void {
+    this.registData = undefined;
   }
 }

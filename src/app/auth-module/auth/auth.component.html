@@ -1,7 +1,7 @@
 <div class="popup">
-  <div class="form-container">
-    <section class="headers">
-      <h4>Log in</h4>
+  <div class="forms-container">
+    <section class="header">
+      <h3>Log in</h3>
       <a [routerLink]="['../regist']" href="">Sign up as a student</a>
       <div class="buttons">
         <button type="button" class="btn btn-google">
@@ -18,63 +18,53 @@
         </button>
       </div>
     </section>
-    <section class="auth-block">
-      <h3>Log in with E-mail</h3>
-      <div class="form">
-        <form
-          novalidate
-          [formGroup]="authForm"
-          (ngSubmit)="onSubmit(authForm)"
-          class="some"
-          action=""
-        >
-          <label for="email">E-mail</label>
-          <input
-            required
-            formControlName="email"
-            id="email"
-            type="email"
-            class="form-control form-item form-email"
-          />
-          <label for="password">Password</label>
-          <input
-            required
-            formControlName="password"
-            id="password"
-            type="password"
-            class="form-control form-item password"
-          />
-          <a class="forgot" href="">Forgot your password?</a>
-          <div class="form-check">
-            <input
-              class="form-check-input"
-              type="checkbox"
-              value=""
-              id="radio-check"
-            />
-            <label class="form-check-label" for="radio-check">
-              Remember me
-            </label>
-          </div>
-          <button
-            type="submit"
-            class="btn submit"
-            [disabled]="authForm.invalid"
-          >
-            Log in
-          </button>
-        </form>
-        <div (click)="swap = !swap" id="closed-eye">
-          <img
-            *ngIf="!swap"
-            src="assets/images/iconamoon_eye-off-fill.svg"
-            alt=""
-          />
-          <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
-        </div>
+    <h4>Log in with E-mail</h4>
+    <form
+      novalidate
+      [formGroup]="authForm"
+      (ngSubmit)="onSubmit(authForm)"
+      class="some"
+      action=""
+    >
+      <label for="email">E-mail</label>
+      <input
+        required
+        formControlName="email"
+        id="email"
+        type="email"
+        class="form-control form-item"
+      />
+      <label for="password">Password</label>
+      <input
+        required
+        formControlName="password"
+        id="password"
+        [type]="!swap ? password : text"
+        class="form-control form-item"
+      />
+      <a href="">Forgot your password?</a>
+      <div class="form-check">
+        <input
+          class="form-check-input"
+          type="checkbox"
+          value=""
+          id="radio-check"
+        />
+        <label class="form-check-label" for="radio-check"> Remember me </label>
       </div>
-    </section>
-    <section class="footer">
+      <button type="submit" class="btn submit" [disabled]="authForm.invalid">
+        Log in
+      </button>
+      <div (click)="swap = !swap" id="closed-eye">
+        <img
+          *ngIf="!swap"
+          src="assets/images/iconamoon_eye-off-fill.svg"
+          alt=""
+        />
+        <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
+      </div>
+    </form>
+    <section>
       <p>
         By clicking Log in or Continue with, you agree to Noki <br />
         Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>

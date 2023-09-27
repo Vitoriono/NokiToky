@@ -11,7 +11,9 @@ export class LevelsComponent {
   ngOnInit(): void {}
 
   level!: string;
+  activeItem!: string;
   index!: number | undefined;
+  preview!: number;
 
   levels: Array<string> = [
     'Beginner elementary',
@@ -31,19 +33,20 @@ export class LevelsComponent {
     'assets/images/Frame 163.svg',
   ];
 
-  getIndex(index: any) {
+  getIndex(index: number): void {
     this.index = index;
   }
 
-  dropIndex() {
+  dropIndex(): void {
     this.index = undefined;
   }
 
-  getLevel(level: string) {
-    this.level = level;
+  getLevel(level: string, ind: number): void {
+    this.preview = ind;
+    this.activeItem = level;
   }
 
-  saveLevel() {
-    localStorage.setItem('level', this.level);
+  saveLevel(): void {
+    localStorage.setItem('level', this.activeItem);
   }
 }

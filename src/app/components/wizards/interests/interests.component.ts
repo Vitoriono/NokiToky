@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { AuthService } from 'src/app/auth-module/auth.service';
 
 @Component({
@@ -7,11 +8,12 @@ import { AuthService } from 'src/app/auth-module/auth.service';
   styleUrls: ['./interests.component.scss'],
 })
 export class InterestsComponent {
-  constructor(private authServ: AuthService) {}
+  constructor(private authServ: AuthService, private route: Router) {}
   ngOnInit(): void {}
 
   interests: Array<string> = [];
-
+  swiched: boolean = false;
+  index!: number;
   selected: number = 0;
 
   buttons: Array<string> = [
@@ -35,23 +37,17 @@ export class InterestsComponent {
     'Nature',
   ];
 
-  swiched: boolean = false;
-
-  index!: number;
-
-  toggle(index: number) {
+  toggle(index: number): void {
     this.selected++;
     this.index = index;
     this.swiched = !this.swiched;
-    // this.swiched = true;
   }
 
-  getBtn(btn: string) {
+  getBtn(btn: string): void {
     this.interests.push(btn);
-    console.log(btn);
   }
 
-  complete() {
+  complete(): void {
     let additional = {
       language: localStorage.getItem('language'),
       level: localStorage.getItem('level'),
@@ -59,10 +55,14 @@ export class InterestsComponent {
       interests: this.interests,
     };
 
-    let userData = {
+    let userRegistration = {
       registration: this.authServ.getRegistration(),
       additional,
     };
-    console.log('User Data!!', userData);
+
+    localStorage.clear();
+    this.authServ.clearRegistration();
+
+    this.route.navigate(['../']);
   }
 }

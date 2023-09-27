@@ -1,12 +1,12 @@
 <div class="popup">
-  <div class="form-container">
-    <h2>I want to study ...</h2>
+  <div class="forms-container">
+    <h3>I want to study ...</h3>
     <section>
       <div class="list">
         <div class="another">
           <div
-            [style.background-color]="index == i ? '#F2F4F8' : 'white'"
-            *ngFor="let img of images; index as i; let odd"
+            [style.background-color]="index == i || preview == i ? '#F2F4F8' : 'white'"
+            *ngFor="let img of images; index as i"
             class="list-svg"
           >
             <ul>
@@ -16,7 +16,8 @@
         </div>
         <div>
           <div
-            (click)="getLang(lng)"
+            [class.active]="lng == activeItem"
+            (click)="getLang(lng, i)"
             (mouseover)="getIndex(i)"
             (mouseleave)="dropIndex()"
             *ngFor="let lng of languages; index as i"
@@ -30,10 +31,7 @@
           </div>
         </div>
       </div>
-      <select
-        class="form-select another-lang"
-        aria-label="Default select example"
-      >
+      <select class="form-select another-lang" aria-label="Default select example">
         <option disabled selected>Another language</option>
         <option value="1">Swahili</option>
         <option value="2">Portuguese</option>
@@ -48,7 +46,7 @@
         >
           Next
         </button>
-        <a href="">Skip</a>
+        <a [routerLink]="['../']">Skip</a>
       </div>
     </section>
   </div>

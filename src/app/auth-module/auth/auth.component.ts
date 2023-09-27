@@ -11,6 +11,8 @@ import { AuthService } from '../auth.service';
 export class AuthComponent implements OnInit {
   declare authForm: FormGroup;
   swap: boolean = false;
+  password: string = 'password';
+  text: string = 'text';
 
   constructor(private route: Router, private authServ: AuthService) {}
 
@@ -18,15 +20,16 @@ export class AuthComponent implements OnInit {
     this.getForm();
   }
 
-  getForm() {
+  getForm(): void {
     this.authForm = new FormGroup({
       email: new FormControl(null, Validators.required),
       password: new FormControl(null, Validators.required),
     });
   }
 
-  onSubmit(authForm: FormGroup) {
-    const auth = authForm.value;
+  onSubmit(authForm: FormGroup): void {
+    let userAuth = authForm.value;
+
     this.route.navigate(['../']);
   }
 }

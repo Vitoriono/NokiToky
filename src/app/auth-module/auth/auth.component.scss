@@ -1,25 +1,26 @@
 a {
   text-decoration: none;
   color: #ff345a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19.6px;
 }
 
-.form-container {
+.forms-container {
   height: 738px;
   width: 470px;
-  margin-right: auto;
   border-radius: 20px;
-  padding-top: 30px;
-
+  padding-top: 29px;
   background-color: #ffffff;
 }
 
-.headers {
+.header {
   height: 223px;
   width: 100%;
   border-bottom: 2px solid rgba($color: #5b6574, $alpha: 0.1);
 }
 
-h4 {
+h3 {
   font-size: 18px;
   font-weight: 700;
   line-height: 23px;
@@ -28,19 +29,17 @@ h4 {
 }
 
 .header > a {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
   margin: 0 0 0 30px;
 }
 
 .buttons {
+  font-family: "Montserrat", sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
   height: 110px;
-  margin-top: 20px;
+  margin-top: 18px;
 }
 
 .btn {
@@ -48,7 +47,6 @@ h4 {
   font-weight: 700;
   line-height: 20px;
   text-align: justify;
-
   height: 50px;
   width: 410px;
   border-radius: 10px;
@@ -69,12 +67,7 @@ img {
   margin-left: 2px;
 }
 
-.auth-block {
-  height: 385px;
-  width: 100%;
-}
-
-h3 {
+h4 {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -82,25 +75,17 @@ h3 {
   color: #323f51;
 }
 
-.form {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
-}
-
 label {
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   margin-bottom: 5px;
   color: #323f51;
-
-  margin-left: 10px;
 }
 
 .form-item {
+  font-family: "Montserrat", sans-serif;
   width: 410px;
   height: 50px;
   font-size: 14px;
@@ -112,33 +97,32 @@ label {
   border-radius: 10px;
   background-color: #f2f4f8;
   border: 0px solid #f2f4f8;
-
-  margin-left: 10px;
 }
 
-.form-email {
-  margin-bottom: 17px;
+form {
+  margin-left: 30px;
 }
 
-.auth-block > a {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  margin: 0 0 0 30px;
+#email {
+  margin-bottom: 16px;
+}
+
+#password {
+  margin-bottom: 15px;
 }
 
 .form-check {
-  margin: 14px 0 0 10px;
+  margin: 17px 0 0 0;
 }
 
 .form-check-input {
   width: 18px;
   height: 18px;
-  margin-right: 10px;
   background-color: #ffffff;
   color: #ffffff;
   border: 2px solid #323f51;
   cursor: pointer;
+  margin-right: 11px;
 }
 
 .form-check-input:checked {
@@ -146,11 +130,12 @@ label {
 }
 
 .submit {
+  font-family: "Montserrat", sans-serif;
   height: 48px;
   font-size: 18px;
   font-weight: 600;
   line-height: 23px;
-  margin: 24px 0 0 10px;
+  margin: 24px 0 0 0;
   text-align: center;
   background-color: #ff345a;
 }
@@ -160,33 +145,20 @@ p {
   font-weight: 500;
   line-height: 20px;
   color: rgba($color: #323f51, $alpha: 0.5);
-  margin: 0 0 0 30px;
+  margin: 20px 0 0 30px;
 }
 
 #closed-eye {
-  margin: 137px -426px 0 0px;
+  margin: -190px 0px 0px 370px;
   position: absolute;
   cursor: pointer;
-}
-
-#opened-eye {
-  margin: 137px -426px 0 0px;
-  position: absolute;
-  cursor: pointer;
-}
-
-.forgot {
-  margin-left: 10px;
-}
-
-.password {
-  margin-bottom: 20px;
 }
 
 .popup {
   display: flex;
   position: fixed;
   align-items: center;
+  justify-content: center;
   width: 100%;
   height: 100%;
   background-color: #00000066;

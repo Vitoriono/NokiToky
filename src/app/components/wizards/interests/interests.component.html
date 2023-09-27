@@ -1,20 +1,19 @@
 <div class="popup">
   <div class="form-container">
     <div class="header">
-      <h2>I'm interested ...</h2>
+      <h3>I'm interested ...</h3>
       <p>Selected {{ selected }}/5</p>
     </div>
     <section>
       <div class="buttons">
         <div
+          
           *ngFor="let btn of buttons; index as i"
           (click)="toggle(i)"
           (click)="getBtn(btn)"
         >
           <button
-            [ngClass]="
-              index == i ? { filling: swiched } : { default: !swiched }
-            "
+            [ngClass]="index == i ? { filling: swiched } : { default: !swiched }"
             type="button"
             class="btn buttons-items"
           >

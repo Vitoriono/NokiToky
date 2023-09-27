@@ -1,11 +1,11 @@
 <div class="popup">
-  <div class="form-container">
-    <h2>In English I can ...</h2>
+  <div class="forms-container">
+    <h3>In English I can ...</h3>
     <section class="">
       <div class="list">
         <div class="another">
           <div
-            [style.background-color]="index == i ? '#F2F4F8' : 'white'"
+            [style.background-color]="index == i || preview == i ? '#F2F4F8' : 'white'"
             *ngFor="let img of images; index as i; let odd"
             class="list-svg"
           >
@@ -16,7 +16,8 @@
         </div>
         <div>
           <div
-            (click)="getLevel(level)"
+            [class.active]="level == activeItem"
+            (click)="getLevel(level, i)"
             (mouseover)="getIndex(i)"
             (mouseleave)="dropIndex()"
             *ngFor="let level of levels; index as i"
@@ -39,7 +40,7 @@
         >
           Next
         </button>
-        <a href="">Skip</a>
+        <a [routerLink]="['../']">Skip</a>
       </div>
     </section>
   </div>

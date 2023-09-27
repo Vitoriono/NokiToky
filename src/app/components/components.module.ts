@@ -14,7 +14,6 @@ import {
   LevelsComponent,
 } from './index';
 import { AuthModule } from '../auth-module/auth.module';
-import { PagesModule } from '../pages/pages.module';
 
 @NgModule({
   exports: [

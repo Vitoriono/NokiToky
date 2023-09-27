@@ -1,7 +1,4 @@
-$fontFamily: "Montserrat", sans-serif;
-$baseColor: #323f51;
-
-.form-container {
+.forms-container {
   height: 591px;
   width: 470px;
   margin: 30px auto;
@@ -11,7 +8,7 @@ $baseColor: #323f51;
 }
 
 a {
-  font-family: $fontFamily;
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -22,13 +19,13 @@ a {
   color: #ff345a;
 }
 
-h2 {
-  font-family: $fontFamily;
+h3 {
+  font-family: "Montserrat", sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 23px;
   margin: 1px 0 28px 30px;
-  color: $baseColor;
+  color: #323f51;
 }
 
 .list {
@@ -64,11 +61,11 @@ img {
 }
 
 span {
-  font-family: $fontFamily;
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
-  color: $baseColor;
+  color: #323f51;
 }
 
 ul {
@@ -96,23 +93,11 @@ select {
 }
 
 .another-lang {
-  font-family: $fontFamily;
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
   color: rgba($color: #5b6574, $alpha: 0.5);
-}
-
-.btn {
-  font-family: $fontFamily;
-  font-size: 14px;
-  line-height: 20px;
-  text-align: justify;
-
-  height: 50px;
-  width: 410px;
-  border-radius: 10px;
-  color: #ffffff;
 }
 
 .submit-block {
@@ -123,13 +108,16 @@ select {
 }
 
 .submit {
+  font-family: "Montserrat", sans-serif;
   height: 48px;
-  font-family: $fontFamily;
+  width: 410px;
   font-size: 18px;
   font-weight: 600;
   line-height: 23px;
-  margin: 24px 0 17px 29px;
   text-align: center;
+  margin: 24px 0 17px 29px;
+  border-radius: 10px;
+  color: #ffffff;
   background-color: #ff345a;
 }
 
@@ -143,4 +131,8 @@ select {
   background-color: #00000066;
   z-index: 2;
   top: 0;
+}
+
+.active {
+  background-color: #f2f4f8;
 }

@@ -4,13 +4,15 @@ import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 
 @Component({
-  selector: 'app-regist',
-  templateUrl: './regist.component.html',
-  styleUrls: ['./regist.component.scss'],
+  selector: 'app-registration',
+  templateUrl: './registration.component.html',
+  styleUrls: ['./registration.component.scss'],
 })
-export class RegistComponent {
+export class RegistrationComponent {
   declare registForm: FormGroup;
   swap: boolean = false;
+  password: string = 'password';
+  text: string = 'text';
 
   constructor(private route: Router, private authServ: AuthService) {}
 
@@ -18,7 +20,7 @@ export class RegistComponent {
     this.getForm();
   }
 
-  getForm() {
+  getForm(): void {
     this.registForm = new FormGroup({
       name: new FormControl(null, Validators.required),
       email: new FormControl(null, Validators.required),
@@ -26,7 +28,7 @@ export class RegistComponent {
     });
   }
 
-  onSubmit(registForm: FormGroup) {
+  onSubmit(registForm: FormGroup): void {
     const regist = registForm.value;
     this.route.navigate(['../languages']);
     this.authServ.setRegistration(regist);

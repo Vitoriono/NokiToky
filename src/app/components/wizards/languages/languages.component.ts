@@ -10,7 +10,9 @@ export class LanguagesComponent {
   ngOnInit(): void {}
 
   language!: string;
+  activeItem!: string;
   index!: number | undefined;
+  preview!: number;
 
   languages: Array<string> = [
     'English',
@@ -30,19 +32,20 @@ export class LanguagesComponent {
     'assets/images/japanese.svg',
   ];
 
-  getIndex(index: any) {
+  getIndex(index: number): void {
     this.index = index;
   }
 
-  dropIndex() {
+  dropIndex(): void {
     this.index = undefined;
   }
 
-  getLang(language: string) {
-    this.language = language;
+  getLang(language: string, ind: number): void {
+    this.preview = ind;
+    this.activeItem = language;
   }
 
-  saveLang() {
-    localStorage.setItem('language', this.language);
+  saveLang(): void {
+    localStorage.setItem('language', this.activeItem);
   }
 }
