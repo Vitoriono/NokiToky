@@ -40,8 +40,8 @@ export class LanguagesComponent {
     this.index = undefined;
   }
 
-  getLang(language: string, ind: number): void {
-    this.preview = ind;
+  getLang(language: string, index: number): void {
+    this.preview = index;
     this.activeItem = language;
   }
 

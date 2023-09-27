@@ -7,7 +7,7 @@ import { AuthService } from '../../../auth-module/auth.service';
   styleUrls: ['./levels.component.scss'],
 })
 export class LevelsComponent {
-  constructor(private authServ: AuthService) {}
+  constructor(private authService: AuthService) {}
   ngOnInit(): void {}
 
   level!: string;
@@ -41,8 +41,8 @@ export class LevelsComponent {
     this.index = undefined;
   }
 
-  getLevel(level: string, ind: number): void {
-    this.preview = ind;
+  getLevel(level: string, index: number): void {
+    this.preview = index;
     this.activeItem = level;
   }
 

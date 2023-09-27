@@ -9,28 +9,36 @@ import { AuthService } from '../auth.service';
   styleUrls: ['./registration.component.scss'],
 })
 export class RegistrationComponent {
-  declare registForm: FormGroup;
+  form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
   text: string = 'text';
+  disabled: boolean = false;
 
-  constructor(private route: Router, private authServ: AuthService) {}
+  constructor(private route: Router, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.getForm();
   }
 
   getForm(): void {
-    this.registForm = new FormGroup({
+    this.form = new FormGroup({
       name: new FormControl(null, Validators.required),
-      email: new FormControl(null, Validators.required),
+      email: new FormControl(null, [
+        Validators.required,
+        Validators.pattern(
+          /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/
+        ),
+      ]),
       password: new FormControl(null, Validators.required),
     });
   }
 
-  onSubmit(registForm: FormGroup): void {
-    const regist = registForm.value;
-    this.route.navigate(['../languages']);
-    this.authServ.setRegistration(regist);
+  onSubmit(form: FormGroup): void {
+    if (form.valid) {
+      this.route.navigate(['../languages']);
+      this.authService.setRegistration(form.value);
+    }
+    this.disabled = true;
   }
 }

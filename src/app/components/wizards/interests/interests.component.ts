@@ -8,7 +8,7 @@ import { AuthService } from 'src/app/auth-module/auth.service';
   styleUrls: ['./interests.component.scss'],
 })
 export class InterestsComponent {
-  constructor(private authServ: AuthService, private route: Router) {}
+  constructor(private authService: AuthService, private route: Router) {}
   ngOnInit(): void {}
 
   interests: Array<string> = [];
@@ -48,20 +48,16 @@ export class InterestsComponent {
   }
 
   complete(): void {
-    let additional = {
+    let registration = {
+      ...this.authService.getRegistration(),
       language: localStorage.getItem('language'),
       level: localStorage.getItem('level'),
       goal: localStorage.getItem('goal'),
       interests: this.interests,
     };
 
-    let userRegistration = {
-      registration: this.authServ.getRegistration(),
-      additional,
-    };
-
     localStorage.clear();
-    this.authServ.clearRegistration();
+    this.authService.clearRegistration();
 
     this.route.navigate(['../']);
   }

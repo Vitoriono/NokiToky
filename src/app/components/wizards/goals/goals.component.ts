@@ -39,8 +39,8 @@ export class GoalsComponent implements OnInit {
     this.index = undefined;
   }
 
-  getGoal(goal: string, ind: number): void {
-    this.preview = ind;
+  getGoal(goal: string, index: number): void {
+    this.preview = index;
     this.activeItem = goal;
   }
 

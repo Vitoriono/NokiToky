@@ -21,8 +21,8 @@
     <h4>Log in with E-mail</h4>
     <form
       novalidate
-      [formGroup]="authForm"
-      (ngSubmit)="onSubmit(authForm)"
+      [formGroup]="form"
+      (ngSubmit)="onSubmit(form)"
       class="some"
       action=""
     >
@@ -52,7 +52,11 @@
         />
         <label class="form-check-label" for="radio-check"> Remember me </label>
       </div>
-      <button type="submit" class="btn submit" [disabled]="authForm.invalid">
+      <button
+        [disabled]="disabled || form.invalid"
+        type="submit"
+        class="btn submit"
+      >
         Log in
       </button>
       <div (click)="swap = !swap" id="closed-eye">

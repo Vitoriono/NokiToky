@@ -5,19 +5,19 @@ import { IRegistration } from '../interfaces/auth.interfaces';
   providedIn: 'root',
 })
 export class AuthService {
-  registData: IRegistration | undefined = undefined;
+  registration: IRegistration | undefined = undefined;
 
   constructor() {}
 
-  setRegistration(regist: IRegistration): void {
-    this.registData = regist;
+  setRegistration(registration: IRegistration): void {
+    this.registration = registration;
   }
 
   getRegistration(): IRegistration | undefined {
-    return this.registData;
+    return this.registration;
   }
 
   clearRegistration(): void {
-    this.registData = undefined;
+    this.registration = undefined;
   }
 }

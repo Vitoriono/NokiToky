@@ -20,11 +20,7 @@
     </section>
     <h4>Log in with E-mail</h4>
     <div class="form">
-      <form
-        [formGroup]="registForm"
-        (ngSubmit)="onSubmit(registForm)"
-        action=""
-      >
+      <form [formGroup]="form" (ngSubmit)="onSubmit(form)" action="">
         <label for="name">Name</label>
         <input
           formControlName="name"
@@ -58,7 +54,7 @@
           </label>
         </div>
         <button
-          [disabled]="registForm.invalid"
+          [disabled]="disabled || form.invalid"
           type="submit"
           class="btn submit"
         >

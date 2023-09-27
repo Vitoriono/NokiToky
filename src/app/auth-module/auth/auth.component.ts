@@ -9,27 +9,35 @@ import { AuthService } from '../auth.service';
   styleUrls: ['./auth.component.scss'],
 })
 export class AuthComponent implements OnInit {
-  declare authForm: FormGroup;
+  form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
   text: string = 'text';
+  disabled: boolean = false;
 
-  constructor(private route: Router, private authServ: AuthService) {}
+  constructor(private route: Router, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.getForm();
   }
 
   getForm(): void {
-    this.authForm = new FormGroup({
-      email: new FormControl(null, Validators.required),
+    this.form = new FormGroup({
+      email: new FormControl(null, [
+        Validators.required,
+        Validators.pattern(
+          /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/
+        ),
+      ]),
       password: new FormControl(null, Validators.required),
     });
   }
 
-  onSubmit(authForm: FormGroup): void {
-    let userAuth = authForm.value;
-
-    this.route.navigate(['../']);
+  onSubmit(form: FormGroup): void {
+    if (form.valid) {
+      let authenticate = form.value;
+      this.route.navigate(['../']);
+    }
+    this.disabled = true;
   }
 }
