@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
+import { eMailValidator } from 'src/app/shared/e-mail.validator';
 
 @Component({
   selector: 'app-registration',
@@ -24,12 +25,7 @@ export class RegistrationComponent {
   getForm(): void {
     this.form = new FormGroup({
       name: new FormControl(null, Validators.required),
-      email: new FormControl(null, [
-        Validators.required,
-        Validators.pattern(
-          /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/
-        ),
-      ]),
+      email: new FormControl(null, [Validators.required, eMailValidator.email]),
       password: new FormControl(null, Validators.required),
     });
   }

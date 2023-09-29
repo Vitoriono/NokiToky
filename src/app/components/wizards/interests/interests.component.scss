@@ -52,22 +52,12 @@ p {
   color: #323f51;
   background-color: #ffffff;
   border: 1.5px solid #323f51;
-  outline: 1px solid rgba($color: #323f5174, $alpha: 0.4);
+  outline: 1px solid #323f5174;
 }
 
 .buttons-items:hover {
   color: #ffffff;
   background-color: #323f51;
-}
-
-.filling {
-  color: #ffffff;
-  background-color: #323f51;
-}
-
-.default {
-  color: #323f51;
-  background-color: #ffffff;
 }
 
 .submit-block {

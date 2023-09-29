@@ -14,10 +14,11 @@ export class LevelsComponent {
   activeItem!: string;
   index!: number | undefined;
   preview!: number;
+  disabled: boolean = true;
 
   levels: Array<string> = [
     'Beginner elementary',
-    'Pre Intermidiate',
+    'Pre Intermediate',
     'Intermediate',
     'Upper Intermediate',
     'Advanced',
@@ -44,6 +45,7 @@ export class LevelsComponent {
   getLevel(level: string, index: number): void {
     this.preview = index;
     this.activeItem = level;
+    this.disabled = false;
   }
 
   saveLevel(): void {

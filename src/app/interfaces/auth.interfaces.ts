@@ -1,6 +1,7 @@
 export interface IAuth {
   email: string;
   password: string;
+  rememberMe: boolean;
 }
 
 export interface IRegistration {
@@ -8,7 +9,17 @@ export interface IRegistration {
   email: string;
   password: string;
   language: string;
-  level: string;
+  level: Levels;
   goal: string;
   interests: Array<string>;
+}
+
+export enum Levels {
+  Beginner = 'Beginner elementary',
+  PreIntermediate = 'Pre Intermediate',
+  Intermediate = 'Intermediate',
+  UpperIntermediate = 'Upper Intermediate',
+  Advanced = 'Advanced',
+  Proficient = 'Proficient',
+  Native = 'Native',
 }

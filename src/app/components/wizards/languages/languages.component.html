@@ -5,7 +5,9 @@
       <div class="list">
         <div class="another">
           <div
-            [style.background-color]="index == i || preview == i ? '#F2F4F8' : 'white'"
+            [style.background-color]="
+              index == i || preview == i ? '#F2F4F8' : 'white'
+            "
             *ngFor="let img of images; index as i"
             class="list-svg"
           >
@@ -31,7 +33,10 @@
           </div>
         </div>
       </div>
-      <select class="form-select another-lang" aria-label="Default select example">
+      <select
+        class="form-select another-lang"
+        aria-label="Default select example"
+      >
         <option disabled selected>Another language</option>
         <option value="1">Swahili</option>
         <option value="2">Portuguese</option>
@@ -39,6 +44,7 @@
       </select>
       <div class="submit-block">
         <button
+          [disabled]="disabled"
           (click)="saveLang()"
           [routerLink]="['../levels']"
           type="submit"

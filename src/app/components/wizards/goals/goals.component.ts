@@ -13,6 +13,7 @@ export class GoalsComponent implements OnInit {
   activeItem!: string;
   index!: number | undefined;
   preview!: number;
+  disabled: boolean = true;
 
   goals: Array<string> = [
     'Education and exams',
@@ -42,6 +43,7 @@ export class GoalsComponent implements OnInit {
   getGoal(goal: string, index: number): void {
     this.preview = index;
     this.activeItem = goal;
+    this.disabled = false;
   }
 
   saveGoal(): void {

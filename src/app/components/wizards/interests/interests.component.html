@@ -2,27 +2,23 @@
   <div class="form-container">
     <div class="header">
       <h3>I'm interested ...</h3>
-      <p>Selected {{ selected }}/5</p>
+      <p>Selected {{ interests.length }}/5</p>
     </div>
     <section>
       <div class="buttons">
-        <div
-          
-          *ngFor="let btn of buttons; index as i"
-          (click)="toggle(i)"
-          (click)="getBtn(btn)"
-        >
-          <button
-            [ngClass]="index == i ? { filling: swiched } : { default: !swiched }"
-            type="button"
-            class="btn buttons-items"
-          >
+        <div *ngFor="let btn of buttons; index as i" (click)="getBtn(btn)">
+          <button type="button" class="btn buttons-items" id="{{ btn }}">
             {{ btn }}
           </button>
         </div>
       </div>
       <div class="submit-block">
-        <button (click)="complete()" type="submit" class="btn submit">
+        <button
+          [disabled]="disabled"
+          (click)="complete()"
+          type="submit"
+          class="btn submit"
+        >
           Finish
         </button>
       </div>

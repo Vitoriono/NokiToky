@@ -13,6 +13,7 @@ export class LanguagesComponent {
   activeItem!: string;
   index!: number | undefined;
   preview!: number;
+  disabled: boolean = true;
 
   languages: Array<string> = [
     'English',
@@ -43,6 +44,7 @@ export class LanguagesComponent {
   getLang(language: string, index: number): void {
     this.preview = index;
     this.activeItem = language;
+    this.disabled = false;
   }
 
   saveLang(): void {
