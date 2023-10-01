@@ -40,12 +40,6 @@ export class InterestsComponent {
 
   ngOnInit(): void {}
 
-  painted(btn: string): void {
-    const painted: HTMLElement | null = document.getElementById(`${btn}`);
-    this.renderer.setStyle(painted, 'background-color', '#323f51');
-    this.renderer.setStyle(painted, 'color', 'white');
-  }
-
   erased(btn: string): void {
     const erased: HTMLElement | null = document.getElementById(
       `${this.interests.splice(this.interests.indexOf(btn), 1)}`
@@ -58,7 +52,6 @@ export class InterestsComponent {
   getBtn(button: string): void {
     if (!this.interests.includes(button)) {
       this.interests.push(button);
-      this.painted(button);
     } else if (this.interests.includes(button)) {
       this.erased(button);
     }
