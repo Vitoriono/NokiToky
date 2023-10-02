@@ -13,10 +13,38 @@ import {
   LanguagesComponent,
   LevelsComponent,
 } from './index';
+import { AuthModule } from '../auth-module/auth.module';
+import { PagesModule } from '../pages/pages.module';
+import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
+import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
 
 @NgModule({
-  exports: [],
-  declarations: [],
-  imports: [CommonModule, ComponentsRoutingModule],
+  exports: [
+    FaqComponent,
+    FooterComponent,
+    HeaderComponent,
+    ReviewsComponent,
+    TeachersComponent,
+    GoalsComponent,
+    InterestsComponent,
+    LanguagesComponent,
+    LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
+  ],
+  declarations: [
+    FaqComponent,
+    FooterComponent,
+    HeaderComponent,
+    ReviewsComponent,
+    TeachersComponent,
+    GoalsComponent,
+    InterestsComponent,
+    LanguagesComponent,
+    LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
+  ],
+  imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })
 export class ComponentsModule {}

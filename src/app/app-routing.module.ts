@@ -3,15 +3,18 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainPageComponent } from './pages/main-page/main-page.component';
 import { AuthComponent } from './auth-module/auth/auth.component';
 import { RegistComponent } from './auth-module/regist/regist.component';
+
 import {
   GoalsComponent,
   InterestsComponent,
   LanguagesComponent,
   LevelsComponent,
 } from './components';
+import { TeacherPageComponent } from './pages/teacher-page/teacher-page.component';
 
 const routes: Routes = [
   { path: '', component: MainPageComponent },
+  { path: 'teacher-page', component: TeacherPageComponent },
 
   {
     path: '',
