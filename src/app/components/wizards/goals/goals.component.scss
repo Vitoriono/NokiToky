@@ -24,39 +24,26 @@ h3 {
   font-size: 18px;
   font-weight: 700;
   line-height: 23px;
-  margin: 1px 0 28px 30px;
+  margin: 1px 0 30px 30px;
   color: #323f51;
-}
-
-.list {
-  height: 270px;
-  display: flex;
-  flex-direction: row;
-  padding-left: 0px;
-  margin-bottom: 37px;
-}
-
-.list-svg {
-  height: 50px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
 }
 
 .list-items {
   height: 50px;
-  width: 422px;
+  width: 470px;
   display: flex;
   align-items: center;
-  padding-left: 12px;
+  flex-direction: row;
   cursor: pointer;
 }
 
 img {
-  margin: 0 0 1px 30px;
+  margin: 0 12px 2px 30px;
+  height: 18px;
+  width: 18px;
 }
 
-.high-light:hover {
+.list-items:hover {
   background-color: #f2f4f8;
 }
 
@@ -66,15 +53,7 @@ span {
   font-weight: 500;
   line-height: 20px;
   color: #323f51;
-}
-
-ul {
-  padding: 0px;
-  margin: 0px;
-}
-
-li {
-  list-style-type: none;
+  margin-bottom: 1px;
 }
 
 .submit-block {
@@ -91,7 +70,7 @@ li {
   font-weight: 600;
   line-height: 23px;
   text-align: center;
-  margin: 24px 0 17px 29px;
+  margin: 29px 0 17px 29px;
 
   border-radius: 10px;
   color: #ffffff;
@@ -110,6 +89,6 @@ li {
   top: 0;
 }
 
-.active {
+.highlight {
   background-color: #f2f4f8;
 }

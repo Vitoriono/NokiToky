@@ -2,12 +2,17 @@
   <div class="form-container">
     <div class="header">
       <h3>I'm interested ...</h3>
-      <p>Selected {{ interests.length }}/5</p>
+      <p>Selected {{ selectedInterests.length }}/5</p>
     </div>
     <section>
       <div class="buttons">
-        <div *ngFor="let btn of buttons; index as i" (click)="getBtn(btn)">
-          <button painted type="button" class="btn buttons-items" id="{{ btn }}">
+        <div *ngFor="let btn of buttonLabels" (click)="changeColor(btn)">
+          <button
+            painted
+            type="button"
+            class="btn buttons-items"
+            id="{{ btn }}"
+          >
             {{ btn }}
           </button>
         </div>

@@ -24,28 +24,13 @@ h3 {
   font-size: 18px;
   font-weight: 700;
   line-height: 23px;
-  margin: 1px 0 28px 30px;
+  margin: 1px 0 30px 30px;
   color: #323f51;
-}
-
-.list {
-  height: 270px;
-  display: flex;
-  flex-direction: row;
-  padding-left: 0px;
-  margin-bottom: 37px;
-}
-
-.list-svg {
-  height: 50px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
 }
 
 .list-items {
   height: 50px;
-  width: 410px;
+  width: 470px;
   display: flex;
   align-items: center;
   padding-left: 12px;
@@ -53,10 +38,10 @@ h3 {
 }
 
 img {
-  margin: 0 0 1px 30px;
+  margin: 0 12px 2px 18px;
 }
 
-.high-light:hover {
+.list-items:hover {
   background-color: #f2f4f8;
 }
 
@@ -68,19 +53,10 @@ span {
   color: #323f51;
 }
 
-ul {
-  padding: 0px;
-  margin: 0px;
-}
-
-li {
-  list-style-type: none;
-}
-
 .submit-block {
   display: flex;
   flex-direction: column;
-  margin-left: 1px;
+  margin: 5px 0 0 1px;
 }
 
 .submit {
@@ -109,6 +85,6 @@ li {
   top: 0;
 }
 
-.active {
+.highlight {
   background-color: #f2f4f8;
 }

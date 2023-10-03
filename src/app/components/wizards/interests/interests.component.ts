@@ -14,10 +14,10 @@ export class InterestsComponent {
     private renderer: Renderer2
   ) {}
 
-  interests: Array<string> = [];
+  selectedInterests: Array<string> = [];
   disabled: boolean = true;
 
-  buttons: Array<string> = [
+  buttonLabels: Array<string> = [
     'Music',
     'Sports',
     'Food',
@@ -40,23 +40,21 @@ export class InterestsComponent {
 
   ngOnInit(): void {}
 
-  erased(btn: string): void {
-    const erased: HTMLElement | null = document.getElementById(
-      `${this.interests.splice(this.interests.indexOf(btn), 1)}`
+  resetColor(btn: string): void {
+    const element: HTMLElement | null = document.getElementById(
+      `${this.selectedInterests.splice(this.selectedInterests.indexOf(btn), 1)}`
     );
-    this.renderer.setStyle(erased, 'background-color', 'white');
-    this.renderer.setStyle(erased, 'color', '#323f51');
-    this.renderer.setStyle(erased, 'outline', '1px solid #323f5174');
+    this.renderer.removeClass(element, 'paint');
   }
 
-  getBtn(button: string): void {
-    if (!this.interests.includes(button)) {
-      this.interests.push(button);
-    } else if (this.interests.includes(button)) {
-      this.erased(button);
+  changeColor(button: string): void {
+    if (!this.selectedInterests.includes(button)) {
+      this.selectedInterests.push(button);
+    } else if (this.selectedInterests.includes(button)) {
+      this.resetColor(button);
     }
 
-    this.interests.length == 5
+    this.selectedInterests.length == 5
       ? (this.disabled = false)
       : (this.disabled = true);
   }
@@ -67,7 +65,7 @@ export class InterestsComponent {
       language: localStorage.getItem('language'),
       level: localStorage.getItem('level'),
       goal: localStorage.getItem('goal'),
-      interests: this.interests,
+      interests: this.selectedInterests,
     };
 
     localStorage.clear();

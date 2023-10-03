@@ -11,44 +11,25 @@ export class LevelsComponent {
   ngOnInit(): void {}
 
   level!: string;
-  activeItem!: string;
   index!: number | undefined;
-  preview!: number;
   disabled: boolean = true;
 
-  levels: Array<string> = [
-    'Beginner elementary',
-    'Pre Intermediate',
-    'Intermediate',
-    'Upper Intermediate',
-    'Advanced',
-    'Proficient',
+  levelList: Array<{ img: string; item: string }> = [
+    { img: 'assets/images/A1.svg', item: 'Beginner elementary' },
+    { img: 'assets/images/A2.svg', item: 'Pre Intermediate' },
+    { img: 'assets/images/B1.svg', item: 'Intermediate' },
+    { img: 'assets/images/B2.svg', item: 'Upper Intermediate' },
+    { img: 'assets/images/C1.svg', item: 'Advanced' },
+    { img: 'assets/images/C2.svg', item: 'Proficient' },
   ];
 
-  images: Array<string> = [
-    'assets/images/Frame 158.svg',
-    'assets/images/Frame 159.svg',
-    'assets/images/Frame 160.svg',
-    'assets/images/Frame 161.svg',
-    'assets/images/Frame 162.svg',
-    'assets/images/Frame 163.svg',
-  ];
-
-  getIndex(index: number): void {
+  setLevel(level: string, index: number): void {
+    this.level = level;
     this.index = index;
-  }
-
-  dropIndex(): void {
-    this.index = undefined;
-  }
-
-  getLevel(level: string, index: number): void {
-    this.preview = index;
-    this.activeItem = level;
     this.disabled = false;
   }
 
   saveLevel(): void {
-    localStorage.setItem('level', this.activeItem);
+    localStorage.setItem('level', this.level);
   }
 }
