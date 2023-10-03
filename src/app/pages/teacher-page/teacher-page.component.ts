@@ -10,18 +10,18 @@ import { TeacherData } from './teacher-interface/teacher-page-interface'
 })
 export class TeacherPageComponent implements OnInit {
   constructor(private teacherPageServ: TeacherPageService ){}
-  teacherDataArr: TeacherData [] = this.teacherPageServ.teacherDataArr;
+  teacherDataArr: TeacherData = this.teacherPageServ.teacherDataArr;
   classContainer: any [] = this.teacherPageServ.classContainer;
 
   addClassLevel(){
-    this.teacherDataArr[0].teaches.forEach(elem =>{
+    this.teacherDataArr.teaches.forEach(elem =>{
       this.classContainer.forEach(item =>{
         if(elem.level === item.level){
           elem.className = item.className;  
         }
       })
     })
-    this.teacherDataArr[0].talking.forEach(elem =>{
+    this.teacherDataArr.talking.forEach(elem =>{
       this.classContainer.forEach(item =>{
         if(elem.level === item.level){
           elem.className = item.className;  

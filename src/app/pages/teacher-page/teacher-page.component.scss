@@ -240,7 +240,7 @@ iframe {
 .lesson-price {
   border-radius: 20px;
   width: 770px;
-  height: 286px;
+  min-height: 286px;
   background-color: #fff;
   margin-bottom: 60px;
 }
@@ -257,12 +257,14 @@ iframe {
 }
 
 .lesson-price_list {
-  width: 200px;
+  min-width: 200px;
+  max-width: 300px;
 }
 
 .lesson-price-unit {
   display: flex;
   justify-content: space-between;
+  align-items:center;
 }
 
 .lesson-price-name {

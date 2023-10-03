@@ -1,11 +1,11 @@
 <section class="teacher-data">
   <div>
-    <div *ngFor="let teacherItem of teacherDataArr;" class="teacher-data__preview">
-      <div class="teacher-data_photo" [style.background-image]="'url(' + teacherItem.imageUrl + ')'"></div>
+    <div class="teacher-data__preview">
+      <div class="teacher-data_photo" [style.background-image]="'url(' + teacherDataArr.imageUrl + ')'"></div>
 
       <ul  class="teacher-data__preview-list">
         <li class="teacher-data__block-list">
-          <span class="teacher-data__name">{{teacherItem.name}}</span
+          <span class="teacher-data__name">{{teacherDataArr.name}}</span
           ><img
             src="../../../assets/images/Frame 90.svg"
             alt="Check mark"
@@ -14,7 +14,7 @@
         </li>
         <li class="teacher-data__block-list" >
           Преподаёт:
-          <span *ngFor="let teach of teacherItem.teaches; let last = last">
+          <span *ngFor="let teach of teacherDataArr.teaches; let last = last">
           <span class="teacher-data__language-name">{{teach.name}}</span>
           <span class="teachers-item__lang-level {{teach.className}}">{{teach.level}}</span>
           <div *ngIf="!last" class="teacher-data_dot"></div>
@@ -22,29 +22,29 @@
         </li>
         <li  class="teacher-data__block-list">
           Разговаривает:
-          <span  *ngFor="let talk of teacherItem.talking; let last = last">
+          <span  *ngFor="let talk of teacherDataArr.talking; let last = last">
           <span class="teacher-data__language-name">{{talk.name}}</span>
           <span class="teachers-item__lang-level {{talk.className}}">{{talk.level}}</span>
           <div *ngIf="!last" class="teacher-data_dot"></div>
         </span>
         </li>      
         <li class="teacher-data__block-list">
-          Проведено уроков:<span class="teacher-data__language-name">{{teacherItem.curentLessons}}</span>
+          Проведено уроков:<span class="teacher-data__language-name">{{teacherDataArr.curentLessons}}</span>
         </li>
       </ul>
     </div>
     <ul class="about-teacher-navigate">
       <li class="about-teacher-navigate_container">
-        <a href="#about-teacher" class="about-teacher-navigate_title"
-          >Про учителя</a
-        ><img
+        <a  href="/teacher-page#about-teacher"  class="about-teacher-navigate_title"
+          >Про учителя</a>
+          <img
           src="../../../assets/images/underline.svg"
           alt="line"
           class="about-teacher-nav_underline"
         />
       </li>
       <li class="about-teacher-navigate_container">
-        <a href="#teacher-schedule" class="about-teacher-navigate_title"
+        <a href="/teacher-page#teacher-schedule" class="about-teacher-navigate_title"
           >Расписание</a
         ><img
           src="../../../assets/images/underline.svg"
@@ -53,7 +53,7 @@
         />
       </li>
       <li class="about-teacher-navigate_container">
-        <a href="#reviews" class="about-teacher-navigate_title">Отзывы</a
+        <a href="/teacher-page#reviews" class="about-teacher-navigate_title">Отзывы</a
         ><img
           src="../../../assets/images/underline.svg"
           alt="line"
@@ -61,7 +61,7 @@
         />
       </li>
       <li class="about-teacher-navigate_container">
-        <a href="#lesson-price" class="about-teacher-navigate_title">Цена</a
+        <a href="/teacher-page#lesson-price" class="about-teacher-navigate_title">Цена</a
         ><img
           src="../../../assets/images/underline.svg"
           alt="line"
@@ -74,7 +74,7 @@
     <div class="teacher-data__greating-video teachers-item">
       <span
         class="teachers-item__photo"
-        style="background-image: url('../assets/images/teacher-2.png')"
+        [style.background-image]="'url(' + teacherDataArr.videoUrl + ')'"
       ></span>
     </div>
   </div>
@@ -86,8 +86,8 @@
       <section class="about-teacher" id="about-teacher">
         <div class="about-teacher-block">
           <h2 class="teacher-page_title">Про учителя</h2>
-          <p *ngFor="let teacherItem of teacherDataArr;" class="about-teacher_content">
-            {{teacherItem.description}}
+          <p  class="about-teacher_content">
+            {{teacherDataArr.description}}
           </p>
         </div>
       </section>
@@ -99,21 +99,9 @@
           <h2 class="teacher-page_title">Цены</h2>
 
           <ul class="lesson-price_list">
-            <li class="lesson-price-unit">
-              <span class="lesson-price-name">Пробный урок</span>
-              <span class="lesson-price-unit">$10</span>
-            </li>
-            <li class="lesson-price-unit">
-              <span class="lesson-price-name">Lorem ipsum dolor</span>
-              <span class="lesson-price-unit">$8</span>
-            </li>
-            <li class="lesson-price-unit">
-              <span class="lesson-price-name">Lorem ipsum dolor</span>
-              <span class="lesson-price-unit">$15</span>
-            </li>
-            <li class="lesson-price-unit">
-              <span class="lesson-price-name">Lorem ipsum dolor</span>
-              <span class="lesson-price-unit">$5</span>
+            <li *ngFor="let lesson of teacherDataArr.lessonsPrices" class="lesson-price-unit">
+              <span class="lesson-price-name">{{lesson.lessonName}}</span>
+              <span class="lesson-price-unit">${{lesson.price}}</span>
             </li>
           </ul>
           <div class="lesson-price_btn-block">
@@ -144,7 +132,7 @@
         <ul class="connection-info">
           <li class="connection-info_list">
             <span class="connection-info_title">Start from</span
-            ><span class="connection-info_value">8.00 USD</span>
+            ><span class="connection-info_value">{{teacherDataArr.startPrice}}</span>
           </li>
           <li class="connection-info_list">
             <span class="connection-info_title">Reviews</span
@@ -153,7 +141,7 @@
                 src="../../../assets/images/star-red.svg"
                 alt="star"
                 class="connection-info_icon-start"
-              />4.8/5</span
+              /><span>{{teacherDataArr.teacherRait}}</span>/5</span
             >
           </li>
         </ul>
