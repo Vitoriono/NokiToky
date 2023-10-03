@@ -1,30 +1,35 @@
 <section class="teacher-data">
   <div>
-    <div class="teacher-data__preview">
-      <div class="teacher-data_photo"></div>
-      <ul class="teacher-data__preview-list">
+    <div *ngFor="let teacherItem of teacherDataArr;" class="teacher-data__preview">
+      <div class="teacher-data_photo" [style.background-image]="'url(' + teacherItem.imageUrl + ')'"></div>
+
+      <ul  class="teacher-data__preview-list">
         <li class="teacher-data__block-list">
-          <span class="teacher-data__name">Marina</span
+          <span class="teacher-data__name">{{teacherItem.name}}</span
           ><img
             src="../../../assets/images/Frame 90.svg"
             alt="Check mark"
             class="teacher-data_name-accent"
           />
         </li>
-        <li class="teacher-data__block-list">
-          Преподаёт:<span class="teacher-data__language-name">Английский</span>
-          <span class="teachers-item__lang-level level-native">Native</span>
+        <li class="teacher-data__block-list" >
+          Преподаёт:
+          <span *ngFor="let teach of teacherItem.teaches; let last = last">
+          <span class="teacher-data__language-name">{{teach.name}}</span>
+          <span class="teachers-item__lang-level {{teach.className}}">{{teach.level}}</span>
+          <div *ngIf="!last" class="teacher-data_dot"></div>
+        </span>
         </li>
-        <li class="teacher-data__block-list">
+        <li  class="teacher-data__block-list">
           Разговаривает:
-          <span class="teacher-data__language-name">Польский</span>
-          <span class="teachers-item__lang-level level-c-2">C2</span>
-          <div class="teacher-data_dot"></div>
-          <span class="teacher-data__language-name">Украинсикй</span
-          ><span class="teachers-item__lang-level level-b-2">B2</span>
-        </li>
+          <span  *ngFor="let talk of teacherItem.talking; let last = last">
+          <span class="teacher-data__language-name">{{talk.name}}</span>
+          <span class="teachers-item__lang-level {{talk.className}}">{{talk.level}}</span>
+          <div *ngIf="!last" class="teacher-data_dot"></div>
+        </span>
+        </li>      
         <li class="teacher-data__block-list">
-          Проведено уроков:<span class="teacher-data__language-name"> 300</span>
+          Проведено уроков:<span class="teacher-data__language-name">{{teacherItem.curentLessons}}</span>
         </li>
       </ul>
     </div>
@@ -81,15 +86,8 @@
       <section class="about-teacher" id="about-teacher">
         <div class="about-teacher-block">
           <h2 class="teacher-page_title">Про учителя</h2>
-          <p class="about-teacher_content">
-            Lorem ipsum dolor sit amet consectetur. Auctor sed lacus mauris nec
-            eget. Ac mi pharetra sit malesuada magnis rhoncus nec. Justo
-            scelerisque lobortis mattis tempus montes sagittis. Eu sed mauris
-            cum risus rhoncus. Tortor lectus vitae massa viverra. Dignissim
-            scelerisque nec sed malesuada. Convallis laoreet ullamcorper
-            pellentesque nisi ut. Dui quam ultricies mauris non sit lectus.
-            Viverra libero vestibulum id egestas blandit lobortis ultrices. Amet
-            sed aliquam arcu faucibus.
+          <p *ngFor="let teacherItem of teacherDataArr;" class="about-teacher_content">
+            {{teacherItem.description}}
           </p>
         </div>
       </section>

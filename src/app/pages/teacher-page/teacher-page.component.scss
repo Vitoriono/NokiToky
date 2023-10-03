@@ -8,7 +8,7 @@ $color-light-grey: #5b6574;
 .teacher-data {
   margin: auto;
   width: 1170px;
-  height: 208px;
+  min-height: 208px;
   display: flex;
   justify-content: space-between;
 }
@@ -18,7 +18,7 @@ $color-light-grey: #5b6574;
 }
 
 .teacher-data__preview-list {
-  height: 107px;
+  min-height: 107px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -27,6 +27,7 @@ $color-light-grey: #5b6574;
 .teacher-data__block-list {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   color: $color-grey;
   line-height: 140%;
 }
@@ -51,6 +52,7 @@ $color-light-grey: #5b6574;
 }
 
 .teacher-data_dot {
+  display: inline-block;
   width: 5px;
   height: 5px;
   border-radius: 50%;
@@ -61,7 +63,6 @@ $color-light-grey: #5b6574;
 .teacher-data_photo {
   width: 108px;
   height: 107px;
-  background-image: url(../../../assets/images/teacher-2.png);
   background-color: lightgray;
   background-position: 50%;
   background-size: cover;
