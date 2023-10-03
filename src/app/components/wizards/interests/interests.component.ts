@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, Renderer2 } from '@angular/core';
+import { Router } from '@angular/router';
+import { AuthService } from 'src/app/auth-module/auth.service';
 
 @Component({
   selector: 'app-interests',
@@ -6,12 +8,16 @@ import { Component } from '@angular/core';
   styleUrls: ['./interests.component.scss'],
 })
 export class InterestsComponent {
-  constructor() {}
-  ngOnInit(): void {}
+  constructor(
+    private authService: AuthService,
+    private route: Router,
+    private renderer: Renderer2
+  ) {}
 
-  select: number = 0;
+  selectedInterests: Array<string> = [];
+  disabled: boolean = true;
 
-  buttons: Array<string> = [
+  buttonLabels: Array<string> = [
     'Music',
     'Sports',
     'Food',
@@ -32,21 +38,39 @@ export class InterestsComponent {
     'Nature',
   ];
 
-  getBtn(btn: string) {
-    console.log(btn);
+  ngOnInit(): void {}
+
+  resetColor(btn: string): void {
+    const element: HTMLElement | null = document.getElementById(
+      `${this.selectedInterests.splice(this.selectedInterests.indexOf(btn), 1)}`
+    );
+    this.renderer.removeClass(element, 'paint');
   }
 
-  swiched: boolean = false;
+  changeColor(button: string): void {
+    if (!this.selectedInterests.includes(button)) {
+      this.selectedInterests.push(button);
+    } else if (this.selectedInterests.includes(button)) {
+      this.resetColor(button);
+    }
 
-  index!: number;
+    this.selectedInterests.length == 5
+      ? (this.disabled = false)
+      : (this.disabled = true);
+  }
 
-  some: Array<number> = [1, 5, 7, 2, 6];
+  complete(): void {
+    let registration = {
+      ...this.authService.getRegistration(),
+      language: localStorage.getItem('language'),
+      level: localStorage.getItem('level'),
+      goal: localStorage.getItem('goal'),
+      interests: this.selectedInterests,
+    };
 
-  toggle(index: number) {
-    this.select++;
-    this.index = index;
-    console.log(index);
-    this.swiched = !this.swiched;
-    // this.swiched = true;
+    localStorage.clear();
+    this.authService.clearRegistration();
+
+    this.route.navigate(['../']);
   }
 }

@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ComponentsRoutingModule } from './components-routing.module';
+import { AuthModule } from '../auth-module/auth.module';
 
 import {
   FaqComponent,
@@ -12,9 +13,8 @@ import {
   InterestsComponent,
   LanguagesComponent,
   LevelsComponent,
+  PaintedDirective,
 } from './index';
-import { AuthModule } from '../auth-module/auth.module';
-import { PagesModule } from '../pages/pages.module';
 
 @NgModule({
   exports: [
@@ -27,6 +27,7 @@ import { PagesModule } from '../pages/pages.module';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    PaintedDirective,
   ],
   declarations: [
     FaqComponent,
@@ -38,6 +39,7 @@ import { PagesModule } from '../pages/pages.module';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    PaintedDirective,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

@@ -1,6 +1,8 @@
 import { Component, OnChanges, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthService } from '../auth.service';
+import { eMailValidator } from 'src/app/shared/e-mail.validator';
 
 @Component({
   selector: 'app-auth',
@@ -8,25 +10,31 @@ import { Router } from '@angular/router';
   styleUrls: ['./auth.component.scss'],
 })
 export class AuthComponent implements OnInit {
-  declare authForm: FormGroup;
+  form!: FormGroup;
   swap: boolean = false;
+  password: string = 'password';
+  text: string = 'text';
+  disabled: boolean = false;
 
-  constructor(private route: Router) {}
+  constructor(private route: Router, private authService: AuthService) {}
 
   ngOnInit(): void {
     this.getForm();
   }
 
-  getForm() {
-    this.authForm = new FormGroup({
-      email: new FormControl(null, Validators.required),
+  getForm(): void {
+    this.form = new FormGroup({
+      email: new FormControl(null, [Validators.required, eMailValidator.email]),
       password: new FormControl(null, Validators.required),
     });
   }
 
-  onSubmit(authForm: FormGroup) {
-    const auths = authForm.value;
-    this.route.navigate(['../']);
-    console.log(auths);
+  onSubmit(form: FormGroup): void {
+    if (form.valid) {
+      let authenticate = form.value;
+      this.route.navigate(['../']);
+    }
+
+    this.disabled = true;
   }
 }

@@ -1,15 +1,17 @@
 a {
   text-decoration: none;
   color: #ff345a;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 19.6px;
 }
 
-.form-container {
+.forms-container {
   height: 793px;
   width: 470px;
   margin: 20px auto;
   border-radius: 20px;
   padding-top: 30px;
-
   background-color: #ffffff;
 }
 
@@ -19,7 +21,7 @@ a {
   border-bottom: 2px solid rgba($color: #5b6574, $alpha: 0.1);
 }
 
-h2 {
+h3 {
   font-size: 18px;
   font-weight: 700;
   line-height: 23px;
@@ -35,13 +37,11 @@ h2 {
 }
 
 .header > a {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
   margin: 0 0 0 30px;
 }
 
 .buttons {
+  font-family: "Montserrat", sans-serif;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -55,7 +55,6 @@ h2 {
   font-weight: 700;
   line-height: 20px;
   text-align: justify;
-
   height: 50px;
   width: 410px;
   border-radius: 10px;
@@ -76,12 +75,7 @@ img {
   margin-left: 2px;
 }
 
-.auth-block {
-  height: 440px;
-  width: 100%;
-}
-
-h3 {
+h4 {
   font-size: 14px;
   font-weight: 700;
   line-height: 20px;
@@ -98,7 +92,7 @@ h3 {
 }
 
 label {
-  font-family: Montserrat;
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -107,6 +101,7 @@ label {
 }
 
 .form-item {
+  font-family: "Montserrat", sans-serif;
   width: 410px;
   height: 50px;
   font-size: 14px;
@@ -120,19 +115,16 @@ label {
   border: 0px solid #f2f4f8;
 }
 
-.form-email {
-  margin-bottom: 17px;
+#email {
+  margin-bottom: 15px;
 }
 
-.auth-block > a {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  margin: 0 0 0 30px;
+#name {
+  margin-bottom: 14px;
 }
 
 .form-check {
-  margin: 14px 0 0 29px;
+  margin: 17px 0 0 0;
 }
 
 .form-check-input {
@@ -150,11 +142,12 @@ label {
 }
 
 .submit {
+  font-family: "Montserrat", sans-serif;
   height: 48px;
   font-size: 18px;
   font-weight: 600;
   line-height: 23px;
-  margin: 24px 0 0 29px;
+  margin: 24px 0 7px 0;
   text-align: center;
   background-color: #ff345a;
 }
@@ -168,7 +161,7 @@ p {
 }
 
 #closed-eye {
-  margin: 235px -426px 0 0px;
+  margin: 229px -427px 0 0px;
   position: absolute;
   cursor: pointer;
 }

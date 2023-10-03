@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Renderer2 } from '@angular/core';
 
 @Component({
   selector: 'app-goals',
@@ -9,35 +9,26 @@ export class GoalsComponent implements OnInit {
   constructor() {}
   ngOnInit(): void {}
 
-  index!: number | undefined;
+  goal!: string;
+  index!: number;
+  disabled: boolean = true;
 
-  goals: Array<string> = [
-    'Education and exams',
-    'Career and business',
-    'Life abroad',
-    'Entertainment',
-    'Trips',
-    'Other',
+  goalList: Array<{ img: string; item: string }> = [
+    { img: 'assets/images/education.svg', item: 'Education and exams' },
+    { img: 'assets/images/business.svg', item: 'Career and business' },
+    { img: 'assets/images/life_abroad.svg', item: 'Life abroad' },
+    { img: 'assets/images/entertainment.svg', item: 'Entertainment' },
+    { img: 'assets/images/trip.svg', item: 'Trips' },
+    { img: 'assets/images/other.svg', item: 'Other' },
   ];
 
-  images: Array<string> = [
-    'assets/images/education-cap-svgrepo-com 1.svg',
-    'assets/images/work-svgrepo-com 1.svg',
-    'assets/images/world-2-svgrepo-com 1.svg',
-    'assets/images/emoji-funny-square-svgrepo-com.svg',
-    'assets/images/plane-svgrepo-com 1.svg',
-    'assets/images/category-svgrepo-com.svg',
-  ];
-
-  getGoal(goal: string) {
-    console.log(goal);
-  }
-
-  getIndex(index: any) {
+  setGoal(goal: string, index: number): void {
+    this.goal = goal;
     this.index = index;
+    this.disabled = false;
   }
 
-  dropIndex() {
-    this.index = undefined;
+  saveGoal(): void {
+    localStorage.setItem('goal', this.goal);
   }
 }

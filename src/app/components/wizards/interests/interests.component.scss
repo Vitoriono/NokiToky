@@ -1,6 +1,3 @@
-$fontFamily: "Montserrat", sans-serif;
-$baseColor: #323f51;
-
 .form-container {
   height: 473px;
   width: 470px;
@@ -17,16 +14,16 @@ $baseColor: #323f51;
   justify-content: space-between;
 }
 
-h2 {
-  font-family: $fontFamily;
+h3 {
+  font-family: "Montserrat", sans-serif;
   font-size: 18px;
   font-weight: 700;
   line-height: 23px;
-  color: $baseColor;
+  color: #323f51;
 }
 
 p {
-  font-family: $fontFamily;
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 20px;
@@ -43,7 +40,7 @@ p {
 }
 
 .buttons-items {
-  font-family: $fontFamily;
+  font-family: "Montserrat", sans-serif;
   font-size: 14px;
   font-weight: 500;
   line-height: 18px;
@@ -55,22 +52,12 @@ p {
   color: #323f51;
   background-color: #ffffff;
   border: 1.5px solid #323f51;
-  outline: 1px solid rgba($color: #323f5174, $alpha: 0.4);
+  outline: 1px solid #323f5174;
 }
 
 .buttons-items:hover {
   color: #ffffff;
   background-color: #323f51;
-}
-
-.filling {
-  color: #ffffff;
-  background-color: #323f51;
-}
-
-.default {
-  color: #323f51;
-  background-color: #ffffff;
 }
 
 .submit-block {
@@ -80,7 +67,7 @@ p {
 }
 
 .submit {
-  font-family: $fontFamily;
+  font-family: "Montserrat", sans-serif;
   font-size: 18px;
   font-weight: 600;
   line-height: 23.4px;
@@ -103,4 +90,9 @@ p {
   background-color: #00000066;
   z-index: 2;
   top: 0;
+}
+
+.paint {
+  background-color: #323f51;
+  color: white;
 }

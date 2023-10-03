@@ -9,9 +9,11 @@ export class LanguagesComponent {
   constructor() {}
   ngOnInit(): void {}
 
+  language!: string;
   index!: number | undefined;
+  disabled: boolean = true;
 
-  goals: Array<string> = [
+  languageList: Array<string> = [
     'English',
     'French',
     'German',
@@ -20,26 +22,13 @@ export class LanguagesComponent {
     'Japanese',
   ];
 
-  images: Array<string> = [
-    'assets/images/english.svg',
-    'assets/images/french.svg',
-    'assets/images/german.svg',
-    'assets/images/spanish.svg',
-    'assets/images/chinese.svg',
-    'assets/images/japanese.svg',
-  ];
-
-  getGoal(goal: string) {
-    console.log(goal);
-  }
-
-  getIndex(index: any) {
+  setLanguage(language: string, index: number): void {
+    this.language = language;
     this.index = index;
+    this.disabled = false;
   }
 
-  dropIndex() {
-    this.index = undefined;
+  saveLanguage(): void {
+    localStorage.setItem('language', this.language);
   }
-
-  some: boolean = true;
 }
