@@ -4,14 +4,13 @@
     <div class="reviews_reiting-chart-block">
       <div class="reviews_current-raiting">
         <span class="review_reiting-number">{{currentRaiting }}</span>
+
         <div class="reviews_stars-block">
-          <div class="reviews_star"></div>
-          <div class="reviews_star"></div>
-          <div class="reviews_star"></div>
-          <div class="reviews_star"></div>
-          <div class="reviews_star"></div>
+          <div *ngFor="let star of stars; let i = index"
+               class="reviews_star"
+               [ngClass]="{'orange-star': i < currentRaiting, 'white-star': i >= currentRaiting}">
+          </div>
         </div>
-        
         <span class="review_quantity">отзывов {{currentReviews}}</span>
       </div>
       <div class="review_lateral-line"></div>

@@ -50,6 +50,20 @@
   background-repeat: no-repeat;
 }
 
+.reviews_star {
+  background-image: url(../../../assets/images/star-red.svg); 
+  background-size: cover;
+  display: inline-block;
+}
+
+.orange-star {
+  background-image: url(../../../assets/images/star-red.svg);
+}
+
+.white-star {
+  background-image: url(../../../assets/images/star-transparent.svg);
+}
+
 
 .review_quantity {
   color: $color-grey;
