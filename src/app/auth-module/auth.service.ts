@@ -1,23 +1,47 @@
 import { Injectable } from '@angular/core';
-import { IRegistration } from '../interfaces/auth.interfaces';
+import { IAuth, IRegistration } from '../interfaces/auth.interfaces';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { BehaviorSubject, Observable, Subject, catchError, map } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  registration: IRegistration | undefined = undefined;
+  constructor(private http: HttpClient) {}
 
-  constructor() {}
+  headers = new HttpHeaders();
+  private subject$ = new BehaviorSubject<any | IRegistration>({});
+  public value$ = this.subject$.asObservable();
 
-  setRegistration(registration: IRegistration): void {
-    this.registration = registration;
+  emitValue(registration: IRegistration) {
+    this.subject$.next(registration);
   }
 
-  getRegistration(): IRegistration | undefined {
-    return this.registration;
+  authentication(auth: IAuth): Observable<IAuth> {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<IAuth>('http://fakeURL/auth', auth, {
+        headers: this.headers,
+      })
+      .pipe(
+        catchError((error) => {
+          console.log(`${error.status}, ${error.statusText}`);
+          return [];
+        })
+      );
   }
 
-  clearRegistration(): void {
-    this.registration = undefined;
+  registration(registration: IRegistration): Observable<IRegistration> {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<IRegistration>('http://fakeURL/regist', registration, {
+        headers: this.headers,
+      })
+      .pipe(
+        catchError((error) => {
+          console.log(`${error.status}, ${error.statusText}`);
+          return [];
+        })
+      );
   }
 }

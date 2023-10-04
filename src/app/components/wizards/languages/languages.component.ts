@@ -1,14 +1,15 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Modal } from 'bootstrap';
 
 @Component({
   selector: 'app-languages',
   templateUrl: './languages.component.html',
   styleUrls: ['./languages.component.scss'],
 })
-export class LanguagesComponent {
+export class LanguagesComponent implements OnInit, OnDestroy {
   constructor() {}
-  ngOnInit(): void {}
 
+  modal!: Modal;
   language!: string;
   index!: number | undefined;
   disabled: boolean = true;
@@ -22,6 +23,13 @@ export class LanguagesComponent {
     'Japanese',
   ];
 
+  ngOnInit(): void {
+    this.modal = new window.bootstrap.Modal(
+      document.getElementById('language') as HTMLElement
+    );
+    this.modal.show();
+  }
+
   setLanguage(language: string, index: number): void {
     this.language = language;
     this.index = index;
@@ -30,5 +38,9 @@ export class LanguagesComponent {
 
   saveLanguage(): void {
     localStorage.setItem('language', this.language);
+  }
+
+  ngOnDestroy() {
+    this.modal.hide();
   }
 }

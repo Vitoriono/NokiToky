@@ -5,6 +5,7 @@ import { RegistrationComponent } from './registration/registration.component';
 
 import { AuthRoutingModule } from './auth-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
   exports: [AuthComponent, RegistrationComponent],

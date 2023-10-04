@@ -1,15 +1,16 @@
-import { Component } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { AuthService } from '../../../auth-module/auth.service';
+import { Modal } from 'bootstrap';
 
 @Component({
   selector: 'app-levels',
   templateUrl: './levels.component.html',
   styleUrls: ['./levels.component.scss'],
 })
-export class LevelsComponent {
+export class LevelsComponent implements OnInit, OnDestroy {
   constructor(private authService: AuthService) {}
-  ngOnInit(): void {}
 
+  modal!: Modal;
   level!: string;
   index!: number | undefined;
   disabled: boolean = true;
@@ -23,6 +24,13 @@ export class LevelsComponent {
     { img: 'assets/images/C2.svg', item: 'Proficient' },
   ];
 
+  ngOnInit(): void {
+    this.modal = new window.bootstrap.Modal(
+      document.getElementById('levels') as HTMLElement
+    );
+    this.modal.show();
+  }
+
   setLevel(level: string, index: number): void {
     this.level = level;
     this.index = index;
@@ -31,5 +39,9 @@ export class LevelsComponent {
 
   saveLevel(): void {
     localStorage.setItem('level', this.level);
+  }
+
+  ngOnDestroy() {
+    this.modal.hide();
   }
 }

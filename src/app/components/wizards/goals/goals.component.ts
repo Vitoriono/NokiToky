@@ -1,14 +1,15 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Modal } from 'bootstrap';
 
 @Component({
   selector: 'app-goals',
   templateUrl: './goals.component.html',
   styleUrls: ['./goals.component.scss'],
 })
-export class GoalsComponent implements OnInit {
+export class GoalsComponent implements OnInit, OnDestroy {
   constructor() {}
-  ngOnInit(): void {}
 
+  modal!: Modal;
   goal!: string;
   index!: number;
   disabled: boolean = true;
@@ -22,6 +23,13 @@ export class GoalsComponent implements OnInit {
     { img: 'assets/images/other.svg', item: 'Other' },
   ];
 
+  ngOnInit(): void {
+    this.modal = new window.bootstrap.Modal(
+      document.getElementById('goals') as HTMLElement
+    );
+    this.modal.show();
+  }
+
   setGoal(goal: string, index: number): void {
     this.goal = goal;
     this.index = index;
@@ -30,5 +38,9 @@ export class GoalsComponent implements OnInit {
 
   saveGoal(): void {
     localStorage.setItem('goal', this.goal);
+  }
+
+  ngOnDestroy(): void {
+    this.modal.hide();
   }
 }

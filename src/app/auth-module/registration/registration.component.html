@@ -1,80 +1,82 @@
-<div class="popup">
-  <div class="forms-container">
-    <section class="header">
-      <h3>Sign up as a student</h3>
-      <p>Already have an account?<a [routerLink]="['../auth']"> Log in</a></p>
-      <div class="buttons">
-        <button type="button" class="btn btn-google">
-          <img
-            style="margin-right: 90px"
-            src="assets/images/bi_google.svg"
-            alt="google logo"
-          />
-          Continue with Google
-        </button>
-        <button type="button" class="btn btn-facebook">
-          <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
-          Continue with Facebook
-        </button>
-      </div>
-    </section>
-    <h4>Log in with E-mail</h4>
-    <div class="form">
-      <form [formGroup]="form" (ngSubmit)="onSubmit(form)" action="">
-        <label for="name">Name</label>
-        <input
-          formControlName="name"
-          id="name"
-          type="text"
-          class="form-control form-item form-email"
-        />
-        <label for="email">E-mail</label>
-        <input
-          formControlName="email"
-          id="email"
-          type="email"
-          class="form-control form-item"
-        />
-        <label for="password">Password</label>
-        <input
-          formControlName="password"
-          id="password"
-          [type]="!swap ? password : text"
-          class="form-control form-item"
-        />
-        <div class="form-check">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            value=""
-            id="radio-check"
-          />
-          <label class="form-check-label" for="radio-check">
-            Remember me
-          </label>
+<div [routerLink]="['../']" class="modal fade" id="sign-up" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div (click)="false; $event.stopPropagation();" class="modal-dialog modal-dialog-centered">
+    <div class="forms-container modal-content">
+      <section class="header">
+        <h3>Sign up as a student</h3>
+        <p>Already have an account?<a [routerLink]="['../auth']"> Log in</a></p>
+        <div class="buttons">
+          <button type="button" class="btn btn-google">
+            <img
+              style="margin-right: 90px"
+              src="assets/images/bi_google.svg"
+              alt="google logo"
+            />
+            Continue with Google
+          </button>
+          <button type="button" class="btn btn-facebook">
+            <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
+            Continue with Facebook
+          </button>
         </div>
-        <button
-          [disabled]="disabled || form.invalid"
-          type="submit"
-          class="btn submit"
-        >
-          Sign up
-        </button>
-      </form>
-      <div (click)="swap = !swap" id="closed-eye">
-        <img
-          *ngIf="!swap"
-          src="assets/images/iconamoon_eye-off-fill.svg"
-          alt=""
-        />
-        <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
+      </section>
+      <h4>Log in with E-mail</h4>
+      <div class="form">
+        <form [formGroup]="form" (ngSubmit)="onSubmit(form)" action="">
+          <label for="name">Name</label>
+          <input
+            formControlName="name"
+            id="name"
+            type="text"
+            class="form-control form-item form-email"
+          />
+          <label for="email">E-mail</label>
+          <input
+            formControlName="email"
+            id="email"
+            type="email"
+            class="form-control form-item"
+          />
+          <label for="password">Password</label>
+          <input
+            formControlName="password"
+            id="password"
+            [type]="!swap ? password : text"
+            class="form-control form-item"
+          />
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="checkbox"
+              value=""
+              id="radio-check"
+            />
+            <label class="form-check-label" for="radio-check">
+              Remember me
+            </label>
+          </div>
+          <button
+            [disabled]="disabled || form.invalid"
+            type="submit"
+            class="btn submit"
+          >
+            Sign up
+          </button>
+        </form>
+        <div (click)="swap = !swap" id="closed-eye">
+          <img
+            *ngIf="!swap"
+            src="assets/images/iconamoon_eye-off-fill.svg"
+            alt=""
+          />
+          <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
+        </div>
       </div>
+      <section>
+        <p>
+          By clicking Log in or Continue with, you agree to Noki <br />
+          Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
+        </p>
+      </section>
     </div>
-    <section>
-      <p>
-        By clicking Log in or Continue with, you agree to Noki <br />
-        Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
-      </p>
-    </section>
   </div>
 </div>
