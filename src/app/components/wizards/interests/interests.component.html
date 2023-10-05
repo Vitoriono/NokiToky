@@ -1,29 +1,31 @@
 <div class="popup">
   <div class="form-container">
     <div class="header">
-      <h2>I'm interested ...</h2>
-      <p>Selected {{ select }}/5</p>
+      <h3>I'm interested ...</h3>
+      <p>Selected {{ selectedInterests.length }}/5</p>
     </div>
     <section>
       <div class="buttons">
-        <div
-          *ngFor="let btn of buttons; index as i"
-          (click)="toggle(i)"
-          (click)="getBtn(btn)"
-        >
+        <div *ngFor="let btn of buttonLabels" (click)="changeColor(btn)">
           <button
-            [ngClass]="
-              index == i ? { filling: swiched } : { default: !swiched }
-            "
+            painted
             type="button"
             class="btn buttons-items"
+            id="{{ btn }}"
           >
             {{ btn }}
           </button>
         </div>
       </div>
       <div class="submit-block">
-        <button type="submit" class="btn submit">Finish</button>
+        <button
+          [disabled]="disabled"
+          (click)="complete()"
+          type="submit"
+          class="btn submit"
+        >
+          Finish
+        </button>
       </div>
     </section>
   </div>

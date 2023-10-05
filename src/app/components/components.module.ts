@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ComponentsRoutingModule } from './components-routing.module';
+import { AuthModule } from '../auth-module/auth.module';
 
 import {
   FaqComponent,
@@ -12,9 +13,10 @@ import {
   InterestsComponent,
   LanguagesComponent,
   LevelsComponent,
+  PaintedDirective,
 } from './index';
-import { AuthModule } from '../auth-module/auth.module';
-import { PagesModule } from '../pages/pages.module';
+
+
 import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
 import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
 
@@ -31,6 +33,7 @@ import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.co
     LevelsComponent,
     TeacherReviewsComponent,
     TeacherScheduleComponent,
+    PaintedDirective
   ],
   declarations: [
     FaqComponent,
@@ -44,6 +47,8 @@ import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.co
     LevelsComponent,
     TeacherReviewsComponent,
     TeacherScheduleComponent,
+    PaintedDirective,
+
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

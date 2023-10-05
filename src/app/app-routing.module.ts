@@ -2,7 +2,7 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MainPageComponent } from './pages/main-page/main-page.component';
 import { AuthComponent } from './auth-module/auth/auth.component';
-import { RegistComponent } from './auth-module/regist/regist.component';
+import { RegistrationComponent } from './auth-module/registration/registration.component';
 
 import {
   GoalsComponent,
@@ -21,7 +21,7 @@ const routes: Routes = [
     component: MainPageComponent,
     children: [
       { path: 'auth', component: AuthComponent },
-      { path: 'regist', component: RegistComponent },
+      { path: 'regist', component: RegistrationComponent },
       { path: 'languages', component: LanguagesComponent },
       { path: 'levels', component: LevelsComponent },
       { path: 'goals', component: GoalsComponent },
