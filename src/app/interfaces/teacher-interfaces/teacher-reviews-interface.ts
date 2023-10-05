@@ -1,14 +1,14 @@
-export interface TeacherReviewsInfo {
+export interface StudentReview {
     imageUrl: string;
     name: string;
     raiting: number;
     date: string;
-    textInfo: string;
+    commentText: string;
   } 
 
 
   export interface StarReviewInfo {
-    name: string;
-    currentReview: number;
     id: number;
+    numberOfStars: string;
+    currentNumberStars: number;
   }

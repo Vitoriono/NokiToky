@@ -16,11 +16,11 @@
       <div class="review_lateral-line"></div>
       <div class="review_chart-container">
         <div *ngFor="let starReview of starReviewArr" class="review__chart-block">
-          <span class="review__numberof-stars">{{starReview.name}}</span>
+          <span class="review__numberof-stars">{{starReview.numberOfStars}}</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReview.currentReview / currentReviews) * 100 + '%'"></div></div>
+            [style.width]="(starReview.currentNumberStars / currentReviews) * 100 + '%'"></div></div>
          
-          <p class="review__quantity">({{starReview.currentReview}})</p>
+          <p class="review__quantity">({{starReview.currentNumberStars}})</p>
         </div>
       </div>
     </div>
@@ -43,7 +43,7 @@
           </div>
           <span class="one-person-date">{{reviewItem.date}}</span>
           <p class="one-person-comment">
-            {{reviewItem.textInfo}} 
+            {{reviewItem.commentText}} 
           </p>
         </div>
         

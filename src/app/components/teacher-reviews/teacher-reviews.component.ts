@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TeacherReviewsService } from './teacher-reviews.service';
-import { TeacherReviewsInfo, StarReviewInfo } from './teacher-reviews-interface'
+import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-interfaces/teacher-reviews-interface'
 
 @Component({
   selector: 'app-teacher-reviews',
@@ -12,7 +12,7 @@ export class TeacherReviewsComponent implements OnInit {
 
   stars: number[] = [1, 2, 3, 4, 5];
   currentRaiting: number = 0;
-  teacherReviewArr: TeacherReviewsInfo [] = this.reviewsServ.teacherReviewArr;
+  teacherReviewArr: StudentReview [] = this.reviewsServ.teacherReviewArr;
   currentReviews: number = this.teacherReviewArr.length;
   starReviewArr: StarReviewInfo [] = this.reviewsServ.starReviewArr
 
@@ -27,7 +27,7 @@ export class TeacherReviewsComponent implements OnInit {
     this.teacherReviewArr.forEach(elem =>{
       for(let item of this.starReviewArr){
         if(elem.raiting === item.id){
-          item.currentReview += 1;
+          item.currentNumberStars += 1;
         }
       }
     }
