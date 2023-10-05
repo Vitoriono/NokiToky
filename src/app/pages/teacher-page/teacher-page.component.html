@@ -22,7 +22,7 @@
         </li>
         <li  class="teacher-data__block-list">
           Разговаривает:
-          <span  *ngFor="let talk of teacherDataArr.talking; let last = last">
+          <span  *ngFor="let talk of teacherDataArr.talks; let last = last">
           <span class="teacher-data__language-name">{{talk.name}}</span>
           <span class="teachers-item__lang-level {{talk.className}}">{{talk.level}}</span>
           <div *ngIf="!last" class="teacher-data_dot"></div>
@@ -132,7 +132,7 @@
         <ul class="connection-info">
           <li class="connection-info_list">
             <span class="connection-info_title">Start from</span
-            ><span class="connection-info_value">{{teacherDataArr.startPrice}}</span>
+            ><span class="connection-info_value">{{teacherDataArr.startPrice | number: '1.2-2'}}  USD</span>
           </li>
           <li class="connection-info_list">
             <span class="connection-info_title">Reviews</span

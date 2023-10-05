@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TeacherPageService } from './teacher-page-service/teacher-page.service';
-import { TeacherData } from './teacher-interface/teacher-page-interface'
+import { TeacherData } from '../../interfaces/teacher-interfaces/teacher-page-interface'
 
 
 @Component({
@@ -10,7 +10,18 @@ import { TeacherData } from './teacher-interface/teacher-page-interface'
 })
 export class TeacherPageComponent implements OnInit {
   constructor(private teacherPageServ: TeacherPageService ){}
-  teacherDataArr: TeacherData = this.teacherPageServ.teacherDataArr;
+  teacherDataArr: TeacherData = {
+    imageUrl: '',
+    videoUrl: '',
+    name: '',
+    teaches: [],
+    talks: [],
+    curentLessons: '',
+    description: '',
+    startPrice: 0,
+    teacherRait: '',
+    lessonsPrices: []
+  }; 
   classContainer: any [] = this.teacherPageServ.classContainer;
 
   addClassLevel(){
@@ -21,7 +32,7 @@ export class TeacherPageComponent implements OnInit {
         }
       })
     })
-    this.teacherDataArr.talking.forEach(elem =>{
+    this.teacherDataArr.talks.forEach(elem =>{
       this.classContainer.forEach(item =>{
         if(elem.level === item.level){
           elem.className = item.className;  
@@ -31,6 +42,10 @@ export class TeacherPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
+    this.teacherPageServ.getTeacherDataArr().subscribe((data: TeacherData)=>{
+      console.log(data)
+      this.teacherDataArr = data
+    })
     this.addClassLevel()
   }
 }

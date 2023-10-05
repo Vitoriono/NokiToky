@@ -1,13 +1,20 @@
 import { Injectable } from '@angular/core';
-import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-interfaces/teacher-reviews-interface'
+import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-interfaces/teacher-reviews-interface';
+import { Observable, of } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TeacherReviewsService {
 rating: number = 0;
-  constructor() { }
-  teacherReviewArr: StudentReview [] = [ {
+  constructor(private http: HttpClient) { }
+
+
+  /* Когда будут данные с сервера - StudentReviewArr УДАЛИТЬ. 
+  В Методе getStudentReviewArr добавить URL и раскоментировать.
+  Остальное удалить. Убрать 'of' из импорта*/
+  StudentReviewArr: StudentReview [] = [ {
     imageUrl: '../../../assets/images/person-1.png',
     name: 'Angela Camindo',
     raiting: 5,
@@ -64,4 +71,10 @@ starReviewArr: StarReviewInfo [] = [
     currentNumberStars: 0, 
   }
 ]
+
+
+getStudentReviewArr(): Observable <StudentReview[]>{
+  // return this.http.get<StudentReview[]>('URL');
+  return of(this.StudentReviewArr);
+}
 }

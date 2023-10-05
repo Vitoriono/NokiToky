@@ -3,10 +3,10 @@ export interface TeacherData {
     videoUrl: string;
     name: string;
     teaches: { name: string; level: string; className: string }[];
-    talking: { name: string; level: string; className: string }[];
+    talks: { name: string; level: string; className: string }[];
     curentLessons: string;
     description: string;
-    startPrice: string;
+    startPrice: number;
     teacherRait: string;
-    lessonsPrices: {lessonName: string; price: string}[];
+    lessonsPrices: {lessonName: string; price: number}[];
   } 

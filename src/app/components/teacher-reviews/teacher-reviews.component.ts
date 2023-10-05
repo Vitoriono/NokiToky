@@ -12,19 +12,19 @@ export class TeacherReviewsComponent implements OnInit {
 
   stars: number[] = [1, 2, 3, 4, 5];
   currentRaiting: number = 0;
-  teacherReviewArr: StudentReview [] = this.reviewsServ.teacherReviewArr;
-  currentReviews: number = this.teacherReviewArr.length;
+  StudentReviewArr: StudentReview[] = [];
+  currentReviews: number = 0;
   starReviewArr: StarReviewInfo [] = this.reviewsServ.starReviewArr
 
   countReviews(){
     let sum: number = 0;
-    this.teacherReviewArr.forEach(elem =>{
+    this.StudentReviewArr.forEach(elem =>{
        sum += elem.raiting;
     })
-    this.currentRaiting = Math.round(sum / this.teacherReviewArr.length * 10) / 10;
+    this.currentRaiting = Math.round(sum / this.StudentReviewArr.length * 10) / 10;
 
 
-    this.teacherReviewArr.forEach(elem =>{
+    this.StudentReviewArr.forEach(elem =>{
       for(let item of this.starReviewArr){
         if(elem.raiting === item.id){
           item.currentNumberStars += 1;
@@ -46,7 +46,11 @@ export class TeacherReviewsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.countReviews()
-  }
+    this.reviewsServ.getStudentReviewArr().subscribe((data: StudentReview[]) => {
+      this.StudentReviewArr = data;
+      this.currentReviews = this.StudentReviewArr.length;
 
+    })
+    this.countReviews();
+}
 }
