@@ -8,7 +8,5 @@ export interface StudentReview {
 
 
   export interface StarReviewInfo {
-    id: number;
-    numberOfStars: string;
-    currentNumberStars: number;
+    [index: number]: number;
   }

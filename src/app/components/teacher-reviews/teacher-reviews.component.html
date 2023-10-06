@@ -11,16 +11,44 @@
                [ngClass]="{'orange-star': i < currentRaiting, 'white-star': i >= currentRaiting}">
           </div>
         </div>
-        <span class="review_quantity">отзывов {{currentReviews}}</span>
+        <span class="review_quantity">отзывов {{allStarSum}}</span>
       </div>
       <div class="review_lateral-line"></div>
       <div class="review_chart-container">
-        <div *ngFor="let starReview of starReviewArr" class="review__chart-block">
-          <span class="review__numberof-stars">{{starReview.numberOfStars}}</span>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">5 звёзд</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReview.currentNumberStars / currentReviews) * 100 + '%'"></div></div>
-         
-          <p class="review__quantity">({{starReview.currentNumberStars}})</p>
+            [style.width]="(starReviewArr[0] / allStarSum) * 100     + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[0]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">4 звезды</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[1] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[1]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">3 звезды</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[2] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[2]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">2 звезды</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[3] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[3]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">1 звезда</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[4] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[4]}})</p>
         </div>
       </div>
     </div>

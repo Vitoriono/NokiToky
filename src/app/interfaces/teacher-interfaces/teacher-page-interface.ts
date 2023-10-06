@@ -1,4 +1,4 @@
-export enum LanguageLevel {
+export enum LanguageLevels {
   A1 = 'A1',
   A2 = 'A2',
   B1 = 'B1',
@@ -11,7 +11,7 @@ export enum LanguageLevel {
 
 export interface LanguageInfo {
   name: string;
-  level: LanguageLevel;
+  level: LanguageLevels;
   cssClassNames: string;
 }
 

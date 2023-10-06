@@ -11,8 +11,8 @@ rating: number = 0;
   constructor(private http: HttpClient) { }
 
 
-  /* Когда будут данные с сервера - StudentReviewArr УДАЛИТЬ. 
-  В Методе getStudentReviewArr добавить URL и раскоментировать.
+  /* Когда будут данные с сервера - массивы StudentReviewArr и starReviewArr УДАЛИТЬ. 
+  В Методе getStudentReviewArr и getstarReviewArr добавить URL и раскоментировать.
   Остальное удалить. Убрать 'of' из импорта*/
   StudentReviewArr: StudentReview [] = [ {
     imageUrl: '../../../assets/images/person-1.png',
@@ -44,37 +44,16 @@ rating: number = 0;
   },
 ]
 
-starReviewArr: StarReviewInfo [] = [
-  {
-    id: 5,
-    numberOfStars: '5 звезд', 
-    currentNumberStars: 0, 
-  },
-  {
-    id: 4,
-    numberOfStars: '4 звезды', 
-    currentNumberStars: 0, 
-  },
-  {
-    id: 3,
-    numberOfStars: '3 звезды', 
-    currentNumberStars: 0, 
-  },
-  {
-    id: 2,
-    numberOfStars: '2 звезды', 
-    currentNumberStars: 0, 
-},
-  {
-    id: 1,
-    numberOfStars: '1 звезда', 
-    currentNumberStars: 0, 
-  }
-]
+starReviewArr: StarReviewInfo = [2, 1, 0, 0, 1];
 
 
 getStudentReviewArr(): Observable <StudentReview[]>{
   // return this.http.get<StudentReview[]>('URL');
   return of(this.StudentReviewArr);
+}
+
+getstarReviewArr(): Observable <StarReviewInfo>{
+  // return this.http.get<StarReviewInfo>('URL')
+  return of(this.starReviewArr);
 }
 }

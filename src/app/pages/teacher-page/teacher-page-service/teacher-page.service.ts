@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { TeacherData, LanguageLevel, LanguageInfo } from '../../../interfaces/teacher-interfaces/teacher-page-interface';
+import { TeacherData, LanguageLevels, LanguageInfo } from '../../../interfaces/teacher-interfaces/teacher-page-interface';
 import { HttpClient } from '@angular/common/http';
 import { Observable, of } from 'rxjs';
 
@@ -12,13 +12,13 @@ export class TeacherPageService {
   constructor(private http: HttpClient) { }
 
   cssLevelsContainer: any [] = [
-    {level: LanguageLevel.A1 , cssClassNames: ''},
-    {level: LanguageLevel.A2 , cssClassNames: ''},
-    {level: LanguageLevel.B1 , cssClassNames: ''},
-    {level: LanguageLevel.B2 , cssClassNames: 'level-b-2'},
-    {level: LanguageLevel.C1 , cssClassNames: ''},
-    {level: LanguageLevel.C2 , cssClassNames: 'level-c-2'},
-    {level: LanguageLevel.Native , cssClassNames: 'level-native'},
+    {level: LanguageLevels.A1 , cssClassNames: ''},
+    {level: LanguageLevels.A2 , cssClassNames: ''},
+    {level: LanguageLevels.B1 , cssClassNames: ''},
+    {level: LanguageLevels.B2 , cssClassNames: 'level-b-2'},
+    {level: LanguageLevels.C1 , cssClassNames: ''},
+    {level: LanguageLevels.C2 , cssClassNames: 'level-c-2'},
+    {level: LanguageLevels.Native , cssClassNames: 'level-native'},
   ]
 
     /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
@@ -30,8 +30,8 @@ export class TeacherPageService {
     imageUrl: '../../../assets/images/teacher-2.png', 
     videoUrl: '../../../assets/images/teacher-2.png', 
     name: 'Marina',
-    teaches: [{ name: 'Английский', level: LanguageLevel.Native , cssClassNames: ''},{ name: 'Польский', level: LanguageLevel.B2 , cssClassNames: ''},], 
-    talks: [{ name: 'Польский', level: LanguageLevel.C2, cssClassNames: '' }, { name: 'Украинсикй', level: LanguageLevel.B2 , cssClassNames: ''}],
+    teaches: [{ name: 'Английский', level: LanguageLevels.Native , cssClassNames: ''},{ name: 'Польский', level: LanguageLevels.B2 , cssClassNames: ''},], 
+    talks: [{ name: 'Польский', level: LanguageLevels.C2, cssClassNames: '' }, { name: 'Украинсикй', level: LanguageLevels.B2 , cssClassNames: ''}],
     curentLessons: '300',
     description: 'Lorem ipsum dolor sit amet consectetur. Auctor sed lacus mauris neceget. Ac mi pharetra sit malesuada magnis rhoncus nec. Justoscelerisque lobortis mattis tempus montes sagittis. Eu sed mauriscum risus rhoncus. Tortor lectus vitae massa viverra. Dignisscelerisque nec sed malesuada. Convallis laoreet ullamcorperpellentesque nisi ut. Dui quam ultricies mauris non sit lectus.Viverra libero vestibulum id egestas blandit lobortis ultrices. Ametsed aliquam arcu faucibus.',
     startPrice: 8,

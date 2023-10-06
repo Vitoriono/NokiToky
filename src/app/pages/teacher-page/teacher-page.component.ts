@@ -43,7 +43,6 @@ export class TeacherPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.teacherPageServ.getTeacherDataArr().subscribe((data: TeacherData)=>{
-      console.log(data)
       this.teacherDataArr = data
     })
 
