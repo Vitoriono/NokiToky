@@ -16,7 +16,7 @@
           Преподаёт:
           <span *ngFor="let teach of teacherDataArr.teaches; let last = last">
           <span class="teacher-data__language-name">{{teach.name}}</span>
-          <span class="teachers-item__lang-level {{teach.className}}">{{teach.level}}</span>
+          <span class="teachers-item__lang-level {{teach.cssClassNames}}">{{teach.level}}</span>
           <div *ngIf="!last" class="teacher-data_dot"></div>
         </span>
         </li>
@@ -24,7 +24,7 @@
           Разговаривает:
           <span  *ngFor="let talk of teacherDataArr.talks; let last = last">
           <span class="teacher-data__language-name">{{talk.name}}</span>
-          <span class="teachers-item__lang-level {{talk.className}}">{{talk.level}}</span>
+          <span class="teachers-item__lang-level {{talk.cssClassNames}}">{{talk.level}}</span>
           <div *ngIf="!last" class="teacher-data_dot"></div>
         </span>
         </li>      

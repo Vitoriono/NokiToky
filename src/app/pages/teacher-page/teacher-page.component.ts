@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TeacherPageService } from './teacher-page-service/teacher-page.service';
-import { TeacherData } from '../../interfaces/teacher-interfaces/teacher-page-interface'
-
+import { TeacherData, LanguageInfo } from '../../interfaces/teacher-interfaces/teacher-page-interface';
 
 @Component({
   selector: 'app-teacher-page',
@@ -22,20 +21,21 @@ export class TeacherPageComponent implements OnInit {
     teacherRait: '',
     lessonsPrices: []
   }; 
-  classContainer: any [] = this.teacherPageServ.classContainer;
+  cssLevelsContainer: any [] = this.teacherPageServ. cssLevelsContainer;
 
-  addClassLevel(){
+
+  addCSSClassLevel(){
     this.teacherDataArr.teaches.forEach(elem =>{
-      this.classContainer.forEach(item =>{
+      this.cssLevelsContainer.forEach(item =>{
         if(elem.level === item.level){
-          elem.className = item.className;  
+          elem.cssClassNames = item.cssClassNames;  
         }
       })
     })
     this.teacherDataArr.talks.forEach(elem =>{
-      this.classContainer.forEach(item =>{
+      this.cssLevelsContainer.forEach(item =>{
         if(elem.level === item.level){
-          elem.className = item.className;  
+          elem.cssClassNames = item.cssClassNames;  
         }
       })
     })
@@ -46,6 +46,7 @@ export class TeacherPageComponent implements OnInit {
       console.log(data)
       this.teacherDataArr = data
     })
-    this.addClassLevel()
+
+    this.addCSSClassLevel()
   }
 }
