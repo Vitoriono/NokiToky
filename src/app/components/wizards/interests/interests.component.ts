@@ -85,7 +85,7 @@ export class InterestsComponent implements OnInit, OnDestroy {
       interests: this.selectedInterests,
     };
 
-    this.authService.registration(registration).subscribe((data) => data);
+    this.authService.registrate(registration).subscribe((data) => data);
     localStorage.clear();
     this.route.navigate(['../']);
   }

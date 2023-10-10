@@ -12,6 +12,6 @@ import { SharedModule } from '../shared/shared.module';
 
   declarations: [AuthComponent, RegistrationComponent],
 
-  imports: [CommonModule, AuthRoutingModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, AuthRoutingModule, FormsModule, ReactiveFormsModule, SharedModule],
 })
 export class AuthModule {}
