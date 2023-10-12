@@ -2,136 +2,18 @@
     <div class="teachers-bg"></div>
     <div class="container">
         <ul class="teachers-list">
-            <li class="teachers-item">
-                <span class="teachers-item__photo" style="background-image: url('../assets/images/teacher-1.png')"></span>
+            <li class="teachers-item" *ngFor="let teacher of teachers">
+                <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
                 <span class="teachers-item__info">
-                    <span class="teachers-item__name">Sabrina</span>
+                    <span class="teachers-item__name">{{ teacher.name }}</span>
                     <span class="teachers-item__lang">
-                        <span class="teachers-item__lang-name">English<span class="teachers-item__lang-level level-native">Native</span></span>
-                        <span class="teachers-item__lang-name">Poland<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                        <span class="teachers-item__lang-name">Ukrainian<span class="teachers-item__lang-level level-b-2">B2</span></span>
-                        <span class="teachers-item__lang-name">Spanish<span class="teachers-item__lang-level level-c-2">C2</span></span>
+                        <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">{{ lang.name }}<span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span></span>
                     </span>
                     <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
                     <span class="teachers-item__wrapper">
                         <span class="teachers-item__price">
                             <span class="teachers-item__price-subtitle">Start from</span>
-                            <span class="teachers-item__price-title">8.00 USD</span>
-                        </span>
-                        <span class="teachers-item__reviews">
-                            <span class="teachers-item__reviews-subtitle">Reviews</span>
-                            <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
-                        </span>
-                    </span>
-                </span>
-            </li>
-            <li class="teachers-item">
-                <span class="teachers-item__photo" style="background-image: url('../assets/images/teacher-2.png')"></span>
-                <span class="teachers-item__info">
-                    <span class="teachers-item__name">Sabrina</span>
-                    <span class="teachers-item__lang">
-                        <span class="teachers-item__lang-name">English<span class="teachers-item__lang-level level-native">Native</span></span>
-                        <span class="teachers-item__lang-name">Poland<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                        <span class="teachers-item__lang-name">Ukrainian<span class="teachers-item__lang-level level-b-2">B2</span></span>
-                        <span class="teachers-item__lang-name">Spanish<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                    </span>
-                    <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
-                    <span class="teachers-item__wrapper">
-                        <span class="teachers-item__price">
-                            <span class="teachers-item__price-subtitle">Start from</span>
-                            <span class="teachers-item__price-title">8.00 USD</span>
-                        </span>
-                        <span class="teachers-item__reviews">
-                            <span class="teachers-item__reviews-subtitle">Reviews</span>
-                            <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
-                        </span>
-                    </span>
-                </span>
-            </li>
-            <li class="teachers-item">
-                <span class="teachers-item__photo" style="background-image: url('../assets/images/teacher-3.png')"></span>
-                <span class="teachers-item__info">
-                    <span class="teachers-item__name">Sabrina</span>
-                    <span class="teachers-item__lang">
-                        <span class="teachers-item__lang-name">English<span class="teachers-item__lang-level level-native">Native</span></span>
-                        <span class="teachers-item__lang-name">Poland<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                        <span class="teachers-item__lang-name">Ukrainian<span class="teachers-item__lang-level level-b-2">B2</span></span>
-                        <span class="teachers-item__lang-name">Spanish<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                    </span>
-                    <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
-                    <span class="teachers-item__wrapper">
-                        <span class="teachers-item__price">
-                            <span class="teachers-item__price-subtitle">Start from</span>
-                            <span class="teachers-item__price-title">8.00 USD</span>
-                        </span>
-                        <span class="teachers-item__reviews">
-                            <span class="teachers-item__reviews-subtitle">Reviews</span>
-                            <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
-                        </span>
-                    </span>
-                </span>
-            </li>
-            <li class="teachers-item">
-                <span class="teachers-item__photo" style="background-image: url('../assets/images/teacher-2.png')"></span>
-                <span class="teachers-item__info">
-                    <span class="teachers-item__name">Sabrina</span>
-                    <span class="teachers-item__lang">
-                        <span class="teachers-item__lang-name">English<span class="teachers-item__lang-level level-native">Native</span></span>
-                        <span class="teachers-item__lang-name">Poland<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                        <span class="teachers-item__lang-name">Ukrainian<span class="teachers-item__lang-level level-b-2">B2</span></span>
-                        <span class="teachers-item__lang-name">Spanish<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                    </span>
-                    <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
-                    <span class="teachers-item__wrapper">
-                        <span class="teachers-item__price">
-                            <span class="teachers-item__price-subtitle">Start from</span>
-                            <span class="teachers-item__price-title">8.00 USD</span>
-                        </span>
-                        <span class="teachers-item__reviews">
-                            <span class="teachers-item__reviews-subtitle">Reviews</span>
-                            <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
-                        </span>
-                    </span>
-                </span>
-            </li>
-            <li class="teachers-item">
-                <span class="teachers-item__photo" style="background-image: url('../assets/images/teacher-3.png')"></span>
-                <span class="teachers-item__info">
-                    <span class="teachers-item__name">Sabrina</span>
-                    <span class="teachers-item__lang">
-                        <span class="teachers-item__lang-name">English<span class="teachers-item__lang-level level-native">Native</span></span>
-                        <span class="teachers-item__lang-name">Poland<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                        <span class="teachers-item__lang-name">Ukrainian<span class="teachers-item__lang-level level-b-2">B2</span></span>
-                        <span class="teachers-item__lang-name">Spanish<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                    </span>
-                    <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
-                    <span class="teachers-item__wrapper">
-                        <span class="teachers-item__price">
-                            <span class="teachers-item__price-subtitle">Start from</span>
-                            <span class="teachers-item__price-title">8.00 USD</span>
-                        </span>
-                        <span class="teachers-item__reviews">
-                            <span class="teachers-item__reviews-subtitle">Reviews</span>
-                            <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
-                        </span>
-                    </span>
-                </span>
-            </li>
-            <li class="teachers-item">
-                <span class="teachers-item__photo" style="background-image: url('../assets/images/teacher-1.png')"></span>
-                <span class="teachers-item__info">
-                    <span class="teachers-item__name">Sabrina</span>
-                    <span class="teachers-item__lang">
-                        <span class="teachers-item__lang-name">English<span class="teachers-item__lang-level level-native">Native</span></span>
-                        <span class="teachers-item__lang-name">Poland<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                        <span class="teachers-item__lang-name">Ukrainian<span class="teachers-item__lang-level level-b-2">B2</span></span>
-                        <span class="teachers-item__lang-name">Spanish<span class="teachers-item__lang-level level-c-2">C2</span></span>
-                    </span>
-                    <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
-                    <span class="teachers-item__wrapper">
-                        <span class="teachers-item__price">
-                            <span class="teachers-item__price-subtitle">Start from</span>
-                            <span class="teachers-item__price-title">8.00 USD</span>
+                            <span class="teachers-item__price-title">{{ teacher.minPrice }} USD</span>
                         </span>
                         <span class="teachers-item__reviews">
                             <span class="teachers-item__reviews-subtitle">Reviews</span>
