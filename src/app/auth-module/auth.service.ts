@@ -1,7 +1,11 @@
 import { Injectable } from '@angular/core';
-import { IAuth, IRegistration } from '../interfaces/auth.interfaces';
+import {
+  IAuth,
+  IRegistration,
+  ITokenResponse,
+} from '../interfaces/auth.interfaces';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { BehaviorSubject, Observable, Subject, catchError, map } from 'rxjs';
+import { Observable, catchError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -9,18 +13,17 @@ import { BehaviorSubject, Observable, Subject, catchError, map } from 'rxjs';
 export class AuthService {
   constructor(private http: HttpClient) {}
 
+  registration!: IRegistration | undefined;
   headers = new HttpHeaders();
-  private subject$ = new BehaviorSubject<any | IRegistration>({});
-  public value$ = this.subject$.asObservable();
 
-  emitValue(registration: IRegistration) {
-    this.subject$.next(registration);
+  setRegistration(registration: IRegistration) {
+    this.registration = registration;
   }
 
-  authentication(auth: IAuth): Observable<IAuth> {
+  authenticate(auth: IAuth): Observable<ITokenResponse> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<IAuth>('http://fakeURL/auth', auth, {
+      .post<ITokenResponse>('http://fakeURL/auth', auth, {
         headers: this.headers,
       })
       .pipe(
@@ -31,10 +34,10 @@ export class AuthService {
       );
   }
 
-  registration(registration: IRegistration): Observable<IRegistration> {
+  registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<IRegistration>('http://fakeURL/regist', registration, {
+      .post<string>('http://fakeURL/regist', registration, {
         headers: this.headers,
       })
       .pipe(
@@ -43,5 +46,10 @@ export class AuthService {
           return [];
         })
       );
+  }
+
+  requestRegistration(wizards: IRegistration) {
+    this.registration = { ...this.registration, ...wizards };
+    return this.registrate(this.registration);
   }
 }

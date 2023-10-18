@@ -1,17 +1,26 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import {
+  Component,
+  EventEmitter,
+  OnDestroy,
+  OnInit,
+  Output,
+} from '@angular/core';
 import { AuthService } from '../../../auth-module/auth.service';
-import { Modal } from 'bootstrap';
+import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
+import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
 
 @Component({
   selector: 'app-levels',
   templateUrl: './levels.component.html',
   styleUrls: ['./levels.component.scss'],
 })
-export class LevelsComponent implements OnInit, OnDestroy {
-  constructor(private authService: AuthService) {}
+export class LevelsComponent implements OnInit {
+  constructor(
+    private authService: AuthService,
+    private formSwichSerfice: FormSwichService
+  ) {}
 
-  modal!: Modal;
-  level!: string;
+  languageLevel!: string;
   index!: number | undefined;
   disabled: boolean = true;
 
@@ -24,24 +33,21 @@ export class LevelsComponent implements OnInit, OnDestroy {
     { img: 'assets/images/C2.svg', item: 'Proficient' },
   ];
 
-  ngOnInit(): void {
-    this.modal = new window.bootstrap.Modal(
-      document.getElementById('levels') as HTMLElement
-    );
-    this.modal.show();
+  ngOnInit(): void {}
+
+  @Output() newItemEvent = new EventEmitter();
+  invokeParent() {
+    this.newItemEvent.emit();
   }
 
-  setLevel(level: string, index: number): void {
-    this.level = level;
+  setLevel(languageLevel: string, index: number): void {
+    this.languageLevel = languageLevel.slice(14, 16);
     this.index = index;
     this.disabled = false;
   }
 
-  saveLevel(): void {
-    localStorage.setItem('level', this.level);
-  }
-
-  ngOnDestroy() {
-    this.modal.hide();
+  leadToGoals(): void {
+    this.formSwichSerfice.setForm(FormList.goals);
+    localStorage.setItem('languageLevel', this.languageLevel);
   }
 }

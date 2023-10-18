@@ -1,29 +1,22 @@
-<div [routerLink]="['../']" class="modal fade" id="levels" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div (click)="false; $event.stopPropagation();" class="modal-dialog modal-dialog-centered">
-    <div class="forms-container modal-content">
-      <h3>In English I can ...</h3>
-      <div
-        (click)="setLevel(level.item, i)"
-        [class.highlight]="index == i"
-        *ngFor="let level of levelList; index as i"
-        class="list-items"
-      >
-        <img src="{{ level.img }}" alt="" />
-        <span>{{ level.item }}</span>
-      </div>
-
-      <div class="submit-block">
-        <button
-          [disabled]="disabled"
-          (click)="saveLevel()"
-          [routerLink]="['../goals']"
-          type="submit"
-          class="btn submit"
-        >
-          Next
-        </button>
-        <a [routerLink]="['../']">Skip</a>
-      </div>
-    </div>
+<div class="forms-container modal-content">
+  <h3>In English I can ...</h3>
+  <div (click)="setLevel(level.img, i)"
+    [class.highlight]="index == i"
+    *ngFor="let level of levelList; index as i"
+    class="list-items"
+  >
+    <img src="{{ level.img }}" alt="" />
+    <span>{{ level.item }}</span>
+  </div>
+  <div class="submit-block">
+    <button
+      [disabled]="disabled"
+      (click)="leadToGoals()"
+      type="submit"
+      class="btn submit-button"
+    >
+      Next
+    </button>
+    <a href="" (click)="false" (click)="invokeParent()">Skip</a>
   </div>
 </div>

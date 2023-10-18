@@ -3,17 +3,21 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
-import { Modal } from 'bootstrap';
+import { FormSwichService } from '../form-swich/form-swich.service';
+import { FormList } from '../form-swich/form-list.enum';
 
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',
   styleUrls: ['./auth.component.scss'],
 })
-export class AuthComponent implements OnInit, OnDestroy {
-  constructor(private route: Router, private authService: AuthService) {}
+export class AuthComponent implements OnInit {
+  constructor(
+    private route: Router,
+    private authService: AuthService,
+    private formSwichSerfice: FormSwichService
+  ) {}
 
-  modal!: Modal;
   form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
@@ -23,32 +27,31 @@ export class AuthComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getForm();
-    this.modal = new window.bootstrap.Modal(
-      document.getElementById('log-in') as HTMLElement
-    );
-    this.modal.show();
+  }
+
+  checkBox() {
+    this.rememberMe = !this.rememberMe;
   }
 
   getForm(): void {
     this.form = new FormGroup({
       email: new FormControl(null, [Validators.required, eMailValidator.email]),
-      password: new FormControl(null, Validators.required),
+      password: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(6),
+      ]),
     });
   }
 
   onSubmit(form: FormGroup): void {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
     if (form.valid) {
-      this.authService.authentication(authentication).subscribe((data) => data);
-      this.route.navigate(['../']);
-      this.modal.hide();
-
-      console.log({ ...form.value, rememberMe: this.rememberMe });
+      this.authService.authenticate(authentication);
     }
     this.disabled = true;
   }
 
-  ngOnDestroy() {
-    this.modal.hide();
+  leadToAuth() {
+    this.formSwichSerfice.setForm(FormList.registration);
   }
 }
