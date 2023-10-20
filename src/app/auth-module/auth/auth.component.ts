@@ -6,6 +6,9 @@ import { eMailValidator } from 'src/app/shared/e-mail.validator';
 import { FormSwichService } from '../form-swich/form-swich.service';
 import { FormList } from '../form-swich/form-list.enum';
 
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',
@@ -15,8 +18,11 @@ export class AuthComponent implements OnInit {
   constructor(
     private route: Router,
     private authService: AuthService,
+    private alertService: AlertService,
     private formSwichSerfice: FormSwichService
   ) {}
+
+  alertTypes = AlertType;
 
   form!: FormGroup;
   swap: boolean = false;
@@ -46,9 +52,19 @@ export class AuthComponent implements OnInit {
   onSubmit(form: FormGroup): void {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
     if (form.valid) {
-      this.authService.authenticate(authentication);
+      this.authService.authenticate(authentication).subscribe(
+        (data) => {},
+        (error) => {
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          });
+        },
+        () => {}
+      );
+    } else {
+      this.disabled = true;
     }
-    this.disabled = true;
   }
 
   leadToAuth() {

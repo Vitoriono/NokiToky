@@ -4,8 +4,13 @@ import {
   IRegistration,
   ITokenResponse,
 } from '../interfaces/auth.interfaces';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Observable, catchError } from 'rxjs';
+import {
+  HttpClient,
+  HttpHeaders,
+  HttpErrorResponse,
+} from '@angular/common/http';
+import { Observable, catchError, throwError } from 'rxjs';
+import { baseURL } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -20,32 +25,26 @@ export class AuthService {
     this.registration = registration;
   }
 
+  private handleError(error: HttpErrorResponse) {
+    return throwError(() => new Error(`${error.status}, ${error.statusText}`));
+  }
+
   authenticate(auth: IAuth): Observable<ITokenResponse> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<ITokenResponse>('http://fakeURL/auth', auth, {
+      .post<ITokenResponse>(`${baseURL}/auth`, auth, {
         headers: this.headers,
       })
-      .pipe(
-        catchError((error) => {
-          console.log(`${error.status}, ${error.statusText}`);
-          return [];
-        })
-      );
+      .pipe(catchError(this.handleError));
   }
 
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<string>('http://fakeURL/regist', registration, {
+      .post<string>(`${baseURL}/regist`, registration, {
         headers: this.headers,
       })
-      .pipe(
-        catchError((error) => {
-          console.log(`${error.status}, ${error.statusText}`);
-          return [];
-        })
-      );
+      .pipe(catchError(this.handleError));
   }
 
   requestRegistration(wizards: IRegistration) {
