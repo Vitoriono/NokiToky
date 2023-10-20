@@ -1,11 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  OnInit,
-  Output,
-  Renderer2,
-} from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
 import { AuthService } from 'src/app/auth-module/auth.service';
 import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
 
@@ -14,12 +7,8 @@ import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
   templateUrl: './interests.component.html',
   styleUrls: ['./interests.component.scss'],
 })
-export class InterestsComponent implements OnInit {
-  constructor(
-    private authService: AuthService,
-    private route: Router,
-    private renderer: Renderer2
-  ) {}
+export class InterestsComponent {
+  constructor(private authService: AuthService, private renderer: Renderer2) {}
 
   selectedInterests: Array<number> = [];
   disabled: boolean = true;

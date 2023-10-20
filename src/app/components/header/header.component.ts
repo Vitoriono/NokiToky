@@ -8,7 +8,7 @@ import { ModalComponent } from 'src/app/pages/modal/modal.component';
   styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent {
-  constructor(private formSwichSerfice: FormSwichService) {}
+  constructor(private formSwichService: FormSwichService) {}
 
   @ContentChild(ModalComponent) Content_Modal!: ModalComponent;
 
@@ -18,7 +18,7 @@ export class HeaderComponent {
     );
     this.Content_Modal.modal.show();
 
-    this.formSwichSerfice.getForm().subscribe((types) => {
+    this.formSwichService.value$.subscribe((types) => {
       this.Content_Modal.typeComponent = types;
     });
   }

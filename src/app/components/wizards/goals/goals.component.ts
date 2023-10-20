@@ -1,10 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  OnDestroy,
-  OnInit,
-  Output,
-} from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
 import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
 
@@ -13,8 +7,8 @@ import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.serv
   templateUrl: './goals.component.html',
   styleUrls: ['./goals.component.scss'],
 })
-export class GoalsComponent implements OnInit {
-  constructor(private formSwichSerfice: FormSwichService) {}
+export class GoalsComponent {
+  constructor(private formSwichService: FormSwichService) {}
 
   goal!: string;
   index!: number;
@@ -43,7 +37,7 @@ export class GoalsComponent implements OnInit {
   }
 
   leadToInterests(): void {
-    this.formSwichSerfice.setForm(FormList.interests);
+    this.formSwichService.setForm(FormList.interests);
     localStorage.setItem('purpose', this.goal);
   }
 }

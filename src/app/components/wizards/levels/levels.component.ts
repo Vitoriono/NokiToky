@@ -1,11 +1,4 @@
-import {
-  Component,
-  EventEmitter,
-  OnDestroy,
-  OnInit,
-  Output,
-} from '@angular/core';
-import { AuthService } from '../../../auth-module/auth.service';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
 import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
 
@@ -15,10 +8,7 @@ import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
   styleUrls: ['./levels.component.scss'],
 })
 export class LevelsComponent implements OnInit {
-  constructor(
-    private authService: AuthService,
-    private formSwichSerfice: FormSwichService
-  ) {}
+  constructor(private formSwichService: FormSwichService) {}
 
   languageLevel!: string;
   index!: number | undefined;
@@ -47,7 +37,7 @@ export class LevelsComponent implements OnInit {
   }
 
   leadToGoals(): void {
-    this.formSwichSerfice.setForm(FormList.goals);
+    this.formSwichService.setForm(FormList.goals);
     localStorage.setItem('languageLevel', this.languageLevel);
   }
 }

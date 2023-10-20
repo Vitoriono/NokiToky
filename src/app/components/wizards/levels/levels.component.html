@@ -3,10 +3,10 @@
   <div (click)="setLevel(level.img, i)"
     [class.highlight]="index == i"
     *ngFor="let level of levelList; index as i"
-    class="list-items"
+    class="level-list"
   >
     <img src="{{ level.img }}" alt="" />
-    <span>{{ level.item }}</span>
+    <span class="level-list__items">{{ level.item }}</span>
   </div>
   <div class="submit-block">
     <button
@@ -17,6 +17,6 @@
     >
       Next
     </button>
-    <a href="" (click)="false" (click)="invokeParent()">Skip</a>
+    <span class="form-link" (click)="invokeParent()">Skip</span>
   </div>
 </div>

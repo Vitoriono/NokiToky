@@ -5,10 +5,10 @@
     (click)="setLanguage(i)"
     [class.highlight]="index == i"
     *ngFor="let lng of languageList; index as i"
-    class="list-items"
+    class="language-list"
   >
     <img src="assets/images/{{ lng }}.svg" alt="" />
-    <span>{{ lng }}</span>
+    <span class="language-list__items">{{ lng }}</span>
   </div>
   <select
     class="form-select another-lang"
@@ -28,7 +28,7 @@
     >
       Next
     </button>
-    <a href="" (click)="false" (click)="invokeParent()">Skip</a>
+    <span class="form-link" (click)="invokeParent()">Skip</span>
   </div>
 </div>
 

@@ -1,11 +1,9 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
 import { FormSwichService } from '../form-swich/form-swich.service';
 import { FormList } from '../form-swich/form-list.enum';
-
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
@@ -16,10 +14,9 @@ import { AlertService } from 'src/app/shared/alert/services/alert.service';
 })
 export class AuthComponent implements OnInit {
   constructor(
-    private route: Router,
     private authService: AuthService,
     private alertService: AlertService,
-    private formSwichSerfice: FormSwichService
+    private formSwichService: FormSwichService
   ) {}
 
   alertTypes = AlertType;
@@ -68,6 +65,6 @@ export class AuthComponent implements OnInit {
   }
 
   leadToAuth() {
-    this.formSwichSerfice.setForm(FormList.registration);
+    this.formSwichService.setForm(FormList.registration);
   }
 }

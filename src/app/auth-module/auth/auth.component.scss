@@ -7,21 +7,7 @@
   padding-top: 29px;
 }
 
-a {
-  color: $rose-color;
-  font-size: $body-size-text;
-  font-weight: $body-weight-text;
-  line-height: $subtitle-line-height;
-
-  &:hover {
-    text-decoration: underline;
-  }
-  &:active {
-    text-decoration: underline;
-  }
-}
-
-.header > a {
+.header > span {
   margin-left: 30px;
 }
 

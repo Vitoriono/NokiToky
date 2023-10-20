@@ -1,5 +1,4 @@
-
-import { Component} from '@angular/core';
+import { Component } from '@angular/core';
 import { Modal } from 'bootstrap';
 import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
 import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
@@ -10,18 +9,17 @@ import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.serv
   styleUrls: ['./modal.component.scss'],
 })
 export class ModalComponent {
-
-  constructor(private formSwichSerfice: FormSwichService) {}
+  constructor(private formSwichService: FormSwichService) {}
 
   modal!: Modal;
   typeComponent!: string;
 
   ngOnInit(): void {}
 
-  closeModal(){
+  closeModal() {
     this.modal.hide();
     setTimeout(() => {
-      this.formSwichSerfice.setForm(FormList.authentication);
-    }, 1000)
+      this.formSwichService.setForm(FormList.authentication);
+    }, 1000);
   }
 }

@@ -1,14 +1,7 @@
 <div class="forms-container modal-content">
   <section class="header">
     <h3>Sign up as a student</h3>
-    <p>
-      Already have an account?<a
-        href=""
-        (click)="(false)"
-        (click)="leadToRegistration()"
-      >
-        Log in</a
-      >
+    <p> Already have an account?<span class="form-link" (click)="leadToRegistration()">Log in</span>
     </p>
     <div class="header__button-block">
       <button type="button" class="auth-button btn btn-google">
@@ -79,7 +72,7 @@
   <section>
     <p>
       By clicking Log in or Continue with, you agree to Noki <br />
-      Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
+      Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
     </p>
   </section>
 </div>

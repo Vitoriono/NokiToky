@@ -1,6 +1,6 @@
 <div   class="modal fade" id="backdrop" tabindex="-1" aria-labelledby="exampleModalLabel"
 	aria-hidden="true">
-	<div  [ngSwitch]="typeComponent"  (click)="false; $event.stopPropagation();"
+	<div  [ngSwitch]="typeComponent"  
 		class=" modal-dialog modal-dialog-centered">
 		<app-auth *ngSwitchCase="'authentication'"></app-auth>
 		<app-registration *ngSwitchCase="'registration'"></app-registration>

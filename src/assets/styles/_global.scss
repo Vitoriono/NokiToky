@@ -102,6 +102,22 @@ img {
   border: 0px solid $extra-light-grey-color;
 }
 
+.form-link{
+  color: $rose-color;
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:active {
+    text-decoration: underline;
+  }
+}
+
 .button {
   font-weight: $subtitle-weight-text;
   font-size: $button-size-text;

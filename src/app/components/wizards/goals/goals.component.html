@@ -4,10 +4,10 @@
     (click)="setGoal(goal.item, i)"
     [class.highlight]="index == i"
     *ngFor="let goal of goalList; index as i"
-    class="list-items"
+    class="goal-list"
   >
     <img src="{{ goal.img }}" alt="" />
-    <span>{{ goal.item }}</span>
+    <span class="goal-list__items">{{ goal.item }}</span>
   </div>
   <div class="submit-block">
     <button
@@ -18,6 +18,6 @@
     >
       Next
     </button>
-    <a href="" (click)="false" (click)="invokeParent()">Skip</a>
+    <span class="form-link" (click)="invokeParent()">Skip</span>
   </div>
 </div>

@@ -8,27 +8,11 @@
   padding-top: 30px;
 }
 
-a {
-  color: $rose-color;
-  font-size: $body-size-text;
-  font-weight: $body-weight-text;
-  line-height: $subtitle-line-height;
-  text-align: center;
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:active {
-    text-decoration: underline;
-  }
-}
-
 h3 {
   margin: 1px 0 30px 30px;
 }
 
-.list-items {
+.goal-list {
   height: 50px;
   width: 468px;
   display: flex;
@@ -51,7 +35,7 @@ img {
   width: 18px;
 }
 
-span {
+.goal-list__items {
   font-size: $body-size-text;
   font-weight: $body-weight-text;
   line-height: $subtitle-line-height;
@@ -67,4 +51,8 @@ span {
 
 .submit-button {
   margin: 29px 0 17px 29px;
+}
+
+.submit-block > span {
+  text-align: center;
 }

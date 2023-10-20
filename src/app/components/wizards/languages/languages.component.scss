@@ -8,27 +8,11 @@
   padding: 30px 0 0 0;
 }
 
-a {
-  color: $rose-color;
-  font-size: $body-size-text;
-  font-weight: $body-weight-text;
-  line-height: $subtitle-line-height;
-  text-align: center;
-
-  &:hover {
-    text-decoration: underline;
-  }
-
-  &:active {
-    text-decoration: underline;
-  }
-}
-
 h3 {
   margin: 1px 0 30px 30px;
 }
 
-.list-items {
+.language-list {
   height: 50px;
   width: 468px;
   display: flex;
@@ -51,7 +35,7 @@ img {
   width: 20px;
 }
 
-span {
+.language-list__items {
   font-size: $body-size-text;
   font-weight: $body-weight-text;
   line-height: $subtitle-line-height;
@@ -90,6 +74,10 @@ select {
 
 .submit-button {
   margin: 24px 0 20px 29px;
+}
+
+.submit-block > span {
+  text-align: center;
 }
 
 

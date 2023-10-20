@@ -9,7 +9,7 @@ import { Output, EventEmitter } from '@angular/core';
   styleUrls: ['./languages.component.scss'],
 })
 export class LanguagesComponent implements OnInit {
-  constructor(private formSwichSerfice: FormSwichService) {}
+  constructor(private formSwichService: FormSwichService) {}
 
   languageId!: number;
   index!: number | undefined;
@@ -38,7 +38,7 @@ export class LanguagesComponent implements OnInit {
   }
 
   leadToLevels(): void {
-    this.formSwichSerfice.setForm(FormList.levels);
+    this.formSwichService.setForm(FormList.levels);
     localStorage.setItem('languageId', this.languageId.toString());
   }
 }

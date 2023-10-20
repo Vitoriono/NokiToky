@@ -1,8 +1,7 @@
-
 <div class="forms-container modal-content">
   <section class="header">
     <h3>Log in</h3>
-    <a href="" (click)="false" (click)="leadToAuth()" >Sign up as a student</a>
+    <span class="form-link" (click)="leadToAuth()" >Sign up as a student</span>
     <div class="header__button-block">
       <button type="button" class="auth-button btn btn-google">
         <img style="margin-right: 90px" src="assets/images/bi_google.svg" alt="google logo"/>
@@ -28,7 +27,7 @@
       <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
     </div>
   </div>  
-    <a href="">Forgot your password?</a>
+    <span class="form-link" >Forgot your password?</span>
     <div (click)="checkBox()" class="check-block">
       <input class="form-check-input check-block__input" type="checkbox" id="radio-check"/>
       <label class="form-check-label check-block__label" for="radio-check"> Remember me </label>
@@ -40,7 +39,7 @@
   <section>
     <p>
       By clicking Log in or Continue with, you agree to Noki <br />
-      Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
+      Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
     </p>
   </section>
 </div>
