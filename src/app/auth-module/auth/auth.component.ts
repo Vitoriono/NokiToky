@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
 import { Modal } from 'bootstrap';
-import { AlertEnum } from 'src/app/shared/alert/interfaces/alert.enam';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
 @Component({
@@ -20,15 +20,13 @@ export class AuthComponent implements OnInit, OnDestroy {
   ) {}
 
   modal!: Modal;
+  alertTypes = AlertType;
   form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
   text: string = 'text';
   disabled: boolean = false;
   rememberMe: boolean = false;
-
-  alertMessage!: string;
-  alertTypes = AlertEnum;
 
   ngOnInit(): void {
     this.getForm();
@@ -38,13 +36,6 @@ export class AuthComponent implements OnInit, OnDestroy {
     this.modal.show();
   }
 
-  notice(type: AlertEnum) {
-    this.alertService.setAlert({
-      type,
-      text: this.alertMessage,
-    });
-  }
-
   getForm(): void {
     this.form = new FormGroup({
       email: new FormControl(null, [Validators.required, eMailValidator.email]),
@@ -52,25 +43,13 @@ export class AuthComponent implements OnInit, OnDestroy {
     });
   }
 
-  successCase() {
-    setTimeout(() => {
-      this.route.navigate(['../']);
-      this.modal.hide();
-    }, 2700);
-    this.alertMessage = 'Logged in!';
-    return this.notice(this.alertTypes.success);
-  }
-
   onSubmit(form: FormGroup): void {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
-        (data) => {
-          this.successCase();
-        },
+        (data) => {},
         (error) => {
-          this.alertMessage = error.message;
-          this.notice(this.alertTypes.danger);
+          this.alertService.setAlert({type: this.alertTypes.danger, text: error.message});
         },
         () => {}
       );

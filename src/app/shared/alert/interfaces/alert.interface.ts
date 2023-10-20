@@ -1,6 +1,6 @@
-import { AlertEnum } from './alert.enam';
+import { AlertType } from './alert.enam';
 
 export interface IAlert {
-  type: AlertEnum;
+  type: AlertType;
   text: string;
 }

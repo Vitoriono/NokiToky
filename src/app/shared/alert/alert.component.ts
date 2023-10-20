@@ -20,7 +20,7 @@ export class AlertComponent implements OnInit, OnDestroy {
   typeAlert!: string;
 
   ngOnInit() {
-    this.alertService.getAlert().subscribe((alert) => {
+    this.alertService.value$.subscribe((alert) => {
       this.alert = alert;
       this.typeAlert = alert.type;
       this.resetTimer();
