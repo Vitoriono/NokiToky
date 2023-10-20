@@ -1,0 +1,32 @@
+
+<div  [ngClass]="['alert', alert.type]" *ngIf="alert">
+	<div  [ngSwitch]="typeAlert">
+		<div *ngSwitchCase="'danger'" class="alert-notice">
+			<div class="alert-logo">
+				<img style="width: 48px; height: 45px;" src="assets/images/error_logo.svg" alt="">
+			</div>
+			<span style="font-style: italic;">Error!</span>
+		</div>
+		<div *ngSwitchCase="'success'" class="alert-notice">
+			<div class="alert-logo">
+				<img style="margin: 3px 0 0 3px; width: 39px; height: 39px;" src="assets/images/success_logo.svg" alt="">
+			</div>
+			<span style="font-style: italic;">Success!</span>
+		</div>
+		<div *ngSwitchCase="'info'" class="alert-notice">
+			<div class="alert-logo">
+				<img style="margin: 3px 0 0 3px; width: 39px; height: 39px;" src="assets/images/info_logo.svg" alt="">
+			</div>
+			<span style="font-style: italic;">Information!</span>
+		</div>
+		<div *ngSwitchCase="'warning'" class="alert-notice">
+			<div class="alert-logo">
+				<img style="margin: 3px 0 0 3px; width: 39px; height: 39px;" src="assets/images/warning_logo.svg" alt="">
+			</div>
+			<span style="font-style: italic;">Warning!</span>
+		</div>
+	</div>
+	<span class="error-message">{{ alert.text }}</span>
+</div>
+	
+
