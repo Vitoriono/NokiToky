@@ -1,0 +1,74 @@
+@import "../../../../assets/styles/variables";
+
+.item-container{
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 470px;
+	height: 80px;
+	// border: 1px solid red;
+}
+
+.inner-container {
+	display: flex;
+	align-items: center;
+	width: 450px;
+	height: 60px;
+	font-size: $body-size-text;
+	color: $grey-color;
+	line-height: $body-line-height;
+	// border: 1px solid green;
+
+	&__img{
+		width: 60px;
+		height: 60px;
+		border-radius: 5.61px;
+	}
+
+	&__text{
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 14px;
+		width: 300px;
+		height: 44px;
+		// border: 1px solid blue;
+	}
+
+	&__text-name{
+		font-weight: 700;
+	}
+
+	&__text-notice{
+		font-weight: 500;
+		opacity: 0.5;
+	}
+
+	&__menu{
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		margin-left: 41px;
+		// width: 300px;
+		height: 47px;
+		// border: 1px solid red;
+	}
+
+
+
+	&__menu-time > span {
+		font-weight: 500;
+		opacity: 0.5;
+	}
+
+	&__menu-counter {
+		display: none;
+	}
+
+	&__menu-counter > img{
+		float: right;
+	}
+}
+
+
+

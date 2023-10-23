@@ -17,6 +17,7 @@ import {
 } from './index';
 import { SubNavComponent } from './sub-nav/sub-nav.component';
 import { MessagesComponent } from './message-components/messages/messages.component';
+import { MessageItemComponent } from './message-components/message-item/message-item.component';
 
 @NgModule({
   exports: [
@@ -46,6 +47,7 @@ import { MessagesComponent } from './message-components/messages/messages.compon
     PaintedDirective,
     SubNavComponent,
     MessagesComponent,
+    MessageItemComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

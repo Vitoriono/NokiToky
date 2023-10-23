@@ -55,7 +55,8 @@ a {
 
 
   &__find {
-    display: flex;
+    // display: flex;
+    display: none;
     flex-direction: column;
     justify-content: space-between;
     text-align: center;
