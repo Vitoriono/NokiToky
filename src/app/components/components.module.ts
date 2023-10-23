@@ -18,6 +18,7 @@ import {
 import { SubNavComponent } from './sub-nav/sub-nav.component';
 import { MessagesComponent } from './message-components/messages/messages.component';
 import { MessageItemComponent } from './message-components/message-item/message-item.component';
+import { LessonsComponent } from './lessons/lessons.component';
 
 @NgModule({
   exports: [
@@ -32,7 +33,8 @@ import { MessageItemComponent } from './message-components/message-item/message-
     LevelsComponent,
     PaintedDirective,
     SubNavComponent,
-    MessagesComponent
+    MessagesComponent,
+    LessonsComponent
   ],
   declarations: [
     FaqComponent,
@@ -48,6 +50,7 @@ import { MessageItemComponent } from './message-components/message-item/message-
     SubNavComponent,
     MessagesComponent,
     MessageItemComponent,
+    LessonsComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })
