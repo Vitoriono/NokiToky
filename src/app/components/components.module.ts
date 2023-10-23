@@ -15,6 +15,8 @@ import {
   LevelsComponent,
   PaintedDirective,
 } from './index';
+import { SubNavComponent } from './sub-nav/sub-nav.component';
+import { MessagesComponent } from './message-components/messages/messages.component';
 
 @NgModule({
   exports: [
@@ -28,6 +30,8 @@ import {
     LanguagesComponent,
     LevelsComponent,
     PaintedDirective,
+    SubNavComponent,
+    MessagesComponent
   ],
   declarations: [
     FaqComponent,
@@ -40,6 +44,8 @@ import {
     LanguagesComponent,
     LevelsComponent,
     PaintedDirective,
+    SubNavComponent,
+    MessagesComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

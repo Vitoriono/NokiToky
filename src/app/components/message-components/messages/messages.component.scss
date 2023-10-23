@@ -1,0 +1,103 @@
+@import "../../../../assets/styles/variables";
+
+.message-container {
+  width: 1170px;
+  height: calc(100vh - 171px);
+  margin: 0 auto;
+  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.message-box {
+  width: 470px;
+  height: 100%;
+  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.message-box__navblock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  width: 100%;
+  border-bottom: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.message-box__refs {
+  display: flex;
+  width: 450px;
+  height: 18px;
+}
+
+#unread {
+  margin-left: 30px;
+  margin-right: 208px;
+}
+
+a {
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $body-line-height;
+  color: $light-grey-color;
+  opacity: 0.5;
+}
+
+.active {
+  color: $rose-color;
+  font-weight: 700;
+  opacity: 1;
+}
+
+// .message-box__items {
+
+// }
+
+.message-box {
+
+
+  &__find {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    width: 220px;
+    height: 206px;
+    margin-top: 175px;
+    margin-left: 100px;
+    font-size: $body-size-text;
+
+    line-height: $subtitle-line-height;
+    color: $grey-color;
+
+  }
+
+  &__find-question {
+
+    font-weight: 700;
+
+  }
+
+  &__find-invite {
+    font-weight: $body-weight-text;
+  }
+}
+
+img {
+  margin: 5px auto 8px auto;
+  width: 45px;
+  height: 45px;
+}
+
+.message-box__find-button {
+  width: 220px;
+  height: 48px;
+  font-size: $subtitle-size-text;
+  font-weight: $subtitle-weight-text;
+  line-height: $subtitle-line-height;
+  background-color: $rose-color;
+
+  color: white;
+
+  &:hover {
+    background-color: rgb(255, 0, 238);
+  }
+}

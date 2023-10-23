@@ -1,0 +1,28 @@
+<div class="message-container">
+  <div class="message-box">
+    <div class="message-box__navblock">
+      <ul class="message-box__refs">
+        <li id="all-message">
+          <a [routerLink]="['/regist']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All
+            messages</a>
+        </li>
+        <li id="unread">
+          <a [routerLink]="['/auth']" routerLinkActive="active">Unread</a>
+        </li>
+        <li>
+          <a [routerLink]="['/levels']" routerLinkActive="active">Archived</a>
+        </li>
+      </ul>
+    </div>
+    <div class="message-box__items">
+      <div class="message-box__find">
+        <img src="../../../../assets/images/message.svg" alt="">
+        <span class="message-box__find-question">Ready to start learning?</span>
+        <span class="message-box__find-invite" id="find-invite">Find a tutor and book a lesson <br> to start improving
+          your skills</span>
+        <button type="button" class="btn button message-box__find-button">Find your tutor</button>
+      </div>
+    </div>
+  </div>
+  <div class="chat-box"></div>
+</div>
