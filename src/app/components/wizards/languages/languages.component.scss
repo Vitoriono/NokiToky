@@ -1,40 +1,32 @@
+@import "../../../../assets/styles/_variables";
+
 .forms-container {
   height: 591px;
   width: 470px;
   margin: 30px auto;
   border-radius: 20px;
   padding: 30px 0 0 0;
-  background-color: #ffffff;
-}
-
-a {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  margin: 2px 0 0 2px;
-
-  text-decoration: none;
-  text-align: center;
-  color: #ff345a;
 }
 
 h3 {
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 23px;
   margin: 1px 0 30px 30px;
-  color: #323f51;
 }
 
-.list-items {
+.language-list {
   height: 50px;
   width: 468px;
   display: flex;
   align-items: center;
   flex-direction: row;
   cursor: pointer;
+
+  &:hover {
+      background-color: $extra-light-grey-color;
+    }
+}
+
+.highlight {
+  background-color: $extra-light-grey-color;
 }
 
 img {
@@ -43,16 +35,11 @@ img {
   width: 20px;
 }
 
-.list-items:hover {
-  background-color: #f2f4f8;
-}
-
-span {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  color: #323f51;
+.language-list__items {
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+  color: $grey-color;
 }
 
 .form-select {
@@ -60,8 +47,8 @@ span {
   height: 50px;
   margin: 20px auto 0 auto;
   border-radius: 10px;
-  background-color: #f2f4f8;
-  border: 0px solid #f2f4f8;
+  background-color: $extra-light-grey-color;
+  border: 0px solid $extra-light-grey-color;
 }
 
 select {
@@ -71,11 +58,10 @@ select {
 }
 
 .another-lang {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  color: rgba($color: #5b6574, $alpha: 0.5);
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+  color: rgba($color: $light-grey-color, $alpha: 0.5);
   margin-top: 9px;
 }
 
@@ -86,20 +72,12 @@ select {
   margin-left: 1px;
 }
 
-.submit {
-  font-family: "Montserrat", sans-serif;
-  height: 48px;
-  width: 410px;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 23px;
-  text-align: center;
-  margin: 24px 0 17px 29px;
-  border-radius: 10px;
-  color: #ffffff;
-  background-color: #ff345a;
+.submit-button {
+  margin: 24px 0 20px 29px;
 }
 
-.highlight {
-  background-color: #f2f4f8;
+.submit-block > span {
+  text-align: center;
 }
+
+

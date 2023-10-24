@@ -1,9 +1,9 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { Router } from '@angular/router';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
-import { Modal } from 'bootstrap';
+import { FormSwichService } from '../form-swich/form-swich.service';
+import { FormList } from '../form-swich/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
@@ -12,15 +12,15 @@ import { AlertService } from 'src/app/shared/alert/services/alert.service';
   templateUrl: './auth.component.html',
   styleUrls: ['./auth.component.scss'],
 })
-export class AuthComponent implements OnInit, OnDestroy {
+export class AuthComponent implements OnInit {
   constructor(
-    private route: Router,
     private authService: AuthService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private formSwichService: FormSwichService
   ) {}
 
-  modal!: Modal;
   alertTypes = AlertType;
+
   form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
@@ -30,16 +30,19 @@ export class AuthComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.getForm();
-    this.modal = new window.bootstrap.Modal(
-      document.getElementById('log-in') as HTMLElement
-    );
-    this.modal.show();
+  }
+
+  checkBox() {
+    this.rememberMe = !this.rememberMe;
   }
 
   getForm(): void {
     this.form = new FormGroup({
       email: new FormControl(null, [Validators.required, eMailValidator.email]),
-      password: new FormControl(null, Validators.required),
+      password: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(6),
+      ]),
     });
   }
 
@@ -49,7 +52,10 @@ export class AuthComponent implements OnInit, OnDestroy {
       this.authService.authenticate(authentication).subscribe(
         (data) => {},
         (error) => {
-          this.alertService.setAlert({type: this.alertTypes.danger, text: error.message});
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          });
         },
         () => {}
       );
@@ -58,7 +64,7 @@ export class AuthComponent implements OnInit, OnDestroy {
     }
   }
 
-  ngOnDestroy() {
-    this.modal.hide();
+  leadToAuth() {
+    this.formSwichService.setForm(FormList.registration);
   }
 }

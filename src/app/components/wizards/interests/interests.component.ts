@@ -1,8 +1,5 @@
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
-import { Router } from '@angular/router';
+import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
 import { AuthService } from 'src/app/auth-module/auth.service';
-import { Modal } from 'bootstrap';
-import { skipLast } from 'rxjs';
 import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
 
 @Component({
@@ -10,15 +7,10 @@ import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
   templateUrl: './interests.component.html',
   styleUrls: ['./interests.component.scss'],
 })
-export class InterestsComponent implements OnInit, OnDestroy {
-  constructor(
-    private authService: AuthService,
-    private route: Router,
-    private renderer: Renderer2
-  ) {}
+export class InterestsComponent {
+  constructor(private authService: AuthService, private renderer: Renderer2) {}
 
-  modal!: Modal;
-  selectedInterests: Array<string> = [];
+  selectedInterests: Array<number> = [];
   disabled: boolean = true;
   registration!: IRegistration;
 
@@ -43,55 +35,43 @@ export class InterestsComponent implements OnInit, OnDestroy {
     'Nature',
   ];
 
-  subject() {
-    return this.authService.value$.subscribe(
-      (value) => (this.registration = value)
-    );
-  }
+  ngOnInit(): void {}
 
-  ngOnInit(): void {
-    this.modal = new window.bootstrap.Modal(
-      document.getElementById('interests') as HTMLElement
-    );
-    this.modal.show();
-    this.subject();
-  }
+  @Output() newItemEvent = new EventEmitter();
 
-  resetColor(btn: string): void {
+  resetColor(btn: number): void {
     const element: HTMLElement | null = document.getElementById(
       `${this.selectedInterests.splice(this.selectedInterests.indexOf(btn), 1)}`
     );
     this.renderer.removeClass(element, 'paint');
   }
 
-  changeColor(button: string): void {
+  changeColor(button: number): void {
     if (!this.selectedInterests.includes(button)) {
       this.selectedInterests.push(button);
     } else if (this.selectedInterests.includes(button)) {
       this.resetColor(button);
     }
-
     this.selectedInterests.length == 5
       ? (this.disabled = false)
       : (this.disabled = true);
   }
 
-  complete(): void {
-    let registration = {
-      ...this.registration,
-      language: localStorage.getItem('language')!,
-      level: localStorage.getItem('level') as Levels,
-      goal: localStorage.getItem('goal')!,
-      interests: this.selectedInterests,
+  completeResult(): any {
+    this.selectedInterests.forEach((elem, i) => {
+      this.selectedInterests[i] += 1;
+    });
+    return {
+      languageId: +localStorage.getItem('languageId')!,
+      languageLevel: localStorage.getItem('languageLevel') as Levels,
+      purpose: localStorage.getItem('purpose')!,
+      interestIds: this.selectedInterests,
     };
-
-    this.authService.registrate(registration).subscribe((data) => data);
-    localStorage.clear();
-    this.route.navigate(['../']);
   }
 
-  ngOnDestroy() {
-    this.modal.hide();
-    this.subject().unsubscribe();
+  submit() {
+    this.authService.requestRegistration(this.completeResult());
+    localStorage.clear();
+    this.newItemEvent.emit();
   }
 }

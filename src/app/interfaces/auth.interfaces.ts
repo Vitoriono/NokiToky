@@ -5,21 +5,28 @@ export interface IAuth {
 }
 
 export interface IRegistration {
-  name: string;
+  fullName: string;
   email: string;
   password: string;
-  language: string;
-  level: Levels;
-  goal: string;
-  interests: Array<string>;
+  rememberMe: boolean;
+  languageId: number;
+  languageLevel: string;
+  purpose: string;
+  interestIds: Array<number>;
+}
+
+export interface ITokenResponse {
+  token: string;
+  type: string;
+  // another payload of user
 }
 
 export enum Levels {
-  Beginner = 'Beginner elementary',
-  PreIntermediate = 'Pre Intermediate',
-  Intermediate = 'Intermediate',
-  UpperIntermediate = 'Upper Intermediate',
-  Advanced = 'Advanced',
-  Proficient = 'Proficient',
+  Beginner = 'A1',
+  PreIntermediate = 'A2',
+  Intermediate = 'B1',
+  UpperIntermediate = 'B2',
+  Advanced = 'C1',
+  Proficient = 'C2',
   Native = 'Native',
 }

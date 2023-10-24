@@ -1,63 +1,50 @@
+@import "../../../../assets/styles/variables";
+
 .form-container {
   height: 473px;
   width: 470px;
   margin: 30px auto;
   border-radius: 20px;
   padding: 30px 0 0 0;
-  background-color: #ffffff;
 }
 
 .header {
   display: flex;
   width: 410px;
-  margin-left: 30px;
+  margin: 0 0 13px 30px;
   justify-content: space-between;
 }
 
-h3 {
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 23px;
-  color: #323f51;
-}
-
 p {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
+  margin-top: 1px;
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
 }
 
-.buttons {
-  margin: 16px 0 8px 0;
+.button-block {
+  margin: 16px 0 7px 30px;
   display: flex;
   flex-wrap: wrap;
   width: 400px;
-  margin-left: 30px;
   flex-direction: row;
-  gap: 12px;
+  gap: 13px;
 }
 
-.buttons-items {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 18px;
-  padding-top: 0.6em;
-  padding-bottom: 0.6em;
-  padding-left: 1.35em;
-  padding-right: 1.35em;
-  border-radius: 10px;
-  color: #323f51;
-  background-color: #ffffff;
-  border: 1.5px solid #323f51;
-  outline: 1px solid #323f5174;
-}
+.button {
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $body-line-height;
+  padding: 0.55em 1.32em;
+  color: $grey-color;
+  border: 1.5px solid $grey-color;
+  outline: 1px solid rgba($color: $grey-color, $alpha: 0.5);
+  border-radius: 9px;
 
-.buttons-items:hover {
-  color: #ffffff;
-  background-color: #323f51;
+  &:hover {
+    color: $white-color;
+    background-color: $grey-color;
+  }
 }
 
 .submit-block {
@@ -66,21 +53,11 @@ p {
   margin-left: 1px;
 }
 
-.submit {
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 23.4px;
-  width: 410px;
-  height: 48px;
-  border-radius: 10px;
+.submit-button {
   margin: 24px 0 17px 29px;
-  text-align: center;
-  color: #ffffff;
-  background-color: #ff345a;
 }
 
 .paint {
-  background-color: #323f51;
-  color: white;
+  background-color: $grey-color;
+  color: $white-color;
 }

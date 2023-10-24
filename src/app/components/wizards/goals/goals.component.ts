@@ -1,15 +1,15 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Modal } from 'bootstrap';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
+import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
 
 @Component({
   selector: 'app-goals',
   templateUrl: './goals.component.html',
   styleUrls: ['./goals.component.scss'],
 })
-export class GoalsComponent implements OnInit, OnDestroy {
-  constructor() {}
+export class GoalsComponent {
+  constructor(private formSwichService: FormSwichService) {}
 
-  modal!: Modal;
   goal!: string;
   index!: number;
   disabled: boolean = true;
@@ -23,11 +23,11 @@ export class GoalsComponent implements OnInit, OnDestroy {
     { img: 'assets/images/other.svg', item: 'Other' },
   ];
 
-  ngOnInit(): void {
-    this.modal = new window.bootstrap.Modal(
-      document.getElementById('goals') as HTMLElement
-    );
-    this.modal.show();
+  ngOnInit(): void {}
+
+  @Output() newItemEvent = new EventEmitter();
+  invokeParent() {
+    this.newItemEvent.emit();
   }
 
   setGoal(goal: string, index: number): void {
@@ -36,11 +36,8 @@ export class GoalsComponent implements OnInit, OnDestroy {
     this.disabled = false;
   }
 
-  saveGoal(): void {
-    localStorage.setItem('goal', this.goal);
-  }
-
-  ngOnDestroy(): void {
-    this.modal.hide();
+  leadToInterests(): void {
+    this.formSwichService.setForm(FormList.interests);
+    localStorage.setItem('purpose', this.goal);
   }
 }

@@ -1,7 +1,7 @@
-@import '../../../assets/styles/variables';
+@import "../../../assets/styles/variables";
 
 // home-head section
-.home-head  {
+.home-head {
   .container {
     padding-top: 50px;
     padding-bottom: 33px;
@@ -205,7 +205,7 @@
   }
   &.item-2 {
     background-image: url("../../../assets/images/description-bg-black.svg");
-    
+
     .item-number {
       background-color: $rose-color;
       right: 31px;
@@ -221,7 +221,6 @@
       bottom: 16px;
     }
   }
-
 }
 .description-inner__item-text {
   font-family: "Montserrat";
@@ -289,6 +288,4 @@
   background-color: $white-color;
   border-radius: 20px;
 }
-
-
 
