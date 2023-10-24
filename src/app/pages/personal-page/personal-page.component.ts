@@ -6,5 +6,11 @@ import { Component } from '@angular/core';
   styleUrls: ['./personal-page.component.scss']
 })
 export class PersonalPageComponent {
+  ngOnInit(){
+    
+  }
 
+  ngOnDestroy(){
+   
+  }
 }

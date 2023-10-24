@@ -19,6 +19,7 @@ import { SubNavComponent } from './sub-nav/sub-nav.component';
 import { MessagesComponent } from './message-components/messages/messages.component';
 import { MessageItemComponent } from './message-components/message-item/message-item.component';
 import { LessonsComponent } from './lessons/lessons.component';
+import { ChatBoxComponent } from './message-components/chat-box/chat-box.component';
 
 @NgModule({
   exports: [
@@ -51,6 +52,7 @@ import { LessonsComponent } from './lessons/lessons.component';
     MessagesComponent,
     MessageItemComponent,
     LessonsComponent,
+    ChatBoxComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

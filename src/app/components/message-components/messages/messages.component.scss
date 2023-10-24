@@ -1,14 +1,24 @@
 @import "../../../../assets/styles/variables";
 
 .message-container {
+  display:flex;
+  flex-direction: row;
   width: 1170px;
   height: calc(100vh - 171px);
   margin: 0 auto;
-  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+  
 }
 
 .message-box {
   width: 470px;
+  height: 100%;
+  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.chat-box {
+  display: flex;
+  justify-content: center;
+  width: 700px;
   height: 100%;
   border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
 }
@@ -47,58 +57,8 @@ a {
   opacity: 1;
 }
 
-// .message-box__items {
-
-// }
-
-.message-box {
+// .message-box__items {}
 
 
-  &__find {
-    // display: flex;
-    display: none;
-    flex-direction: column;
-    justify-content: space-between;
-    text-align: center;
-    width: 220px;
-    height: 206px;
-    margin-top: 175px;
-    margin-left: 100px;
-    font-size: $body-size-text;
 
-    line-height: $subtitle-line-height;
-    color: $grey-color;
 
-  }
-
-  &__find-question {
-
-    font-weight: 700;
-
-  }
-
-  &__find-invite {
-    font-weight: $body-weight-text;
-  }
-}
-
-img {
-  margin: 5px auto 8px auto;
-  width: 45px;
-  height: 45px;
-}
-
-.message-box__find-button {
-  width: 220px;
-  height: 48px;
-  font-size: $subtitle-size-text;
-  font-weight: $subtitle-weight-text;
-  line-height: $subtitle-line-height;
-  background-color: $rose-color;
-
-  color: white;
-
-  &:hover {
-    background-color: rgb(255, 0, 238);
-  }
-}

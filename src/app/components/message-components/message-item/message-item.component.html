@@ -1,14 +1,20 @@
-<div class="item-container">
+<div *ngFor="let item of contacts" (click)="onSelectItem(item)" [class.active]="item == activeItem"  class="item-container">
 	<section class="inner-container">
-		<img class="inner-container__img" src="assets/images/message-icon.png" alt="">
+		<img class="inner-container__img" src="{{item.img}}" alt="">
 		<div class="inner-container__text">
-		 <div class="inner-container__text-name"><span>Angela Camindo</span></div>
+		 <div class="inner-container__text-name"><span>{{item.name}}</span></div>
 		  <div><span class="inner-container__text-notice">Lorem ipsum dolor sit amet consectetur.</span></div>
 		</div>
 		<div class="inner-container__menu">
-			<div class="inner-container__menu-time"><span>21:25</span></div>
-			<div class="inner-container__menu-counter"><img src="../../../../assets/images/message-couner.svg" alt=""></div>
-			<!-- <div class="item-container__menu-dropdown"></div> -->
+			<div class="inner-container__menu-time"><span>{{item.time}}</span></div>
+			<div class="inner-container__menu-counter"><img src="assets/images/message-couner.svg" alt=""></div>
+			<div class="inner-container__menu-dropdown" [class.active__menu-dropdown]="item == activeItem"><img src="assets/images/message-dropdown.svg" alt=""></div>
 		</div>
 	</section>
+</div>
+<div class="message-box__find">
+  <img src="assets/images/message.svg" alt="">
+  <span class="message-box__find-question">Ready to start learning?</span>
+  <span class="message-box__find-invite" id="find-invite">Find a tutor and book a lesson <br> to start improving your skills</span>
+  <button type="button" class="btn button message-box__find-button">Find your tutor</button>
 </div>
