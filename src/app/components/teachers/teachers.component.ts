@@ -1,4 +1,34 @@
+// import { Component } from '@angular/core';
+// import { TeachersService } from '../../services/teachers.service';
+// import { Teacher } from 'src/app/interfaces/teacher.interfaces';
+
+// @Component({
+//   selector: 'app-teachers',
+//   templateUrl: './teachers.component.html',
+//   styleUrls: ['./teachers.component.scss']
+// })
+// export class TeachersComponent {
+//   teachers: Teacher[] = [];
+
+//   constructor ( private teachersService: TeachersService) { }
+
+
+//   ngOnInit(): void {
+//     this.teachersService.getDataTeachers().subscribe(
+//     (teachers) => {
+//       this.teachers = teachers;
+//     },
+//     (error) => {
+//       console.error('Error fetching teachers', error);
+//     }
+//     );
+//   }
+// }
+
+
 import { Component } from '@angular/core';
+import { TeachersService } from '../../services/teachers.service';
+import { TeacherDataMain } from '../../interfaces/teacher.interfaces';
 
 @Component({
   selector: 'app-teachers',
@@ -6,5 +36,21 @@ import { Component } from '@angular/core';
   styleUrls: ['./teachers.component.scss']
 })
 export class TeachersComponent {
+  teachers: TeacherDataMain[] = [];
 
+  constructor ( private teachersService: TeachersService) { }
+
+
+  ngOnInit(): void {
+    this.teachersService.getDataTeachers().subscribe(
+    (teachers) => {
+      this.teachers = teachers;
+    },
+    (error) => {
+      console.error('Error fetching teachers', error);
+    }
+    );
+  }
 }
+
+
