@@ -1,4 +1,4 @@
-import { Component, ContentChild, ElementRef } from '@angular/core';
+import { Component, ContentChild } from '@angular/core';
 import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
 
