@@ -1,8 +1,21 @@
 import { NgModule } from '@angular/core';
 import { Routes, RouterModule } from '@angular/router';
-import { MainPageComponent } from './main-page/main-page.component';
+import { PersonalPageComponent } from './personal-page/personal-page.component';
+import { MessagesComponent } from '../components/message-components/messages/messages.component';
+import { LessonsComponent } from '../components/lessons/lessons.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {
+    path: 'personal',
+    component: PersonalPageComponent,
+    children: [
+      { path: '', component: MessagesComponent },
+      { path: 'lessons', component: LessonsComponent },
+      // This component is empty, only for example.
+      // It should be replaced.
+    ],
+  },
+];
 
 @NgModule({
   imports: [RouterModule.forChild(routes)],

@@ -15,8 +15,15 @@ import {
   LevelsComponent,
   PaintedDirective,
 } from './index';
-import { PagesModule } from '../pages/pages.module';
-import { ModalComponent } from '../pages/modal/modal.component';
+
+import { SubNavComponent } from './sub-nav/sub-nav.component';
+import { MessagesComponent } from './message-components/messages/messages.component';
+import { MessageItemComponent } from './message-components/message-item/message-item.component';
+import { LessonsComponent } from './lessons/lessons.component';
+import { ChatBoxComponent } from './message-components/chat-box/chat-box.component';
+
+
+
 
 @NgModule({
   exports: [
@@ -30,6 +37,9 @@ import { ModalComponent } from '../pages/modal/modal.component';
     LanguagesComponent,
     LevelsComponent,
     PaintedDirective,
+    SubNavComponent,
+    MessagesComponent,
+    LessonsComponent
   ],
   declarations: [
     FaqComponent,
@@ -42,6 +52,11 @@ import { ModalComponent } from '../pages/modal/modal.component';
     LanguagesComponent,
     LevelsComponent,
     PaintedDirective,
+    SubNavComponent,
+    MessagesComponent,
+    MessageItemComponent,
+    LessonsComponent,
+    ChatBoxComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })
