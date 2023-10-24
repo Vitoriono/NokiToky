@@ -1,56 +1,43 @@
+@import "../../../../assets/styles/variables";
+
 .forms-container {
   height: 531px;
   width: 470px;
   margin: 209px auto;
   border-radius: 20px;
-  padding: 30px 0 0 0;
-  background-color: #ffffff;
-}
-
-a {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  margin: 2px 0 0 2px;
-
-  text-decoration: none;
-  text-align: center;
-  color: #ff345a;
+  padding-top: 30px;
 }
 
 h3 {
-  font-family: "Montserrat", sans-serif;
-  font-size: 18px;
-  font-weight: 700;
-  line-height: 23px;
   margin: 1px 0 30px 30px;
-  color: #323f51;
 }
 
-.list-items {
+.level-list {
   height: 50px;
   width: 468px;
   display: flex;
   align-items: center;
   padding-left: 12px;
   cursor: pointer;
+
+  &:hover {
+    background-color: $extra-light-grey-color;
+  }
+}
+
+.highlight {
+  background-color: $extra-light-grey-color;
 }
 
 img {
   margin: 0 12px 2px 18px;
 }
 
-.list-items:hover {
-  background-color: #f2f4f8;
-}
-
-span {
-  font-family: "Montserrat", sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 20px;
-  color: #323f51;
+.level-list__items {
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+  color: $grey-color;
 }
 
 .submit-block {
@@ -59,20 +46,10 @@ span {
   margin: 5px 0 0 1px;
 }
 
-.submit {
-  font-family: "Montserrat", sans-serif;
-  height: 48px;
-  width: 410px;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 23px;
-  text-align: center;
+.submit-button {
   margin: 24px 0 17px 29px;
-  border-radius: 10px;
-  color: #ffffff;
-  background-color: #ff345a;
 }
 
-.highlight {
-  background-color: #f2f4f8;
+.submit-block > span {
+  text-align: center;
 }

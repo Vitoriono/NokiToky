@@ -15,6 +15,8 @@ import {
   LevelsComponent,
   PaintedDirective,
 } from './index';
+import { PagesModule } from '../pages/pages.module';
+import { ModalComponent } from '../pages/modal/modal.component';
 
 @NgModule({
   exports: [

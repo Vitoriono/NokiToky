@@ -1,28 +1,23 @@
-<div [routerLink]="['../']" class="modal fade" id="goals" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div (click)="false; $event.stopPropagation();" class="modal-dialog modal-dialog-centered">
-    <div class="forms-container modal-content">
-        <h3>I learn English for ...</h3>
-        <div
-          (click)="setGoal(goal.item, i)"
-          [class.highlight]="index == i"
-          *ngFor="let goal of goalList; index as i"
-          class="list-items"
-        >
-          <img src="{{ goal.img }}" alt="" />
-          <span>{{ goal.item }}</span>
-        </div>
-        <div class="submit-block">
-          <button
-            [disabled]="disabled"
-            (click)="saveGoal()"
-            [routerLink]="['../interests']"
-            type="submit"
-            class="btn submit"
-          >
-            Next
-          </button>
-          <a [routerLink]="['../']">Skip</a>
-        </div>
-      </div>
-    </div>
+<div class="forms-container modal-content">
+  <h3>I learn English for ...</h3>
+  <div
+    (click)="setGoal(goal.item, i)"
+    [class.highlight]="index == i"
+    *ngFor="let goal of goalList; index as i"
+    class="goal-list"
+  >
+    <img src="{{ goal.img }}" alt="" />
+    <span class="goal-list__items">{{ goal.item }}</span>
+  </div>
+  <div class="submit-block">
+    <button
+      [disabled]="disabled"
+      (click)="leadToInterests()"
+      type="submit"
+      class="btn submit-button"
+    >
+      Next
+    </button>
+    <span class="form-link" (click)="invokeParent()">Skip</span>
+  </div>
 </div>

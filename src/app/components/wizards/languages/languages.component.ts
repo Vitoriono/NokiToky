@@ -1,16 +1,17 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Modal } from 'bootstrap';
+import { Component, OnInit } from '@angular/core';
+import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
+import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
+import { Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-languages',
   templateUrl: './languages.component.html',
   styleUrls: ['./languages.component.scss'],
 })
-export class LanguagesComponent implements OnInit, OnDestroy {
-  constructor() {}
+export class LanguagesComponent implements OnInit {
+  constructor(private formSwichService: FormSwichService) {}
 
-  modal!: Modal;
-  language!: string;
+  languageId!: number;
   index!: number | undefined;
   disabled: boolean = true;
 
@@ -23,24 +24,21 @@ export class LanguagesComponent implements OnInit, OnDestroy {
     'Japanese',
   ];
 
-  ngOnInit(): void {
-    this.modal = new window.bootstrap.Modal(
-      document.getElementById('language') as HTMLElement
-    );
-    this.modal.show();
+  ngOnInit(): void {}
+
+  @Output() newItemEvent = new EventEmitter();
+  invokeParent() {
+    this.newItemEvent.emit();
   }
 
-  setLanguage(language: string, index: number): void {
-    this.language = language;
+  setLanguage(index: number): void {
+    this.languageId = index + 1;
     this.index = index;
     this.disabled = false;
   }
 
-  saveLanguage(): void {
-    localStorage.setItem('language', this.language);
-  }
-
-  ngOnDestroy() {
-    this.modal.hide();
+  leadToLevels(): void {
+    this.formSwichService.setForm(FormList.levels);
+    localStorage.setItem('languageId', this.languageId.toString());
   }
 }
