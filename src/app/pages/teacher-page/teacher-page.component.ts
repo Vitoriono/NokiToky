@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { TeacherPageService } from './teacher-page-service/teacher-page.service';
-import { TeacherData, LanguageInfo } from '../../interfaces/teacher-interfaces/teacher-page-interface';
+import { TeachersService } from '../../services/teachers.service';
+import { TeacherData, LanguageInfo } from '../../interfaces/teacher-interfaces/teacher.interfaces';
 
 @Component({
   selector: 'app-teacher-page',
@@ -8,8 +8,10 @@ import { TeacherData, LanguageInfo } from '../../interfaces/teacher-interfaces/t
   styleUrls: ['./teacher-page.component.scss'],
 })
 export class TeacherPageComponent implements OnInit {
-  constructor(private teacherPageServ: TeacherPageService ){}
+  constructor(private teacherServ: TeachersService ){}
   teacherDataArr: TeacherData = {
+    id: 0,
+    slug: '',
     imageUrl: '',
     videoUrl: '',
     name: '',
@@ -17,11 +19,11 @@ export class TeacherPageComponent implements OnInit {
     talks: [],
     curentLessons: '',
     description: '',
-    startPrice: 0,
+    minPrice: 0,
     teacherRait: '',
     lessonsPrices: []
   }; 
-  cssLevelsContainer: any [] = this.teacherPageServ. cssLevelsContainer;
+  cssLevelsContainer: any [] = this.teacherServ. cssLevelsContainer;
 
 
   addCSSClassLevel(){
@@ -42,7 +44,7 @@ export class TeacherPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.teacherPageServ.getTeacherDataArr().subscribe((data: TeacherData)=>{
+    this.teacherServ.getTeacherDataArr().subscribe((data: TeacherData)=>{
       this.teacherDataArr = data
     })
 

@@ -7,7 +7,7 @@
         <li class="teacher-data__block-list">
           <span class="teacher-data__name">{{teacherDataArr.name}}</span
           ><img
-            src="../../../assets/images/Frame 90.svg"
+            src="/assets/images/Frame 90.svg"
             alt="Check mark"
             class="teacher-data_name-accent"
           />
@@ -38,7 +38,7 @@
         <a  href="/teacher-page#about-teacher"  class="about-teacher-navigate_title"
           >Про учителя</a>
           <img
-          src="../../../assets/images/underline.svg"
+          src="/assets/images/underline.svg"
           alt="line"
           class="about-teacher-nav_underline"
         />
@@ -47,7 +47,7 @@
         <a href="/teacher-page#teacher-schedule" class="about-teacher-navigate_title"
           >Расписание</a
         ><img
-          src="../../../assets/images/underline.svg"
+          src="/assets/images/underline.svg"
           alt="line"
           class="about-teacher-nav_underline"
         />
@@ -55,7 +55,7 @@
       <li class="about-teacher-navigate_container">
         <a href="/teacher-page#reviews" class="about-teacher-navigate_title">Отзывы</a
         ><img
-          src="../../../assets/images/underline.svg"
+          src="/assets/images/underline.svg"
           alt="line"
           class="about-teacher-nav_underline"
         />
@@ -63,7 +63,7 @@
       <li class="about-teacher-navigate_container">
         <a href="/teacher-page#lesson-price" class="about-teacher-navigate_title">Цены</a
         ><img
-          src="../../../assets/images/underline.svg"
+          src="/assets/images/underline.svg"
           alt="line"
           class="about-teacher-nav_underline"
         />
@@ -107,14 +107,14 @@
           <div class="lesson-price_btn-block">
             <button class="lesson-price_btn">
               <img
-                src="../../../assets/images/light-gray.svg"
+                src="/assets/images/light-gray.svg"
                 alt="light"
                 class="img-light"
               />Забронировать урок
             </button>
             <button class="lesson-price_btn">
               <img
-                src="../../../assets/images/message.svg"
+                src="/assets/images/message.svg"
                 alt="chat"
               />Отправить сообщение
             </button>
@@ -132,13 +132,13 @@
         <ul class="connection-info">
           <li class="connection-info_list">
             <span class="connection-info_title">Start from</span
-            ><span class="connection-info_value">{{teacherDataArr.startPrice | number: '1.2-2'}}  USD</span>
+            ><span class="connection-info_value">{{teacherDataArr.minPrice | number: '1.2-2'}}  USD</span>
           </li>
           <li class="connection-info_list">
             <span class="connection-info_title">Reviews</span
             ><span class="connection-info_value"
               ><img
-                src="../../../assets/images/star-red.svg"
+                src="/assets/images/star-red.svg"
                 alt="star"
                 class="connection-info_icon-start"
               /><span>{{teacherDataArr.teacherRait}}</span>/5</span
@@ -148,16 +148,16 @@
         <button class="connection-info-btn">
           <img
             class="img-light"
-            src="../../../assets/images/light-gray.svg"
+            src="/assets/images/light-gray.svg"
             alt="light"
           />Забронировать урок
         </button>
         <button class="connection-info-btn">
-          <img src="../../../assets/images/message.svg" alt="chat" />Отправить
+          <img src="/assets/images/message.svg" alt="chat" />Отправить
           сообщение
         </button>
         <button class="connection-info-btn">
-          <img src="../../../assets/images/heart.svg" alt="heart" />Добавить в
+          <img src="/assets/images/heart.svg" alt="heart" />Добавить в
           закладки
         </button>
       </div>

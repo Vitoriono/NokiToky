@@ -52,7 +52,7 @@ getStudentReviewArr(): Observable <StudentReview[]>{
   return of(this.StudentReviewArr);
 }
 
-getstarReviewArr(): Observable <StarReviewInfo>{
+getStarReviewArr(): Observable <StarReviewInfo>{
   // return this.http.get<StarReviewInfo>('URL')
   return of(this.starReviewArr);
 }

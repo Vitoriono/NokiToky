@@ -33,7 +33,7 @@ export class TeacherReviewsComponent implements OnInit {
       this.StudentReviewArr = data;
     })
 
-    this.reviewsServ.getstarReviewArr().subscribe((data: StarReviewInfo)=> {
+    this.reviewsServ.getStarReviewArr().subscribe((data: StarReviewInfo)=> {
       this.starReviewArr = data;
     })
     this.getCountReviews();

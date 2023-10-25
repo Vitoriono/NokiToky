@@ -1,3 +1,12 @@
+export interface TeacherApiResponse {
+  pageCount: number;
+  pageNumber: number;
+  pageSize: number;
+  totalItemsCount: number;
+  items: TeacherData[];
+}
+
+
 export enum LanguageLevels {
   A1 = 'A1',
   A2 = 'A2',
@@ -10,18 +19,24 @@ export enum LanguageLevels {
 
 
 export interface LanguageInfo {
+  id: number;
+  slug: string;
+  icon: string;
+  price: number;
   name: string;
   level: LanguageLevels;
   cssClassNames: string;
 }
 
 
-export interface lessonsPricesInfo {
+export interface LessonPriceInfo {
   lessonName: string;
   price: number;
 }
 
 export interface TeacherData {
+  id: number;
+  slug: string;
   imageUrl: string;
   videoUrl: string;
   name: string;
@@ -29,9 +44,10 @@ export interface TeacherData {
   talks: LanguageInfo[];
   curentLessons: string;
   description: string;
-  startPrice: number;
+  minPrice?: number;
   teacherRait: string;
-  lessonsPrices: lessonsPricesInfo [];
+  lessonsPrices: LessonPriceInfo [];
 }
+
 
 
