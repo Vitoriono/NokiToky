@@ -2,7 +2,7 @@ export interface StudentReview {
     imageUrl: string;
     name: string;
     raiting: number;
-    date: string;
+    date: Date | string;
     commentText: string;
   } 
 

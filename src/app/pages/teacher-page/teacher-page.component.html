@@ -15,16 +15,16 @@
         <li class="teacher-data__block-list" >
           Преподаёт:
           <span *ngFor="let teach of teacherDataArr.teaches; let last = last">
-          <span class="teacher-data__language-name">{{teach.name}}</span>
-          <span class="teachers-item__lang-level {{teach.cssClassNames}}">{{teach.level}}</span>
-          <div *ngIf="!last" class="teacher-data_dot"></div>
-        </span>
+            <span class="teacher-data__language-name">{{teach.name}}</span>
+            <span class="teachers-item__lang-level" [ngClass]="getClass(teach.level)">{{teach.level}}</span>
+            <div *ngIf="!last" class="teacher-data_dot"></div>
+          </span>
         </li>
         <li  class="teacher-data__block-list">
           Разговаривает:
           <span  *ngFor="let talk of teacherDataArr.talks; let last = last">
           <span class="teacher-data__language-name">{{talk.name}}</span>
-          <span class="teachers-item__lang-level {{talk.cssClassNames}}">{{talk.level}}</span>
+          <span class="teachers-item__lang-level" [ngClass]="getClass(talk.level)">{{talk.level}}</span>
           <div *ngIf="!last" class="teacher-data_dot"></div>
         </span>
         </li>      

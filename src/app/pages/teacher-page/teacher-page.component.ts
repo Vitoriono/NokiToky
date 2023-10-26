@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
-import { TeacherData, LanguageInfo } from '../../interfaces/teacher-interfaces/teacher.interfaces';
+import {
+  TeacherData,
+  LanguageLevels
+} from '../../interfaces/teacher-interfaces/teacher.interfaces';
 
 @Component({
   selector: 'app-teacher-page',
@@ -8,7 +11,7 @@ import { TeacherData, LanguageInfo } from '../../interfaces/teacher-interfaces/t
   styleUrls: ['./teacher-page.component.scss'],
 })
 export class TeacherPageComponent implements OnInit {
-  constructor(private teacherServ: TeachersService ){}
+  constructor(private teacherServ: TeachersService) {}
   teacherDataArr: TeacherData = {
     id: 0,
     slug: '',
@@ -21,33 +24,23 @@ export class TeacherPageComponent implements OnInit {
     description: '',
     minPrice: 0,
     teacherRait: '',
-    lessonsPrices: []
-  }; 
-  cssLevelsContainer: any [] = this.teacherServ. cssLevelsContainer;
+    lessonsPrices: [],
+  };
 
-
-  addCSSClassLevel(){
-    this.teacherDataArr.teaches.forEach(elem =>{
-      this.cssLevelsContainer.forEach(item =>{
-        if(elem.level === item.level){
-          elem.cssClassNames = item.cssClassNames;  
-        }
-      })
-    })
-    this.teacherDataArr.talks.forEach(elem =>{
-      this.cssLevelsContainer.forEach(item =>{
-        if(elem.level === item.level){
-          elem.cssClassNames = item.cssClassNames;  
-        }
-      })
-    })
+  getClass(prop: any) {
+    if (prop == LanguageLevels.A1) return 'level-a-1';
+    else if (prop == LanguageLevels.A2) return 'level-a-2';
+    else if (prop == LanguageLevels.B1) return 'level-b-1';
+    else if (prop == LanguageLevels.B2) return 'level-b-2';
+    else if (prop == LanguageLevels.C1) return 'level-c-1';
+    else if (prop == LanguageLevels.C2) return 'level-c-2';
+    else if (prop == LanguageLevels.Native) return 'level-native';
+    else return 'level-a-1';
   }
 
   ngOnInit(): void {
-    this.teacherServ.getTeacherDataArr().subscribe((data: TeacherData)=>{
-      this.teacherDataArr = data
-    })
-
-    this.addCSSClassLevel()
+    this.teacherServ.getTeacherDataArr().subscribe((data: TeacherData) => {
+      this.teacherDataArr = data;
+    });
   }
 }

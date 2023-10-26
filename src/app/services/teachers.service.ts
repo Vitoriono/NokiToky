@@ -17,16 +17,6 @@ export class TeachersService {
 
   constructor(private http: HttpClient) { }
 
-  cssLevelsContainer: any[] = [
-    { level: LanguageLevels.A1, cssClassNames: '' },
-    { level: LanguageLevels.A2, cssClassNames: '' },
-    { level: LanguageLevels.B1, cssClassNames: '' },
-    { level: LanguageLevels.B2, cssClassNames: 'level-b-2' },
-    { level: LanguageLevels.C1, cssClassNames: '' },
-    { level: LanguageLevels.C2, cssClassNames: 'level-c-2' },
-    { level: LanguageLevels.Native, cssClassNames: 'level-native' },
-  ];
-
   /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
   В Методе getTeacherDataArr добавить URL и раскоментировать.
   Остальное удалить. Убрать 'of' из импорта*/

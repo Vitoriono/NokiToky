@@ -28,6 +28,14 @@ export class TeacherReviewsComponent implements OnInit {
   }
 
 
+  formatDate() {
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    this.StudentReviewArr.forEach(elem => {
+      elem.date = new Date(elem.date).toLocaleDateString('ru-RU', <Intl.DateTimeFormatOptions>options).replace(' г.', '');
+    });
+  }
+
+
   ngOnInit(): void {
     this.reviewsServ.getStudentReviewArr().subscribe((data: StudentReview[]) => {
       this.StudentReviewArr = data;
@@ -37,6 +45,6 @@ export class TeacherReviewsComponent implements OnInit {
       this.starReviewArr = data;
     })
     this.getCountReviews();
-
+    this.formatDate();
 }
 }
