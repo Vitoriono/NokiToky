@@ -1,13 +1,14 @@
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
+import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
+import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
 
 @Component({
   selector: 'app-goals',
   templateUrl: './goals.component.html',
   styleUrls: ['./goals.component.scss'],
 })
-export class GoalsComponent implements OnInit {
-  constructor() {}
-  ngOnInit(): void {}
+export class GoalsComponent {
+  constructor(private formSwichService: FormSwichService) {}
 
   goal!: string;
   index!: number;
@@ -22,13 +23,21 @@ export class GoalsComponent implements OnInit {
     { img: 'assets/images/other.svg', item: 'Other' },
   ];
 
+  ngOnInit(): void {}
+
+  @Output() newItemEvent = new EventEmitter();
+  invokeParent() {
+    this.newItemEvent.emit();
+  }
+
   setGoal(goal: string, index: number): void {
     this.goal = goal;
     this.index = index;
     this.disabled = false;
   }
 
-  saveGoal(): void {
-    localStorage.setItem('goal', this.goal);
+  leadToInterests(): void {
+    this.formSwichService.setForm(FormList.interests);
+    localStorage.setItem('purpose', this.goal);
   }
 }

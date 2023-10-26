@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TeacherReviewsService } from './teacher-reviews.service';
-import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-interfaces/teacher-reviews-interface'
+import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-reviews-interface'
 
 @Component({
   selector: 'app-teacher-reviews',

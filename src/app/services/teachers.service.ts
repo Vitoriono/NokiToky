@@ -2,19 +2,21 @@ import { Injectable } from '@angular/core';
 import {   
   TeacherData,
   LanguageLevels,
-  LanguageInfo,
-  TeacherApiResponse 
-} from '../interfaces/teacher-interfaces/teacher.interfaces';
+  TeacherApiResponse, 
+  TeacherDataMain
+} from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators'; 
 import { Observable, of } from 'rxjs';
-import { baseURL } from '../../environments/environment';
+
+
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class TeachersService {
-
+  private apiUrlTeacher = 'https://nokitoki.azurewebsites.net/api/teachers/page?pageSize=6&page=1';
   constructor(private http: HttpClient) { }
 
   /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
@@ -24,7 +26,7 @@ export class TeachersService {
   teacherDataArr: TeacherData = {
     id: 0,
     slug: '',
-    imageUrl: '../../../assets/images/teacher-2.png',
+    photo: '../../../assets/images/teacher-2.png',
     videoUrl: '../../../assets/images/teacher-2.png',
     name: 'Marina',
     teaches: [
@@ -85,11 +87,11 @@ export class TeachersService {
     return of(this.teacherDataArr);
   }
   
-  getDataTeachers(): Observable<TeacherData[]> {
-    return this.http.get<TeacherApiResponse>(`${baseURL}/teachers/page`).pipe(
+  getDataTeachers(): Observable<TeacherDataMain[]> {
+    return this.http.get<TeacherApiResponse>(this.apiUrlTeacher).pipe(
       map(response => {
         return response.items.map(teacher => {
-          const minPrice = Math.min(...teacher.teaches.map(lang => lang.price));
+          const minPrice = Math.min(...teacher.languages.map(lang => lang.price));
           return { ...teacher, minPrice }
         });
       })

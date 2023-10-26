@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-interfaces/teacher-reviews-interface';
+import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-reviews-interface';
 import { Observable, of } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 

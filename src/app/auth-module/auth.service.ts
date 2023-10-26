@@ -1,23 +1,54 @@
 import { Injectable } from '@angular/core';
-import { IRegistration } from '../interfaces/auth.interfaces';
+import {
+  IAuth,
+  IRegistration,
+  ITokenResponse,
+} from '../interfaces/auth.interfaces';
+import {
+  HttpClient,
+  HttpHeaders,
+  HttpErrorResponse,
+} from '@angular/common/http';
+import { Observable, catchError, throwError } from 'rxjs';
+import { baseURL } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class AuthService {
-  registration: IRegistration | undefined = undefined;
+  constructor(private http: HttpClient) {}
 
-  constructor() {}
+  registration!: IRegistration | undefined;
+  headers = new HttpHeaders();
 
-  setRegistration(registration: IRegistration): void {
+  setRegistration(registration: IRegistration) {
     this.registration = registration;
   }
 
-  getRegistration(): IRegistration | undefined {
-    return this.registration;
+  private handleError(error: HttpErrorResponse) {
+    return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  clearRegistration(): void {
-    this.registration = undefined;
+  authenticate(auth: IAuth): Observable<ITokenResponse> {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<ITokenResponse>(`${baseURL}/auth`, auth, {
+        headers: this.headers,
+      })
+      .pipe(catchError(this.handleError));
+  }
+
+  registrate(registration: IRegistration): Observable<string> {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<string>(`${baseURL}/regist`, registration, {
+        headers: this.headers,
+      })
+      .pipe(catchError(this.handleError));
+  }
+
+  requestRegistration(wizards: IRegistration) {
+    this.registration = { ...this.registration, ...wizards };
+    return this.registrate(this.registration);
   }
 }

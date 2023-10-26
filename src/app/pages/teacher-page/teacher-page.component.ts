@@ -3,7 +3,7 @@ import { TeachersService } from '../../services/teachers.service';
 import {
   TeacherData,
   LanguageLevels
-} from '../../interfaces/teacher-interfaces/teacher.interfaces';
+} from '../../interfaces/teacher.interfaces';
 
 @Component({
   selector: 'app-teacher-page',
@@ -15,7 +15,7 @@ export class TeacherPageComponent implements OnInit {
   teacherDataArr: TeacherData = {
     id: 0,
     slug: '',
-    imageUrl: '',
+    photo: '',
     videoUrl: '',
     name: '',
     teaches: [],

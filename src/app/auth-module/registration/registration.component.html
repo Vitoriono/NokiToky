@@ -1,80 +1,78 @@
-<div class="popup">
-  <div class="forms-container">
-    <section class="header">
-      <h3>Sign up as a student</h3>
-      <p>Already have an account?<a [routerLink]="['../auth']"> Log in</a></p>
-      <div class="buttons">
-        <button type="button" class="btn btn-google">
-          <img
-            style="margin-right: 90px"
-            src="assets/images/bi_google.svg"
-            alt="google logo"
-          />
-          Continue with Google
-        </button>
-        <button type="button" class="btn btn-facebook">
-          <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
-          Continue with Facebook
-        </button>
-      </div>
-    </section>
-    <h4>Log in with E-mail</h4>
-    <div class="form">
-      <form [formGroup]="form" (ngSubmit)="onSubmit(form)" action="">
-        <label for="name">Name</label>
-        <input
-          formControlName="name"
-          id="name"
-          type="text"
-          class="form-control form-item form-email"
-        />
-        <label for="email">E-mail</label>
-        <input
-          formControlName="email"
-          id="email"
-          type="email"
-          class="form-control form-item"
-        />
-        <label for="password">Password</label>
-        <input
-          formControlName="password"
-          id="password"
-          [type]="!swap ? password : text"
-          class="form-control form-item"
-        />
-        <div class="form-check">
-          <input
-            class="form-check-input"
-            type="checkbox"
-            value=""
-            id="radio-check"
-          />
-          <label class="form-check-label" for="radio-check">
-            Remember me
-          </label>
-        </div>
-        <button
-          [disabled]="disabled || form.invalid"
-          type="submit"
-          class="btn submit"
-        >
-          Sign up
-        </button>
-      </form>
-      <div (click)="swap = !swap" id="closed-eye">
+<div class="forms-container modal-content">
+  <section class="header">
+    <h3>Sign up as a student</h3>
+    <p> Already have an account?<span class="form-link" (click)="leadToRegistration()">Log in</span>
+    </p>
+    <div class="header__button-block">
+      <button type="button" class="auth-button btn btn-google">
         <img
-          *ngIf="!swap"
-          src="assets/images/iconamoon_eye-off-fill.svg"
-          alt=""
+          style="margin-right: 90px"
+          src="assets/images/bi_google.svg"
+          alt="google logo"
         />
-        <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
+        Continue with Google
+      </button>
+      <button type="button" class="auth-button btn btn-facebook">
+        <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
+        Continue with Facebook
+      </button>
+    </div>
+  </section>
+  <h4>Log in with E-mail</h4>
+  <form [formGroup]="form" (ngSubmit)="onSubmit(form)" action="">
+    <div class="input-block">
+      <label for="name">Name</label>
+      <input
+        formControlName="fullName"
+        id="name"
+        type="text"
+        class="form-control form-item form-email"
+      />
+    </div>
+    <div class="input-block">
+      <label for="email">E-mail</label>
+      <input
+        formControlName="email"
+        id="email"
+        type="email"
+        class="form-control form-item"
+      />
+    </div>
+    <div class="input-block">
+      <label for="password">Password</label>
+      <input
+        formControlName="password"
+        id="password"
+        [type]="!swap ? password : text"
+        class="form-control form-item"
+      />
+      <div (click)="swap = !swap" class="input-block__show-password">
+        <img *ngIf="!swap" src="assets/images/iconamoon_eye-off-fill.svg" />
+        <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
       </div>
     </div>
-    <section>
-      <p>
-        By clicking Log in or Continue with, you agree to Noki <br />
-        Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
-      </p>
-    </section>
-  </div>
+    <div (click)="checkBox()" class="check-block">
+      <input
+        class="form-check-input check-block__input"
+        type="checkbox"
+        id="radio-check"
+      />
+      <label class="form-check-label check-block__label" for="radio-check">
+        Remember me
+      </label>
+    </div>
+    <button
+      [disabled]="disabled || form.invalid"
+      type="submit"
+      class="submit-button btn submit"
+    >
+      Sign up
+    </button>
+  </form>
+  <section>
+    <p>
+      By clicking Log in or Continue with, you agree to Noki <br />
+      Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
+    </p>
+  </section>
 </div>

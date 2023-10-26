@@ -1,78 +1,46 @@
-<div class="popup">
-  <div class="forms-container">
-    <section class="header">
-      <h3>Log in</h3>
-      <a [routerLink]="['../regist']" href="">Sign up as a student</a>
-      <div class="buttons">
-        <button type="button" class="btn btn-google">
-          <img
-            style="margin-right: 90px"
-            src="assets/images/bi_google.svg"
-            alt="google logo"
-          />
-          Continue with Google
-        </button>
-        <button type="button" class="btn btn-facebook">
-          <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
-          Continue with Facebook
-        </button>
-      </div>
-    </section>
-    <h4>Log in with E-mail</h4>
-    <form
-      novalidate
-      [formGroup]="form"
-      (ngSubmit)="onSubmit(form)"
-      class="some"
-      action=""
-    >
-      <label for="email">E-mail</label>
-      <input
-        required
-        formControlName="email"
-        id="email"
-        type="email"
-        class="form-control form-item"
-      />
-      <label for="password">Password</label>
-      <input
-        required
-        formControlName="password"
-        id="password"
-        [type]="!swap ? password : text"
-        class="form-control form-item"
-      />
-      <a href="">Forgot your password?</a>
-      <div class="form-check">
-        <input
-          class="form-check-input"
-          type="checkbox"
-          value=""
-          id="radio-check"
-        />
-        <label class="form-check-label" for="radio-check"> Remember me </label>
-      </div>
-      <button
-        [disabled]="disabled || form.invalid"
-        type="submit"
-        class="btn submit"
-      >
-        Log in
+<div class="forms-container modal-content">
+  <section class="header">
+    <h3>Log in</h3>
+    <span class="form-link" (click)="leadToAuth()" >Sign up as a student</span>
+    <div class="header__button-block">
+      <button type="button" class="auth-button btn btn-google">
+        <img style="margin-right: 90px" src="assets/images/bi_google.svg" alt="google logo"/>
+        Continue with Google
       </button>
-      <div (click)="swap = !swap" id="closed-eye">
-        <img
-          *ngIf="!swap"
-          src="assets/images/iconamoon_eye-off-fill.svg"
-          alt=""
-        />
-        <img *ngIf="swap" src="assets/images/uiw_eye.svg" alt="" />
-      </div>
-    </form>
-    <section>
-      <p>
-        By clicking Log in or Continue with, you agree to Noki <br />
-        Toki <a href="">Terms of Use</a> and <a href="">Privacy Policy</a>
-      </p>
-    </section>
+      <button type="button" class="auth-button btn btn-facebook">
+        <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
+        Continue with Facebook
+      </button>
+    </div>
+  </section>
+  <h4>Log in with E-mail</h4>
+  <form novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+  <div class="input-block">
+    <label for="email">E-mail</label>
+    <input required formControlName="email" id="email" type="email" class="form-control form-item" />
   </div>
+  <div class="input-block">
+    <label for="password">Password</label>
+    <input required formControlName="password" id="password" [type]="!swap ? password : text" class="form-control form-item" />
+    <div (click)="swap = !swap" class="input-block__show-password">
+      <img *ngIf="!swap" src="assets/images/iconamoon_eye-off-fill.svg" />
+      <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
+    </div>
+  </div>  
+    <span class="form-link" >Forgot your password?</span>
+    <div (click)="checkBox()" class="check-block">
+      <input class="form-check-input check-block__input" type="checkbox" id="radio-check"/>
+      <label class="form-check-label check-block__label" for="radio-check"> Remember me </label>
+    </div>
+    <button [disabled]="disabled || form.invalid" type="submit" class="submit-button btn">
+      Log in
+    </button>
+  </form>
+  <section>
+    <p>
+      By clicking Log in or Continue with, you agree to Noki <br />
+      Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
+    </p>
+  </section>
 </div>
+

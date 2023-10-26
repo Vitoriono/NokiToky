@@ -3,7 +3,7 @@ export interface TeacherApiResponse {
   pageNumber: number;
   pageSize: number;
   totalItemsCount: number;
-  items: TeacherData[];
+  items: TeacherDataMain[];
 }
 
 
@@ -37,7 +37,7 @@ export interface LessonPriceInfo {
 export interface TeacherData {
   id: number;
   slug: string;
-  imageUrl: string;
+  photo: string;
   videoUrl: string;
   name: string;
   teaches: LanguageInfo[];
@@ -50,4 +50,12 @@ export interface TeacherData {
 }
 
 
+export interface TeacherDataMain {
+  id: number;
+  name: string;
+  slug: string;
+  photo: string;
+  languages: LanguageInfo[];
+  minPrice?: number;
+}
 

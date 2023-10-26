@@ -1,0 +1,64 @@
+@import "../../../../assets/styles/variables";
+
+.message-container {
+  display:flex;
+  flex-direction: row;
+  width: 1170px;
+  height: calc(100vh - 171px);
+  margin: 0 auto;
+  
+}
+
+.message-box {
+  width: 470px;
+  height: 100%;
+  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.chat-box {
+  display: flex;
+  justify-content: center;
+  width: 700px;
+  height: 100%;
+  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.message-box__navblock {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 56px;
+  width: 100%;
+  border-bottom: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.message-box__refs {
+  display: flex;
+  width: 450px;
+  height: 18px;
+}
+
+#unread {
+  margin-left: 30px;
+  margin-right: 208px;
+}
+
+a {
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $body-line-height;
+  color: $light-grey-color;
+  opacity: 0.5;
+}
+
+.active {
+  color: $rose-color;
+  font-weight: 700;
+  opacity: 1;
+}
+
+// .message-box__items {}
+
+
+
+

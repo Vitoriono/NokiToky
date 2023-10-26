@@ -1,16 +1,16 @@
-import { Component } from '@angular/core';
-import { AuthService } from '../../../auth-module/auth.service';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
+import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
 
 @Component({
   selector: 'app-levels',
   templateUrl: './levels.component.html',
   styleUrls: ['./levels.component.scss'],
 })
-export class LevelsComponent {
-  constructor(private authService: AuthService) {}
-  ngOnInit(): void {}
+export class LevelsComponent implements OnInit {
+  constructor(private formSwichService: FormSwichService) {}
 
-  level!: string;
+  languageLevel!: string;
   index!: number | undefined;
   disabled: boolean = true;
 
@@ -23,13 +23,21 @@ export class LevelsComponent {
     { img: 'assets/images/C2.svg', item: 'Proficient' },
   ];
 
-  setLevel(level: string, index: number): void {
-    this.level = level;
+  ngOnInit(): void {}
+
+  @Output() newItemEvent = new EventEmitter();
+  invokeParent() {
+    this.newItemEvent.emit();
+  }
+
+  setLevel(languageLevel: string, index: number): void {
+    this.languageLevel = languageLevel.slice(14, 16);
     this.index = index;
     this.disabled = false;
   }
 
-  saveLevel(): void {
-    localStorage.setItem('level', this.level);
+  leadToGoals(): void {
+    this.formSwichService.setForm(FormList.goals);
+    localStorage.setItem('languageLevel', this.languageLevel);
   }
 }

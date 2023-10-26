@@ -27,6 +27,8 @@
     background-color: $white-color;
     border-radius: 20px;
     margin-bottom: 30px;
+    display: flex;
+    flex-direction: column;
 
     &:nth-child(3n) {
         margin-right: 0;
@@ -57,9 +59,12 @@
         transition: all 0.5s;
     }
     &__info {
-        display: block;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
         padding: 20px 14px;
         position: relative;
+        height: calc(100% - 208px);
     }
     &__name {
         display: block;
@@ -73,7 +78,7 @@
     &__lang {
         display: flex;
         flex-wrap: wrap;
-        margin-bottom: 19px;
+        margin-bottom: 13px;
     }
     &__wrapper {
         display: flex;
@@ -168,22 +173,22 @@
         border-radius: 5px;
     }
 }
-.level-a-1 {
+.level-a1 {
   background-color: $extra-light-blue-color;
 }
-.level-a-2 {
+.level-a2 {
   background-color: $light-blue-color;
 }
-.level-b-1 {
+.level-b1 {
   background-color: $light-orange-color;
 }
-.level-b-2 {
+.level-b2 {
   background-color: $orange-color;
 }
-.level-c-1 {
+.level-c1 {
   background-color: $pink-color;
 }
-.level-c-2 {
+.level-c2 {
   background-color: $violet-color;
 }
 .level-native {
@@ -196,6 +201,8 @@
   opacity: 0;
   visibility: hidden;
   position: absolute;
+  left: 14px;
+  bottom: 20px;
   transition: all 0.5s;
   min-width: calc(100% - 28px);
 }
