@@ -21,6 +21,9 @@ import { MessagesComponent } from './message-components/messages/messages.compon
 import { MessageItemComponent } from './message-components/message-item/message-item.component';
 import { LessonsComponent } from './lessons/lessons.component';
 import { ChatBoxComponent } from './message-components/chat-box/chat-box.component';
+import { ScheduledLessonsComponent } from './lessons/scheduled-lessons/scheduled-lessons.component';
+import { CompletedLessonsComponent } from './lessons/completed-lessons/completed-lessons.component';
+import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.component';
 
 
 
@@ -57,6 +60,9 @@ import { ChatBoxComponent } from './message-components/chat-box/chat-box.compone
     MessageItemComponent,
     LessonsComponent,
     ChatBoxComponent,
+    ScheduledLessonsComponent,
+    CompletedLessonsComponent,
+    BookedLessonsComponent,
   ],
   imports: [CommonModule, ComponentsRoutingModule, AuthModule],
 })

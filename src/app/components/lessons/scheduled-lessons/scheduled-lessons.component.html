@@ -1,0 +1,40 @@
+<h3 class="title">Scheduled lessons</h3>
+<ul class="lessons-list">
+    <li class="lessons-item" *ngFor="let lessonItem of lessonItems; let i = index">
+        <div class="lessons-item__photo" style="background-image: url('{{ lessonItem.photo }}');"></div>
+        <div class="lessons-item__info">
+            <span class="lessons-item__wrap">
+                <span class="lessons-item__name">{{ lessonItem.name }}</span>
+                <span class="lessons-item__flag" style="background-image: url('{{ lessonItem.flagIcon }}');"></span>
+            </span>
+            <span class="lessons-item__wrap">
+                <span class="lessons-item__date">
+                    <span class="lessons-item__date-title">Date:</span>
+                    <span class="lessons-item__date-text">{{ lessonItem.date }}</span>
+                </span>
+                <span class="lessons-item__time">
+                    <span class="lessons-item__time-title">Time:</span>
+                    <span class="lessons-item__time-text">{{ lessonItem.time }}</span>
+                </span>
+            </span>
+        </div>
+        <div class="lessons-item__actions">
+            <div class="lessons-item__actions-list" (click)="toggleModal(i)">
+                <span class="lessons-item__actions-dots"></span>
+            </div>
+            <div class="lessons-modal" [ngClass]="{'show': showModal[i]}" [attr.id]="'modal' + i" tabindex="-1" role="dialog">
+                <ul class="lessons-modal__list">
+                    <li class="lessons-modal__item"><a href="#">Send message</a></li>
+                    <li class="lessons-modal__item"><a href="#">Delete lesson</a></li>
+                </ul>
+            </div>
+        </div>
+    </li>
+</ul>
+<div class="lessons__shadow-bg" [ngClass]="{'show-shadow': showShadowBg}" (click)="onOutsideClick($event)"></div>
+
+  
+  
+  
+  
+  

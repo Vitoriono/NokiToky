@@ -1,0 +1,45 @@
+@import "../../../../assets/styles/variables";
+
+.lessons-item__actions .lessons-modal {
+    width: 145px;
+    position: absolute;
+    padding: 7px 0;
+    display: block;
+    visibility: hidden;
+    opacity: 0;
+    background-color: $white-color;
+    z-index: 999;
+    transition: opacity 0.3s ease;
+}
+.lessons-item__actions .lessons-modal.show {
+    visibility: visible;
+    opacity: 1;
+}
+.lessons-modal__item a {
+    display: block;
+    font-weight: $body-weight-text;
+    font-size: $body-size-text;
+    line-height: $body-line-height;
+    color: $grey-color;
+    padding: 7px 20px;
+    background-color: $white-color;
+
+    &:hover, &:active {
+        background-color: $extra-light-grey-color;
+    }
+}
+.lessons__shadow-bg {
+    width: 100%;
+    height: 100%;
+    background-color: rgba($black-color, 0.1);
+    position: fixed;
+    left: 0;
+    z-index: 99;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    top: -100%;
+}
+.lessons__shadow-bg.show-shadow {
+    opacity: 1;
+    top: 0;
+}
