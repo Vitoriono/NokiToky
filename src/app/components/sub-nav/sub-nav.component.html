@@ -5,7 +5,7 @@
         <a [routerLink]="['/']" routerLinkActive="active home" [routerLinkActiveOptions]="{ exact: true }">Home</a>
       </li>
       <li>
-        <a [routerLink]="['/personal']"  routerLinkActive="active message" [routerLinkActiveOptions]="{ exact: true }">Messages</a>
+        <a [routerLink]="['/personal', 'messages']"  routerLinkActive="active message" [routerLinkActiveOptions]="{ exact: false }">Messages</a>
       </li>
       <li>
         <a [routerLink]="['/personal', 'lessons']" routerLinkActive="active lesson">My lessons</a>

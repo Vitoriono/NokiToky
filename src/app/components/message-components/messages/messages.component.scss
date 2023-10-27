@@ -1,26 +1,23 @@
 @import "../../../../assets/styles/variables";
 
 .message-container {
-  display:flex;
+  display: flex;
   flex-direction: row;
   width: 1170px;
-  height: calc(100vh - 171px);
   margin: 0 auto;
-  
 }
 
 .message-box {
   width: 470px;
-  height: 100%;
-  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+  border-right: $message-border;
+  min-height: calc(100vh - 171px);
 }
 
 .chat-box {
-  display: flex;
-  justify-content: center;
+  position: relative;
   width: 700px;
-  height: 100%;
-  border-right: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+  border-right: $message-border;
+  min-height: calc(100vh - 171px);
 }
 
 .message-box__navblock {
@@ -29,7 +26,7 @@
   align-items: center;
   height: 56px;
   width: 100%;
-  border-bottom: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+  border-bottom: $message-border;
 }
 
 .message-box__refs {
@@ -56,9 +53,3 @@ a {
   font-weight: 700;
   opacity: 1;
 }
-
-// .message-box__items {}
-
-
-
-
