@@ -10,7 +10,7 @@
             <span class="lessons-item__wrap">
                 <span class="lessons-item__date">
                     <span class="lessons-item__date-title">Date:</span>
-                    <span class="lessons-item__date-text">{{ lessonItem.date }}</span>
+                    <span class="lessons-item__date-text">{{ lessonItem.date | date:'dd.MM.yy' }}</span>
                 </span>
                 <span class="lessons-item__time">
                     <span class="lessons-item__time-title">Time:</span>
@@ -19,7 +19,7 @@
             </span>
         </div>
         <div class="lessons-item__actions">
-            <div class="lessons-item__actions-list" (click)="toggleModal(i)">
+            <div class="lessons-item__actions-list" (click)="openActionsModal(i)">
                 <span class="lessons-item__actions-dots"></span>
             </div>
             <div class="lessons-modal" [ngClass]="{'show': showModal[i]}" [attr.id]="'modal' + i" tabindex="-1" role="dialog">
@@ -31,7 +31,7 @@
         </div>
     </li>
 </ul>
-<div class="lessons__shadow-bg" [ngClass]="{'show-shadow': showShadowBg}" (click)="onOutsideClick($event)"></div>
+<div class="lessons__shadow-bg" [ngClass]="{'show-shadow': showShadowBg}" (click)="closeActionsModal($event)"></div>
 
   
   

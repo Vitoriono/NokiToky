@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
-import { lessonItem } from '../lessonItem.model';
+import { Component, OnInit } from '@angular/core';
+import { LessonItem } from 'src/app/interfaces/lessons.interfaces';
+import { LessonsService } from 'src/app/services/lessons.service';
 
 @Component({
   selector: 'app-scheduled-lessons',
@@ -8,20 +9,21 @@ import { lessonItem } from '../lessonItem.model';
 })
 export class ScheduledLessonsComponent {
 
-  constructor() {}
-
-  lessonItems: lessonItem[] = [
-    new lessonItem('Angela Camindo', '04.05.23', '05:00 pm', '../../../../assets/images/account-lesson-item-teacher-photo.png', '../../../../assets/images/account-lesson-item-flag.svg'),
-    new lessonItem('Angela Camindo', '04.05.23', '05:00 pm', '../../../../assets/images/account-lesson-item-teacher-photo.png', '../../../../assets/images/account-lesson-item-flag.svg'),
-    new lessonItem('Angela Camindo', '04.05.23', '05:00 pm', '../../../../assets/images/account-lesson-item-teacher-photo.png', '../../../../assets/images/account-lesson-item-flag.svg'),
-    new lessonItem('Angela Camindo', '04.05.23', '05:00 pm', '../../../../assets/images/account-lesson-item-teacher-photo.png', '../../../../assets/images/account-lesson-item-flag.svg')
-  ];
-
-  showModal: boolean[] = Array(this.lessonItems.length).fill(false);
+  lessonItems: LessonItem[] = [];
+  showModal: boolean[] = [];
   showShadowBg: boolean = false;
   selectedIndex: number = -1;
 
-  toggleModal(index: number) {
+  constructor(private lessonService: LessonsService) {}
+
+  ngOnInit(): void {
+    this.lessonService.getLessonsItem().subscribe((items) => {
+      this.lessonItems = items;
+      this.showModal = Array(items.length).fill(false);
+    });
+  }
+
+  openActionsModal(index: number) {
     if (this.selectedIndex === -1) {
       this.selectedIndex = index;
       this.showShadowBg = true;
@@ -33,7 +35,7 @@ export class ScheduledLessonsComponent {
     }
   }
 
-  onOutsideClick(event: MouseEvent) {
+  closeActionsModal(event: MouseEvent) {
     if (this.selectedIndex !== -1) {
       const modalElement = document.getElementById('modal' + this.selectedIndex);
       if (modalElement && !modalElement.contains(event.target as Node)) {
@@ -42,10 +44,6 @@ export class ScheduledLessonsComponent {
         this.showModal.forEach((_, i) => (this.showModal[i] = false));
       }
     }
-  }
-
-  ngOnInit(): void {
-
   }
 
 }
