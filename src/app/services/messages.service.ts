@@ -2,13 +2,6 @@ import { Injectable } from '@angular/core';
 import { Modal } from 'bootstrap';
 import { of } from 'rxjs';
 
-export interface IMockContacts {
-  id: string;
-  img: string;
-  name: string;
-  time: string;
-}
-
 const CONTACTS = [
   {
     id: 'all-message',

@@ -1,11 +1,14 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { switchMap } from 'rxjs';
-import {
-  IMockContacts,
-  MessagesService,
-} from 'src/app/services/messages.service';
+import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
+import {
+  MODAL_ARCHIVE_LEFT,
+  MODAL_TOP,
+  MODAL_UNARCHIVE_LEFT,
+} from 'src/app/constants/message-item.constants';
+import { IContact } from 'src/app/interfaces/message.interfaces';
 
 @Component({
   selector: 'app-message-item',
@@ -18,15 +21,15 @@ export class MessageItemComponent {
     private activatedRoute: ActivatedRoute
   ) {}
 
-  contacts!: Array<IMockContacts>;
-  activeItem!: IMockContacts;
+  contacts!: Array<IContact>;
+  activeItem!: IContact;
   modalState!: Modal;
   param!: string | null;
   archived!: boolean;
   modalX?: number;
   modalY?: number;
 
-  onSelectItem(item: IMockContacts) {
+  onSelectItem(item: IContact) {
     this.activeItem = item;
   }
 
@@ -45,14 +48,14 @@ export class MessageItemComponent {
     const element: HTMLElement | null = document.getElementById(
       index.toString()
     );
-    this.modalY = element?.offsetTop! + 25;
+    this.modalY = element?.offsetTop! + MODAL_TOP;
 
     if (this.param === 'all-message') {
       this.archived = true;
-      this.modalX = element?.offsetLeft! - 103;
+      this.modalX = element?.offsetLeft! - MODAL_ARCHIVE_LEFT;
     } else if (this.param === 'archived') {
       this.archived = false;
-      this.modalX = element?.offsetLeft! - 122;
+      this.modalX = element?.offsetLeft! - MODAL_UNARCHIVE_LEFT;
     }
   }
 

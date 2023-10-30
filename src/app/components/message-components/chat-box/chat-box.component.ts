@@ -1,23 +1,18 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-
-export interface IMockMessage {
-  point: string;
-  message: string;
-  time: string;
-}
+import { IMessage } from 'src/app/interfaces/message.interfaces';
 
 const SENT = [
   {
-    point: 'outgoing',
+    incoming: false,
     message: 'Hello! I want to learn English.',
     time: '05:50',
   },
-  { point: 'outgoing', message: 'Can I speak with you?', time: '05:51' },
-  { point: 'incoming', message: 'Hello!Yes!', time: '06:15' },
-  { point: 'outgoing', message: 'How much?', time: '06:21' },
+  { incoming: false, message: 'Can I speak with you?', time: '05:51' },
+  { incoming: true, message: 'Hello!Yes!', time: '06:15' },
+  { incoming: false, message: 'How much?', time: '06:21' },
   {
-    point: 'incoming',
+    incoming: true,
     message: `Lorem ipsum dolor sit amet consectetur. 
               Tempor sem congue donec eleifend. 
               Faucibus porta in tellus est enim. A massa 
@@ -33,7 +28,7 @@ const SENT = [
   styleUrls: ['./chat-box.component.scss'],
 })
 export class ChatBoxComponent {
-  messages: Array<IMockMessage> = SENT;
+  messages: Array<IMessage> = SENT;
   form!: FormGroup;
 
   ngOnInit(): void {
