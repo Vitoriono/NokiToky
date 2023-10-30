@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import {   
-  TeacherData,
   LanguageLevels,
   TeacherApiResponse, 
   TeacherDataMain
@@ -8,6 +7,7 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators'; 
 import { Observable, of } from 'rxjs';
+import { apiUrlTeacher  } from 'src/environments/environment';
 
 
 
@@ -16,14 +16,25 @@ import { Observable, of } from 'rxjs';
   providedIn: 'root'
 })
 export class TeachersService {
-  private apiUrlTeacher = 'https://nokitoki.azurewebsites.net/api/teachers/page?pageSize=6&page=1';
+  apiUrlTeacher: string = apiUrlTeacher;
   constructor(private http: HttpClient) { }
 
   /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
   В Методе getTeacherDataArr добавить URL и раскоментировать.
   Остальное удалить. Убрать 'of' из импорта*/
 
-  teacherDataArr: TeacherData = {
+
+  languageLevelsStyles: { [key: string]: string } = {
+    [LanguageLevels.A1]: 'level-a1',
+    [LanguageLevels.A2]: 'level-a2',
+    [LanguageLevels.B1]: 'level-b1',
+    [LanguageLevels.B2]: 'level-b2',
+    [LanguageLevels.C1]: 'level-c1',
+    [LanguageLevels.C2]: 'level-c2',
+    [LanguageLevels.Native]: 'level-native',
+  };
+
+  teacherDataArr: TeacherDataMain = {
     id: 0,
     slug: '',
     photo: '../../../assets/images/teacher-2.png',
@@ -80,9 +91,10 @@ export class TeachersService {
       { lessonName: 'Индивидуальные занятия  ', price: 25 },
       { lessonName: 'Годовой абонемент', price: 130 },
     ],
+    languages: [],
   };
 
-  getTeacherDataArr(): Observable<TeacherData> {
+  getTeacherDataArr(): Observable<TeacherDataMain> {
     // return this.http.get<TeacherData>('URL');
     return of(this.teacherDataArr);
   }

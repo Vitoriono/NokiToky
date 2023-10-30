@@ -18,6 +18,7 @@ export enum LanguageLevels {
 }
 
 
+
 export interface LanguageInfo {
   id: number;
   slug: string;
@@ -34,7 +35,7 @@ export interface LessonPriceInfo {
   price: number;
 }
 
-export interface TeacherData {
+export interface TeacherDataMain {
   id: number;
   slug: string;
   photo: string;
@@ -42,20 +43,11 @@ export interface TeacherData {
   name: string;
   teaches: LanguageInfo[];
   talks: LanguageInfo[];
+  languages: LanguageInfo[];
   curentLessons: string;
   description: string;
   minPrice?: number;
   teacherRait: string;
   lessonsPrices: LessonPriceInfo [];
-}
-
-
-export interface TeacherDataMain {
-  id: number;
-  name: string;
-  slug: string;
-  photo: string;
-  languages: LanguageInfo[];
-  minPrice?: number;
 }
 

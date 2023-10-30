@@ -12,7 +12,7 @@ export class TeacherReviewsComponent implements OnInit {
 
   stars: number[] = [1, 2, 3, 4, 5];
   currentRaiting: number = 0;
-  StudentReviewArr: StudentReview[] = [];
+  studentReviewArr: StudentReview[] = [];
   starReviewArr: any = [];
   allStarSum: number = 0;
 
@@ -21,7 +21,7 @@ export class TeacherReviewsComponent implements OnInit {
       this.allStarSum += elem
     }
     let sum: number = 0;
-    this.StudentReviewArr.forEach(elem =>{
+    this.studentReviewArr.forEach(elem =>{
        sum += elem.raiting;
     })
     this.currentRaiting = Math.round(sum / this.allStarSum * 10) / 10;
@@ -30,7 +30,7 @@ export class TeacherReviewsComponent implements OnInit {
 
   formatDate() {
     const options = { year: 'numeric', month: 'long', day: 'numeric' };
-    this.StudentReviewArr.forEach(elem => {
+    this.studentReviewArr.forEach(elem => {
       elem.date = new Date(elem.date).toLocaleDateString('ru-RU', <Intl.DateTimeFormatOptions>options).replace(' г.', '');
     });
   }
@@ -38,7 +38,7 @@ export class TeacherReviewsComponent implements OnInit {
 
   ngOnInit(): void {
     this.reviewsServ.getStudentReviewArr().subscribe((data: StudentReview[]) => {
-      this.StudentReviewArr = data;
+      this.studentReviewArr = data;
     })
 
     this.reviewsServ.getStarReviewArr().subscribe((data: StarReviewInfo)=> {

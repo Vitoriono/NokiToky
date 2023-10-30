@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import {
-  TeacherData,
-  LanguageLevels
+  LanguageLevels,
+  TeacherDataMain
 } from '../../interfaces/teacher.interfaces';
 
 @Component({
@@ -12,7 +12,7 @@ import {
 })
 export class TeacherPageComponent implements OnInit {
   constructor(private teacherServ: TeachersService) {}
-  teacherDataArr: TeacherData = {
+  teacherDataArr: TeacherDataMain = {
     id: 0,
     slug: '',
     photo: '',
@@ -25,21 +25,17 @@ export class TeacherPageComponent implements OnInit {
     minPrice: 0,
     teacherRait: '',
     lessonsPrices: [],
+    languages: [],
   };
 
+  languageLevelsStyles: { [key: string]: string } = this.teacherServ.languageLevelsStyles
+  
   getClass(prop: any) {
-    if (prop == LanguageLevels.A1) return 'level-a-1';
-    else if (prop == LanguageLevels.A2) return 'level-a-2';
-    else if (prop == LanguageLevels.B1) return 'level-b-1';
-    else if (prop == LanguageLevels.B2) return 'level-b-2';
-    else if (prop == LanguageLevels.C1) return 'level-c-1';
-    else if (prop == LanguageLevels.C2) return 'level-c-2';
-    else if (prop == LanguageLevels.Native) return 'level-native';
-    else return 'level-a-1';
+    return this.languageLevelsStyles[prop] || 'level-a-1';
   }
 
   ngOnInit(): void {
-    this.teacherServ.getTeacherDataArr().subscribe((data: TeacherData) => {
+    this.teacherServ.getTeacherDataArr().subscribe((data: TeacherDataMain) => {
       this.teacherDataArr = data;
     });
   }
