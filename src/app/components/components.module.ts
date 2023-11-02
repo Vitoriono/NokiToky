@@ -21,6 +21,10 @@ import {
   ChatBoxComponent
 } from './index';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { HeaderTutorFormsComponent } from './tutor-registration/header-tutor-forms/header-tutor-forms.component';
+import { BeginningTutorFormComponent } from './tutor-registration/beginning-tutor-form/beginning-tutor-form.component';
+import { UploadPhotoComponent } from './tutor-registration/upload-photo/upload-photo.component';
+import { UploadCertificateComponent } from './tutor-registration/upload-certificate/upload-certificate.component';
 
 @NgModule({
   exports: [
@@ -36,7 +40,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     PaintedDirective,
     SubNavComponent,
     MessagesComponent,
-    LessonsComponent
+    LessonsComponent,
+    HeaderTutorFormsComponent,
+    BeginningTutorFormComponent,
+    UploadPhotoComponent
   ],
   declarations: [
     FaqComponent,
@@ -54,6 +61,10 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     MessageItemComponent,
     LessonsComponent,
     ChatBoxComponent,
+    HeaderTutorFormsComponent,
+    BeginningTutorFormComponent,
+    UploadPhotoComponent,
+    UploadCertificateComponent,
   ],
   imports: [ CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule ],
 })

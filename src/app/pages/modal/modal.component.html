@@ -1,6 +1,6 @@
-<div   class="modal fade" id="backdrop" tabindex="-1" aria-labelledby="exampleModalLabel"
+<div   class="modal fade" id="{{idModal}}" tabindex="-1" aria-labelledby="exampleModalLabel"
 	aria-hidden="true">
-	<div  [ngSwitch]="typeComponent"  
+	<div *ngIf="!!typeComponent; else anotherOption"   [ngSwitch]="typeComponent"  
 		class=" modal-dialog modal-dialog-centered">
 		<app-auth *ngSwitchCase="'authentication'"></app-auth>
 		<app-registration *ngSwitchCase="'registration'"></app-registration>
@@ -9,5 +9,11 @@
 		<app-goals (newItemEvent)="closeModal()" *ngSwitchCase="'goals'"></app-goals>
 		<app-interests (newItemEvent)="closeModal()" *ngSwitchCase="'interests'"></app-interests>
 	</div>
+	<ng-template  #anotherOption>
+		<div [ngSwitch]="typeTutorComponent" class=" modal-dialog modal-dialog-centered">
+			<app-beginning-tutor-form *ngSwitchCase="'beginning-form'"></app-beginning-tutor-form>
+			<app-upload-photo *ngSwitchCase="'upload-photo'"></app-upload-photo>
+		</div>
+	</ng-template>
 </div>
 

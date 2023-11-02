@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
 import { Modal } from 'bootstrap';
-import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
-import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
+import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { FormList } from 'src/app/shared/form-switch/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
   selector: 'app-modal',
@@ -12,9 +13,9 @@ export class ModalComponent {
   constructor(private formSwichService: FormSwichService) {}
 
   modal!: Modal;
-  typeComponent!: string;
-
-  ngOnInit(): void {}
+  idModal: string = ID_MODAL_FORMS;
+  typeComponent!: string | undefined;
+  typeTutorComponent!: string | undefined;
 
   closeModal() {
     this.modal.hide();

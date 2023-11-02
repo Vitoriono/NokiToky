@@ -5,4 +5,11 @@ export enum FormList {
   levels = 'levels',
   interests = 'interests',
   goals = 'goals',
+
+  
+}
+
+export enum TutorFormList {
+  beginningForm = 'beginning-form',
+  uploadPhoto = 'upload-photo'
 }

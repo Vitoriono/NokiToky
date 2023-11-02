@@ -1,5 +1,4 @@
 import { Injectable } from '@angular/core';
-import { Modal } from 'bootstrap';
 import { of } from 'rxjs';
 
 const CONTACTS = [
@@ -81,11 +80,5 @@ export class MessagesService {
 
   getContacts(id: string | null) {
     return of(CONTACTS.filter((contacts) => contacts.id == id));
-  }
-
-  invokeModal(id: string) {
-    return new window.bootstrap.Modal(
-      document.getElementById(id) as HTMLElement
-    );
   }
 }

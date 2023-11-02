@@ -1,0 +1,65 @@
+<div class="forms-container modal-content">
+	<app-header-tutor-forms></app-header-tutor-forms>
+	<h4>Fill the data</h4>
+	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<div class="form-group__input-block">
+			<label for="name">Name</label>
+			<input required formControlName="name" id="name" type="text" class="form-control form-item" />
+		</div>
+		<div class="form-group__input-block">
+			<label for="surname">Surname</label>
+			<input required formControlName="surname" id="text" type="text"
+				class="form-control form-item" />
+		</div>
+
+		<div class="form-group__input-block form-group__country-block">
+			<label for="country">Country</label>
+			<input #countryVar readonly required formControlName="country" id="text" type="text" class="form-control form-item" />
+			<div (click)="countryList = !countryList" class="form-group__country-arrow" ></div>
+				<ul [ngClass]="countryList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
+					<li *ngFor="let country of Countries" class="common-block__item">
+						<span (click)="countryVar.value = country; countryList = false">{{country}}</span>
+					</li>
+				</ul>
+		</div>
+
+		<div class="form-group__language-block">
+			<label for="language">Language</label>
+			<input #languageVar readonly required formControlName="language" id="text" type="text" class="form-control form-item" />
+			<div (click)="languageList = !languageList" class="form-group__language-arrow"></div>
+			<ul [ngClass]="languageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+				<li *ngFor="let lng of Languages" class="common-block__item">
+					<span (click)="languageVar.value = lng; languageList = false">{{lng}}</span>
+				</li>
+			</ul>
+		</div>
+
+		
+
+		
+		<span [ngStyle]="{'display':!!languageVar.value == true ? 'block' : 'none'}" class="form-link">Add language</span>
+
+		<div class="form-group__teaching-block">
+			<label for="teaching">Language for teaching</label>
+			<input #teachingVar readonly required formControlName="teaching" id="text" type="text"
+				class="form-control form-item" />
+			<div (click)="teachingList = !teachingList" class="form-group__teaching-arrow"></div>
+			<ul [ngClass]="teachingList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+				<li *ngFor="let teach of Teaching" class="common-block__item">
+					<span (click)="teachingVar.value = teach; teachingList = false">{{teach}}</span>
+				</li>
+			</ul>
+		</div>
+
+		<div (click)="checkBox()" class="check-block">
+			<input class="form-check-input check-block__input" type="checkbox" id="radio-check" />
+			<label class="form-check-label check-block__label" for="radio-check"> I'm 18 years old </label>
+		</div>
+
+
+		<button (click)="leadToUploadPhoto()"  type="submit" class="submit-button btn">
+			Next
+		</button>
+	</form>
+	
+</div>

@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
-import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
-import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { FormList } from 'src/app/shared/form-switch/form-list.enum';
 
 @Component({
   selector: 'app-levels',

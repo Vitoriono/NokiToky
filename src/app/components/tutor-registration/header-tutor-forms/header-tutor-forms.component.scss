@@ -1,0 +1,31 @@
+@import "../../../../assets/styles/variables";
+
+.header {
+	height: 87px;
+	width: 100%;
+	border-bottom: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+h3 {
+	margin: 0px 0px 20px 30px;
+}
+
+.progress-axis {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	height: 24px;
+	width: 409px;
+	margin-left: 30px;
+	// border: 1px solid red;
+
+	&__inner {
+		height: 24px;
+		width: 24px;
+		z-index: 2;
+	}
+
+	&__line {
+		position: absolute;
+	}
+}
