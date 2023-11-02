@@ -14,16 +14,13 @@ import {
   LanguagesComponent,
   LevelsComponent,
   PaintedDirective,
+  SubNavComponent,
+  MessagesComponent,
+  MessageItemComponent,
+  LessonsComponent,
+  ChatBoxComponent
 } from './index';
-
-import { SubNavComponent } from './sub-nav/sub-nav.component';
-import { MessagesComponent } from './message-components/messages/messages.component';
-import { MessageItemComponent } from './message-components/message-item/message-item.component';
-import { LessonsComponent } from './lessons/lessons.component';
-import { ChatBoxComponent } from './message-components/chat-box/chat-box.component';
-
-
-
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   exports: [
@@ -58,6 +55,6 @@ import { ChatBoxComponent } from './message-components/chat-box/chat-box.compone
     LessonsComponent,
     ChatBoxComponent,
   ],
-  imports: [CommonModule, ComponentsRoutingModule, AuthModule],
+  imports: [ CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule ],
 })
 export class ComponentsModule {}

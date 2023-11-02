@@ -3,19 +3,18 @@
     <div class="message-box__navblock">
       <ul class="message-box__refs">
         <li id="all-message">
-          <a [routerLink]="['/regist']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All
-            messages</a>
+          <a [routerLink]="['all-message']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All messages</a>
         </li>
         <li id="unread">
-          <a [routerLink]="['/auth']" routerLinkActive="active">Unread</a>
+          <a [routerLink]="['unread']" routerLinkActive="active">Unread</a>
         </li>
         <li>
-          <a [routerLink]="['/levels']" routerLinkActive="active">Archived</a>
+          <a [routerLink]="['archived']" routerLinkActive="active">Archived</a>
         </li>
       </ul>
     </div>
     <div class="message-box__items">
-      <app-message-item></app-message-item>
+      <router-outlet></router-outlet>
     </div>
   </div>
   <div class="chat-box">

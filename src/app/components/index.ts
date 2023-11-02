@@ -8,3 +8,8 @@ export * from './wizards/interests/interests.component';
 export * from './wizards/languages/languages.component';
 export * from './wizards/levels/levels.component';
 export * from './wizards/interests/painted.directive';
+export * from './sub-nav/sub-nav.component';
+export * from './message-components/messages/messages.component';
+export * from './message-components/message-item/message-item.component';
+export * from './lessons/lessons.component';
+export * from './message-components/chat-box/chat-box.component';

@@ -114,11 +114,10 @@
 		font-weight: $subtitle-weight-text;
 		line-height: $subtitle-line-height;
 		background-color: $rose-color;
-
-		color: white;
+    color: white;
 
 		&:hover {
-			background-color: rgb(255, 0, 238);
+      background-color: #fb5574;
 		}
 	}
 }
@@ -128,5 +127,34 @@
 	width: 45px;
 	height: 45px;
 }
+
+.modal-block {
+  display: flex;
+  align-items: center;
+  height: 58px;
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: $body-line-height;
+  color: $grey-color;
+  background-color: $white-color;
+  cursor: pointer;
+  
+  &__inner{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 32px;
+    width: 100%;
+  }
+
+  &__inner:hover {
+    background-color: $extra-light-grey-color;
+  }
+}
+
+
+
+
+
 
 
