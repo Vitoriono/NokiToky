@@ -8,7 +8,7 @@ export const environment = {
 
 export const baseURL = 'https://nokitoki.azurewebsites.net/api/'
 
-export const apiUrlTeacher = 'https://nokitoki.azurewebsites.net/api/teachers/page?pageSize=6&page=1';
+export const apiUrlTeacher = baseURL + 'apiTeacher' + '/page?size=1';
 
 /*
  * For easier debugging in development mode, you can import the following file
