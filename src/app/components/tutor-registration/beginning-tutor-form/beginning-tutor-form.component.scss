@@ -92,6 +92,10 @@ label {
 		margin: 2px 9px 0px 0px;
 	}
 
+	&__label {
+		margin-top: 5px;
+	}
+
 	&__input:checked {
 		background-color: $grey-color;
 	}

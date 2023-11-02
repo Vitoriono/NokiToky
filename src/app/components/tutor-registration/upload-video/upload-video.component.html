@@ -1,0 +1,13 @@
+<div class="forms-container modal-content">
+	<app-header-tutor-forms></app-header-tutor-forms>
+	<h4>Description</h4>
+	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<div class="input-block">
+			<label for="description">Certificate name</label>
+			<input required formControlName="description" id="description" type="text" class="form-control form-item" />
+		</div>
+		<h4>Upload a video</h4>
+		<button class="upload">Upload a video</button>
+		<button type="submit" class="submit-button btn">Next</button>
+	</form>
+</div>

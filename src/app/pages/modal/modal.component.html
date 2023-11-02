@@ -13,7 +13,9 @@
 		<div [ngSwitch]="typeTutorComponent" class=" modal-dialog modal-dialog-centered">
 			<app-beginning-tutor-form *ngSwitchCase="'beginning-form'"></app-beginning-tutor-form>
 			<app-upload-photo *ngSwitchCase="'upload-photo'"></app-upload-photo>
+			<app-upload-certificate *ngSwitchCase="'upload-certificate'"></app-upload-certificate>
+			<app-higher-education *ngSwitchCase="'higher-education'"></app-higher-education>
+			<app-upload-video *ngSwitchCase="'upload-video'"></app-upload-video>
 		</div>
 	</ng-template>
 </div>
-

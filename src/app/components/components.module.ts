@@ -1,5 +1,6 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 
@@ -18,13 +19,15 @@ import {
   MessagesComponent,
   MessageItemComponent,
   LessonsComponent,
-  ChatBoxComponent
+  ChatBoxComponent,
+  HeaderTutorFormsComponent,
+  BeginningTutorFormComponent,
+  UploadPhotoComponent,
+  UploadCertificateComponent,
+  HigherEducationComponent,
+  UploadVideoComponent,
+  AvailabilityComponent
 } from './index';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { HeaderTutorFormsComponent } from './tutor-registration/header-tutor-forms/header-tutor-forms.component';
-import { BeginningTutorFormComponent } from './tutor-registration/beginning-tutor-form/beginning-tutor-form.component';
-import { UploadPhotoComponent } from './tutor-registration/upload-photo/upload-photo.component';
-import { UploadCertificateComponent } from './tutor-registration/upload-certificate/upload-certificate.component';
 
 @NgModule({
   exports: [
@@ -43,7 +46,11 @@ import { UploadCertificateComponent } from './tutor-registration/upload-certific
     LessonsComponent,
     HeaderTutorFormsComponent,
     BeginningTutorFormComponent,
-    UploadPhotoComponent
+    UploadPhotoComponent,
+    UploadCertificateComponent,
+    HigherEducationComponent,
+    UploadVideoComponent,
+    AvailabilityComponent
   ],
   declarations: [
     FaqComponent,
@@ -65,7 +72,16 @@ import { UploadCertificateComponent } from './tutor-registration/upload-certific
     BeginningTutorFormComponent,
     UploadPhotoComponent,
     UploadCertificateComponent,
+    HigherEducationComponent,
+    UploadVideoComponent,
+    AvailabilityComponent,
   ],
-  imports: [ CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule ],
+  imports: [
+    CommonModule,
+    ComponentsRoutingModule,
+    AuthModule,
+    FormsModule,
+    ReactiveFormsModule,
+  ],
 })
 export class ComponentsModule {}
