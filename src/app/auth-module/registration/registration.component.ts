@@ -4,6 +4,8 @@ import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
 import { FormSwichService } from '../form-swich/form-swich.service';
 import { FormList } from '../form-swich/form-list.enum';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
 @Component({
   selector: 'app-registration',
@@ -13,8 +15,11 @@ import { FormList } from '../form-swich/form-list.enum';
 export class RegistrationComponent {
   constructor(
     private authService: AuthService,
-    private formSwichService: FormSwichService
+    private formSwichService: FormSwichService,
+    private alertService: AlertService
   ) {}
+
+  alertTypes = AlertType;
 
   form!: FormGroup;
   swap: boolean = false;
@@ -43,11 +48,24 @@ export class RegistrationComponent {
   }
 
   onSubmit(form: FormGroup): void {
+    const registration = { ...form.value, rememberMe: this.rememberMe };
     if (form.valid) {
       this.authService.setRegistration({
         ...form.value,
         rememberMe: this.rememberMe,
       });
+
+      console.log(registration);
+      this.authService.registrate(registration).subscribe(
+        (data) => {},
+        (error) => {
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          });
+        },
+        () => {}
+      );
       this.formSwichService.setForm(FormList.languages);
     }
     this.disabled = true;
