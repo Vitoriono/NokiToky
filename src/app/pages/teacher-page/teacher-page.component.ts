@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import {
   LanguageLevels,
-  TeacherDataMain
+  Teacher
 } from '../../interfaces/teacher.interfaces';
 
 @Component({
@@ -12,7 +12,7 @@ import {
 })
 export class TeacherPageComponent implements OnInit {
   constructor(private teacherServ: TeachersService) {}
-  teacherDataArr: TeacherDataMain = {
+  teacherDataArr: Teacher = {
     id: 0,
     slug: '',
     photo: '',
@@ -35,7 +35,7 @@ export class TeacherPageComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.teacherServ.getTeacherDataArr().subscribe((data: TeacherDataMain) => {
+    this.teacherServ.getTeacherDataArr().subscribe((data: Teacher) => {
       this.teacherDataArr = data;
     });
   }

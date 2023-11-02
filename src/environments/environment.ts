@@ -10,6 +10,8 @@ export const baseURL = 'https://nokitoki.azurewebsites.net/api/'
 
 export const apiUrlTeacher = 'https://nokitoki.azurewebsites.net/api/teachers/page?pageSize=6&page=1';
 
+export const apiUrlAuthLogin = 'https://nokitoki.azurewebsites.net/api/teachers/page/api/user/login'
+
 /*
  * For easier debugging in development mode, you can import the following file
  * to ignore zone related error stack frames such as `zone.run`, `zoneDelegate.invokeTask`.

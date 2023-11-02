@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {   
   LanguageLevels,
   TeacherApiResponse, 
-  TeacherDataMain
+  Teacher
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators'; 
@@ -34,7 +34,7 @@ export class TeachersService {
     [LanguageLevels.Native]: 'level-native',
   };
 
-  teacherDataArr: TeacherDataMain = {
+  teacherDataArr: Teacher = {
     id: 0,
     slug: '',
     photo: '../../../assets/images/teacher-2.png',
@@ -94,12 +94,12 @@ export class TeachersService {
     languages: [],
   };
 
-  getTeacherDataArr(): Observable<TeacherDataMain> {
+  getTeacherDataArr(): Observable<Teacher> {
     // return this.http.get<TeacherData>('URL');
     return of(this.teacherDataArr);
   }
   
-  getDataTeachers(): Observable<TeacherDataMain[]> {
+  getDataTeachers(): Observable<Teacher[]> {
     return this.http.get<TeacherApiResponse>(this.apiUrlTeacher).pipe(
       map(response => {
         return response.items.map(teacher => {

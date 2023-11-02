@@ -3,7 +3,7 @@ export interface TeacherApiResponse {
   pageNumber: number;
   pageSize: number;
   totalItemsCount: number;
-  items: TeacherDataMain[];
+  items: Teacher[];
 }
 
 
@@ -35,7 +35,7 @@ export interface LessonPriceInfo {
   price: number;
 }
 
-export interface TeacherDataMain {
+export interface Teacher {
   id: number;
   slug: string;
   photo: string;
