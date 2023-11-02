@@ -45,8 +45,10 @@
             <a href="#">Become Teacher</a>
           </li>
         </ul>
-        <a (click)="openModal()" class="account-btn button">Log in<span class="animated-el-1"></span></a>
-        <div class="header-account">
+        <a (click)="openModal()" 
+           class="account-btn button" 
+           [ngStyle]="{'display':changeTemplate == false ? '' : 'none'}">Log in<span class="animated-el-1"></span></a>
+        <div class="header-account" [ngStyle]="{'display':changeTemplate == false ? 'none' : 'flex'}">
           <div class="header-account__balance">
             <img
               src="assets/images/balance-icon.svg"
