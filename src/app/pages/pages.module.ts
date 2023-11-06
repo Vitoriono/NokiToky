@@ -3,13 +3,14 @@ import { CommonModule } from '@angular/common';
 import { MainPageComponent } from './main-page/main-page.component';
 import { PagesRoutingModule } from './pages-routing.module';
 import { ComponentsModule } from '../components/components.module';
-import { PersonalPageComponent } from './personal-page/personal-page.component';
+import { TeacherPageComponent } from './teacher-page/teacher-page.component';
 import { ModalComponent } from './modal/modal.component';
+import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { AuthModule } from '../auth-module/auth.module';
 
 @NgModule({
-  exports: [MainPageComponent, ModalComponent, PersonalPageComponent],
-  declarations: [MainPageComponent, ModalComponent, PersonalPageComponent],
+  exports: [MainPageComponent, ModalComponent, PersonalPageComponent ],
+  declarations: [MainPageComponent, TeacherPageComponent, ModalComponent, PersonalPageComponent],
   imports: [CommonModule, PagesRoutingModule, ComponentsModule, AuthModule],
 
 })

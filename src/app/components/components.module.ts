@@ -21,6 +21,8 @@ import {
   ChatBoxComponent
 } from './index';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
+import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
 
 @NgModule({
   exports: [
@@ -33,6 +35,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
     PaintedDirective,
     SubNavComponent,
     MessagesComponent,
@@ -48,6 +52,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
     PaintedDirective,
     SubNavComponent,
     MessagesComponent,
