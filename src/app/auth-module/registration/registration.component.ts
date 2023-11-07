@@ -57,7 +57,9 @@ export class RegistrationComponent {
 
       console.log(registration);
       this.authService.registrate(registration).subscribe(
-        (data) => {},
+        (data) => {
+          console.log(data)
+        },
         (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,

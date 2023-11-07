@@ -21,6 +21,7 @@ export class AuthService {
   registration!: IRegistration | undefined;
   headers = new HttpHeaders();
 
+
   setRegistration(registration: IRegistration) {
     this.registration = registration;
   }
@@ -38,10 +39,15 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
+
+  getCurrentUser(): Observable<any> {
+    return this.http.get<any>(`https://nokitoki.azurewebsites.net/api/user/current`);
+  }
+
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<string>(`${baseURL}user/validate-register`, registration, {
+      .post<string>(`${baseURL}user/register`, registration, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
