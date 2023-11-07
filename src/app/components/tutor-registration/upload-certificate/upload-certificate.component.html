@@ -6,15 +6,11 @@
 			<input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
 			<label class="form-check-label check-block__label" for="radio-check"> I don't have any certificates </label>
 		</div>
-
-		<!-- In case when file have been uploaded!! -->
-
-		<!-- <div class="form-group__sertificate">
+		<div class="form-group__sertificate">
 			<img src="assets/images/document_img.svg" alt="">
 			<span>{{sertificateName}}</span>
 			<span class="form-link">Delete</span>
-		</div> -->
-
+		</div>
 		<div [ngStyle]="{'display':showBlock == true ? 'flex' : 'none'}"  class="form-group__input-block">
 			<div class="form-group__input-item">
 				<label for="name">Certificate name</label>
@@ -22,27 +18,33 @@
 			</div>
 			<div class="form-group__input-item">
 				<label for="description">Description</label>
-				<input required formControlName="description" id="text" type="text" class="form-control form-item" />
+				<input required formControlName="description"  type="text" class="form-control form-item" />
 			</div>
 			<div class="form-group__input-item">
 				<label for="issued">Certificate issued</label>
-				<input required formControlName="issued" id="text" type="text" class="form-control form-item" />
+				<input required formControlName="issued"  type="text" class="form-control form-item" />
 			</div>
 			<div class="form-group__input-item">
 				<label for="period">Period of study</label>
 				<div class="input-item__date">
-					<input required formControlName="periodFrom" id="text" type="text"
-						class="form-control form-item input-item__date-item" />
-					<input required formControlName="periodTo" id="text" type="text"
-						class="form-control form-item input-item__date-item" />
+					<div class="input-item__date-start">
+						<input required formControlName="periodFrom" 
+									 (keyup)="addSpaces($event)" id="periodFrom" type="text"
+									 class="form-control form-item input-item__date-item" 
+						/>
+					</div>
+					<div class="input-item__date-completion">
+						<input required formControlName="periodTo" 
+							     (keyup)="addSpaces($event)" id="periodTo" type="text"
+									 class="form-control form-item input-item__date-item" 
+						/>
+					</div>
 				</div>
 			</div>
-			<div style="max-width: 280px;">
-				<button class="upload">Upload a certificate</button>
-			</div>
+			<button class="upload">Upload a certificate</button>
 			<span class="form-link">Add certificate</span>
 		</div>
-		<button  type="submit" class="submit-button btn">
+		<button (click)="leadToUploadSertificate()"  type="submit" class="submit-button btn">
 			Next
 		</button>
 	</form>

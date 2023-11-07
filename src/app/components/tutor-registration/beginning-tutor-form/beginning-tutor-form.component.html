@@ -3,63 +3,96 @@
 	<h4>Fill the data</h4>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<div class="form-group__input-block">
-			<label for="name">Name</label>
+			<label class="label" for="name">Name</label>
 			<input required formControlName="name" id="name" type="text" class="form-control form-item" />
 		</div>
 		<div class="form-group__input-block">
-			<label for="surname">Surname</label>
+			<label class="label" for="surname">Surname</label>
 			<input required formControlName="surname" id="text" type="text"
 				class="form-control form-item" />
 		</div>
-
-		<div class="form-group__input-block form-group__country-block">
-			<label for="country">Country</label>
-			<input #countryVar readonly required formControlName="country" id="text" type="text" class="form-control form-item" />
-			<div (click)="countryList = !countryList" class="form-group__country-arrow" ></div>
-				<ul [ngClass]="countryList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
-					<li *ngFor="let country of Countries" class="common-block__item">
-						<span (click)="countryVar.value = country; countryList = false">{{country}}</span>
+		<div class="country-block">
+			<label class="label" for="country">Country</label>
+			<input #countryVar readonly required 
+						 formControlName="country" id="text" 
+						 type="text" class="form-control form-item" 
+			/>
+			<div (click)="showCountryList = !showCountryList" class="arrow-bottom" ></div>
+				<ul [ngClass]="showCountryList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
+					<li *ngFor="let country of countryList" class="common-block__item">
+						<span (click)="countryVar.value = country; showCountryList = false">{{country}}</span>
 					</li>
 				</ul>
 		</div>
-
-		<div class="form-group__language-block">
-			<label for="language">Language</label>
-			<input #languageVar readonly required formControlName="language" id="text" type="text" class="form-control form-item" />
-			<div (click)="languageList = !languageList" class="form-group__language-arrow"></div>
-			<ul [ngClass]="languageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-				<li *ngFor="let lng of Languages" class="common-block__item">
-					<span (click)="languageVar.value = lng; languageList = false">{{lng}}</span>
+		<div class="language-block">
+			<label class="label" for="language">Language</label>
+			<input #languageVar readonly required 
+				     formControlName="language" id="text" 
+						 type="text" class="form-control form-item" 
+			/>
+			<div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
+			<ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+				<li *ngFor="let lng of languageList" class="common-block__item">
+					<span (click)="languageVar.value = lng; showLanguageList = false">{{lng}}</span>
 				</li>
 			</ul>
 		</div>
-
-		
-
-		
-		<span [ngStyle]="{'display':!!languageVar.value == true ? 'block' : 'none'}" class="form-link">Add language</span>
-
-		<div class="form-group__teaching-block">
-			<label for="teaching">Language for teaching</label>
+		<span (click)="getLanguageValue(languageVar.value)" 
+		      [ngStyle]="{'display':!!languageVar.value == true ? 'block' : 'none'}" 
+					class="form-link add-language-link"
+		>
+			Add language
+		</span>
+		<ul class="selected-language" *ngFor="let lng of selectedLanguage; index as i">
+			<li id="flag">
+				<img class="selected-language__flag" src="assets/images/{{ lng.language}}.svg" alt="">
+			</li>
+			<li id="language-name">
+				{{lng.language}}
+			</li>
+			<li *ngIf="!!lng.level; else anotherOption">
+				<img src="assets/images/{{lng.level}}.svg" alt="">
+			</li>
+			<ng-template #anotherOption>
+				<li (click)="getItemIndex(i); showLevelList = !showLevelList" class="selected-language__level">
+					<span class="form-link ">language level</span>
+					<ul [ngClass]="i == index && showLevelList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+						<li (click)="getlevelItem(lng.language, level); 
+								!showLevelList = showLevelList" 
+								*ngFor="let level of levelList" class="common-block__item"
+						>
+							<span >
+								<img src="assets/images/{{level}}.svg" alt="">
+							</span>
+						</li>
+					</ul>
+				</li>
+			</ng-template>
+			<li (click)="deleteItem(i)" class="selected-language__cross">
+				<img src="assets/images/delete_cross.svg" alt="">
+			</li>
+		</ul>
+		<div class="teaching-block">
+			<label [ngClass]="selectedLanguage.length > 0 ? 'teaching-label' : 'label'" for="teaching">
+				Language for teaching
+			</label>
 			<input #teachingVar readonly required formControlName="teaching" id="text" type="text"
 				class="form-control form-item" />
-			<div (click)="teachingList = !teachingList" class="form-group__teaching-arrow"></div>
-			<ul [ngClass]="teachingList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-				<li *ngFor="let teach of Teaching" class="common-block__item">
-					<span (click)="teachingVar.value = teach; teachingList = false">{{teach}}</span>
+			<div (click)="showTeachingList = !showTeachingList" class="arrow-bottom"></div>
+			<ul [ngClass]="showTeachingList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+				<li *ngFor="let teach of selectedLanguage" class="common-block__item">
+					<span (click)="teachingVar.value = teach.language; showTeachingList = false">{{teach.language}}</span>
 				</li>
 			</ul>
 		</div>
-
 		<div (click)="checkBox()" class="check-block">
-			<input class="form-check-input check-block__input" type="checkbox" id="radio-check" />
-			<label class="form-check-label check-block__label" for="radio-check"> I'm 18 years old </label>
+			<input class="form-check-input check-block__input" type="checkbox" id="radio-check"/>
+			<label class="label" class="form-check-label check-block__label" for="radio-check"> 
+				I'm 18 years old 
+			</label>
 		</div>
-
-
 		<button (click)="leadToUploadPhoto()"  type="submit" class="submit-button btn">
 			Next
 		</button>
 	</form>
-	
 </div>

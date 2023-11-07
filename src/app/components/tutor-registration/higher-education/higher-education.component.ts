@@ -1,13 +1,20 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
+import {
+  QUANTITY_FIRST_CHARS,
+  QUANTITY_NEXT_CHARS,
+  DIVIDER,
+} from 'src/app/constants/date-input.constants';
+import { LeadToFifthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
   selector: 'app-higher-education',
   templateUrl: './higher-education.component.html',
-  styleUrls: ['./higher-education.component.scss']
+  styleUrls: ['./higher-education.component.scss'],
 })
 export class HigherEducationComponent {
   constructor(
@@ -16,7 +23,6 @@ export class HigherEducationComponent {
   ) {}
 
   form!: FormGroup;
-  disabled: boolean = false;
   showBlock: boolean = true;
 
   ngOnInit(): void {
@@ -29,19 +35,34 @@ export class HigherEducationComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      university: new FormControl(null, [Validators.required, Validators.minLength(2)]),
-      degree: new FormControl(null, [Validators.required, Validators.minLength(2)]),
+      university: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(2),
+      ]),
+      degree: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(2),
+      ]),
       specialization: new FormControl(null, Validators.required),
-      periodFrom: new FormControl(null,  Validators.required),
-      periodTo: new FormControl(null,  Validators.required)
+      periodFrom: new FormControl(null, Validators.required),
+      periodTo: new FormControl(null, Validators.required),
     });
+  }
+
+  addSpaces(event: Event) {
+    let inputLenth = (event.target as HTMLInputElement).value.length;
+    if (
+      inputLenth === QUANTITY_FIRST_CHARS ||
+      inputLenth === QUANTITY_NEXT_CHARS
+    ) {
+      (event.target as HTMLInputElement).value += DIVIDER;
+    }
   }
 
   onSubmit(form: FormGroup): void {}
 
-  
-  // leadToUploadPhoto() {
-  //   this.store$.dispatch(new LeadToSecondStep())
-  //   this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
-  // }
+  leadToUploadVideo() {
+    this.store$.dispatch(new LeadToFifthStep());
+    this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
+  }
 }

@@ -14,7 +14,6 @@ import {
   InterestsComponent,
   LanguagesComponent,
   LevelsComponent,
-  PaintedDirective,
   SubNavComponent,
   MessagesComponent,
   MessageItemComponent,
@@ -28,6 +27,7 @@ import {
   UploadVideoComponent,
   AvailabilityComponent
 } from './index';
+import { SharedModule } from '../shared/shared.module';
 
 @NgModule({
   exports: [
@@ -40,7 +40,6 @@ import {
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
-    PaintedDirective,
     SubNavComponent,
     MessagesComponent,
     LessonsComponent,
@@ -62,7 +61,6 @@ import {
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
-    PaintedDirective,
     SubNavComponent,
     MessagesComponent,
     MessageItemComponent,
@@ -80,6 +78,7 @@ import {
     CommonModule,
     ComponentsRoutingModule,
     AuthModule,
+    SharedModule,
     FormsModule,
     ReactiveFormsModule,
   ],

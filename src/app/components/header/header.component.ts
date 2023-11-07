@@ -34,7 +34,7 @@ export class HeaderComponent {
 
   logIn() {
     this.showModal();
-    this.formSwichService.value$.subscribe((types) => {
+    this.formSwichService.userValue$.subscribe((types) => {
       this.Content_Modal.typeComponent = types;
     });
     this.Content_Modal.typeTutorComponent = undefined;

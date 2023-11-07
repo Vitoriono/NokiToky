@@ -1,6 +1,6 @@
 import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
-import { FormList } from 'src/app/shared/form-switch/form-list.enum';
+import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 
 @Component({
   selector: 'app-levels',
@@ -37,7 +37,7 @@ export class LevelsComponent implements OnInit {
   }
 
   leadToGoals(): void {
-    this.formSwichService.setForm(FormList.goals);
+    this.formSwichService.setFormUser(UserFormList.goals);
     localStorage.setItem('languageLevel', this.languageLevel);
   }
 }

@@ -1,1 +1,27 @@
-<p>availability works!</p>
+<div class="forms-container modal-content">
+	<app-header-tutor-forms></app-header-tutor-forms>
+	<h4>Education</h4>
+	<span>
+		Select the days of the week and time you want <br>
+		to teach
+	</span>
+	<div class="button-block">
+		<div class="button-block__list">
+			<button  *ngFor="let item of meetingList; index as i" 
+							[class.paint]="dayOfWeek == item.appointDay"
+							(click)="selectDay(item.appointDay)" painted type="button" class="btn button">
+					{{ item.appointDay }}
+			</button>
+		</div>
+		<div class="button-block__list">
+			<button [disabled]="!dayOfWeek" *ngFor="let time of timeList; index as i" 
+							(click)="selectTime(time)" painted type="button" class="btn button" id="{{ time }}">
+				{{ time }}
+			</button>
+		</div>
+	</div>
+	<button (click)="complete()" type="submit" class="submit-button btn">
+		Complete
+	</button>
+</div>
+

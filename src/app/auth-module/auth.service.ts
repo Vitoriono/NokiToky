@@ -32,7 +32,7 @@ export class AuthService {
   authenticate(auth: IAuth): Observable<ITokenResponse> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<ITokenResponse>(`${baseURL}/auth`, auth, {
+      .post<ITokenResponse>(`${baseURL}user/login`, auth, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
@@ -41,7 +41,7 @@ export class AuthService {
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<string>(`${baseURL}/regist`, registration, {
+      .post<string>(`${baseURL}user/register`, registration, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));

@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
-import { FormList } from 'src/app/shared/form-switch/form-list.enum';
+import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
@@ -65,6 +65,6 @@ export class AuthComponent implements OnInit {
   }
 
   leadToAuth() {
-    this.formSwichService.setForm(FormList.registration);
+    this.formSwichService.setFormUser(UserFormList.registration);
   }
 }

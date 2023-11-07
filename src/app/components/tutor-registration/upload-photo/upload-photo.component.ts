@@ -15,12 +15,12 @@ export class UploadPhotoComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>
-    ){}
+  ) {}
 
   ngOnInit() {}
 
-    leadToUploadCertificate() {
-    this.store$.dispatch(new LeadToThirdStep())
+  leadToUploadCertificate() {
+    this.store$.dispatch(new LeadToThirdStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadCertificate);
   }
 }

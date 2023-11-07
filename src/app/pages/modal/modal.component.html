@@ -16,6 +16,7 @@
 			<app-upload-certificate *ngSwitchCase="'upload-certificate'"></app-upload-certificate>
 			<app-higher-education *ngSwitchCase="'higher-education'"></app-higher-education>
 			<app-upload-video *ngSwitchCase="'upload-video'"></app-upload-video>
+			<app-availability (newItemEvent)="closeModal()" *ngSwitchCase="'availability'"></app-availability>
 		</div>
 	</ng-template>
 </div>

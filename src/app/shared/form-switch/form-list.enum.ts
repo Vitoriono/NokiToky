@@ -1,4 +1,4 @@
-export enum FormList {
+export enum UserFormList {
   authentication = 'authentication',
   registration = 'registration',
   languages = 'languages',

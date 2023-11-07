@@ -16,4 +16,6 @@ export class HeaderTutorFormsComponent {
       .select(selectProgressAxis)
       .subscribe((value) => (this.progressAxis = value));
   }
+
+  ngOnInit() {}
 }

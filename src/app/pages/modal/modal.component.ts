@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { Modal } from 'bootstrap';
 import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
-import { FormList } from 'src/app/shared/form-switch/form-list.enum';
+import { TutorFormList, UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
@@ -19,8 +19,10 @@ export class ModalComponent {
 
   closeModal() {
     this.modal.hide();
-    setTimeout(() => {
-      this.formSwichService.setForm(FormList.authentication);
-    }, 1000);
-  }
+      setTimeout(() => {
+        this.typeComponent ?
+        this.formSwichService.setFormUser(UserFormList.authentication) :
+        this.formSwichService.setFormTutor(TutorFormList.beginningForm)
+      }, 1000);
+    }
 }

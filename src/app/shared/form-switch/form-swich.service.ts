@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { FormList, TutorFormList } from './form-list.enum';
+import { TutorFormList, UserFormList } from './form-list.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -8,14 +8,14 @@ import { FormList, TutorFormList } from './form-list.enum';
 export class FormSwichService {
   constructor() {}
 
-  private forms$ = new BehaviorSubject<FormList>(FormList.authentication);
-  public value$ = this.forms$.asObservable();
+  private formsUser$ = new BehaviorSubject<UserFormList>(UserFormList.authentication);
+  public userValue$ = this.formsUser$.asObservable();
 
-  setForm(forms: FormList): void {
-    this.forms$.next(forms);
+  setFormUser(forms: UserFormList): void {
+    this.formsUser$.next(forms);
   }
 
-  private formsTutor$ = new BehaviorSubject<TutorFormList>(TutorFormList.uploadVideo);
+  private formsTutor$ = new BehaviorSubject<TutorFormList>(TutorFormList.beginningForm);
   public tutorValue$ = this.formsTutor$.asObservable();
 
   setFormTutor(forms: TutorFormList): void {

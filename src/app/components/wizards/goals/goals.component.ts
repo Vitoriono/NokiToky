@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { FormList } from 'src/app/shared/form-switch/form-list.enum';
+import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
@@ -37,7 +37,7 @@ export class GoalsComponent {
   }
 
   leadToInterests(): void {
-    this.formSwichService.setForm(FormList.interests);
+    this.formSwichService.setFormUser(UserFormList.interests);
     localStorage.setItem('purpose', this.goal);
   }
 }
