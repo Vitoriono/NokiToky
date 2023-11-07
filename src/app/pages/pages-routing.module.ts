@@ -3,14 +3,20 @@ import { Routes, RouterModule } from '@angular/router';
 import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { MessagesComponent } from '../components/message-components/messages/messages.component';
 import { LessonsComponent } from '../components/lessons/lessons.component';
+import { MessageItemComponent } from '../components/message-components/message-item/message-item.component';
 
 const routes: Routes = [
   {
     path: 'personal',
     component: PersonalPageComponent,
     children: [
-      { path: '', component: MessagesComponent },
+      { path: 'messages', component: MessagesComponent,
+    children:[
+      { path: ':id-message', component: MessageItemComponent },
+    ]
+    },
       { path: 'lessons', component: LessonsComponent },
+      { path: '', redirectTo: 'messages/all-message', pathMatch: 'full' },
       // This component is empty, only for example.
       // It should be replaced.
     ],

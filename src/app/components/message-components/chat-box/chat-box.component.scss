@@ -1,18 +1,111 @@
-.invite-notice{
-	width: 258px;
-	height: 90px;
-	margin-top: 295px;
-	
-	&__img {
-		margin: 0 auto 20px auto;
-		width: 45px;
-		height: 45px;
-	}
+@import "../../../../assets/styles/variables";
 
-	&__text {
-		text-align: center;
-	}
+.invite-notice {
+  width: 258px;
+  height: 90px;
+  margin-top: 295px;
+  display: none;
+
+  &__img {
+    margin: 0 auto 20px auto;
+    width: 45px;
+    height: 45px;
+  }
+
+  &__text {
+    text-align: center;
+  }
 }
 
+.right-align {
+  display: flex;
+  flex-direction: column;
+}
 
+.right-align > span {
+  // display: none;
+  margin: 2px 30px 0 0;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+  font-size: 12px;
+  opacity: 0.5;
+}
 
+.chat-area {
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+
+  &__when {
+    margin: 18px 0 32px 0;
+    font-size: 12px;
+    text-align: center;
+    opacity: 0.5;
+  }
+
+  &__message {
+    width: fit-content;
+    margin: 5px 20px;
+    padding: 10px 14px;
+    background-color: $extra-light-grey-color;
+    border-radius: $submit-btn-radius;
+    &:nth-child(4) {
+      background-color: $light-pink;
+    }
+  }
+
+  &__inner {
+    display: flex;
+    flex-direction: row;
+  }
+
+  &__inner > span {
+    opacity: 0.5;
+  }
+
+  &__inner-text {
+    margin-right: 10px;
+    max-width: 325px;
+  }
+}
+
+.form-item {
+  margin: 20px 0 0 2px;
+  background-color: $white-color;
+  outline: none;
+
+  &::placeholder {
+    color: $grey-color;
+    opacity: 0.5;
+  }
+}
+
+.chat-input {
+  width: 700px;
+  height: 117px;
+  border-top: $message-border;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+
+  &__footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 667px;
+    margin-top: 1px;
+    margin-left: 22px;
+  }
+
+  &__footer-emoji {
+    cursor: pointer;
+  }
+
+  &__footer-submit {
+    background-color: $white-color;
+    border: none;
+
+    &:disabled {
+      opacity: 0.5;
+    }
+  }
+}
