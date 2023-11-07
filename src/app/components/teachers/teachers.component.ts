@@ -28,7 +28,7 @@
 
 import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
-import { TeacherDataMain } from '../../interfaces/teacher.interfaces';
+import { Teacher } from '../../interfaces/teacher.interfaces';
 
 @Component({
   selector: 'app-teachers',
@@ -36,7 +36,7 @@ import { TeacherDataMain } from '../../interfaces/teacher.interfaces';
   styleUrls: ['./teachers.component.scss']
 })
 export class TeachersComponent {
-  teachers: TeacherDataMain[] = [];
+  teachers: Teacher[] = [];
 
   constructor ( private teachersService: TeachersService) { }
 

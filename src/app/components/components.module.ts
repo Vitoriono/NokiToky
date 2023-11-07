@@ -3,6 +3,9 @@ import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
+import { SharedModule } from '../shared/shared.module';
+import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
+import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
 
 import {
   FaqComponent,
@@ -27,7 +30,7 @@ import {
   UploadVideoComponent,
   AvailabilityComponent
 } from './index';
-import { SharedModule } from '../shared/shared.module';
+
 
 @NgModule({
   exports: [
@@ -40,6 +43,8 @@ import { SharedModule } from '../shared/shared.module';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
     SubNavComponent,
     MessagesComponent,
     LessonsComponent,
@@ -61,6 +66,8 @@ import { SharedModule } from '../shared/shared.module';
     InterestsComponent,
     LanguagesComponent,
     LevelsComponent,
+    TeacherReviewsComponent,
+    TeacherScheduleComponent,
     SubNavComponent,
     MessagesComponent,
     MessageItemComponent,

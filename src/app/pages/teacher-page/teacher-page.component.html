@@ -1,0 +1,166 @@
+<section class="teacher-data">
+  <div>
+    <div class="teacher-data__preview">
+      <div class="teacher-data_photo" [style.background-image]="'url(' + teacherDataArr.photo + ')'"></div>
+      
+      <ul  class="teacher-data__preview-list">
+        <li class="teacher-data__block-list">
+          <span class="teacher-data__name">{{teacherDataArr.name}}</span
+          ><img
+            src="/assets/images/Frame 90.svg"
+            alt="Check mark"
+            class="teacher-data_name-accent"
+          />
+        </li>
+        <li class="teacher-data__block-list" >
+          Преподаёт:
+          <span *ngFor="let teach of teacherDataArr.teaches; let last = last">
+            <span class="teacher-data__language-name">{{teach.name}}</span>
+            <span class="teachers-item__lang-level" [ngClass]="getClass(teach.level)">{{teach.level}}</span>
+            <div *ngIf="!last" class="teacher-data_dot"></div>
+          </span>
+        </li>
+        <li  class="teacher-data__block-list">
+          Разговаривает:
+          <span  *ngFor="let talk of teacherDataArr.talks; let last = last">
+          <span class="teacher-data__language-name">{{talk.name}}</span>
+          <span class="teachers-item__lang-level" [ngClass]="getClass(talk.level)">{{talk.level}}</span>
+          <div *ngIf="!last" class="teacher-data_dot"></div>
+        </span>
+        </li>      
+        <li class="teacher-data__block-list">
+          Проведено уроков:<span class="teacher-data__language-name">{{teacherDataArr.curentLessons}}</span>
+        </li>
+      </ul>
+    </div>
+    <ul class="about-teacher-navigate">
+      <li class="about-teacher-navigate_container">
+        <a  href="/teacher-page#about-teacher"  class="about-teacher-navigate_title"
+          >Про учителя</a>
+          <img
+          src="/assets/images/underline.svg"
+          alt="line"
+          class="about-teacher-nav_underline"
+        />
+      </li>
+      <li class="about-teacher-navigate_container">
+        <a href="/teacher-page#teacher-schedule" class="about-teacher-navigate_title"
+          >Расписание</a
+        ><img
+          src="/assets/images/underline.svg"
+          alt="line"
+          class="about-teacher-nav_underline"
+        />
+      </li>
+      <li class="about-teacher-navigate_container">
+        <a href="/teacher-page#reviews" class="about-teacher-navigate_title">Отзывы</a
+        ><img
+          src="/assets/images/underline.svg"
+          alt="line"
+          class="about-teacher-nav_underline"
+        />
+      </li>
+      <li class="about-teacher-navigate_container">
+        <a href="/teacher-page#lesson-price" class="about-teacher-navigate_title">Цены</a
+        ><img
+          src="/assets/images/underline.svg"
+          alt="line"
+          class="about-teacher-nav_underline"
+        />
+      </li>
+    </ul>
+  </div>
+  <div class="teacher-data__greating-video">
+    <div class="teacher-data__greating-video teachers-item">
+      <span
+        class="teachers-item__photo"
+        [style.background-image]="'url(' + teacherDataArr.videoUrl + ')'"
+      ></span>
+    </div>
+  </div>
+</section>
+
+<div class="teacher-page-content">
+  <div class="main-teacher-container">
+    <div class="section-group">
+      <section class="about-teacher" id="about-teacher">
+        <div class="about-teacher-block">
+          <h2 class="teacher-page_title">Про учителя</h2>
+          <p  class="about-teacher_content">
+            {{teacherDataArr.description}}
+          </p>
+        </div>
+      </section>
+      <app-teacher-schedule></app-teacher-schedule>
+      <app-teacher-reviews></app-teacher-reviews>
+
+      <section class="lesson-price" id="lesson-price">
+        <div class="lesson-price-block">
+          <h2 class="teacher-page_title">Цены</h2>
+
+          <ul class="lesson-price_list">
+            <li *ngFor="let lesson of teacherDataArr.lessonsPrices" class="lesson-price-unit">
+              <span class="lesson-price-name">{{lesson.lessonName}}</span>
+              <span class="lesson-price-unit">${{lesson.price}}</span>
+            </li>
+          </ul>
+          <div class="lesson-price_btn-block">
+            <button class="lesson-price_btn">
+              <img
+                src="/assets/images/light-gray.svg"
+                alt="light"
+                class="img-light"
+              />Забронировать урок
+            </button>
+            <button class="lesson-price_btn">
+              <img
+                src="/assets/images/message.svg"
+                alt="chat"
+              />Отправить сообщение
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="show-all-teachers">
+        <button class="secondary-btn button">Показать всех преподователей</button>
+      </div>
+    </div>
+
+    <div class="connection-block">
+      <div class="connection">
+        <ul class="connection-info">
+          <li class="connection-info_list">
+            <span class="connection-info_title">Start from</span
+            ><span class="connection-info_value">{{teacherDataArr.minPrice | number: '1.2-2'}}  USD</span>
+          </li>
+          <li class="connection-info_list">
+            <span class="connection-info_title">Reviews</span
+            ><span class="connection-info_value"
+              ><img
+                src="/assets/images/star-red.svg"
+                alt="star"
+                class="connection-info_icon-start"
+              /><span>{{teacherDataArr.teacherRait}}</span>/5</span
+            >
+          </li>
+        </ul>
+        <button class="connection-info-btn">
+          <img
+            class="img-light"
+            src="/assets/images/light-gray.svg"
+            alt="light"
+          />Забронировать урок
+        </button>
+        <button class="connection-info-btn">
+          <img src="/assets/images/message.svg" alt="chat" />Отправить
+          сообщение
+        </button>
+        <button class="connection-info-btn">
+          <img src="/assets/images/heart.svg" alt="heart" />Добавить в
+          закладки
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

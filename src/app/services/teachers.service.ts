@@ -1,41 +1,43 @@
 import { Injectable } from '@angular/core';
 import {   
-  TeacherData,
-  TeacherDataMain,
   LanguageLevels,
-  LanguageInfo,
-  TeacherApiResponse 
+  TeacherApiResponse, 
+  Teacher
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators'; 
 import { Observable, of } from 'rxjs';
-import { baseURL } from '../../environments/environment';
+import { apiUrlTeacher  } from 'src/environments/environment';
+
+
+
 
 @Injectable({
   providedIn: 'root'
 })
 export class TeachersService {
-
+  apiUrlTeacher: string = apiUrlTeacher;
   constructor(private http: HttpClient) { }
-
-  cssLevelsContainer: any[] = [
-    { level: LanguageLevels.A1, cssClassNames: '' },
-    { level: LanguageLevels.A2, cssClassNames: '' },
-    { level: LanguageLevels.B1, cssClassNames: '' },
-    { level: LanguageLevels.B2, cssClassNames: 'level-b-2' },
-    { level: LanguageLevels.C1, cssClassNames: '' },
-    { level: LanguageLevels.C2, cssClassNames: 'level-c-2' },
-    { level: LanguageLevels.Native, cssClassNames: 'level-native' },
-  ];
 
   /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
   В Методе getTeacherDataArr добавить URL и раскоментировать.
   Остальное удалить. Убрать 'of' из импорта*/
 
-  teacherDataArr: TeacherData = {
+
+  languageLevelsStyles: { [key: string]: string } = {
+    [LanguageLevels.A1]: 'level-a1',
+    [LanguageLevels.A2]: 'level-a2',
+    [LanguageLevels.B1]: 'level-b1',
+    [LanguageLevels.B2]: 'level-b2',
+    [LanguageLevels.C1]: 'level-c1',
+    [LanguageLevels.C2]: 'level-c2',
+    [LanguageLevels.Native]: 'level-native',
+  };
+
+  teacherDataArr: Teacher = {
     id: 0,
     slug: '',
-    imageUrl: '../../../assets/images/teacher-2.png',
+    photo: '../../../assets/images/teacher-2.png',
     videoUrl: '../../../assets/images/teacher-2.png',
     name: 'Marina',
     teaches: [
@@ -89,15 +91,16 @@ export class TeachersService {
       { lessonName: 'Индивидуальные занятия  ', price: 25 },
       { lessonName: 'Годовой абонемент', price: 130 },
     ],
+    languages: [],
   };
 
-  getTeacherDataArr(): Observable<TeacherData> {
+  getTeacherDataArr(): Observable<Teacher> {
     // return this.http.get<TeacherData>('URL');
     return of(this.teacherDataArr);
   }
   
-  getDataTeachers(): Observable<TeacherDataMain[]> {
-    return this.http.get<TeacherApiResponse>(`${baseURL}/teachers/page`).pipe(
+  getDataTeachers(): Observable<Teacher[]> {
+    return this.http.get<TeacherApiResponse>(this.apiUrlTeacher).pipe(
       map(response => {
         return response.items.map(teacher => {
           const minPrice = Math.min(...teacher.languages.map(lang => lang.price));

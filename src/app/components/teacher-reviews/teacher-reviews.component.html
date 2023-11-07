@@ -1,0 +1,88 @@
+<section class="reviews" id="reviews">
+  <div class="review_conteiner">
+    <h2 class="teacher-page_title">Отзывы</h2>
+    <div class="reviews_reiting-chart-block">
+      <div class="reviews_current-raiting">
+        <span class="review_reiting-number">{{currentRaiting }}</span>
+
+        <div class="reviews_stars-block">
+          <div *ngFor="let star of stars; let i = index"
+               class="reviews_star"
+               [ngClass]="{'orange-star': i < currentRaiting, 'white-star': i >= currentRaiting}">
+          </div>
+        </div>
+        <span class="review_quantity">отзывов {{allStarSum}}</span>
+      </div>
+      <div class="review_lateral-line"></div>
+      <div class="review_chart-container">
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">5 звёзд</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[0] / allStarSum) * 100     + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[0]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">4 звезды</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[1] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[1]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">3 звезды</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[2] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[2]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">2 звезды</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[3] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[3]}})</p>
+        </div>
+        <div class="review__chart-block">
+          <span class="review__numberof-stars">1 звезда</span>
+          <div class="review__chart-line "> <div class="review__chart-scale"
+            [style.width]="(starReviewArr[4] / allStarSum) * 100 + '%'"></div>
+          </div>
+          <p class="review__quantity">({{starReviewArr[4]}})</p>
+        </div>
+      </div>
+    </div>
+    <div class="review_top-line"></div>
+    <div *ngFor="let reviewItem of studentReviewArr">
+
+      <div  class="review_one-person-block">
+        <div class="review_one-person-img" [style.background-image]="'url('+ reviewItem.imageUrl +')'"></div>
+        <div class="reviw_one-person-detail">
+          <div class="one-person-block">
+            <h3 class="one-person-name">{{reviewItem.name}}</h3>
+            <div class="grade-block">
+              <img
+                src="/assets/images/star-red.svg"
+                alt="star"
+                class="one-person-img"
+              />
+              <span class="one-person-grade">{{reviewItem.raiting}}/5</span>
+            </div>
+          </div>
+          <span class="one-person-date">{{reviewItem.date}}</span>
+          <p class="one-person-comment">
+            {{reviewItem.commentText}} 
+          </p>
+        </div>
+        
+      </div>
+      <div class="review_top-line"></div>
+      
+    </div>
+    <div class="show-reviews-block">
+      <button class="show-reviews-btn button secondary-btn">
+        Показать все отзывы
+      </button>
+    </div>
+  </div>
+</section>
