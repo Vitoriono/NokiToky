@@ -19,3 +19,5 @@ export * from './tutor-registration/upload-certificate/upload-certificate.compon
 export * from './tutor-registration/higher-education/higher-education.component';
 export * from './tutor-registration/upload-video/upload-video.component';
 export * from './tutor-registration/availability/availability.component';
+export * from './teacher-reviews/teacher-reviews.component';
+export * from './teacher-schedule/teacher-schedule.component';

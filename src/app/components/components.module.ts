@@ -4,8 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
-import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
-import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
+
 
 import {
   FaqComponent,
@@ -28,7 +27,9 @@ import {
   UploadCertificateComponent,
   HigherEducationComponent,
   UploadVideoComponent,
-  AvailabilityComponent
+  AvailabilityComponent,
+  TeacherReviewsComponent,
+  TeacherScheduleComponent
 } from './index';
 
 

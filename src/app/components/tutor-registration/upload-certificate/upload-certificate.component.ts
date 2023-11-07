@@ -36,14 +36,8 @@ export class UploadCertificateComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      name: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
-      description: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
+      name: new FormControl(null, [Validators.required, Validators.minLength(2)]),
+      description: new FormControl(null, [Validators.required, Validators.minLength(2)]),
       issued: new FormControl(null, Validators.required),
       periodFrom: new FormControl(null, Validators.required),
       periodTo: new FormControl(null, Validators.required),

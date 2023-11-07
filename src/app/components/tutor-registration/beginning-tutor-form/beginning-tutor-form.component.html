@@ -57,7 +57,7 @@
 				<li (click)="getItemIndex(i); showLevelList = !showLevelList" class="selected-language__level">
 					<span class="form-link ">language level</span>
 					<ul [ngClass]="i == index && showLevelList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-						<li (click)="getlevelItem(lng.language, level); 
+						<li (click)="getLevelValue(lng.language, level); 
 								!showLevelList = showLevelList" 
 								*ngFor="let level of levelList" class="common-block__item"
 						>

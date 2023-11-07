@@ -35,14 +35,8 @@ export class HigherEducationComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      university: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
-      degree: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
+      university: new FormControl(null, [Validators.required, Validators.minLength(2)]),
+      degree: new FormControl(null, [Validators.required,Validators.minLength(2)]),
       specialization: new FormControl(null, Validators.required),
       periodFrom: new FormControl(null, Validators.required),
       periodTo: new FormControl(null, Validators.required),

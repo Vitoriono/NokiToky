@@ -58,7 +58,7 @@ export class BeginningTutorFormComponent {
       }
    }
 
-  getlevelItem(language: string, level: string) {
+  getLevelValue(language: string, level: string) {
     this.selectedLanguage.find((elem) => {
       if (elem.language === language) {
         elem.level  = level;
