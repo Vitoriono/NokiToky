@@ -99,6 +99,8 @@ export class TeachersService {
     return of(this.teacherDataArr);
   }
   
+
+
   getDataTeachers(): Observable<Teacher[]> {
     return this.http.get<TeacherApiResponse>(this.apiUrlTeacher).pipe(
       map(response => {

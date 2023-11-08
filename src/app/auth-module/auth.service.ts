@@ -9,8 +9,9 @@ import {
   HttpHeaders,
   HttpErrorResponse,
 } from '@angular/common/http';
-import { Observable, catchError, throwError } from 'rxjs';
-import { baseURL } from 'src/environments/environment';
+import { Observable, catchError, map, throwError } from 'rxjs';
+import { apiUrlAuthLogin, baseURL } from 'src/environments/environment';
+
 
 @Injectable({
   providedIn: 'root',
@@ -41,8 +42,10 @@ export class AuthService {
 
 
   getCurrentUser(): Observable<any> {
-    return this.http.get<any>(`https://nokitoki.azurewebsites.net/api/user/current`);
+    //Метод проверяет прошла ли авторизация
+    return this.http.get(`${baseURL}user/current`)
   }
+  
 
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');

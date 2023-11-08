@@ -53,11 +53,11 @@ export class AuthComponent implements OnInit {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
 
     if (form.valid) {
-      // this.authService.getCurrentUser().subscribe(
-      //   (data) => {
-      //   });
       this.authService.authenticate(authentication).subscribe(
-        (data) => {
+        (data) => { 
+          this.authService.getCurrentUser().subscribe((userinfo)=>{
+            console.log("Hello " + userinfo.fullName)
+          })
         },
         (error) => {
           this.alertService.setAlert({
@@ -70,11 +70,8 @@ export class AuthComponent implements OnInit {
     } else {
       this.disabled = true;
     }
+
   }
-
-
-
-
 
   leadToAuth() {
     this.formSwichService.setForm(FormList.registration);
