@@ -16,9 +16,8 @@ export class AuthComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private alertService: AlertService,
-    private formSwichService: FormSwichService,
-  ) {
-  }
+    private formSwichService: FormSwichService
+  ) {}
 
   alertTypes = AlertType;
 
@@ -29,10 +28,8 @@ export class AuthComponent implements OnInit {
   disabled: boolean = false;
   rememberMe: boolean = false;
 
-
   ngOnInit(): void {
     this.getForm();
-
   }
 
   checkBox() {
@@ -54,10 +51,10 @@ export class AuthComponent implements OnInit {
 
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
-        (data) => { 
-          this.authService.getCurrentUser().subscribe((userinfo)=>{
-            console.log("Hello " + userinfo.fullName)
-          })
+        (data) => {
+          this.authService.getCurrentUser().subscribe((userinfo) => {
+            console.log(userinfo);
+          });
         },
         (error) => {
           this.alertService.setAlert({
@@ -70,7 +67,6 @@ export class AuthComponent implements OnInit {
     } else {
       this.disabled = true;
     }
-
   }
 
   leadToAuth() {

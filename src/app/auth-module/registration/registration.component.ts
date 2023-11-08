@@ -55,10 +55,8 @@ export class RegistrationComponent {
         rememberMe: this.rememberMe,
       });
 
-      console.log(registration);
       this.authService.registrate(registration).subscribe(
         (data) => {
-          console.log(data)
         },
         (error) => {
           this.alertService.setAlert({

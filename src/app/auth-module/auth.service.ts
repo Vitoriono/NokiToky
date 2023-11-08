@@ -40,7 +40,6 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
-
   getCurrentUser(): Observable<any> {
     //Метод проверяет прошла ли авторизация
     return this.http.get(`${baseURL}user/current`)
