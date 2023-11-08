@@ -3,6 +3,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { MessagesComponent } from '../components/message-components/messages/messages.component';
 import { LessonsComponent } from '../components/lessons/lessons.component';
+import { SettingsComponent } from '../components/settings/settings.component';
 
 const routes: Routes = [
   {
@@ -11,6 +12,7 @@ const routes: Routes = [
     children: [
       { path: '', component: MessagesComponent },
       { path: 'lessons', component: LessonsComponent },
+      { path: 'settings', component: SettingsComponent },
       // This component is empty, only for example.
       // It should be replaced.
     ],

@@ -1,0 +1,63 @@
+@import "../../../../assets/styles/variables";
+
+.settings-balance {
+    font-weight: $title-weight-text;
+    font-size: 54px;
+    line-height: $subtitle-line-height;
+    margin-bottom: 20px;
+}
+.transactions {
+    width: calc(100% + 60px);
+    position: relative;
+    left: -30px;
+
+    tr {
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+    }
+    th {
+        font-weight: $title-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+        padding: 0 10px 24px 10px;
+        border-bottom: 1px solid rgba($light-grey-color, 0.2);
+        vertical-align: middle;
+
+        &:first-child {
+            padding-left: 30px;
+        }
+        &:last-child {
+            padding-right: 30px;
+            text-align: right;
+        }
+    }
+    td {
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+        padding: 20px 10px 24px 10px;
+        border-bottom: 1px solid rgba($light-grey-color, 0.2);
+        vertical-align: middle;
+
+        &:first-child {
+            padding-left: 30px;
+        }
+        &:last-child {
+            padding: 10px 30px 10px 10px;
+            text-align: right;
+        }
+        a {
+            color: $rose-color;
+            margin-bottom: 4px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+}

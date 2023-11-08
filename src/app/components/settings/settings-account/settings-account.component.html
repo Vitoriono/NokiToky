@@ -1,0 +1,73 @@
+<div class="settings-item__container">
+    <h3 class="title">Account Settings</h3>
+    <form [formGroup]="settingAccountForm">
+        <div class="form-group form-group__file">
+            <span class="form-group__label">Profile image</span>
+            <div class="form-group__file-inner">
+                <div class="form-group__file-photo" [style.background-image]="'url(' + userAccountSettings.userPhoto + ')'" *ngIf="userAccountSettings.userPhoto">
+                    <a class="form-group__file-edit">Edit</a>
+                </div>
+                <div class="form-group__file-input">
+                    <label for="userPhoto">Upload photo <img src="../../../../assets/images/icon-upload-file.svg" alt=""></label>
+                    <input type="file" id="userPhoto" formControlName="userPhoto" accept=".jpg, .png" (change)="onFileSelected($event)">
+                    <span class="form-group__file-descr">Maximum size - 2MB.</span>
+                    <span class="form-group__file-descr">JPG or PNG format.</span>
+                    <a class="form-group__file-delete">Delete Photo</a>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="firstName">First name</label>
+            <input type="text" id="firstName" formControlName="firstName" required>
+        </div>
+        <div class="form-group">
+            <label for="userLastName">Last name</label>
+            <input type="text" id="userLastName" formControlName="userLastName" required>
+        </div>
+        <div class="form-group">
+            <label for="phoneNumber">Phone number</label>
+            <div class="select-phone">
+                <select type="text" id="userPhoneCode" formControlName="userPhoneCode" required>
+                    <ng-container *ngFor="let userPhoneCode of userPhoneCodes">
+                        <option [value]="userPhoneCode">{{ userPhoneCode.countryFlag }}</option>
+                    </ng-container>
+                </select>
+                <span>{{ settingAccountForm.value.userPhoneCode.phonePrefix }}</span>
+                <input type="text" id="phoneNumber" formControlName="phoneNumber" required>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="userTimezone">Timezone</label>
+            <select type="text" id="userTimezone" formControlName="userTimezone" required>
+              <ng-container *ngFor="let userTimezone of userTimezones">
+                <option [value]="userTimezone">{{ userTimezone.name }}</option>
+              </ng-container>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="userLanguage">Languages</label>
+            <select type="text" id="userLanguage" formControlName="userLanguage" required>
+              <ng-container *ngFor="let userLanguage of userLanguages">
+                <option [value]="userLanguage">{{ userLanguage.name }}</option>
+              </ng-container>
+            </select>
+        </div>
+        <div class="form-group form-group__networks">
+            <span class="form-group__label">Social networks</span>
+            <div class="form-group__networks-inner">
+                <ul class="form-group__networks-list">
+                    <li class="form-group__networks-item">
+                        <span><img src="../../../../assets/images/icon-google.svg" alt="">Connected as Ilona Karpenko</span>
+                        <a href="#">Disconnect</a>
+                    </li>
+                </ul>
+                <a href="#" class="button secondary-btn">Add new</a>
+            </div>
+        </div>
+        <div class="form-group form-group__btns">
+            <input type="submit" value="Save changes" class="button save-btn">
+            <input type="submit" value="Delete account" class="button delete-btn">
+        </div>
+    </form>
+</div>
+

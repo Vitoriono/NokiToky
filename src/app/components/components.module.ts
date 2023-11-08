@@ -2,6 +2,7 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import {
   FaqComponent,
@@ -24,6 +25,12 @@ import { ChatBoxComponent } from './message-components/chat-box/chat-box.compone
 import { ScheduledLessonsComponent } from './lessons/scheduled-lessons/scheduled-lessons.component';
 import { CompletedLessonsComponent } from './lessons/completed-lessons/completed-lessons.component';
 import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.component';
+import { SettingsComponent } from './settings/settings.component';
+import { SettingsAccountComponent } from './settings/settings-account/settings-account.component';
+import { SettingsEmailComponent } from './settings/settings-email/settings-email.component';
+import { SettingPasswordComponent } from './settings/setting-password/setting-password.component';
+import { SettingsPaymentComponent } from './settings/settings-payment/settings-payment.component';
+import { SettingsBalanceComponent } from './settings/settings-balance/settings-balance.component';
 
 
 
@@ -63,7 +70,13 @@ import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
+    SettingsComponent,
+    SettingsAccountComponent,
+    SettingsEmailComponent,
+    SettingPasswordComponent,
+    SettingsPaymentComponent,
+    SettingsBalanceComponent,
   ],
-  imports: [CommonModule, ComponentsRoutingModule, AuthModule],
+  imports: [CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule],
 })
 export class ComponentsModule {}

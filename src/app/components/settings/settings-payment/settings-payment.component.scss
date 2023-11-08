@@ -1,0 +1,46 @@
+@import "../../../../assets/styles/variables";
+
+h4.title {
+    margin-bottom: 12px;
+}
+.payment-descr {
+    margin-bottom: 30px;
+}
+.payment-systems {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 38px;
+
+    &__item {
+        margin-right: 10px;
+
+        img {
+            max-height: 27px;
+        }
+    }
+}
+.active-card {
+    &__item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 21px;
+
+        img {
+            max-height: 27px;
+            margin-right: 12px;
+        }
+    }
+    &__actions {
+        display: flex;
+        margin-bottom: 30px;
+
+        a {
+            font-weight: $body-weight-text;
+            font-size: $body-size-text;
+            line-height: $subtitle-line-height;
+            color: $rose-color;
+            margin-right: 20px;
+        }
+    }
+
+}
