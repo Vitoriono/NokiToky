@@ -23,6 +23,9 @@ import {
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
 import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
+import { ScheduledLessonsComponent } from './lessons/scheduled-lessons/scheduled-lessons.component';
+import { CompletedLessonsComponent } from './lessons/completed-lessons/completed-lessons.component';
+import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.component';
 
 @NgModule({
   exports: [
@@ -60,6 +63,9 @@ import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.co
     MessageItemComponent,
     LessonsComponent,
     ChatBoxComponent,
+    ScheduledLessonsComponent,
+    CompletedLessonsComponent,
+    BookedLessonsComponent,
   ],
   imports: [ CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule ],
 })
