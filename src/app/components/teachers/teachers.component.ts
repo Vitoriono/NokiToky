@@ -42,14 +42,14 @@ export class TeachersComponent {
 
 
   ngOnInit(): void {
-    this.teachersService.getDataTeachers().subscribe(
-    (teachers) => {
-      this.teachers = teachers;
-    },
-    (error) => {
-      console.error('Error fetching teachers', error);
-    }
-    );
+    // this.teachersService.getDataTeachers().subscribe(
+    // (teachers) => {
+    //   this.teachers = teachers;
+    // },
+    // (error) => {
+    //   console.error('Error fetching teachers', error);
+    // }
+    // );
   }
 }
 

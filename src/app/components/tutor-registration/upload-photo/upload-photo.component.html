@@ -1,8 +1,31 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Fill the data</h4>
-	<button class="upload">Upload a photo</button>
-	<span class="size-limit">Maximum size - 2MB. JPG or PNG format.</span>
-	<button (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
+	<h4>Upload a photo</h4>
+<div class="common-block">
+	<div *ngIf="urlPhoto" class="thumbnail">
+		<img  class="thumbnail__photo" [src]="urlPhoto" alt="">
+		<div class="thumbnail__edit-box"></div>
+		<span class="thumbnail__edit">Edit</span>
+	</div>
+	
+	<div [ngClass]="!!urlPhoto == true ? 'during-upload' : 'before-upload'" >
+		<button (click)="handlingPick()" class="upload-btn">Upload a photo</button>
+		<input class="hidden" id="file" type="file" accept="image/*" #file>
+		<span *ngIf="urlPhoto; else anotherOption" (click)="deleteFile()" class="form-link">Delete photo</span>
+		<ng-template #anotherOption>
+			<span class="size-limit">Maximum size - 2MB. JPG or PNG format.</span>
+		</ng-template>
+	</div>
+</div>
+	
+
+	
+		
+	
+	
+
+	<button id="upload" (click)="uploadBtn()" (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
 </div>
 
+
+<!-- (click)="leadToUploadCertificate()" -->

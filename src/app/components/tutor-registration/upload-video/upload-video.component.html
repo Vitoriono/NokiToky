@@ -1,13 +1,14 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<h4>Description</h4>
-	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<div class="input-block">
 			<label for="description">Description</label>
-			<input required formControlName="description" id="description" type="text" class="form-control form-item" />
+			<input class="form-control form-item" readonly id="description" type="text" #description />
 		</div>
 		<h4>Upload a video</h4>
-		<button class="upload">Upload a video</button>
+		<button (click)="anotherButton()">APPEND FILE</button>
+
+		<button (click)="handlingPick()" class="upload">Upload a video</button>
+		<input class="hidden" id="file" type="file" accept=".mp4" #file>
 		<button (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
-	</form>
 </div>
