@@ -38,7 +38,7 @@ export class AuthComponent implements OnInit {
 
   getForm(): void {
     this.form = new FormGroup({
-      email: new FormControl(null, [Validators.required]),
+      email: new FormControl(null, [Validators.required, eMailValidator.email]),
       password: new FormControl(null, [
         Validators.required,
         Validators.minLength(6),

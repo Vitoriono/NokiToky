@@ -12,7 +12,6 @@ import {
 import { Observable, catchError, map, throwError } from 'rxjs';
 import { apiUrlAuthLogin, baseURL } from 'src/environments/environment';
 
-
 @Injectable({
   providedIn: 'root',
 })
@@ -21,7 +20,6 @@ export class AuthService {
 
   registration!: IRegistration | undefined;
   headers = new HttpHeaders();
-
 
   setRegistration(registration: IRegistration) {
     this.registration = registration;
@@ -42,9 +40,8 @@ export class AuthService {
 
   getCurrentUser(): Observable<any> {
     //Метод проверяет прошла ли авторизация
-    return this.http.get(`${baseURL}user/current`)
+    return this.http.get(`${baseURL}user/current`);
   }
-  
 
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
