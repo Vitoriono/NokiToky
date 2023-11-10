@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { FormList } from 'src/app/auth-module/form-swich/form-list.enum';
-import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
+import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { Output, EventEmitter } from '@angular/core';
 
 @Component({
@@ -14,6 +14,7 @@ export class LanguagesComponent implements OnInit {
   languageId!: number;
   index!: number | undefined;
   disabled: boolean = true;
+  showLanguageList!: boolean;
 
   languageList: Array<string> = [
     'English',
@@ -23,6 +24,8 @@ export class LanguagesComponent implements OnInit {
     'Chinese',
     'Japanese',
   ];
+
+  anotherLanguageList = ['Portuguese', 'Vietnamese', 'Greek', 'Italian'];
 
   ngOnInit(): void {}
 
@@ -38,7 +41,7 @@ export class LanguagesComponent implements OnInit {
   }
 
   leadToLevels(): void {
-    this.formSwichService.setForm(FormList.levels);
+    this.formSwichService.setFormUser(UserFormList.levels);
     localStorage.setItem('languageId', this.languageId.toString());
   }
 }

@@ -2,8 +2,8 @@ import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
-import { FormSwichService } from '../form-swich/form-swich.service';
-import { FormList } from '../form-swich/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 
 @Component({
   selector: 'app-registration',
@@ -48,12 +48,12 @@ export class RegistrationComponent {
         ...form.value,
         rememberMe: this.rememberMe,
       });
-      this.formSwichService.setForm(FormList.languages);
+      this.formSwichService.setFormUser(UserFormList.languages);
     }
     this.disabled = true;
   }
 
   leadToRegistration() {
-    this.formSwichService.setForm(FormList.authentication);
+    this.formSwichService.setFormUser(UserFormList.authentication);
   }
 }

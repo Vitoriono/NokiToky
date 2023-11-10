@@ -1,7 +1,10 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
+import { SharedModule } from '../shared/shared.module';
+
 
 import {
   FaqComponent,
@@ -13,19 +16,25 @@ import {
   InterestsComponent,
   LanguagesComponent,
   LevelsComponent,
-  PaintedDirective,
   SubNavComponent,
   MessagesComponent,
   MessageItemComponent,
   LessonsComponent,
-  ChatBoxComponent
+  ChatBoxComponent,
+  HeaderTutorFormsComponent,
+  BeginningTutorFormComponent,
+  UploadPhotoComponent,
+  UploadCertificateComponent,
+  HigherEducationComponent,
+  UploadVideoComponent,
+  AvailabilityComponent,
+  TeacherReviewsComponent,
+  TeacherScheduleComponent,
+  ScheduledLessonsComponent,
+  CompletedLessonsComponent,
+  BookedLessonsComponent
 } from './index';
-import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { TeacherReviewsComponent } from './teacher-reviews/teacher-reviews.component';
-import { TeacherScheduleComponent } from './teacher-schedule/teacher-schedule.component';
-import { ScheduledLessonsComponent } from './lessons/scheduled-lessons/scheduled-lessons.component';
-import { CompletedLessonsComponent } from './lessons/completed-lessons/completed-lessons.component';
-import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.component';
+
 
 @NgModule({
   exports: [
@@ -40,10 +49,16 @@ import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.
     LevelsComponent,
     TeacherReviewsComponent,
     TeacherScheduleComponent,
-    PaintedDirective,
     SubNavComponent,
     MessagesComponent,
-    LessonsComponent
+    LessonsComponent,
+    HeaderTutorFormsComponent,
+    BeginningTutorFormComponent,
+    UploadPhotoComponent,
+    UploadCertificateComponent,
+    HigherEducationComponent,
+    UploadVideoComponent,
+    AvailabilityComponent
   ],
   declarations: [
     FaqComponent,
@@ -57,16 +72,29 @@ import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.
     LevelsComponent,
     TeacherReviewsComponent,
     TeacherScheduleComponent,
-    PaintedDirective,
     SubNavComponent,
     MessagesComponent,
     MessageItemComponent,
     LessonsComponent,
     ChatBoxComponent,
+    HeaderTutorFormsComponent,
+    BeginningTutorFormComponent,
+    UploadPhotoComponent,
+    UploadCertificateComponent,
+    HigherEducationComponent,
+    UploadVideoComponent,
+    AvailabilityComponent,
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
   ],
-  imports: [ CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule ],
+  imports: [
+    CommonModule,
+    ComponentsRoutingModule,
+    AuthModule,
+    SharedModule,
+    FormsModule,
+    ReactiveFormsModule,
+  ],
 })
 export class ComponentsModule {}
