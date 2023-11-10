@@ -11,8 +11,12 @@ import { PagesModule } from './pages/pages.module';
 import { SharedModule } from './shared/shared.module';
 import { HttpClientModule } from '@angular/common/http';
 
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { CardNumberPipe } from './pipes/card-number.pipe';
+import { CardExpirationPipe } from './pipes/card-expiration.pipe';
+
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, CardNumberPipe, CardExpirationPipe],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -25,7 +29,7 @@ import { HttpClientModule } from '@angular/common/http';
     SharedModule,
     HttpClientModule,
   ],
-  providers: [],
+  providers: [BsModalService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

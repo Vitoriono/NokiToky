@@ -4,9 +4,9 @@ export interface UserAccountSettings {
     userCountryFlag?: string;
     userPhonePrefix?: string;
     userPhoneNumber?: string;
-    userPhoneCode: object;
-    userTimezone?: string;
-    userLanguage?: string;
+    userPhoneCode?: { id: number; phonePrefix: string; countryFlag: string };
+    userTimezone?: { id: number; name: string };
+    userLanguage?: { id: number; name: string };
     userPhoto?: string;
 }
 export interface UserTimezone {
@@ -21,4 +21,13 @@ export interface UserPhoneCode {
     id: number;
     phonePrefix: string;
     countryFlag: string;
+}
+export interface UserTransaction {
+    transactionID: string;
+    time: Date;
+    description: string;
+    packageID: number;
+    teacherName: string;
+    amount: number;
+    status: string;
 }

@@ -5,20 +5,20 @@
             <span class="form-group__label">Profile image</span>
             <div class="form-group__file-inner">
                 <div class="form-group__file-photo" [style.background-image]="'url(' + userAccountSettings.userPhoto + ')'" *ngIf="userAccountSettings.userPhoto">
-                    <a class="form-group__file-edit">Edit</a>
+                    <button class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)">Edit</button>
                 </div>
                 <div class="form-group__file-input">
                     <label for="userPhoto">Upload photo <img src="../../../../assets/images/icon-upload-file.svg" alt=""></label>
-                    <input type="file" id="userPhoto" formControlName="userPhoto" accept=".jpg, .png" (change)="onFileSelected($event)">
+                    <input type="file" id="userPhoto" (change)="onFileSelected($event)" accept=".jpg, .png">
                     <span class="form-group__file-descr">Maximum size - 2MB.</span>
                     <span class="form-group__file-descr">JPG or PNG format.</span>
-                    <a class="form-group__file-delete">Delete Photo</a>
+                    <button class="link-btn">Delete Photo</button>
                 </div>
             </div>
         </div>
         <div class="form-group">
             <label for="firstName">First name</label>
-            <input type="text" id="firstName" formControlName="firstName" required>
+            <input type="text" id="firstName" formControlName="userFirstName" required>
         </div>
         <div class="form-group">
             <label for="userLastName">Last name</label>
@@ -33,7 +33,7 @@
                     </ng-container>
                 </select>
                 <span>{{ settingAccountForm.value.userPhoneCode.phonePrefix }}</span>
-                <input type="text" id="phoneNumber" formControlName="phoneNumber" required>
+                <input type="text" id="phoneNumber" formControlName="userPhoneNumber" required>
             </div>
         </div>
         <div class="form-group">
@@ -58,16 +58,47 @@
                 <ul class="form-group__networks-list">
                     <li class="form-group__networks-item">
                         <span><img src="../../../../assets/images/icon-google.svg" alt="">Connected as Ilona Karpenko</span>
-                        <a href="#">Disconnect</a>
+                        <button class="link-btn">Disconnect</button>
                     </li>
                 </ul>
-                <a href="#" class="button secondary-btn">Add new</a>
+                <button class="button secondary-btn">Add new</button>
             </div>
         </div>
         <div class="form-group form-group__btns">
             <input type="submit" value="Save changes" class="button save-btn">
-            <input type="submit" value="Delete account" class="button delete-btn">
+            <input type="submit" value="Delete account" (click)="openDeleteAccountModal(deleteAccountTemplate)" class="button delete-btn">
         </div>
     </form>
 </div>
 
+<ng-template #editPhotoTemplate>
+    <div class="settings-modal edit-photo__modal">
+        <h3 class="title">Edit thumbnail</h3>
+        <div class="edit-photo">
+            <div class="edit-photo__editor">
+            </div>
+            <p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
+        </div>
+        <div class="settings-modal__btns">
+            <button class="button settings-action-btn">Save</button>
+            <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+        </div>
+    </div>
+</ng-template>
+
+<ng-template #deleteAccountTemplate>
+    <div class="settings-modal delete-acount__modal">
+        <h3 class="title">Delete account</h3>
+        <p class="delete-acount__modal-descr">Warning! Deleting your account is not reversible once the process is complete. If you are certain you wish to delete your account, type your email address in the field below.</p>
+        <form (ngSubmit)="onDeleteAccount()" #deleteAccountForm="ngForm">
+            <div class="form-froup">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" ngModel required>
+              </div>
+            <div class="settings-modal__btns">
+                <input type="submit" value="Delete" [disabled]="deleteAccountForm.invalid" class="button settings-action-btn">
+                <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+            </div>
+        </form>
+    </div>
+</ng-template>

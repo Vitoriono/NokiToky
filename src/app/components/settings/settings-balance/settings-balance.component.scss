@@ -50,8 +50,7 @@
             padding: 10px 30px 10px 10px;
             text-align: right;
         }
-        a {
-            color: $rose-color;
+        .link-btn {
             margin-bottom: 4px;
 
             &:last-child {
@@ -60,4 +59,25 @@
         }
     }
 
+}
+.transaction__modal {
+
+    .settings-modal h3.title {
+        text-align: center;
+    }
+    .settings-action-btn {
+        margin-right: 0;
+        width: 141px;
+    }
+}
+.transaction-details {
+    li {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+    }
+    .transaction-value {
+        font-weight: $title-weight-text;
+    }
 }

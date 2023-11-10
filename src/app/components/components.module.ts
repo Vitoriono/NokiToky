@@ -49,7 +49,7 @@ import { SettingsBalanceComponent } from './settings/settings-balance/settings-b
     PaintedDirective,
     SubNavComponent,
     MessagesComponent,
-    LessonsComponent
+    LessonsComponent,
   ],
   declarations: [
     FaqComponent,

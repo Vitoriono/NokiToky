@@ -5,6 +5,23 @@ import { Injectable } from '@angular/core';
 })
 export class UserSettingsService {
 
+  // getUserAccountSettings() {
+  //   return [
+  //     {
+  //       userFirstName: 'John',
+  //       userLastName: 'Doe',
+  //       userCountryFlag: 'US',
+  //       userPhonePrefix: '+1',
+  //       userPhoneNumber: '0983543478',
+  //       userPhoneCode: { id: 1, phonePrefix: '+38', countryFlag: 'EN' },
+  //       userTimezone: 'GMT',
+  //       userLanguage: 'en',
+  //       userPhoto: '../../../../assets/images/account-settings-photo.png'
+  //     }
+  //   ]
+  // }
+  
+
   getUserTimezones() {
     return [
       { id: 1, name: 'Europe/London GMT +0:00' },
@@ -34,4 +51,29 @@ export class UserSettingsService {
       { id: 6, phonePrefix: '+66', countryFlag: 'JP' },
     ]
   }
+
+  getUserTransactions() {
+    return [
+      { 
+        transactionID: 'C1125643575474623',
+        time: new Date("2023-04-07"),
+        description: 'Paid for package',
+        packageID: 123265142,
+        teacherName: 'Angela Camindo',
+        amount: 70,
+        status: 'Completed'
+      },
+      { 
+        transactionID: 'C1125643575474654',
+        time: new Date("2023-04-07"),
+        description: 'Paid for package',
+        packageID: 123265143,
+        teacherName: 'Cristina Novak',
+        amount: 70,
+        status: 'Completed'
+      }
+    ]
+  }
+
+
 }

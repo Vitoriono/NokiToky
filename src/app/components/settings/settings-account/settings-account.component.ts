@@ -1,7 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserTimezone, UserAccountSettings, UserLanguage, UserPhoneCode } from 'src/app/interfaces/user-settings.interfaces';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
+import { SettingsModalService } from '../settings-modal.service';
 
 @Component({
   selector: 'app-settings-account',
@@ -10,13 +11,17 @@ import { UserSettingsService } from 'src/app/services/user-settings.service';
 })
 export class SettingsAccountComponent implements OnInit {
 
-  userAccountSettings: UserAccountSettings;
+  userAccountSettings: UserAccountSettings = {};
   settingAccountForm!: FormGroup;
   userTimezones: UserTimezone[] = [];
   userLanguages: UserLanguage[] = [];
   userPhoneCodes: UserPhoneCode[] = [];
 
-  constructor(private formBuilder: FormBuilder, private userSettingsService: UserSettingsService) { 
+  constructor(
+    private formBuilder: FormBuilder, 
+    private userSettingsService: UserSettingsService, 
+    private settingsModalServie: SettingsModalService
+    ) { 
     this.userAccountSettings = {
       userFirstName: 'John',
       userLastName: 'Doe',
@@ -24,8 +29,8 @@ export class SettingsAccountComponent implements OnInit {
       userPhonePrefix: '+1',
       userPhoneNumber: '0983543478',
       userPhoneCode: { id: 1, phonePrefix: '+38', countryFlag: 'EN' },
-      userTimezone: 'GMT',
-      userLanguage: 'en',
+      userTimezone:  { id: 1, name: 'Europe/London GMT +0:00'},
+      userLanguage: { id: 1, name: 'English'},
       userPhoto: '../../../../assets/images/account-settings-photo.png'
     };
   }
@@ -40,21 +45,13 @@ export class SettingsAccountComponent implements OnInit {
   initForm() {
     this.settingAccountForm = this.formBuilder.group({
       userFirstName: [this.userAccountSettings.userFirstName || '', Validators.required],
-      userlastName: [this.userAccountSettings.userLastName || '', Validators.required],
+      userLastName: [this.userAccountSettings.userLastName || '', Validators.required],
       userPhoneNumber: [this.userAccountSettings.userPhoneNumber || '', Validators.required],
       userPhoneCode: [this.userAccountSettings.userPhoneCode || null, Validators.required],
       userTimezone: [this.userAccountSettings.userTimezone || null, Validators.required],
       userLanguage: [this.userAccountSettings.userLanguage || null, Validators.required],
       userPhoto: [this.userAccountSettings.userPhoto || '', Validators.required],
     });
-  }
-
-  onFileSelected(event: Event): void {
-    const inputElement = event.target as HTMLInputElement;
-    if (inputElement && inputElement.files && inputElement.files.length > 0) {
-      const file = inputElement.files[0];
-      this.userAccountSettings.userPhoto = URL.createObjectURL(file);
-    }
   }
 
 
@@ -69,5 +66,30 @@ export class SettingsAccountComponent implements OnInit {
   loadUserPhoneCodes() {
     this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
   }
-  
+
+  onFileSelected(event: any): void {
+    const inputElement = event.target as HTMLInputElement;
+    
+    if (inputElement.files && inputElement.files.length > 0) {
+      const selectedFile = inputElement.files[0];
+      inputElement.value = '';
+      this.userAccountSettings.userPhoto = URL.createObjectURL(selectedFile);
+    }
+  }
+
+  openEditPhotoModal(editPhotoModal: TemplateRef<any>) {
+    this.settingsModalServie.openSettingsModal(editPhotoModal);
+  }
+
+  openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
+    this.settingsModalServie.openSettingsModal(deleteAccountModal);
+  }
+
+  closeSettingsModals() {
+    this.settingsModalServie.closeSettingsModal();
+  }
+
+  onDeleteAccount() {
+    console.log('Account was deleted');
+  }
 }

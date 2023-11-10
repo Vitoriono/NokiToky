@@ -133,34 +133,5 @@
             background-color: $grey-color;
         }
     }
-    .settings-action-btn {
-        font-weight: $subtitle-weight-text;
-        padding: 14px 40px;
-        height: 48px;
-        width: fit-content;
-        color: $white-color;
-        background-color: $rose-color; 
 
-        &:hover {
-            background-color: $grey-color; 
-        }
-        &:active {
-            background-color: $rose-color; 
-        }
-    }
-    .settings-cancel-btn {
-        font-weight: $subtitle-weight-text;
-        padding: 14px 40px;
-        height: 48px;
-        width: fit-content;
-        color: $white-color;
-        background-color: $grey-color; 
-
-        &:hover {
-            background-color: $rose-color; 
-        }
-        &:active {
-            background-color: $grey-color;
-        }
-    }
 }
