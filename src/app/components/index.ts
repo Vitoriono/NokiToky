@@ -21,3 +21,6 @@ export * from './tutor-registration/upload-video/upload-video.component';
 export * from './tutor-registration/availability/availability.component';
 export * from './teacher-reviews/teacher-reviews.component';
 export * from './teacher-schedule/teacher-schedule.component';
+export * from './lessons/scheduled-lessons/scheduled-lessons.component';
+export * from './lessons/completed-lessons/completed-lessons.component';
+export * from './lessons/booked-lessons/booked-lessons.component';

@@ -29,7 +29,10 @@ import {
   UploadVideoComponent,
   AvailabilityComponent,
   TeacherReviewsComponent,
-  TeacherScheduleComponent
+  TeacherScheduleComponent,
+  ScheduledLessonsComponent,
+  CompletedLessonsComponent,
+  BookedLessonsComponent
 } from './index';
 
 
@@ -81,6 +84,9 @@ import {
     HigherEducationComponent,
     UploadVideoComponent,
     AvailabilityComponent,
+    ScheduledLessonsComponent,
+    CompletedLessonsComponent,
+    BookedLessonsComponent,
   ],
   imports: [
     CommonModule,
