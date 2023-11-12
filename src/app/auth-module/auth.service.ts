@@ -1,16 +1,8 @@
 import { Injectable } from '@angular/core';
-import {
-  IAuth,
-  IRegistration,
-  ITokenResponse,
-} from '../interfaces/auth.interfaces';
-import {
-  HttpClient,
-  HttpHeaders,
-  HttpErrorResponse,
-} from '@angular/common/http';
-import { Observable, catchError, map, throwError } from 'rxjs';
-import { apiUrlAuthLogin, baseURL } from 'src/environments/environment';
+import { IAuth, IRegistration, ITokenResponse } from '../interfaces/auth.interfaces';
+import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
+import { Observable, catchError, throwError } from 'rxjs';
+import { baseURL } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -49,6 +41,12 @@ export class AuthService {
       .post<string>(`${baseURL}user/register`, registration, {
         headers: this.headers,
       })
+      .pipe(catchError(this.handleError));
+  }
+
+  passwordRecovery(pass: string): Observable<ITokenResponse> {
+    return this.http
+      .post<ITokenResponse>(`https://nokitoki.azurewebsites.net/api/user/forgot-password`, pass, { headers: this.headers })
       .pipe(catchError(this.handleError));
   }
 

@@ -72,4 +72,8 @@ export class AuthComponent implements OnInit {
   leadToAuth() {
     this.formSwichService.setForm(FormList.registration);
   }
+
+  leadToPassRecovery() {
+    this.formSwichService.setForm(FormList.passRecovery);
+  }
 }
