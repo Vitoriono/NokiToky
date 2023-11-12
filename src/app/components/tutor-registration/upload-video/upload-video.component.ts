@@ -18,23 +18,14 @@ export class UploadVideoComponent {
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
     private uploadFilesService: UploadFilesService
-  ) {}
+    ) {}
 
-  @ViewChild('file', {static: true}) inputUpload!: ElementRef;
-  @ViewChild('description', {static: true}) inputDescription!: ElementRef;
-  
-
+    @ViewChild('file', {static: true}) inputUpload!: ElementRef;
+    @ViewChild('description', {static: true}) inputDescription!: ElementRef;
+    savedFile!: File | undefined;
+    
   ngOnInit(): void {
     this.setDescription();
-  }
-
-  setDescription(){
-    fromEvent(this.fileInput, 'change')
-      .subscribe( element => {
-        let fileName = `${(element as any).target.files[0].name}`;
-        let fileSize = `${(((element as any).target.files[0].size) * Math.pow(10, -6)).toFixed(1)} Mb`
-        this.inputDescription.nativeElement.value = fileName + ' '.repeat(5) + fileSize;
-      })
   }
 
   private get fileInput(): HTMLInputElement {
@@ -45,14 +36,21 @@ export class UploadVideoComponent {
     this.inputUpload.nativeElement.click();
   }
 
-  anotherButton(){
-    this.uploadFilesService.form.append('file', (this.fileInput as any).files[0]);
+  setDescription(){
+    fromEvent(this.fileInput, 'change')
+      .subscribe( event => {
+        let target = event?.target as HTMLInputElement;
+        let file = (target.files as FileList)[0];
+        this.savedFile = file;
+
+        let fileName = `${file.name}`;
+        let fileSize = `${((file.size) * Math.pow(10, -6)).toFixed(1)} Mb`
+        this.inputDescription.nativeElement.value = fileName + ' '.repeat(5) + fileSize;
+      })
   }
 
   leadToUploadCertificate() {
-    
-    this.uploadFilesService.upload().subscribe(elem => console.log(elem));
-
+    this.uploadFilesService.form.append('video_file', this.savedFile as File);
     this.store$.dispatch(new LeadToSixStep());
     this.formSwichService.setFormTutor(TutorFormList.availability);
   }

@@ -15,10 +15,10 @@ export class UploadFilesService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  public upload(): Observable<any> {
+  public upload(): Observable<unknown> {
     this.headers.append('Content-Type', 'multipart/form-data');
     return this.http.post('http://localhost:3000/upload', this.form, {headers: this.headers})
-    .pipe(catchError(this.handleError));
+      .pipe(catchError(this.handleError));
   }
 }
 

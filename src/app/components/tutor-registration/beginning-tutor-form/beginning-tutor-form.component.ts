@@ -1,10 +1,11 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { UploadFilesService } from 'src/app/services/upload-files.service';
 
 @Component({
   selector: 'app-beginning-tutor-form',
@@ -14,7 +15,8 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 export class BeginningTutorFormComponent {
   constructor(
     private formSwichService: FormSwichService,
-    private store$: Store<ChangeState>
+    private store$: Store<ChangeState>,
+    private uploadFilesService: UploadFilesService
   ) {}
 
   countryList = ['Ukraine', 'Germany', 'Great Britain', 'Spain'];
@@ -23,43 +25,47 @@ export class BeginningTutorFormComponent {
 
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-  selectedLanguage: Array<{ level:string; language:string }>= [];
+  selectedLanguageList: Array<{ level:string; language:string }>= [];
   form!: FormGroup;
   showCountryList!: boolean;
   showLanguageList!: boolean;
   showLevelList!: boolean;
   showTeachingList!: boolean;
+  
+  selectedCountry!: string;
+  selectedLanguage!: string;
+  selectedTeaching!: string;
+
   index: number | undefined = undefined;
   disabled: boolean = false;
-  rememberMe: boolean = false;
+  adult: boolean = false;
+
+  dateUnix: number = 1534032000;
 
   ngOnInit(): void {
     this.getForm();
   }
 
   checkBox() {
-    this.rememberMe = !this.rememberMe;
+    this.adult = !this.adult;
   }
 
   getForm(): void {
     this.form = new FormGroup({
       name: new FormControl(null, [Validators.required,Validators.minLength(2)]),
       surname: new FormControl(null, [Validators.required,Validators.minLength(2)]),
-      country: new FormControl(null, Validators.required),
-      language: new FormControl(null, Validators.required),
-      teaching: new FormControl(null, Validators.required),
     });
   }
 
   getLanguageValue(value: string) {
-    const index = this.selectedLanguage.findIndex(elem => elem.language == value)
+    const index = this.selectedLanguageList.findIndex(elem => elem.language == value)
       if(index == -1){
-        this.selectedLanguage.push({ language: value, level: ''});
+        this.selectedLanguageList.push({ language: value, level: ''});
       }
    }
 
   getLevelValue(language: string, level: string) {
-    this.selectedLanguage.find((elem) => {
+    this.selectedLanguageList.find((elem) => {
       if (elem.language === language) {
         elem.level  = level;
       }
@@ -71,13 +77,33 @@ export class BeginningTutorFormComponent {
   }
 
   deleteItem(i: number) {
-    this.selectedLanguage.splice(i, 1);
+    this.selectedLanguageList.splice(i, 1);
   }
 
-  onSubmit(form: FormGroup): void {}
+  getCountry(country: string){
+    this.selectedCountry = country;
+  }
 
-  leadToUploadPhoto() {
+  getLanguage(language: string){
+    this.selectedLanguage = language;
+  }
+
+  getTeaching(teaching: string){
+    this.selectedTeaching = teaching;
+  }
+
+  onSubmit(form: FormGroup): void {
+    let tutor = {
+      ...form.value, 
+      country: this.selectedCountry,
+      languages: this.selectedLanguageList,
+      teaching: this.selectedLanguage,
+      adult: this.adult
+    }
+    this.uploadFilesService.form.append('tutor', JSON.stringify(tutor));
+
     this.store$.dispatch(new LeadToSecondStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
   }
+
 }

@@ -31,6 +31,7 @@ import {
   TeacherReviewsComponent,
   TeacherScheduleComponent
 } from './index';
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 
 @NgModule({
@@ -89,6 +90,7 @@ import {
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
+    ImageCropperModule
   ],
 })
 export class ComponentsModule {}
