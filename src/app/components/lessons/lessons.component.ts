@@ -7,4 +7,10 @@ import { Component } from '@angular/core';
 })
 export class LessonsComponent {
 
+  selectedLessons: string = 'scheduledLessons';
+
+
+  changeLessons(lessons: string): void {
+    this.selectedLessons = lessons;
+  }
 }

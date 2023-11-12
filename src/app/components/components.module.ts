@@ -29,7 +29,10 @@ import {
   UploadVideoComponent,
   AvailabilityComponent,
   TeacherReviewsComponent,
-  TeacherScheduleComponent
+  TeacherScheduleComponent,
+  ScheduledLessonsComponent,
+  CompletedLessonsComponent,
+  BookedLessonsComponent
 } from './index';
 import { ImageCropperModule } from 'ngx-image-cropper';
 
@@ -82,6 +85,9 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     HigherEducationComponent,
     UploadVideoComponent,
     AvailabilityComponent,
+    ScheduledLessonsComponent,
+    CompletedLessonsComponent,
+    BookedLessonsComponent,
   ],
   imports: [
     CommonModule,
