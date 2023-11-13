@@ -15,6 +15,8 @@ import { PagesModule } from './pages/pages.module';
 import { ComponentsModule } from './components/components.module';
 import { AuthModule } from './auth-module/auth.module';
 import { AppComponent } from './app.component';
+import { httpInterceptorProviders } from './interceptor';
+
 
 @NgModule({
   declarations: [AppComponent],
@@ -40,7 +42,7 @@ import { AppComponent } from './app.component';
     EffectsModule.forRoot([]),
     StoreRouterConnectingModule.forRoot(),
   ],
-  providers: [],
+  providers: [httpInterceptorProviders],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

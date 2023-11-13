@@ -40,8 +40,6 @@ export class BeginningTutorFormComponent {
   disabled: boolean = false;
   adult: boolean = false;
 
-  dateUnix: number = 1534032000;
-
   ngOnInit(): void {
     this.getForm();
   }

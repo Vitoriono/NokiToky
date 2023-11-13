@@ -2,7 +2,6 @@ import { Injectable } from '@angular/core';
 import {
   IAuth,
   IRegistration,
-  ITokenResponse,
 } from '../interfaces/auth.interfaces';
 import {
   HttpClient,
@@ -29,10 +28,10 @@ export class AuthService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  authenticate(auth: IAuth): Observable<ITokenResponse> {
+  authenticate(auth: IAuth): Observable<unknown> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<ITokenResponse>(`${baseURL}user/login`, auth, {
+      .post<unknown>(`${baseURL}user/login`, auth, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
@@ -50,5 +49,10 @@ export class AuthService {
   requestRegistration(wizards: IRegistration) {
     this.registration = { ...this.registration, ...wizards };
     return this.registrate(this.registration);
+  }
+
+  getUser(): Observable<unknown>{
+    return this.http
+      .get<unknown>('https://nokitoki.azurewebsites.net/api/user/current')
   }
 }

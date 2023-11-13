@@ -62,15 +62,17 @@ export class InterestsComponent {
       this.selectedInterests[i] += 1;
     });
     return {
-      languageId: +localStorage.getItem('languageId')!,
-      languageLevel: localStorage.getItem('languageLevel') as Levels,
-      purpose: localStorage.getItem('purpose')!,
+      language: { 
+                  languageId: +localStorage.getItem('languageId')!,
+                  level: localStorage.getItem('languageLevel') as Levels,
+                  purpose: localStorage.getItem('purpose')!,
+                },
       interestIds: this.selectedInterests,
     };
   }
 
   submit() {
-    this.authService.requestRegistration(this.completeResult());
+    this.authService.requestRegistration(this.completeResult()).subscribe(x => console.log(x));
     localStorage.clear();
     this.newItemEvent.emit();
   }

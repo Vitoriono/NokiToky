@@ -50,7 +50,9 @@ export class AuthComponent implements OnInit {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
-        (data) => {},
+        () => {
+          this.authService.getUser().subscribe(x => console.log(x));
+        },
         (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,
