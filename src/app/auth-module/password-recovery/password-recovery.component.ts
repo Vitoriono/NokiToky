@@ -23,11 +23,7 @@ export class PasswordRecoveryComponent implements OnInit{
   alertTypes = AlertType;
 
   form!: FormGroup;
-  swap: boolean = false;
-  password: string = 'password';
-  text: string = 'text';
   disabled: boolean = false;
-  rememberMe: boolean = false;
 
   ngOnInit(): void {
     this.getForm();
@@ -46,10 +42,8 @@ export class PasswordRecoveryComponent implements OnInit{
 
       this.authService.passwordRecovery(passwordRecovery).subscribe(
         (data) => {
-          console.log('123')
         },
         (error) => {
-          console.log('456')
           this.alertService.setAlert({
             type: this.alertTypes.danger,
             text: error.message,
@@ -57,7 +51,6 @@ export class PasswordRecoveryComponent implements OnInit{
         },
         () => {}
       );
-      // this.formSwichService.setForm(FormList.languages);
     }
     this.disabled = true;
   }
