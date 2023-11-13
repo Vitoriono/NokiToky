@@ -1,0 +1,122 @@
+@import "../../../../assets/styles/variables";
+
+@mixin input-slash {
+	content: "";
+	position: absolute;
+	top: 12px;
+	height: 30px;
+	width: 7px;
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='7' height='14' viewBox='0 0 7 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath opacity='0.5' d='M5.228 0.211999H6.446L1.826 13.4H0.608L5.228 0.211999Z' fill='%235B6574'/%3e%3c/svg%3e");
+	background-size: contain;
+	background-repeat: no-repeat no-repeat;
+	background-position: center center;
+	cursor: pointer;
+}
+
+.forms-container {
+	margin: 40px auto;
+	max-height: 890px;
+	width: 470px;
+	border-radius: 20px;
+	padding-top: 30px;
+}
+
+h4 {
+	margin: 20px 0 15px 30px;
+}
+
+label {
+	font-size: $body-size-text;
+	font-weight: $body-weight-text;
+	line-height: 1.4;
+	margin-bottom: 5px;
+	color: $grey-color;
+}
+
+.form-group {
+	margin-left: 30px;
+
+	&__input-block {
+		flex-direction: column;
+		justify-content: space-between;
+		height: 420px;
+	}
+
+	&__sertificate {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		width: 337px;
+		margin-bottom: 20px;
+	}
+}
+
+
+.input-item {
+	&__date {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		width: 410px;
+	}
+
+	&__date-start {
+		position: relative;
+
+		&:before {
+			@include input-slash;
+			left: 50px;
+		}
+
+		&:after {
+			@include input-slash;
+			left: 105px;
+		}
+	}
+
+	&__date-completion {
+		position: relative;
+
+		&:before {
+			@include input-slash;
+			left: 50px;
+		}
+
+		&:after {
+			@include input-slash;
+			left: 105px;
+		}
+	}
+
+	&__date-item {
+		width: 195px;
+	}
+}
+
+.check-block {
+	display: flex;
+	align-items: center;
+	margin-bottom: 16px;
+
+	&__input {
+		width: 18px;
+		height: 18px;
+		background-color: $white-color;
+		color: $white-color;
+		border: 2px solid $grey-color;
+		cursor: pointer;
+		margin: 2px 9px 0px 0px;
+	}
+
+	&__label {
+		margin-top: 8px;
+	}
+
+	&__input:checked {
+		background-color: $grey-color;
+	}
+}
+
+.submit-button {
+	margin: 20px 0 30px 0;
+}

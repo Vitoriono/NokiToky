@@ -9,6 +9,8 @@ import {
   MODAL_UNARCHIVE_LEFT,
 } from 'src/app/constants/message-item.constants';
 import { IContact } from 'src/app/interfaces/message.interfaces';
+import { SharedService } from 'src/app/shared/shared.service';
+import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
 
 @Component({
   selector: 'app-message-item',
@@ -18,12 +20,14 @@ import { IContact } from 'src/app/interfaces/message.interfaces';
 export class MessageItemComponent {
   constructor(
     private messageService: MessagesService,
+    private sharedService: SharedService,
     private activatedRoute: ActivatedRoute
   ) {}
 
   contacts!: Array<IContact>;
   activeItem!: IContact;
   modalState!: Modal;
+  idModal: string = ID_MODAL_MESSAGE;
   param!: string | null;
   archived!: boolean;
   modalX?: number;
@@ -61,7 +65,7 @@ export class MessageItemComponent {
 
   invokeArchivation(index: number) {
     this.positionModal(index);
-    this.modalState = this.messageService.invokeModal('message-fade');
+    this.modalState = this.sharedService.invokeModal(ID_MODAL_MESSAGE);
     this.modalState.show();
   }
 

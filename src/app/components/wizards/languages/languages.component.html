@@ -10,15 +10,18 @@
     <img src="assets/images/{{ lng }}.svg" alt="" />
     <span class="language-list__items">{{ lng }}</span>
   </div>
-  <select
-    class="form-select another-lang"
-    aria-label="Default select example"
-  >
-    <option disabled selected>Another language</option>
-    <option value="1">Swahili</option>
-    <option value="2">Portuguese</option>
-    <option value="3">Vietnamese</option>
-  </select>
+  <div class="language-block">
+    <input #languageVar readonly required 
+           formControlName="language" 
+           id="text" type="text" placeholder="Another language"
+      class="form-control form-item" />
+    <div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
+    <ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+      <li *ngFor="let lng of anotherLanguageList" class="common-block__item">
+        <span (click)="languageVar.value = lng; showLanguageList = false">{{lng}}</span>
+      </li>
+    </ul>
+  </div>
   <div class="submit-block">
     <button
       [disabled]="disabled"

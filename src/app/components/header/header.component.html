@@ -42,10 +42,10 @@
             <a href="#">Find teacher</a>
           </li>
           <li class="header-menu__item">
-            <a href="#">Become Teacher</a>
-          </li>
+            <a (click)="becomeTeacher()">Become Teacher</a>
+          </li>            
         </ul>
-        <a (click)="openModal()" 
+        <a (click)="logIn()" 
            class="account-btn button" 
            [ngStyle]="{'display':changeTemplate == false ? '' : 'none'}">Log in<span class="animated-el-1"></span></a>
         <div class="header-account" [ngStyle]="{'display':changeTemplate == false ? 'none' : 'flex'}">
