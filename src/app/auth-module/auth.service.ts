@@ -44,12 +44,6 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
-  passwordRecovery(pass: string): Observable<ITokenResponse> {
-    return this.http
-      .post<ITokenResponse>(`https://nokitoki.azurewebsites.net/api/user/forgot-password`, pass, { headers: this.headers })
-      .pipe(catchError(this.handleError));
-  }
-
   requestRegistration(wizards: IRegistration) {
     this.registration = { ...this.registration, ...wizards };
     return this.registrate(this.registration);
