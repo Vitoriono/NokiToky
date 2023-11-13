@@ -3,7 +3,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainPageComponent } from './pages/main-page/main-page.component';
 import { AuthComponent } from './auth-module/auth/auth.component';
 import { RegistrationComponent } from './auth-module/registration/registration.component';
-
 import {
   GoalsComponent,
   InterestsComponent,
@@ -11,6 +10,7 @@ import {
   LevelsComponent,
 } from './components';
 import { TeacherPageComponent } from './pages/teacher-page/teacher-page.component';
+
 
 const routes: Routes = [
   { path: '', component: MainPageComponent },

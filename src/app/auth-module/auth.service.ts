@@ -1,14 +1,6 @@
 import { Injectable } from '@angular/core';
-import {
-  IAuth,
-  IRegistration,
-  ITokenResponse,
-} from '../interfaces/auth.interfaces';
-import {
-  HttpClient,
-  HttpHeaders,
-  HttpErrorResponse,
-} from '@angular/common/http';
+import { IAuth, IRegistration, ITokenResponse } from '../interfaces/auth.interfaces';
+import { HttpClient, HttpHeaders, HttpErrorResponse } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 
@@ -36,6 +28,11 @@ export class AuthService {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
+  }
+
+  getCurrentUser(): Observable<any> {
+    //Метод проверяет прошла ли авторизация
+    return this.http.get(`${baseURL}user/current`);
   }
 
   registrate(registration: IRegistration): Observable<string> {

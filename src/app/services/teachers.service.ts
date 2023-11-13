@@ -1,28 +1,24 @@
 import { Injectable } from '@angular/core';
-import {   
+import {
   LanguageLevels,
-  TeacherApiResponse, 
-  Teacher
+  TeacherApiResponse,
+  Teacher,
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
-import { map } from 'rxjs/operators'; 
+import { map } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { apiUrlTeacher  } from 'src/environments/environment';
-
-
-
+import { apiUrlTeacher } from 'src/environments/environment';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class TeachersService {
   apiUrlTeacher: string = apiUrlTeacher;
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
 
   /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
   В Методе getTeacherDataArr добавить URL и раскоментировать.
   Остальное удалить. Убрать 'of' из импорта*/
-
 
   languageLevelsStyles: { [key: string]: string } = {
     [LanguageLevels.A1]: 'level-a1',
@@ -83,7 +79,7 @@ export class TeachersService {
     curentLessons: '300',
     description:
       'Lorem ipsum dolor sit amet consectetur. Auctor sed lacus mauris neceget. Ac mi pharetra sit malesuada magnis rhoncus nec. Justoscelerisque lobortis mattis tempus montes sagittis. Eu sed mauriscum risus rhoncus. Tortor lectus vitae massa viverra. Dignisscelerisque nec sed malesuada. Convallis laoreet ullamcorperpellentesque nisi ut. Dui quam ultricies mauris non sit lectus.Viverra libero vestibulum id egestas blandit lobortis ultrices. Ametsed aliquam arcu faucibus.',
-      minPrice: 8,
+    minPrice: 8,
     teacherRait: '4.8',
     lessonsPrices: [
       { lessonName: 'Пробный урок', price: 10 },
@@ -98,16 +94,17 @@ export class TeachersService {
     // return this.http.get<TeacherData>('URL');
     return of(this.teacherDataArr);
   }
-  
+
   getDataTeachers(): Observable<Teacher[]> {
     return this.http.get<TeacherApiResponse>(this.apiUrlTeacher).pipe(
-      map(response => {
-        return response.items.map(teacher => {
-          const minPrice = Math.min(...teacher.languages.map(lang => lang.price));
-          return { ...teacher, minPrice }
+      map((response) => {
+        return response.items.map((teacher) => {
+          const minPrice = Math.min(
+            ...teacher.languages.map((lang) => lang.price)
+          );
+          return { ...teacher, minPrice };
         });
       })
     );
   }
-
 }

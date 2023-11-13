@@ -6,9 +6,9 @@ export const environment = {
   production: false
 };
 
-export const baseURL = 'https://nokitoki.azurewebsites.net/api/'
+export const baseURL = 'https://nokitoki.azurewebsites.net/api/';
 
-export const apiUrlTeacher = baseURL + 'apiTeacher' + '/page?size=1';
+export const apiUrlTeacher = `${baseURL}teachers/page`;
 
 /*
  * For easier debugging in development mode, you can import the following file
