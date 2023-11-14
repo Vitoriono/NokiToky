@@ -40,14 +40,6 @@ export class UploadPhotoComponent {
     this.input!.nativeElement.click();
   }
 
-  fromBlobToBase64(blob: Blob){
-     let reader = new FileReader();
-      reader.readAsDataURL(blob);
-      reader.onload = () => {
-          this.urlPhoto = <string>reader.result;
-      }
-  }
-
   setPreview(){
      fromEvent(this.fileInput, 'change')
       .subscribe( event => {
@@ -56,7 +48,8 @@ export class UploadPhotoComponent {
         
         this.savedEvent = event;
         this.savedFile = file;
-        this.fromBlobToBase64(file);
+        this.uploadFilesService.fromBlobToBase64(file)
+          .subscribe(converted => {this.urlPhoto = converted});
       })
   }
 
@@ -70,8 +63,9 @@ export class UploadPhotoComponent {
 
   saveEditedPhoto(){
     this.savedFile = this.croppedImage;
-    this.fromBlobToBase64(this.croppedImage as Blob);
     this.imageChangedEvent = undefined;
+    this.uploadFilesService.fromBlobToBase64(this.croppedImage as Blob)
+          .subscribe(converted => {this.urlPhoto = converted});
   }
 
   cancelEditing(){

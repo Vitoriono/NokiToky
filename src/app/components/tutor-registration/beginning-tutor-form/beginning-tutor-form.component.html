@@ -13,32 +13,32 @@
 		</div>
 		<div class="country-block">
 			<label class="label" for="country">Country</label>
-			<input #countryVar readonly required 
+			<input [value]="selectedCountry" readonly required 
 						 id="text" 
 						 type="text" class="form-control form-item" 
 			/>
 			<div (click)="showCountryList = !showCountryList" class="arrow-bottom" ></div>
 				<ul [ngClass]="showCountryList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
 					<li *ngFor="let country of countryList" class="common-block__item">
-						<span (click)="getCountry(country); countryVar.value = country; showCountryList = false">{{country}}</span>
+						<span (click)="setCountry(country)">{{country}}</span>
 					</li>
 				</ul>
 		</div>
 		<div class="language-block">
 			<label class="label" for="language">Language</label>
-			<input #languageVar readonly required 
+			<input [value]="selectedLanguage" readonly required 
 				     id="text" 
 						 type="text" class="form-control form-item" 
 			/>
 			<div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
 			<ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 				<li *ngFor="let lng of languageList" class="common-block__item">
-					<span (click)="getLanguage(lng); languageVar.value = lng; showLanguageList = false">{{lng}}</span>
+					<span (click)="setLanguage(lng)">{{lng}}</span>
 				</li>
 			</ul>
 		</div>
-		<span (click)="getLanguageValue(languageVar.value)" 
-		      [ngStyle]="{'display':!!languageVar.value == true ? 'block' : 'none'}" 
+		<span (click)="getLanguageValue()" 
+		      [ngStyle]="{'display':!!selectedLanguage == true ? 'block' : 'none'}" 
 					class="form-link add-language-link"
 		>
 			Add language
@@ -76,12 +76,12 @@
 			<label [ngClass]="selectedLanguageList.length > 0 ? 'teaching-label' : 'label'" for="teaching">
 				Language for teaching
 			</label>
-			<input #teachingVar readonly required  id="text" type="text"
+			<input [value]="selectedTeaching" readonly required  id="text" type="text"
 				class="form-control form-item" />
 			<div (click)="showTeachingList = !showTeachingList" class="arrow-bottom"></div>
 			<ul [ngClass]="showTeachingList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 				<li *ngFor="let teach of selectedLanguageList" class="common-block__item">
-					<span (click)="getTeaching(teach.language); teachingVar.value = teach.language; showTeachingList = false">{{teach.language}}</span>
+					<span (click)="setTeaching(teach.language)">{{teach.language}}</span>
 				</li>
 			</ul>
 		</div>
