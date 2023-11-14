@@ -48,9 +48,14 @@ export class AuthComponent implements OnInit {
 
   onSubmit(form: FormGroup): void {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
+
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
-        (data) => {},
+        (data) => {
+          this.authService.getCurrentUser().subscribe((userinfo) => {
+            console.log(userinfo);
+          });
+        },
         (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,
@@ -67,4 +72,6 @@ export class AuthComponent implements OnInit {
   leadToAuth() {
     this.formSwichService.setFormUser(UserFormList.registration);
   }
+
+
 }

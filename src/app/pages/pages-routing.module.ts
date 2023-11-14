@@ -17,8 +17,7 @@ const routes: Routes = [
     },
       { path: 'lessons', component: LessonsComponent },
       { path: '', redirectTo: 'messages/all-message', pathMatch: 'full' },
-      // This component is empty, only for example.
-      // It should be replaced.
+      
     ],
   },
 ];
