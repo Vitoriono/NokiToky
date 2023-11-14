@@ -6,6 +6,7 @@ import { TutorFormList, UserFormList } from './form-list.enum';
   providedIn: 'root',
 })
 export class FormSwichService {
+  [x: string]: any;
   constructor() {}
 
   private formsUser$ = new BehaviorSubject<UserFormList>(UserFormList.authentication);
