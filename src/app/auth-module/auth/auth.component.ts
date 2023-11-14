@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { eMailValidator } from 'src/app/shared/e-mail.validator';
+import { eMailValidator } from 'src/app/shared/validators/e-mail.validator';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { CurrentUserService } from 'src/app/services/current-user.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-auth',
@@ -16,7 +18,9 @@ export class AuthComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private alertService: AlertService,
-    private formSwichService: FormSwichService
+    private currentUserService: CurrentUserService,
+    private formSwichService: FormSwichService,
+    private router: Router
   ) {}
 
   alertTypes = AlertType;
@@ -30,7 +34,10 @@ export class AuthComponent implements OnInit {
 
   ngOnInit(): void {
     this.getForm();
+    this.currentUserService.isLoggedIn();
   }
+
+  @Output() newItemEvent = new EventEmitter();
 
   checkBox() {
     this.rememberMe = !this.rememberMe;
@@ -38,8 +45,8 @@ export class AuthComponent implements OnInit {
 
   getForm(): void {
     this.form = new FormGroup({
-      email: new FormControl(null, [Validators.required, eMailValidator.email]),
-      password: new FormControl(null, [
+      email: new FormControl('joyyrchhn@gmail.com', [Validators.required, eMailValidator.email]),
+      password: new FormControl('tutodfgrial', [
         Validators.required,
         Validators.minLength(6),
       ]),
@@ -51,8 +58,13 @@ export class AuthComponent implements OnInit {
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
         () => {
-          this.authService.getUser().subscribe(x => console.log(x));
-        },
+          this.currentUserService.getCurrentUser()
+            .subscribe(user => {
+              this.currentUserService.saveCurrentUser(user)
+              this.router.navigate(['/personal']);
+              this.newItemEvent.emit();
+            });
+          },
         (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,

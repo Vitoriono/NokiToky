@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { eMailValidator } from 'src/app/shared/e-mail.validator';
+import { eMailValidator } from 'src/app/shared/validators/e-mail.validator';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 

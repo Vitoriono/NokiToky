@@ -4,11 +4,14 @@ import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { MessagesComponent } from '../components/message-components/messages/messages.component';
 import { LessonsComponent } from '../components/lessons/lessons.component';
 import { MessageItemComponent } from '../components/message-components/message-item/message-item.component';
+import { authGuard } from '../shared/services/auth.guard';
+
 
 const routes: Routes = [
   {
     path: 'personal',
-    component: PersonalPageComponent,
+    component: PersonalPageComponent, 
+    canActivate: [authGuard],
     children: [
       { path: 'messages', component: MessagesComponent,
     children:[
@@ -17,8 +20,8 @@ const routes: Routes = [
     },
       { path: 'lessons', component: LessonsComponent },
       { path: '', redirectTo: 'messages/all-message', pathMatch: 'full' },
-      // This component is empty, only for example.
-      // It should be replaced.
+      
+
     ],
   },
 ];

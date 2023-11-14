@@ -84,6 +84,7 @@
         transition: all 0.5s;
         padding: 0;
         margin: 0;
+        z-index: 2;
     }
     &__item > a {
         display: block;
@@ -132,8 +133,8 @@
 .header-menu__item.has-children:hover .header-submenu__list {
     visibility: visible;
     opacity: 1;
-    z-index: 2;
 }
+
 .header .account-btn {
     margin-left: 20px;
 }

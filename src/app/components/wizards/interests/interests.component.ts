@@ -72,7 +72,7 @@ export class InterestsComponent {
   }
 
   submit() {
-    this.authService.requestRegistration(this.completeResult()).subscribe(x => console.log(x));
+    this.authService.requestRegistration(this.completeResult());
     localStorage.clear();
     this.newItemEvent.emit();
   }

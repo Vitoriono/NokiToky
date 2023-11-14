@@ -28,7 +28,7 @@ export class AuthService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  authenticate(auth: IAuth): Observable<unknown> {
+  authenticate(auth: IAuth): Observable<any> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
       .post<unknown>(`${baseURL}user/login`, auth, {
@@ -51,8 +51,7 @@ export class AuthService {
     return this.registrate(this.registration);
   }
 
-  getUser(): Observable<unknown>{
-    return this.http
-      .get<unknown>('https://nokitoki.azurewebsites.net/api/user/current')
+  logOut(): Observable<unknown>{
+    return this.http.post(`${baseURL}user/logout`, {});
   }
 }

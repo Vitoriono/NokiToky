@@ -4,8 +4,11 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { selectChange } from 'src/app/reducers/change-template/change.selectors';
-import { SharedService } from 'src/app/shared/shared.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { Router } from '@angular/router';
+import { CurrentUserService } from 'src/app/services/current-user.service';
 
 @Component({
   selector: 'app-header',
@@ -18,7 +21,10 @@ export class HeaderComponent {
   constructor(
     private formSwichService: FormSwichService,
     private sharedService: SharedService,
-    private store$: Store<ChangeState>
+    private store$: Store<ChangeState>,
+    private authService: AuthService,
+    private currentUserService: CurrentUserService,
+    private router: Router
   ) {
     this.store$
       .select(selectChange)
@@ -38,6 +44,13 @@ export class HeaderComponent {
       this.Content_Modal.typeComponent = types;
     });
     this.Content_Modal.typeTutorComponent = undefined;
+  }
+
+  logOut(){
+    this.authService.logOut().subscribe(() => {
+      this.currentUserService.clearSession();
+      this.router.navigate(['']);
+    });
   }
 
   becomeTeacher(){

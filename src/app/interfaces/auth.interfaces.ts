@@ -15,7 +15,7 @@ export interface IRegistration {
 
 export interface ILanguage {
   languageId: number;
-  level: string;
+  level: Levels;
   purpose: string;
 }
 

@@ -16,6 +16,7 @@ import { ComponentsModule } from './components/components.module';
 import { AuthModule } from './auth-module/auth.module';
 import { AppComponent } from './app.component';
 import { httpInterceptorProviders } from './interceptor';
+import {CookieService} from 'ngx-cookie-service';
 
 
 @NgModule({
@@ -42,7 +43,7 @@ import { httpInterceptorProviders } from './interceptor';
     EffectsModule.forRoot([]),
     StoreRouterConnectingModule.forRoot(),
   ],
-  providers: [httpInterceptorProviders],
+  providers: [httpInterceptorProviders, CookieService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
