@@ -2,8 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
 import { eMailValidator } from 'src/app/shared/e-mail.validator';
-import { FormSwichService } from '../form-swich/form-swich.service';
-import { FormList } from '../form-swich/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
@@ -70,10 +70,8 @@ export class AuthComponent implements OnInit {
   }
 
   leadToAuth() {
-    this.formSwichService.setForm(FormList.registration);
+    this.formSwichService.setFormUser(UserFormList.registration);
   }
 
-  leadToPassRecovery() {
-    this.formSwichService.setForm(FormList.passRecovery);
-  }
+
 }

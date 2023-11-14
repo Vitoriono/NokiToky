@@ -1,9 +1,11 @@
 import { Component, ContentChild } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { FormSwichService } from 'src/app/auth-module/form-swich/form-swich.service';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { selectChange } from 'src/app/reducers/change-template/change.selectors';
+import { SharedService } from 'src/app/shared/shared.service';
+import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
 
 @Component({
   selector: 'app-header',
@@ -15,6 +17,7 @@ export class HeaderComponent {
 
   constructor(
     private formSwichService: FormSwichService,
+    private sharedService: SharedService,
     private store$: Store<ChangeState>
   ) {
     this.store$
@@ -24,14 +27,24 @@ export class HeaderComponent {
 
   @ContentChild(ModalComponent) Content_Modal!: ModalComponent;
 
-  openModal() {
-    this.Content_Modal.modal = new window.bootstrap.Modal(
-      document.getElementById('backdrop') as HTMLElement
-    );
+  showModal(){
+    this.Content_Modal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
     this.Content_Modal.modal.show();
+  }
 
-    this.formSwichService.value$.subscribe((types) => {
+  logIn() {
+    this.showModal();
+    this.formSwichService.userValue$.subscribe((types) => {
       this.Content_Modal.typeComponent = types;
     });
+    this.Content_Modal.typeTutorComponent = undefined;
+  }
+
+  becomeTeacher(){
+    this.showModal();
+    this.formSwichService.tutorValue$.subscribe((types) => {
+      this.Content_Modal.typeTutorComponent = types
+    })
+    this.Content_Modal.typeComponent = undefined;
   }
 }
