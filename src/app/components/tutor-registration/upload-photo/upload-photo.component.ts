@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { ImageCroppedEvent } from 'ngx-image-cropper';
+import { fromEvent } from 'rxjs';
 import { LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { selectProgressAxis } from 'src/app/reducers/change-template/change.selectors';
+import { UploadFilesService } from 'src/app/services/upload-files.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
@@ -14,13 +16,71 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 export class UploadPhotoComponent {
   constructor(
     private formSwichService: FormSwichService,
-    private store$: Store<ChangeState>
-  ) {}
+    private store$: Store<ChangeState>,
+    private uploadFilesService: UploadFilesService
+    ) {}
+    
+    imageChangedEvent: Event | undefined;
+    croppedImage!: Blob | undefined | null;
+    edit!: boolean;
+    savedEvent!: Event | undefined;
+    savedFile!: Blob | undefined | null;
+    urlPhoto!: string | undefined;
+    @ViewChild('file', {static: true}) input!: ElementRef | undefined;
+    
+  ngOnInit() {
+    this.setPreview();
+  }
 
-  ngOnInit() {}
+  private get fileInput(): HTMLInputElement {
+    return this.input!.nativeElement;
+  }
+
+  handlingPick(): void {
+    this.input!.nativeElement.click();
+  }
+
+  setPreview(){
+     fromEvent(this.fileInput, 'change')
+      .subscribe( event => {
+        let target = event?.target as HTMLInputElement;
+        let file = (target.files as FileList)[0];
+        
+        this.savedEvent = event;
+        this.savedFile = file;
+        this.uploadFilesService.fromBlobToBase64(file)
+          .subscribe(converted => {this.urlPhoto = converted});
+      })
+  }
+
+  editPhoto(){
+    this.imageChangedEvent = this.savedEvent;
+  }
+  
+  imageCropped(event: ImageCroppedEvent) {
+    this.croppedImage  = event.blob;
+  }
+
+  saveEditedPhoto(){
+    this.savedFile = this.croppedImage;
+    this.imageChangedEvent = undefined;
+    this.uploadFilesService.fromBlobToBase64(this.croppedImage as Blob)
+          .subscribe(converted => {this.urlPhoto = converted});
+  }
+
+  cancelEditing(){
+    this.imageChangedEvent = undefined;
+  }
+
+  deleteFile(){
+    this.savedEvent = undefined;
+    this.urlPhoto = undefined;
+  }
 
   leadToUploadCertificate() {
+    this.uploadFilesService.form.append('photo_file', this.savedFile as Blob | File);
     this.store$.dispatch(new LeadToThirdStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadCertificate);
   }
+  
 }
