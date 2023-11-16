@@ -6,7 +6,7 @@ export const environment = {
   production: false
 };
 
-export const baseURL = 'https://nokitoki.azurewebsites.net/api/'
+export const baseURL = 'https://nokitoki.azurewebsites.net/api/';
 
 /*
  * For easier debugging in development mode, you can import the following file

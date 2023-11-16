@@ -16,7 +16,7 @@ import { PagesModule } from './pages/pages.module';
 import { ComponentsModule } from './components/components.module';
 import { AuthModule } from './auth-module/auth.module';
 import { AppComponent } from './app.component';
-import { httpInterceptorProviders } from './interceptor';
+import { httpInterceptorProviders } from './interseptor';
 import {CookieService} from 'ngx-cookie-service';
 
 

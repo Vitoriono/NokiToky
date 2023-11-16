@@ -32,9 +32,9 @@ export class BeginningTutorFormComponent {
   showLevelList!: boolean;
   showTeachingList!: boolean;
   
-  selectedCountry!: string;
-  selectedLanguage!: string;
-  selectedTeaching!: string;
+  selectedCountry: string = '';
+  selectedLanguage: string = '';
+  selectedTeaching: string = '';
 
   index: number | undefined = undefined;
   disabled: boolean = false;
@@ -55,10 +55,10 @@ export class BeginningTutorFormComponent {
     });
   }
 
-  getLanguageValue(value: string) {
-    const index = this.selectedLanguageList.findIndex(elem => elem.language == value)
+  getLanguageValue() {
+    const index = this.selectedLanguageList.findIndex(elem => elem.language == this.selectedLanguage)
       if(index == -1){
-        this.selectedLanguageList.push({ language: value, level: ''});
+        this.selectedLanguageList.push({ language: this.selectedLanguage, level: ''});
       }
    }
 
@@ -78,16 +78,21 @@ export class BeginningTutorFormComponent {
     this.selectedLanguageList.splice(i, 1);
   }
 
-  getCountry(country: string){
+  setCountry(country: string){
     this.selectedCountry = country;
+    this.showCountryList = false;
   }
 
-  getLanguage(language: string){
+  setLanguage(language: string){
     this.selectedLanguage = language;
+    this.showLanguageList = false;
+    
   }
 
-  getTeaching(teaching: string){
+  setTeaching(teaching: string){
     this.selectedTeaching = teaching;
+    this.showTeachingList = false;
+    
   }
 
   onSubmit(form: FormGroup): void {

@@ -20,8 +20,6 @@ const routes: Routes = [
     },
       { path: 'lessons', component: LessonsComponent },
       { path: '', redirectTo: 'messages/all-message', pathMatch: 'full' },
-      
-
     ],
   },
 ];

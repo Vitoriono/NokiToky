@@ -56,6 +56,7 @@ export class AuthComponent implements OnInit {
 
   onSubmit(form: FormGroup): void {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
+
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
         () => {
@@ -79,4 +80,6 @@ export class AuthComponent implements OnInit {
   leadToAuth() {
     this.formSwichService.setFormUser(UserFormList.registration);
   }
+
+
 }

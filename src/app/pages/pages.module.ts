@@ -8,6 +8,7 @@ import { ModalComponent } from './modal/modal.component';
 import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { AuthModule } from '../auth-module/auth.module';
 
+
 @NgModule({
   exports: [MainPageComponent, ModalComponent, PersonalPageComponent ],
   declarations: [MainPageComponent, TeacherPageComponent, ModalComponent, PersonalPageComponent],

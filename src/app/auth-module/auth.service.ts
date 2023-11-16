@@ -1,8 +1,5 @@
 import { Injectable } from '@angular/core';
-import {
-  IAuth,
-  IRegistration,
-} from '../interfaces/auth.interfaces';
+import { IAuth, IRegistration } from '../interfaces/auth.interfaces';
 import {
   HttpClient,
   HttpHeaders,
@@ -37,6 +34,7 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
+  
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
