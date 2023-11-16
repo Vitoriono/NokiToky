@@ -1,5 +1,5 @@
 import { Component, TemplateRef } from '@angular/core';
-import { SettingsModalService } from '../../../services/settings-modal.service';
+import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CardNumberPipe } from 'src/app/pipes/card-number.pipe';
 import { CardExpirationPipe } from 'src/app/pipes/card-expiration.pipe';
 

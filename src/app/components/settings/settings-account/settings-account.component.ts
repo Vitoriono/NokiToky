@@ -2,7 +2,7 @@ import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserTimezone, UserAccountSettings, UserLanguage, UserPhoneCode } from 'src/app/interfaces/user-settings.interfaces';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
-import { SettingsModalService } from '../../../services/settings-modal.service';
+import { SettingsModalService } from 'src/app/services/settings-modal.service';
 
 @Component({
   selector: 'app-settings-account',

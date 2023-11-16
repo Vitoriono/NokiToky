@@ -1,6 +1,6 @@
 import { Component, TemplateRef } from '@angular/core';
 import { UserTransaction } from 'src/app/interfaces/user-settings.interfaces';
-import { SettingsModalService } from '../../../services/settings-modal.service'
+import { SettingsModalService } from 'src/app/services/settings-modal.service'
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 
 @Component({
