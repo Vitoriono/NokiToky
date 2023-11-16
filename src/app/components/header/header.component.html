@@ -47,8 +47,8 @@
         </ul>
         <a (click)="logIn()" 
            class="account-btn button" 
-           [ngStyle]="{'display':changeTemplate == false ? '' : 'none'}">Log in<span class="animated-el-1"></span></a>
-        <div class="header-account" [ngStyle]="{'display':changeTemplate == false ? 'none' : 'flex'}">
+           [ngStyle]="{'display':!!currentUser == false ? '' : 'none'}">Log in<span class="animated-el-1"></span></a>
+        <div class="header-account" [ngStyle]="{'display':!!currentUser == false ? 'none' : 'flex'}">
           <div class="header-account__balance">
             <img
               src="assets/images/balance-icon.svg"
@@ -57,7 +57,7 @@
             />
             Balance:
             <span class="header-account__balance-currency">$</span>
-            <span class="header-account__balance-sum">40.59</span>
+            <span class="header-account__balance-sum">{{ currentBalance }}</span>
           </div>
           <div class="header-account__data">
             <div class="header-account__messages"></div>

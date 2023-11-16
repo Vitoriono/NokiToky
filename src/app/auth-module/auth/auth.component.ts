@@ -6,8 +6,11 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
-import { CurrentUserService } from 'src/app/services/current-user.service';
 import { Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
+
 
 @Component({
   selector: 'app-auth',
@@ -18,13 +21,12 @@ export class AuthComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private alertService: AlertService,
-    private currentUserService: CurrentUserService,
     private formSwichService: FormSwichService,
-    private router: Router
+    private router: Router,
+    private store$: Store<ChangeState>,
   ) {}
 
   alertTypes = AlertType;
-
   form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
@@ -34,7 +36,6 @@ export class AuthComponent implements OnInit {
 
   ngOnInit(): void {
     this.getForm();
-    this.currentUserService.isLoggedIn();
   }
 
   @Output() newItemEvent = new EventEmitter();
@@ -58,12 +59,9 @@ export class AuthComponent implements OnInit {
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
         () => {
-          this.currentUserService.getCurrentUser()
-            .subscribe(user => {
-              this.currentUserService.saveCurrentUser(user)
-              this.router.navigate(['/personal']);
-              this.newItemEvent.emit();
-            });
+            this.router.navigate(['/personal']);
+            this.newItemEvent.emit();
+            this.store$.dispatch(new ChangeTurnOnAction());
           },
         (error) => {
           this.alertService.setAlert({

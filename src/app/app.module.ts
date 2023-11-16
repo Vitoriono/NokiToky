@@ -10,6 +10,7 @@ import { EffectsModule } from '@ngrx/effects';
 import { StoreRouterConnectingModule } from '@ngrx/router-store';
 
 import { metaReducers, reducers } from './reducers';
+import { ChangeEffects } from './reducers/change-template/change.effects';
 import { SharedModule } from './shared/shared.module';
 import { PagesModule } from './pages/pages.module';
 import { ComponentsModule } from './components/components.module';
@@ -40,7 +41,7 @@ import {CookieService} from 'ngx-cookie-service';
       }
     }),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
-    EffectsModule.forRoot([]),
+    EffectsModule.forRoot([ChangeEffects]),
     StoreRouterConnectingModule.forRoot(),
   ],
   providers: [httpInterceptorProviders, CookieService],
