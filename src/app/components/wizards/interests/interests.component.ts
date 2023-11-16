@@ -1,6 +1,8 @@
 import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
 import { AuthService } from 'src/app/auth-module/auth.service';
 import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
 @Component({
   selector: 'app-interests',
@@ -8,8 +10,13 @@ import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
   styleUrls: ['./interests.component.scss'],
 })
 export class InterestsComponent {
-  constructor(private authService: AuthService, private renderer: Renderer2) {}
+  constructor(
+    private authService: AuthService, 
+    private renderer: Renderer2,
+    private alertService: AlertService,
+    ) {}
 
+   alertTypes = AlertType;  
   selectedInterests: Array<number> = [];
   disabled: boolean = true;
   registration!: IRegistration;
@@ -72,8 +79,23 @@ export class InterestsComponent {
   }
 
   submit() {
-    this.authService.requestRegistration(this.completeResult());
-    localStorage.clear();
-    this.newItemEvent.emit();
+    this.authService.requestRegistration(this.completeResult())
+      .subscribe(
+        () => {
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: 'success'
+          })
+            localStorage.clear();
+            this.newItemEvent.emit();
+          },
+        (error) => {
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          });
+        },
+        () => {}
+      );
   }
 }

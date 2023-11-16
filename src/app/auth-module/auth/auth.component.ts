@@ -60,10 +60,15 @@ export class AuthComponent implements OnInit {
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
         () => {
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: 'Success authorized!',
+          });
             this.router.navigate(['/personal']);
             this.newItemEvent.emit();
             this.store$.dispatch(new ChangeTurnOnAction());
-          },
+         
+        },
         (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,

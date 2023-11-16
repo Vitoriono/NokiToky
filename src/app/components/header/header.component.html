@@ -65,19 +65,19 @@
             <div class="header-account__avatar">
               <ul class="header-submenu__list header-submenu__list-account">
                 <li class="header-submenu__item">
-                  <a href="#">Home</a>
+                  <a [routerLink]="['']">Home</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a href="#">Messages</a>
+                  <a [routerLink]="['/personal/messages/all-message']">Messages</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a href="#">My lessons</a>
+                  <a [routerLink]="['/personal/lessons']">My lessons</a>
                 </li>
                 <li class="header-submenu__item">
                   <a href="#">Saved tuttors</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a href="#">Settings</a>
+                  <a [routerLink]="['/personal/settings']">Settings</a>
                 </li>
                 <li class="header-submenu__item">
                   <a (click)="logOut()">Log out</a>
