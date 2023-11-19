@@ -3,7 +3,6 @@ import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
 import { ICurrentUser } from '../interfaces/current-user.interface';
 
 
@@ -17,7 +16,6 @@ export class CurrentUserService {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private cookieService: CookieService
     ) { }
 
   getCurrentUser(): Observable<ICurrentUser>{

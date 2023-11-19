@@ -4,6 +4,7 @@
 		class=" modal-dialog modal-dialog-centered">
 		<app-auth (newItemEvent)="closeModal()" *ngSwitchCase="'authentication'"></app-auth>
 		<app-registration *ngSwitchCase="'registration'"></app-registration>
+		<app-password-recovery *ngSwitchCase="'passRecovery'"></app-password-recovery>
 		<app-languages (newItemEvent)="closeModal()" *ngSwitchCase="'languages'"></app-languages>
 		<app-levels (newItemEvent)="closeModal()" *ngSwitchCase="'levels'"></app-levels>
 		<app-goals (newItemEvent)="closeModal()" *ngSwitchCase="'goals'"></app-goals>
