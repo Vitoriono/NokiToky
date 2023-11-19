@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
-import { IAuth, IRegistration } from '../interfaces/auth.interfaces';
+import { IAuth, IRegistration } from 'src/app/interfaces/auth.interfaces';
+
 import {
   HttpClient,
   HttpHeaders,
@@ -39,6 +40,14 @@ export class AuthService {
     this.headers.append('Content-Type', 'application/json');
     return this.http
       .post<string>(`${baseURL}user/register`, registration, {
+        headers: this.headers,
+      })
+      .pipe(catchError(this.handleError));
+  }
+
+  passwordRecovery(pass: string): Observable<unknown> {
+    return this.http
+      .post<string>(`${baseURL}user/forgot-password`, pass, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
