@@ -1,9 +1,9 @@
 import { Component, ViewChild, ViewEncapsulation } from '@angular/core';
-import SwiperCore, { Navigation, Pagination, Virtual } from 'swiper';
+import SwiperCore, { Navigation, Virtual } from 'swiper';
 import { SwiperComponent } from 'swiper/angular';
 import { IReview, ReviewStatus } from 'src/app/interfaces/teacher-reviews-interface';
 
-SwiperCore.use([Navigation, Pagination, Virtual]);
+SwiperCore.use([Navigation, Virtual]);
 
 const REVIEW_LIST: Array<IReview> = [
   {
