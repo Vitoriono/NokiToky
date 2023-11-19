@@ -2,6 +2,7 @@ import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { LeadToInitialStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { UploadFilesService } from 'src/app/services/upload-files.service';
 
 @Component({
   selector: 'app-availability',
@@ -11,7 +12,8 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 export class AvailabilityComponent {
   constructor(
     private store$: Store<ChangeState>,
-    private renderer: Renderer2
+    private renderer: Renderer2,
+    private uploadFilesService: UploadFilesService
   ) {}
 
   @Output() newItemEvent = new EventEmitter();
@@ -90,6 +92,9 @@ export class AvailabilityComponent {
   }
 
   complete() {
+    this.uploadFilesService.form.append('availability', JSON.stringify(this.meetingList));
+    this.uploadFilesService.upload().subscribe(data => console.log(data));
+
     this.newItemEvent.emit();
     this.store$.dispatch(new LeadToInitialStep());
   }
