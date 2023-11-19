@@ -6,10 +6,10 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
-import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
+import { SUCCESS_AUTH_ALERT } from 'src/app/constants/ids-modal-constants';
 
 
 @Component({
@@ -22,7 +22,6 @@ export class AuthComponent implements OnInit {
     private authService: AuthService,
     private alertService: AlertService,
     private formSwichService: FormSwichService,
-    private router: Router,
     private store$: Store<ChangeState>,
   ) {}
 
@@ -46,11 +45,8 @@ export class AuthComponent implements OnInit {
 
   getForm(): void {
     this.form = new FormGroup({
-      email: new FormControl('joyyrchhn@gmail.com', [Validators.required, eMailValidator.email]),
-      password: new FormControl('tutodfgrial', [
-        Validators.required,
-        Validators.minLength(6),
-      ]),
+      email: new FormControl(null, [Validators.required, eMailValidator.email]),
+      password: new FormControl(null, [Validators.required,Validators.minLength(6)]),
     });
   }
 
@@ -62,12 +58,10 @@ export class AuthComponent implements OnInit {
         () => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: 'Success authorized!',
+            text: SUCCESS_AUTH_ALERT ,
           });
-            this.router.navigate(['/personal']);
-            this.newItemEvent.emit();
-            this.store$.dispatch(new ChangeTurnOnAction());
-         
+          this.store$.dispatch(new ChangeTurnOnAction());
+          this.newItemEvent.emit();
         },
         (error) => {
           this.alertService.setAlert({
@@ -85,6 +79,4 @@ export class AuthComponent implements OnInit {
   leadToAuth() {
     this.formSwichService.setFormUser(UserFormList.registration);
   }
-
-
 }
