@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
-
+import { SwiperModule } from 'swiper/angular';
 
 import {
   FaqComponent,
@@ -96,7 +96,8 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    ImageCropperModule
+    ImageCropperModule,
+    SwiperModule,
   ],
 })
 export class ComponentsModule {}

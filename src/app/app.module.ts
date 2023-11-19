@@ -19,7 +19,6 @@ import { AppComponent } from './app.component';
 import { httpInterceptorProviders } from './interseptor';
 import {CookieService} from 'ngx-cookie-service';
 
-
 @NgModule({
   declarations: [AppComponent],
   imports: [
@@ -42,7 +41,7 @@ import {CookieService} from 'ngx-cookie-service';
     }),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
     EffectsModule.forRoot([ChangeEffects]),
-    StoreRouterConnectingModule.forRoot(),
+    StoreRouterConnectingModule.forRoot()
   ],
   providers: [httpInterceptorProviders, CookieService],
   bootstrap: [AppComponent],

@@ -2,9 +2,9 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
-import { CurrentUser } from '../shared/models/current-user.model';
 import { Router } from '@angular/router';
 import { CookieService } from 'ngx-cookie-service';
+import { ICurrentUser } from '../interfaces/current-user.interface';
 
 
 @Injectable({
@@ -18,10 +18,9 @@ export class CurrentUserService {
     private cookieService: CookieService
     ) { }
 
-  getCurrentUser(): Observable<CurrentUser>{
+  getCurrentUser(): Observable<ICurrentUser>{
     return this.http
-      .get<CurrentUser>(`${baseURL}user/current`)
-      .pipe(map(currentUser => new CurrentUser(currentUser)));
+      .get<ICurrentUser>(`${baseURL}user/current`)
   }
   
   isLoggedIn() {
