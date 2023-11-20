@@ -19,9 +19,9 @@ export class BeginningTutorFormComponent {
     private uploadFilesService: UploadFilesService
   ) {}
 
-  countryList = ['Ukraine', 'Germany', 'Great Britain', 'Spain'];
+  countryList = ['Ukraine', 'England', 'Poland'];
 
-  languageList = ['Ukrainian', 'German', 'Spanish', 'English'];
+  languageList = ['English', 'German', 'French', 'Spanish'];
 
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 

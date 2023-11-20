@@ -1,9 +1,5 @@
 import { Injectable } from '@angular/core';
-import {
-  IAuth,
-  IRegistration,
-  ITokenResponse,
-} from '../interfaces/auth.interfaces';
+import { IAuth, IRegistration } from '../interfaces/auth.interfaces';
 import {
   HttpClient,
   HttpHeaders,
@@ -29,10 +25,10 @@ export class AuthService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  authenticate(auth: IAuth): Observable<ITokenResponse> {
+  authenticate(auth: IAuth): Observable<unknown> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<ITokenResponse>(`${baseURL}user/login`, auth, {
+      .post<IAuth>(`${baseURL}user/login`, auth, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
@@ -52,9 +48,9 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
-  passwordRecovery(pass: string): Observable<ITokenResponse> {
+  passwordRecovery(pass: string): Observable<unknown> {
     return this.http
-      .post<ITokenResponse>(`${baseURL}user/forgot-password`, pass, {
+      .post<string>(`${baseURL}user/forgot-password`, pass, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));

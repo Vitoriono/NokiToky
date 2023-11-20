@@ -15,12 +15,6 @@ export interface IRegistration {
   interestIds: Array<number>;
 }
 
-export interface ITokenResponse {
-  token: string;
-  type: string;
-  // another payload of user
-}
-
 export enum Levels {
   Beginner = 'A1',
   PreIntermediate = 'A2',
