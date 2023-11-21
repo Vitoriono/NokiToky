@@ -5,7 +5,8 @@ export interface IAuth {
 }
 
 export interface IRegistration {
-  fullName: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   rememberMe: boolean;
