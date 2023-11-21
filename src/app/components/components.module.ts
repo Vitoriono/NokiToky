@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 import {
   FaqComponent,
@@ -77,6 +78,6 @@ import { SettingsBalanceComponent } from './settings/settings-balance/settings-b
     SettingsPaymentComponent,
     SettingsBalanceComponent,
   ],
-  imports: [CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule],
+  imports: [CommonModule, ComponentsRoutingModule, AuthModule, FormsModule, ReactiveFormsModule, ImageCropperModule],
 })
 export class ComponentsModule {}

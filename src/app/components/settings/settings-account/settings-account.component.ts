@@ -3,6 +3,9 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserTimezone, UserAccountSettings, UserLanguage, UserPhoneCode } from 'src/app/interfaces/user-settings.interfaces';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
+import { ImageCroppedEvent } from 'ngx-image-cropper';
+import 'hammerjs';
+
 
 @Component({
   selector: 'app-settings-account',
@@ -17,11 +20,20 @@ export class SettingsAccountComponent implements OnInit {
   userLanguages: UserLanguage[] = [];
   userPhoneCodes: UserPhoneCode[] = [];
 
-  constructor(
+  imageChangedEvent: any = '';
+  croppedImage: any = '';
+  isCroppedImage = false;
+  isPhotoDeleted = false;
+  cropperFrameSize = {
+    width: 240,
+    height: 240
+  };
+
+  constructor (
     private formBuilder: FormBuilder, 
     private userSettingsService: UserSettingsService, 
-    private settingsModalServie: SettingsModalService
-    ) { 
+    private settingsModalServie: SettingsModalService,
+  ) { 
     this.userAccountSettings = {
       userFirstName: 'John',
       userLastName: 'Doe',
@@ -54,7 +66,6 @@ export class SettingsAccountComponent implements OnInit {
     });
   }
 
-
   loadUserTimezones() {
     this.userTimezones = this.userSettingsService.getUserTimezones();
   }
@@ -67,20 +78,6 @@ export class SettingsAccountComponent implements OnInit {
     this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
   }
 
-  onFileSelected(event: any): void {
-    const inputElement = event.target as HTMLInputElement;
-    
-    if (inputElement.files && inputElement.files.length > 0) {
-      const selectedFile = inputElement.files[0];
-      inputElement.value = '';
-      this.userAccountSettings.userPhoto = URL.createObjectURL(selectedFile);
-    }
-  }
-
-  openEditPhotoModal(editPhotoModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(editPhotoModal);
-  }
-
   openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
     this.settingsModalServie.openSettingsModal(deleteAccountModal);
   }
@@ -91,5 +88,68 @@ export class SettingsAccountComponent implements OnInit {
 
   onDeleteAccount() {
     console.log('Account was deleted');
+  }
+
+  // uploading anf editing user photo
+  onFileSelected(event: any): void {
+    const inputElement = event.target as HTMLInputElement;
+    
+    if (inputElement.files && inputElement.files.length > 0) {
+
+      const selectedFile = inputElement.files[0];
+      const blob = new Blob([selectedFile]);
+      const blobUrl = URL.createObjectURL(blob);
+      const reader = new FileReader();
+
+      reader.onload = (e: any) => {
+        this.imageChangedEvent = { target: { files: [selectedFile] } };
+        this.userAccountSettings.userPhoto = blobUrl;
+        this.isCroppedImage = false;
+      };
+      reader.readAsDataURL(selectedFile);
+    }
+  }
+
+  openEditPhotoModal(editPhotoModal: TemplateRef<any>) {
+    this.settingsModalServie.openSettingsModal(editPhotoModal);
+    this.clearCroppedImage();
+  }
+
+  imageCropped(event: ImageCroppedEvent) {
+    if (event.blob) {
+      this.convertBlobToBase64(event.blob, (base64String) => {
+        this.croppedImage = base64String;
+        this.isCroppedImage = true;
+      });
+    }
+  }
+  
+  convertBlobToBase64(blob: Blob, callback: (base64String: string) => void) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const base64String = reader.result as string;
+      callback(base64String);
+    };
+    reader.readAsDataURL(blob);
+  }
+  
+  clearCroppedImage() {
+    this.croppedImage = '';
+    this.isCroppedImage = false;
+  }
+
+  saveCroppedImage() {
+    console.log('Cropped Image Base64:', this.croppedImage);
+    this.userAccountSettings.userPhoto = this.croppedImage;
+    this.isCroppedImage = true;
+    this.closeSettingsModals();
+
+  }
+
+  deleteUploadedPhoto() {
+    this.userAccountSettings.userPhoto = 'assets/images/user-avatar.png';
+    this.isPhotoDeleted = true;
+    this.clearCroppedImage();
+
   }
 }
