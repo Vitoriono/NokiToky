@@ -3,9 +3,10 @@ import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 import { Router } from '@angular/router';
-import { CookieService } from 'ngx-cookie-service';
 import { ICurrentUser } from '../interfaces/current-user.interface';
 
+
+const USER_KEY = 'auth-user';
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +16,6 @@ export class CurrentUserService {
   constructor(
     private http: HttpClient,
     private router: Router,
-    private cookieService: CookieService
     ) { }
 
   getCurrentUser(): Observable<ICurrentUser>{
@@ -23,12 +23,21 @@ export class CurrentUserService {
       .get<ICurrentUser>(`${baseURL}user/current`)
   }
   
-  isLoggedIn() {
-    const identity = this.cookieService.get('Identity');
-    if (!identity) {
-      this.router.navigate(['']);
+  clearUser(): void {
+    window.sessionStorage.removeItem(USER_KEY);
+  }
+
+  public saveUser(user: any): void {
+    window.sessionStorage.removeItem(USER_KEY);
+    window.sessionStorage.setItem(USER_KEY, JSON.stringify(user));
+  }
+
+  public isLoggedIn(): boolean {
+    const user = window.sessionStorage.getItem(USER_KEY);
+    if (!user) {
+      this.router.navigate([''])
       return false;
     }
-    return true;
+      return true;
   }
 }

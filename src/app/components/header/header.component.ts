@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
 import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
 import { LogOutCurrentUser } from 'src/app/reducers/change-template/change.actions';
+import { CurrentUserService } from 'src/app/services/current-user.service';
 
 
 @Component({
@@ -24,11 +25,11 @@ export class HeaderComponent {
     private store$: Store<ChangeState>,
     private authService: AuthService,
     private router: Router,
-    
+    private currentUserService: CurrentUserService
     ) {
       this.store$
-      .select(selectCurrentUser)
-      .subscribe((value) => (this.currentUser = value, console.log(value)));
+        .select(selectCurrentUser)
+        .subscribe((value) => (this.currentUser = value));
     }
     
   currentUser: ICurrentUser | undefined;
@@ -62,6 +63,7 @@ export class HeaderComponent {
     this.authService.logOut().subscribe(() => {
       this.router.navigate(['']);
       this.store$.dispatch(new LogOutCurrentUser());
+      this.currentUserService.clearUser();
     });
   }
 }

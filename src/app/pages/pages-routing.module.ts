@@ -11,7 +11,7 @@ const routes: Routes = [
   {
     path: 'personal',
     component: PersonalPageComponent, 
-    // canActivate: [authGuard],
+    canActivate: [authGuard],
     children: [
       { path: 'messages', component: MessagesComponent,
     children:[
