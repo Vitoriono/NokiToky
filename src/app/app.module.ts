@@ -18,8 +18,12 @@ import { AppComponent } from './app.component';
 import { httpInterceptorProviders } from './interseptor';
 
 
+import { BsModalService } from 'ngx-bootstrap/modal';
+import { CardNumberPipe } from './pipes/card-number.pipe';
+import { CardExpirationPipe } from './pipes/card-expiration.pipe';
+
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, CardNumberPipe, CardExpirationPipe],
   imports: [
     BrowserModule,
     AppRoutingModule,
@@ -42,7 +46,7 @@ import { httpInterceptorProviders } from './interseptor';
     EffectsModule.forRoot([]),
     StoreRouterConnectingModule.forRoot(),
   ],
-  providers: [httpInterceptorProviders],
+  providers: [httpInterceptorProvidersBsModalService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

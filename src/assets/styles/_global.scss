@@ -6,7 +6,7 @@ $button-radius: 10px;
   -moz-box-sizing: border-box;
 }
 body {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-style: normal;
   font-weight: $body-weight-text;
   font-display: swap;
@@ -18,7 +18,7 @@ body {
 }
 h1,
 h1.title {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-weight: $subtitle-weight-text;
   font-size: $title-size-text;
   line-height: $title-line-height;
@@ -28,7 +28,7 @@ h1.title {
 }
 h2,
 h2.title {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-weight: $subtitle-weight-text;
   font-size: $title-size-text;
   line-height: $title-line-height;
@@ -38,7 +38,7 @@ h2.title {
 }
 h3,
 h3.title {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-weight: $title-weight-text;
   font-size: $subtitle-size-text;
   line-height: $body-line-height;
@@ -47,7 +47,7 @@ h3.title {
 }
 h4,
 h4.title {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-weight: $title-weight-text;
   font-size: $body-size-text;
   line-height: $subtitle-line-height;
@@ -56,27 +56,34 @@ h4.title {
 }
 h5,
 h5.title {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-weight: $body-weight-text;
   font-size: $body-size-text;
   line-height: $subtitle-line-height;
   text-align: left;
   color: $grey-color;
 }
+p {
+  font-weight: $body-weight-text;
+  font-size: $body-size-text;
+  line-height: $subtitle-line-height;
+  color: $grey-color;
+}
 ul > li,
 ol > li {
-  font-family: "Montserrat";
+  font-family: $main-font-family;
   font-weight: $body-weight-text;
   font-size: $body-size-text;
   line-height: $body-line-height;
   color: $grey-color;
   text-align: left;
 }
-a {
-  font-family: "Montserrat";
+a, button {
+  font-family: $main-font-family;
   transition: all 0.5s;
   cursor: pointer;
   text-decoration: none;
+  border: none;
 }
 img {
   display: block;
@@ -131,6 +138,7 @@ img {
   align-items: center;
   position: relative;
   text-decoration: none;
+  transition: all 0.5s;
 }
 
 .auth-button {
@@ -320,6 +328,62 @@ img {
     background-color: $rose-color;
   }
 }
+.settings-action-btn {
+  font-weight: $subtitle-weight-text;
+  padding: 14px 40px;
+  height: 48px;
+  width: fit-content;
+  color: $white-color;
+  background-color: $rose-color; 
+  border: none;
+
+  &:hover {
+      background-color: $grey-color; 
+  }
+  &:active {
+      background-color: $rose-color; 
+  }
+}
+.settings-modal__btns {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+
+  .settings-action-btn {
+      width: 144px;
+      margin-right: 12px;
+  }
+  .settings-cancel-btn {
+      width: 144px;
+  }
+}
+.settings-cancel-btn {
+  padding: 14px 40px;
+  height: 48px;
+  width: fit-content;
+  color: $white-color;
+  background-color: $grey-color;
+  border: none; 
+
+  &:hover {
+      background-color: $rose-color; 
+  }
+  &:active {
+      background-color: $grey-color;
+  }
+}
+.link-btn {
+  font-weight: $body-weight-text;
+  font-size: $body-size-text;
+  line-height: $subtitle-line-height;
+  color: rgba($rose-color, 1);
+  background-color: transparent;
+  padding: 0;
+
+  &:hover {
+    color: rgba($rose-color, 0.7);
+  }
+}
 .animated-el-1 {
   position: absolute;
   display: block;
@@ -349,4 +413,23 @@ img {
   100% {
     transform: translatex(100%);
   }
+}
+.modal-dialog {
+  height: 100vh;
+  margin: 50px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.modal-content {
+  width: 470px;
+  background-color: $white-color;
+  border-radius: 20px;
+  border: none;
+}
+.settings-modal {
+  padding: 30px 30px;
+}
+.settings-modal h3.title {
+  margin-bottom: 30px;
 }

@@ -5,6 +5,7 @@ import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
 
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 import {
   FaqComponent,
@@ -36,6 +37,23 @@ import {
 } from './index';
 import { ImageCropperModule } from 'ngx-image-cropper';
 
+import { SubNavComponent } from './sub-nav/sub-nav.component';
+import { MessagesComponent } from './message-components/messages/messages.component';
+import { MessageItemComponent } from './message-components/message-item/message-item.component';
+import { LessonsComponent } from './lessons/lessons.component';
+import { ChatBoxComponent } from './message-components/chat-box/chat-box.component';
+import { ScheduledLessonsComponent } from './lessons/scheduled-lessons/scheduled-lessons.component';
+import { CompletedLessonsComponent } from './lessons/completed-lessons/completed-lessons.component';
+import { BookedLessonsComponent } from './lessons/booked-lessons/booked-lessons.component';
+import { SettingsComponent } from './settings/settings.component';
+import { SettingsAccountComponent } from './settings/settings-account/settings-account.component';
+import { SettingsEmailComponent } from './settings/settings-email/settings-email.component';
+import { SettingPasswordComponent } from './settings/setting-password/setting-password.component';
+import { SettingsPaymentComponent } from './settings/settings-payment/settings-payment.component';
+import { SettingsBalanceComponent } from './settings/settings-balance/settings-balance.component';
+
+
+
 
 @NgModule({
   exports: [
@@ -52,7 +70,7 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     TeacherScheduleComponent,
     SubNavComponent,
     MessagesComponent,
-    LessonsComponent,
+    LessonsComponent,,
     HeaderTutorFormsComponent,
     BeginningTutorFormComponent,
     UploadPhotoComponent,
@@ -88,6 +106,12 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
+    SettingsComponent,
+    SettingsAccountComponent,
+    SettingsEmailComponent,
+    SettingPasswordComponent,
+    SettingsPaymentComponent,
+    SettingsBalanceComponent,
   ],
   imports: [
     CommonModule,
@@ -97,6 +121,6 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     FormsModule,
     ReactiveFormsModule,
     ImageCropperModule
-  ],
+  , FormsModule, ReactiveFormsModule],
 })
 export class ComponentsModule {}
