@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import {
-  LanguageLevels,
   Teacher
 } from '../../interfaces/teacher.interfaces';
 

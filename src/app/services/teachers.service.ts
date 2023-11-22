@@ -7,7 +7,7 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { apiUrlTeacher } from 'src/environments/environment';
+import {apiUrlTeacher } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',

@@ -6,6 +6,8 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { selectChange } from 'src/app/reducers/change-template/change.selectors';
 import { SharedService } from 'src/app/shared/shared.service';
 import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-header',
@@ -18,7 +20,8 @@ export class HeaderComponent {
   constructor(
     private formSwichService: FormSwichService,
     private sharedService: SharedService,
-    private store$: Store<ChangeState>
+    private store$: Store<ChangeState>,
+    private router: Router
   ) {
     this.store$
       .select(selectChange)
@@ -30,6 +33,10 @@ export class HeaderComponent {
   showModal(){
     this.Content_Modal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
     this.Content_Modal.modal.show();
+  }
+
+  showTeacherDectory() {
+    this.router.navigate(['/teacher-directory']);
   }
 
   logIn() {
