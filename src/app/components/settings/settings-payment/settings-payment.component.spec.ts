@@ -1,0 +1,21 @@
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { SettingsPaymentComponent } from './settings-payment.component';
+
+describe('SettingsPaymentComponent', () => {
+  let component: SettingsPaymentComponent;
+  let fixture: ComponentFixture<SettingsPaymentComponent>;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      declarations: [SettingsPaymentComponent]
+    });
+    fixture = TestBed.createComponent(SettingsPaymentComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});

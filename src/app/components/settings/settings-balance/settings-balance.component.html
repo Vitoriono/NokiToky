@@ -1,0 +1,69 @@
+<div class="settings-item__container">
+    <h3 class="title">My balance</h3>
+    <p class="settings-balance">$ 40.59</p>
+    <button class="button settings-action-btn">Top up the balance</button>
+</div>
+<div class="settings-item__container">
+    <h3 class="title">Transaction Detail</h3>
+    <table class="transactions">
+        <tbody>
+            <tr class="transactions-titles">
+                <th>Time</th>
+                <th>Description</th>
+                <th>Amount (USD)</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+            <tr *ngFor="let transaction of transactions" class="transactions-item">
+                <td>{{ transaction.time | date: 'MMM d, y HH:mm' }}</td>
+                <td>{{ transaction.description }}</td>
+                <td>{{ transaction.amount| number: '1.2-2'}}</td>
+                <td>{{ transaction.status }}</td>
+                <td>
+                    <button (click)="openTransactionDetailsModal(transactionDetailsModal, transaction)" class="link-btn">View details</button>
+                    <br>
+                    <a href="#" class="link-btn">Download Receipt</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<ng-template #transactionDetailsModal>
+    <div class="settings-modal transaction__modal">
+        <h3 class="title">Transaction Detail</h3>
+        <ul class="transaction-details">
+            <li>
+                <p>Transaction ID</p>
+                <p class="transaction-value">{{ selectedTransaction?.transactionID }}</p>
+            </li>
+            <li>
+                <p>Time</p>
+                <p class="transaction-value">{{ selectedTransaction?.time | date: 'MMM d, y HH:mm' }}</p>
+            </li>
+            <li>
+                <p>Description</p>
+                <p class="transaction-value">{{ selectedTransaction?.description }}</p>
+            </li>
+            <li>
+                <p>Package ID</p>
+                <p class="transaction-value">{{ selectedTransaction?.packageID }}</p>
+            </li>
+            <li>
+                <p>Teacher Name</p>
+                <p class="transaction-value">{{ selectedTransaction?.teacherName }}</p>
+            </li>
+            <li>
+                <p>Amount (USD)</p>
+                <p class="transaction-value">{{ selectedTransaction?.amount | number: '1.2-2'}} USD</p>
+            </li>
+            <li>
+                <p>Status</p>
+                <p class="transaction-value">{{ selectedTransaction?.status }}</p>
+            </li>
+        </ul>
+        <div class="settings-modal__btns">
+            <button type="button" class="close" aria-label="Close" (click)="closeTransactionDetailsModal()" class="button settings-action-btn">Ok</button>
+        </div>
+    </div>
+</ng-template>

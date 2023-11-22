@@ -5,6 +5,7 @@ import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
 import { SwiperModule } from 'swiper/angular';
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 import {
   FaqComponent,
@@ -32,9 +33,14 @@ import {
   TeacherScheduleComponent,
   ScheduledLessonsComponent,
   CompletedLessonsComponent,
-  BookedLessonsComponent
+  BookedLessonsComponent,
+  SettingsComponent,
+  SettingsAccountComponent, 
+  SettingsEmailComponent, 
+  SettingPasswordComponent, 
+  SettingsPaymentComponent, 
+  SettingsBalanceComponent,
 } from './index';
-import { ImageCropperModule } from 'ngx-image-cropper';
 
 
 @NgModule({
@@ -88,6 +94,12 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
+    SettingsComponent,
+    SettingsAccountComponent,
+    SettingsEmailComponent,
+    SettingPasswordComponent,
+    SettingsPaymentComponent,
+    SettingsBalanceComponent,
   ],
   imports: [
     CommonModule,
@@ -99,5 +111,6 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     ImageCropperModule,
     SwiperModule,
   ],
+
 })
 export class ComponentsModule {}
