@@ -10,7 +10,10 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 })
 export class PersonalPageComponent {
   
-  constructor(private store$: Store<ChangeState>){}
+  constructor(
+    private store$: Store<ChangeState>,
+   
+    ){}
 
   ngOnInit(){
     this.store$.dispatch(new ChangeTurnOnAction());

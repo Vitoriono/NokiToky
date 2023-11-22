@@ -18,8 +18,8 @@
 	<div *ngIf="imageChangedEvent" class="edit-block">
 		<image-cropper [imageChangedEvent]="imageChangedEvent" format="png" (imageCropped)="imageCropped($event)">
 		</image-cropper>
-		<button id="save-btn"  class="btn button" (click)="saveEditedPhoto()">SAVE</button>
-		<button id="cancel-btn" class="btn button" (click)="cancelEditing()">CANCEL</button>
+		<button id="save-btn"  class="btn button" (click)="saveEditedPhoto()">Save</button>
+		<button id="cancel-btn" class="btn button" (click)="cancelEditing()">Cancel</button>
 	</div>
 </div>
 

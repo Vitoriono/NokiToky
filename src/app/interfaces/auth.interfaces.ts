@@ -5,20 +5,19 @@ export interface IAuth {
 }
 
 export interface IRegistration {
-  fullName: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   rememberMe: boolean;
-  languageId: number;
-  languageLevel: string;
-  purpose: string;
+  language: ILanguage;
   interestIds: Array<number>;
 }
 
-export interface ITokenResponse {
-  token: string;
-  type: string;
-  // another payload of user
+export interface ILanguage {
+  languageId: number;
+  level: Levels;
+  purpose: string;
 }
 
 export enum Levels {

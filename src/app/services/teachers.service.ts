@@ -7,14 +7,14 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable, of } from 'rxjs';
-import { apiUrlTeacher } from 'src/environments/environment';
+import { baseURL  } from 'src/environments/environment';
+
 
 @Injectable({
   providedIn: 'root',
 })
 export class TeachersService {
-  apiUrlTeacher: string = apiUrlTeacher;
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   /* Когда будут данные с сервера - teacherDataArr УДАЛИТЬ. 
   В Методе getTeacherDataArr добавить URL и раскоментировать.
@@ -96,13 +96,14 @@ export class TeachersService {
   }
 
   getDataTeachers(): Observable<Teacher[]> {
-    return this.http.get<TeacherApiResponse>(this.apiUrlTeacher).pipe(
+    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page`).pipe(
       map((response) => {
         return response.items.map((teacher) => {
           const minPrice = Math.min(
             ...teacher.languages.map((lang) => lang.price)
           );
           return { ...teacher, minPrice };
+
         });
       })
     );

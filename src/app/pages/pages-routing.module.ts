@@ -5,11 +5,14 @@ import { MessagesComponent } from '../components/message-components/messages/mes
 import { LessonsComponent } from '../components/lessons/lessons.component';
 import { MessageItemComponent } from '../components/message-components/message-item/message-item.component';
 import { SettingsComponent } from '../components/settings/settings.component';
+import { authGuard } from '../shared/services/auth.guard';
+
 
 const routes: Routes = [
   {
     path: 'personal',
-    component: PersonalPageComponent,
+    component: PersonalPageComponent, 
+    canActivate: [authGuard],
     children: [
       { path: 'messages', component: MessagesComponent,
     children:[
@@ -19,7 +22,6 @@ const routes: Routes = [
       { path: 'lessons', component: LessonsComponent },
       { path: 'settings', component: SettingsComponent },
       { path: '', redirectTo: 'messages/all-message', pathMatch: 'full' },
-      
     ],
   },
 ];

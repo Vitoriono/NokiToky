@@ -1,5 +1,6 @@
 import { createFeatureSelector, createSelector } from '@ngrx/store';
 import { ChangeState, changeNode } from './change.reducer';
+import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
 
 export const selectChangeFeature =
   createFeatureSelector<ChangeState>(changeNode);
@@ -13,3 +14,10 @@ export const selectProgressAxis = createSelector(
   selectChangeFeature,
   (state: ChangeState): Array<string> => state.progressAxis
 );
+
+export const selectCurrentUser = createSelector(
+  selectChangeFeature,
+  (state: ChangeState): ICurrentUser | undefined => state.currentUser
+);
+
+
