@@ -6,6 +6,7 @@ import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
 
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 import {
   FaqComponent,
@@ -121,6 +122,6 @@ import { SettingsBalanceComponent } from './settings/settings-balance/settings-b
     FormsModule,
     ReactiveFormsModule,
     ImageCropperModule
-  , FormsModule, ReactiveFormsModule],
+  , FormsModule, ReactiveFormsModule, ImageCropperModule],
 })
 export class ComponentsModule {}

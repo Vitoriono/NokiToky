@@ -9,12 +9,13 @@
     &-photo {
         width: 151px;
         height: 151px;
+        margin-right: 49px;
         border-radius: 10px;
         position: relative;
-        margin-right: 49px;
-        background-size: contain;
-        background-image: url('../../../../assets/images/user-avatar.png');
         background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat no-repeat;
+        z-index: 99;
     }
     &-edit {
         display: flex;
@@ -150,7 +151,7 @@
         width: 240px;
         height: 240px;
         min-width: 240px;
-        border: 3px dashed $grey-color;
+        // border: 3px dashed $grey-color;
         margin-right: 20px;
     }
     &__descr {
@@ -196,3 +197,4 @@
       }
     }
 }
+

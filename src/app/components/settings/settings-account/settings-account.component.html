@@ -4,7 +4,7 @@
         <div class="form-group form-group__file">
             <span class="form-group__label">Profile image</span>
             <div class="form-group__file-inner">
-                <div class="form-group__file-photo" [style.background-image]="'url(' + userAccountSettings.userPhoto + ')'" *ngIf="userAccountSettings.userPhoto">
+                <div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + userAccountSettings.userPhoto + ')'" *ngIf="userAccountSettings.userPhoto || isCroppedImage || isPhotoDeleted">
                     <button class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)">Edit</button>
                 </div>
                 <div class="form-group__file-input">
@@ -12,7 +12,7 @@
                     <input type="file" id="userPhoto" (change)="onFileSelected($event)" accept=".jpg, .png">
                     <span class="form-group__file-descr">Maximum size - 2MB.</span>
                     <span class="form-group__file-descr">JPG or PNG format.</span>
-                    <button class="link-btn">Delete Photo</button>
+                    <button class="link-btn" (click)="deleteUploadedPhoto()">Delete Photo</button>
                 </div>
             </div>
         </div>
@@ -76,11 +76,24 @@
         <h3 class="title">Edit thumbnail</h3>
         <div class="edit-photo">
             <div class="edit-photo__editor">
+
+                <image-cropper
+                    [imageChangedEvent]="imageChangedEvent"
+                    [maintainAspectRatio]="true"
+                    [aspectRatio]="cropperFrameSize.width / cropperFrameSize.height"
+                    [resizeToWidth]="cropperFrameSize.width"
+                    [style.width.px]="cropperFrameSize.width"
+                    [style.height.px]="cropperFrameSize.height"
+                    format="png"
+                    [(ngModel)]="croppedImage" 
+                    (imageCropped)="imageCropped($event)"
+                ></image-cropper>
+
             </div>
             <p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
         </div>
         <div class="settings-modal__btns">
-            <button class="button settings-action-btn">Save</button>
+            <button class="button settings-action-btn" (click)="saveCroppedImage(); closeSettingsModals()">Save</button>
             <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
         </div>
     </div>
