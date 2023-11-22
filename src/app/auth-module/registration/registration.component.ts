@@ -1,9 +1,8 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { eMailValidator } from 'src/app/shared/e-mail.validator';
+import { eMailValidator } from 'src/app/shared/validators/e-mail.validator';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 
@@ -16,7 +15,6 @@ export class RegistrationComponent {
   constructor(
     private authService: AuthService,
     private formSwichService: FormSwichService,
-    private alertService: AlertService
   ) {}
 
   alertTypes = AlertType;
@@ -54,18 +52,6 @@ export class RegistrationComponent {
         ...form.value,
         rememberMe: this.rememberMe,
       });
-
-
-      this.authService.registrate(registration).subscribe(
-        (data) => {},
-        (error) => {
-          this.alertService.setAlert({
-            type: this.alertTypes.danger,
-            text: error.message,
-          });
-        },
-        () => {}
-      );
       this.formSwichService.setFormUser(UserFormList.languages);
     }
     this.disabled = true;

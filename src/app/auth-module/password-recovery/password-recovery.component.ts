@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { eMailValidator } from 'src/app/shared/e-mail.validator';
+import { eMailValidator } from 'src/app/shared/validators/e-mail.validator';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
