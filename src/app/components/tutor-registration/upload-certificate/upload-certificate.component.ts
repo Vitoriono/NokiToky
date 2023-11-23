@@ -95,7 +95,6 @@ export class UploadCertificateComponent {
   onSubmit(form: FormGroup): void {
       form.value.periodFrom = this.convertDate(form.value.periodFrom);
       form.value.periodTo =  this.convertDate(form.value.periodTo);
-      console.log(form.value.periodTo);
       
       this.uploadFilesService.form.append('certificate_description', JSON.stringify(form.value));
       this.uploadFilesService.form.append('certificate_file', this.savedFile as File);

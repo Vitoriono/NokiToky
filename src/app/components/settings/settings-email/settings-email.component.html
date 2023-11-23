@@ -1,0 +1,13 @@
+<div class="settings-item__container">
+    <h3 class="title">E-mail</h3>
+    <form [formGroup]="settingEmailForm" (ngSubmit)="onSaveEmail()">
+        <div class="form-group">
+            <label for="userEmail">Email</label>
+            <input type="text" id="userEmail" formControlName="userEmail" required>
+        </div>
+        <div class="form-group form-group__btns">
+            <input type="submit" value="Save changes" class="button save-btn">
+        </div>
+    </form>
+</div>
+

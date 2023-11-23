@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { IAlert } from './interfaces/alert.interface';
 import { AlertService } from './services/alert.service';
@@ -13,7 +13,6 @@ import { AlertService } from './services/alert.service';
 export class AlertComponent implements OnInit, OnDestroy {
   constructor(
     private alertService: AlertService,
-    private renderer: Renderer2
   ) {}
   alert?: IAlert;
   timeoutId?: number;

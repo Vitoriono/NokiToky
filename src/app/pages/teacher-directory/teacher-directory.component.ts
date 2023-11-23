@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 
-
 @Component({
   selector: 'app-teacher-directory',
   templateUrl: './teacher-directory.component.html',
@@ -17,7 +16,6 @@ export class TeacherDirectoryComponent {
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
   constructor(private teacherServ: TeachersService) {}
-
 
   searchByName(): void {
     const searchValueLowerCase = this.searchValue.toLowerCase();
@@ -47,10 +45,8 @@ export class TeacherDirectoryComponent {
  
   }
 
-
   setPages(): void {
     this.totalPages = Math.ceil(this.teachers.length / this.pageSize);
-    console.log(this.totalPages);
     this.visiblePages = [];
   
     if (this.totalPages <= 5) {
@@ -82,9 +78,8 @@ export class TeacherDirectoryComponent {
 
     const startIndex = (this.currentPage - 1) * this.pageSize;
     const endIndex = Math.min(startIndex + this.pageSize - 1, this.teachers.length - 1);
-  
+
     this.visibleTeachers = this.teachers.slice(startIndex, endIndex + 1);
-    console.log(this.visibleTeachers); 
   }
 
   previousPage(): void {

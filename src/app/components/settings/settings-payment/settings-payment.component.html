@@ -1,0 +1,61 @@
+<div class="settings-item__container">
+    <h3 class="title">Payment methods</h3>
+    <p class="payment-descr">Save a paument method for fast and easy lesson payment. 
+    <br>Preply uses industry-standart encryption to protect your information.</p>
+    <h4 class="title">Credit or debit card</h4>
+    <!-- <ul class="payment-systems">
+        <li class="payment-systems__item">
+            <img src="../../../../assets/images/icon-payment-visa.svg" alt="">
+        </li>
+        <li class="payment-systems__item">
+            <img src="../../../../assets/images/icon-payment-mastercard.svg" alt="">
+        </li>
+    </ul> -->
+    <div class="active-card__container">
+        <div class="active-card__item">
+            <img src="../../../../assets/images/icon-payment-mastercard.svg" alt="">
+            <p>Mastercard **** 1234</p>
+        </div>
+        <div class="active-card__actions">
+            <button class="link-btn">Change card</button>
+            <button (click)="openRemoveCardModal(removeCardTemplate)" class="link-btn">Remove</button>
+        </div>
+    </div>
+
+    <button (click)="openAddCardModal(addCardTemplate)" class="button settings-action-btn">Add card</button>
+    <!-- <button class="button settings-action-btn">Top up the balance</button> -->
+</div>
+
+<ng-template #addCardTemplate>
+    <div class="settings-modal add-card__modal">
+        <h3 class="title">Save a payment card</h3>
+        <form (ngSubmit)="onSaveCard()">
+            <div class="form-group card-number">
+                <input type="text" id="cardNumber" name="cardNumber" placeholder="1234 1234 1234 1234" [(ngModel)]="cardDetails.cardNumber" (input)="formatCardNumber($event)" required>
+                <span class="cards-labels">
+                    <img src="../../../../assets/images/icon-payment-visa.svg" alt="">
+                    <img src="../../../../assets/images/icon-payment-mastercard.svg" alt="">
+                </span>
+            </div>
+            <div class="form-group date-cvv">
+                <input type="text" id="expiryDate" name="expiryDate" placeholder="MM / YY" [(ngModel)]="cardDetails.expiryDate" required>
+                <input type="text" id="cvv" name="cvv" placeholder="CVV" [(ngModel)]="cardDetails.cvv" required>
+            </div>
+            <p>All payment info is encrypted and stored securely by Stripe. We do not store your payment info on our servers.</p>
+            <div class="settings-modal__btns">
+                <input type="submit" value="Save card" class="button settings-action-btn">
+            </div>
+        </form>
+    </div>
+</ng-template>
+
+<ng-template #removeCardTemplate>
+    <div class="settings-modal remove-card__modal">
+        <h3 class="title">Remove payment method?</h3>
+        <p class="remove-card__modal-descr">Are you sure you want to remove this payment method?</p>
+        <div class="settings-modal__btns">
+            <button class="button settings-action-btn" (click)="closeSettingsModals()">Cancel</button>
+            <button class="button settings-cancel-btn">Delete</button>
+        </div>
+    </div>
+</ng-template>

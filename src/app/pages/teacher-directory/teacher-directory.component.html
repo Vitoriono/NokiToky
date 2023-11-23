@@ -17,7 +17,6 @@
             <li class="filters-list-item">French</li>
             <li class="filters-list-item">Italian</li>
           </ul>
-
           <div class="filters__img-container">
             <img
               src="/assets/images/arrow-right-btn-icon.svg"
@@ -37,7 +36,6 @@
             <li class="filters-list-item">1500 UAH – 1900 UAH</li>
             <li class="filters-list-item">1900 UAH – 2500 UAH</li>
           </ul>
-
           <div class="filters__img-container">
             <img
               src="/assets/images/arrow-right-btn-icon.svg"
@@ -56,7 +54,6 @@
             <li class="filters-list-item">Spanish</li>
             <li class="filters-list-item">Japanese</li>
           </ul>
-
           <div class="filters__img-container">
             <img
               src="/assets/images/arrow-right-btn-icon.svg"
@@ -79,7 +76,6 @@
             <li class="filters-list-item">French</li>
             <li class="filters-list-item">Italian</li>
           </ul>
-
           <div class="filters__img-container">
             <img
               src="/assets/images/arrow-right-btn-icon.svg"
@@ -90,7 +86,6 @@
         </div>
       </div>
     </div>
-
     <div class="secondary-filters_block">
       <div class="secondary-filters-container">
         <div class="secondary-filters_block-content">
@@ -149,7 +144,6 @@
         <input class="search" type="text" placeholder="Search by name" [(ngModel)]="searchValue" (input)="searchByName()"/>
       </div>
     </div>
-
       <ul class="teachers-list">
         <li class="teachers-item" *ngFor="let teacher of visibleTeachers">
             <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
@@ -172,7 +166,6 @@
             </span>
         </li>
     </ul>
-
     <div class="slide-controller">
       <img class="previous-slide slide-arrow" (click)="previousPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
       <ng-container *ngIf="visiblePages.length > 0">
@@ -181,9 +174,6 @@
       <img class="next-slide slide-arrow" (click)="nextPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
     </div>
   </div>
-
-
-
 </section>
 
 

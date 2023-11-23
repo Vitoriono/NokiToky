@@ -36,6 +36,15 @@ import {
 } from './index';
 import { ImageCropperModule } from 'ngx-image-cropper';
 
+import { SettingsComponent } from './settings/settings.component';
+import { SettingsAccountComponent } from './settings/settings-account/settings-account.component';
+import { SettingsEmailComponent } from './settings/settings-email/settings-email.component';
+import { SettingPasswordComponent } from './settings/setting-password/setting-password.component';
+import { SettingsPaymentComponent } from './settings/settings-payment/settings-payment.component';
+import { SettingsBalanceComponent } from './settings/settings-balance/settings-balance.component';
+
+
+
 
 @NgModule({
   exports: [
@@ -88,6 +97,12 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
+    SettingsComponent,
+    SettingsAccountComponent,
+    SettingsEmailComponent,
+    SettingPasswordComponent,
+    SettingsPaymentComponent,
+    SettingsBalanceComponent,
   ],
   imports: [
     CommonModule,
@@ -97,6 +112,6 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     FormsModule,
     ReactiveFormsModule,
     ImageCropperModule
-  ],
+  , FormsModule, ReactiveFormsModule, ImageCropperModule],
 })
 export class ComponentsModule {}

@@ -1,0 +1,200 @@
+@import "../../../../assets/styles/variables";
+
+.form-group__file {
+    align-items: flex-start;
+
+    &-inner {
+        display: flex;
+    }
+    &-photo {
+        width: 151px;
+        height: 151px;
+        margin-right: 49px;
+        border-radius: 10px;
+        position: relative;
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat no-repeat;
+        z-index: 99;
+    }
+    &-edit {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 32px;
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $white-color;
+        background-color: rgba($black-color, 0.4);
+        border-radius: 0 0 10px 10px;
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        transition: all 0.5s;
+        &:hover {
+            height: 45px;
+        }
+    }
+    & input {
+        display: none;
+    }
+    & label {
+        display: flex;
+        min-width: 200px;
+        font-weight: $body-weight-text;
+        font-size: $button-size-text;
+        line-height: $base-line-height;
+        color: $grey-color;
+        padding: 13px 20px 14px;
+        height: 45px;
+        border: 1.5px solid $grey-color;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-bottom: 12px;
+    
+        & > img {
+            margin-left: 10px;
+            max-height: 18px;
+            min-width: 18px;
+        }
+    }
+    &-descr {
+        display: block;
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: rgba($grey-color, 0.5);
+        margin-bottom: 4px;
+    }
+    .link-btn {
+        margin-top: 30px;
+    }
+}
+.form-group {
+    .select-phone {
+        width: calc(100% - 170px);
+        position: relative;
+    }
+    .select-phone select {
+        width: 67px;
+        position: absolute;
+        left: 0;
+        background-position: calc(100% - 7px) center;
+    }
+    .select-phone span {
+        width: 40px;
+        position: absolute;
+        left: 67px;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+        padding: 15px 7px;
+        height: 50px;
+    }
+    .select-phone input {
+        width: 100%;
+        padding-left: 107px;
+    }
+}
+.form-group__networks {
+    margin-top: 35px;
+    margin-bottom: 30px;
+    align-items: flex-start;
+
+    &-item {
+        display: flex;
+        margin-bottom: 14px;
+
+        * {
+            font-weight: $body-weight-text;
+            font-size: $body-size-text;
+            line-height: $subtitle-line-height;
+        }
+        span {
+            display: flex;
+            color: $grey-color;
+            margin-right: 10px;
+        }
+        img {
+            max-height: 18px;
+            min-width: 18px;
+            margin-right: 10px;
+        }
+        a {
+            color: $rose-color;
+        }
+    }
+    .secondary-btn {
+        height: 45px;
+        min-width: 161px;
+        font-weight: $body-weight-text;
+    }
+    .secondary-btn::after {
+        width: 18px;
+        background-image: url('../../../../assets/images/icon-plus.svg');
+    }
+    .secondary-btn:hover::after, .secondary-btn:active::after {
+        background-image: url('../../../../assets/images/icon-plus-white.svg');
+    }
+}
+.edit-photo {
+    display: flex;
+
+    &__editor {
+        width: 240px;
+        height: 240px;
+        min-width: 240px;
+        // border: 3px dashed $grey-color;
+        margin-right: 20px;
+    }
+    &__descr {
+        color: rgba($grey-color, 0.5);
+    }
+}
+.delete-acount__modal {
+
+    &-descr {
+      margin-bottom: 30px;
+    }
+    .form-froup {
+      width: 100%;
+  
+      label {
+        font-family: $main-font-family;
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+        margin-bottom: 4px;
+      }
+      input {
+        width: 100%;
+        font-family: $main-font-family;
+        font-weight: $body-weight-text;
+        font-size: $body-size-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+        text-align: left;
+        background-color: $extra-light-grey-color;
+        border: none;
+        border-radius: 10px;
+        padding: 15px 20px;
+        height: 50px;
+    
+        &:focus {
+          outline: none;
+        }
+        &[type="submit"] {
+          outline: none;
+        }
+      }
+    }
+}
+

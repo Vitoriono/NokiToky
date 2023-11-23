@@ -1,11 +1,16 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { AuthService } from '../auth.service';
-import { eMailValidator } from 'src/app/shared/e-mail.validator';
+import { eMailValidator } from 'src/app/shared/validators/e-mail.validator';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { Store } from '@ngrx/store';
+import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
+import { SUCCESS_AUTH_ALERT } from 'src/app/constants/ids-modal-constants';
+
 
 @Component({
   selector: 'app-auth',
@@ -16,11 +21,11 @@ export class AuthComponent implements OnInit {
   constructor(
     private authService: AuthService,
     private alertService: AlertService,
-    private formSwichService: FormSwichService
+    private formSwichService: FormSwichService,
+    private store$: Store<ChangeState>,
   ) {}
 
   alertTypes = AlertType;
-
   form!: FormGroup;
   swap: boolean = false;
   password: string = 'password';
@@ -32,6 +37,8 @@ export class AuthComponent implements OnInit {
     this.getForm();
   }
 
+  @Output() newItemEvent = new EventEmitter();
+
   checkBox() {
     this.rememberMe = !this.rememberMe;
   }
@@ -39,10 +46,7 @@ export class AuthComponent implements OnInit {
   getForm(): void {
     this.form = new FormGroup({
       email: new FormControl(null, [Validators.required, eMailValidator.email]),
-      password: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(6),
-      ]),
+      password: new FormControl(null, [Validators.required,Validators.minLength(6)]),
     });
   }
 
@@ -51,10 +55,13 @@ export class AuthComponent implements OnInit {
 
     if (form.valid) {
       this.authService.authenticate(authentication).subscribe(
-        (data) => {
-          this.authService.getCurrentUser().subscribe((userinfo) => {
-            console.log(userinfo);
+        () => {
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: SUCCESS_AUTH_ALERT ,
           });
+          this.store$.dispatch(new ChangeTurnOnAction());
+          this.newItemEvent.emit();
         },
         (error) => {
           this.alertService.setAlert({
@@ -76,4 +83,5 @@ export class AuthComponent implements OnInit {
   leadToPassRecovery() {
     this.formSwichService.setFormUser(UserFormList.passRecovery);
   }
+
 }

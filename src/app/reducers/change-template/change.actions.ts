@@ -1,4 +1,5 @@
 import { Action } from '@ngrx/store';
+import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
 
 export enum changeActionsType {
   switchOff = '[CHANGE] switchOff',
@@ -8,7 +9,9 @@ export enum changeActionsType {
   fourthStep = '[FOURTH_STEP] progressAxis',
   fifthStep = '[FIFTH_STEP] progressAxis',
   sixthStep = '[SIXTH_STEP] progressAxis',
-  resetProgressAxis = '[RESET_FORMS] progressAxis'
+  resetProgressAxis = '[RESET_FORMS] progressAxis',
+  requestCurrentUser = '[REQUEST_USER] Request current user',
+  logOutCurrentUser = '[LOGOUT_USER] Reset current user'
 }
 
 export class ChangeSwitchOffAction implements Action {
@@ -43,6 +46,18 @@ export class LeadToInitialStep implements Action {
   readonly type = changeActionsType.resetProgressAxis;
 }
 
+export class RequestCurrentUser implements Action {
+  readonly type = changeActionsType.requestCurrentUser;
+  
+  constructor(public payload: {
+    currentUser: ICurrentUser
+  }){}
+}
+
+export class LogOutCurrentUser implements Action {
+  readonly type = changeActionsType.logOutCurrentUser
+}
+
 export type ChangeActions =
   | ChangeSwitchOffAction
   | ChangeTurnOnAction
@@ -51,4 +66,6 @@ export type ChangeActions =
   | LeadToFourthStep
   | LeadToFifthStep
   | LeadToSixStep
-  | LeadToInitialStep;
+  | LeadToInitialStep
+  | RequestCurrentUser
+  | LogOutCurrentUser

@@ -1,9 +1,6 @@
 import { Injectable } from '@angular/core';
-import {
-  IAuth,
-  IRegistration,
-  ITokenResponse,
-} from '../interfaces/auth.interfaces';
+import { IAuth, IRegistration } from 'src/app/interfaces/auth.interfaces';
+
 import {
   HttpClient,
   HttpHeaders,
@@ -29,20 +26,16 @@ export class AuthService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  authenticate(auth: IAuth): Observable<ITokenResponse> {
+  authenticate(auth: IAuth): Observable<any> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<ITokenResponse>(`${baseURL}user/login`, auth, {
+      .post<unknown>(`${baseURL}user/login`, auth, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
   }
 
-  getCurrentUser(): Observable<any> {
-    //Метод проверяет прошла ли авторизация
-    return this.http.get(`${baseURL}user/current`);
-  }
-
+  
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
@@ -52,9 +45,9 @@ export class AuthService {
       .pipe(catchError(this.handleError));
   }
 
-  passwordRecovery(pass: string): Observable<ITokenResponse> {
+  passwordRecovery(pass: string): Observable<unknown> {
     return this.http
-      .post<ITokenResponse>(`${baseURL}user/forgot-password`, pass, {
+      .post<string>(`${baseURL}user/forgot-password`, pass, {
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
@@ -63,5 +56,9 @@ export class AuthService {
   requestRegistration(wizards: IRegistration) {
     this.registration = { ...this.registration, ...wizards };
     return this.registrate(this.registration);
+  }
+
+  logOut(): Observable<unknown>{
+    return this.http.post(`${baseURL}user/logout`, {});
   }
 }

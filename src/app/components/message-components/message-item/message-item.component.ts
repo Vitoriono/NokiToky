@@ -9,7 +9,7 @@ import {
   MODAL_UNARCHIVE_LEFT,
 } from 'src/app/constants/message-item.constants';
 import { IContact } from 'src/app/interfaces/message.interfaces';
-import { SharedService } from 'src/app/shared/shared.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
 
 @Component({
