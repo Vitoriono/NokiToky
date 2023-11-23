@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { UserTimezone, UserAccountSettings, UserLanguage, UserPhoneCode } from 'src/app/interfaces/user-settings.interfaces';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
+import { CurrentUserService } from 'src/app/services/current-user.service';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
 
@@ -14,11 +15,12 @@ import 'hammerjs';
 })
 export class SettingsAccountComponent implements OnInit {
 
-  userAccountSettings: UserAccountSettings = {};
-  settingAccountForm!: FormGroup;
+  userAccountSettings!: UserAccountSettings;
+  settingAccountForm: FormGroup = new FormGroup({});
   userTimezones: UserTimezone[] = [];
   userLanguages: UserLanguage[] = [];
   userPhoneCodes: UserPhoneCode[] = [];
+  userDefaultAvatar: string = 'assets/images/user-avatar.png'
 
   imageChangedEvent: any = '';
   croppedImage: any = '';
@@ -33,22 +35,13 @@ export class SettingsAccountComponent implements OnInit {
     private formBuilder: FormBuilder, 
     private userSettingsService: UserSettingsService, 
     private settingsModalServie: SettingsModalService,
-  ) { 
-    this.userAccountSettings = {
-      userFirstName: 'John',
-      userLastName: 'Doe',
-      userCountryFlag: 'US',
-      userPhonePrefix: '+1',
-      userPhoneNumber: '0983543478',
-      userPhoneCode: { id: 1, phonePrefix: '+38', countryFlag: 'EN' },
-      userTimezone:  { id: 1, name: 'Europe/London GMT +0:00'},
-      userLanguage: { id: 1, name: 'English'},
-      userPhoto: '../../../../assets/images/account-settings-photo.png'
-    };
-  }
+    private currentUserService: CurrentUserService
+  ) { }
 
   ngOnInit() {
-    this.initForm();
+    this.initForm();  
+
+    this.loadCurrentUserData();
     this.loadUserTimezones();
     this.loadUserLanguages();
     this.loadUserPhoneCodes();
@@ -56,14 +49,40 @@ export class SettingsAccountComponent implements OnInit {
 
   initForm() {
     this.settingAccountForm = this.formBuilder.group({
-      userFirstName: [this.userAccountSettings.userFirstName || '', Validators.required],
-      userLastName: [this.userAccountSettings.userLastName || '', Validators.required],
-      userPhoneNumber: [this.userAccountSettings.userPhoneNumber || '', Validators.required],
-      userPhoneCode: [this.userAccountSettings.userPhoneCode || null, Validators.required],
-      userTimezone: [this.userAccountSettings.userTimezone || null, Validators.required],
-      userLanguage: [this.userAccountSettings.userLanguage || null, Validators.required],
-      userPhoto: [this.userAccountSettings.userPhoto || '', Validators.required],
+      userFirstName: ['', Validators.required],
+      userLastName: ['', Validators.required],
+      userPhoneNumber: [null],
+      userPhoneCode: [null],
+      userTimezone: ['', Validators.required],
+      userLanguage: ['', Validators.required],
+      userPhoto: ['', Validators.required],
     });
+  }
+
+  loadCurrentUserData() {
+    this.currentUserService.getCurrentUserSettings().subscribe(
+      (userData) => {
+        this.userAccountSettings = userData;
+        this.setFormData();
+      },
+      (error) => {
+        console.error('Failed to load user data from API', error);
+      }
+    );
+  }
+
+  setFormData() {
+    if (this.userAccountSettings) {
+      this.settingAccountForm.setValue({
+        userFirstName: this.userAccountSettings.firstName || '',
+        userLastName: this.userAccountSettings.lastName || '',
+        userPhoneNumber: null,
+        userPhoneCode: null,
+        userTimezone: this.userAccountSettings.timeZoneId || '',
+        userLanguage: this.userAccountSettings.preferredLanguage || '',
+        userPhoto: this.userAccountSettings.avatar || '',
+      });
+    }
   }
 
   loadUserTimezones() {
@@ -103,7 +122,7 @@ export class SettingsAccountComponent implements OnInit {
 
       reader.onload = (e: any) => {
         this.imageChangedEvent = { target: { files: [selectedFile] } };
-        this.userAccountSettings.userPhoto = blobUrl;
+        this.userAccountSettings.avatar = blobUrl;
         this.isCroppedImage = false;
       };
       reader.readAsDataURL(selectedFile);
@@ -140,16 +159,14 @@ export class SettingsAccountComponent implements OnInit {
 
   saveCroppedImage() {
     console.log('Cropped Image Base64:', this.croppedImage);
-    this.userAccountSettings.userPhoto = this.croppedImage;
+    this.userAccountSettings.avatar = this.croppedImage;
     this.isCroppedImage = true;
     this.closeSettingsModals();
-
   }
 
   deleteUploadedPhoto() {
-    this.userAccountSettings.userPhoto = 'assets/images/user-avatar.png';
+    this.userAccountSettings.avatar = 'assets/images/user-avatar.png';
     this.isPhotoDeleted = true;
     this.clearCroppedImage();
-
   }
 }

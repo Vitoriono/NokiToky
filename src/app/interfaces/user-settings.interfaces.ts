@@ -1,13 +1,17 @@
+import { ILanguage } from './auth.interfaces';
+
 export interface UserAccountSettings {
-    userFirstName?: string;
-    userLastName?: string;
-    userCountryFlag?: string;
-    userPhonePrefix?: string;
-    userPhoneNumber?: string;
-    userPhoneCode?: { id: number; phonePrefix: string; countryFlag: string };
-    userTimezone?: { id: number; name: string };
-    userLanguage?: { id: number; name: string };
-    userPhoto?: string;
+    id: number;
+	userName: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    timeZoneId: string;
+    avatar : null | string;
+    preferredLanguage: string;
+    logins: Array<string>;
+    interestIds: Array<number>;
+    languages: Array<ILanguage>;
 }
 export interface UserTimezone {
     id: number;

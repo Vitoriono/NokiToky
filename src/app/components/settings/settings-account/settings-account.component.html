@@ -4,7 +4,7 @@
         <div class="form-group form-group__file">
             <span class="form-group__label">Profile image</span>
             <div class="form-group__file-inner">
-                <div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + userAccountSettings.userPhoto + ')'" *ngIf="userAccountSettings.userPhoto || isCroppedImage || isPhotoDeleted">
+                <div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + (userAccountSettings.avatar || userDefaultAvatar) + ')'" *ngIf="userAccountSettings || isCroppedImage || isPhotoDeleted">
                     <button class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)">Edit</button>
                 </div>
                 <div class="form-group__file-input">
@@ -32,7 +32,6 @@
                         <option [value]="userPhoneCode">{{ userPhoneCode.countryFlag }}</option>
                     </ng-container>
                 </select>
-                <span>{{ settingAccountForm.value.userPhoneCode.phonePrefix }}</span>
                 <input type="text" id="phoneNumber" formControlName="userPhoneNumber" required>
             </div>
         </div>
@@ -57,7 +56,7 @@
             <div class="form-group__networks-inner">
                 <ul class="form-group__networks-list">
                     <li class="form-group__networks-item">
-                        <span><img src="../../../../assets/images/icon-google.svg" alt="">Connected as Ilona Karpenko</span>
+                        <span><img src="../../../../assets/images/icon-google.svg" alt="">Connected as </span>
                         <button class="link-btn">Disconnect</button>
                     </li>
                 </ul>
@@ -85,7 +84,6 @@
                     [style.width.px]="cropperFrameSize.width"
                     [style.height.px]="cropperFrameSize.height"
                     format="png"
-                    [(ngModel)]="croppedImage" 
                     (imageCropped)="imageCropped($event)"
                 ></image-cropper>
 
