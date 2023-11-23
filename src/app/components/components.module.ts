@@ -37,6 +37,7 @@ import {
 import { ImageCropperModule } from 'ngx-image-cropper';
 
 
+
 @NgModule({
   exports: [
     FaqComponent,
@@ -87,7 +88,7 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     AvailabilityComponent,
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
-    BookedLessonsComponent,
+    BookedLessonsComponent
   ],
   imports: [
     CommonModule,

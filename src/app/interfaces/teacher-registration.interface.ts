@@ -7,8 +7,8 @@ export interface ITeacherRegistartion {
   languages: Array<ITeacherLanguage>;
   isAdult: boolean;
   photo: IFileUpload;
-  certificates: Array<ICertificates>;
-  educations: Array<IEducation>;
+  certificates?: Array<ICertificates>;
+  educations?: Array<IEducation>;
   details: IDetails;
   scheduleList: IScheduleList;
   price: number;

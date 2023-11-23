@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import {
   QUANTITY_FIRST_CHARS,
@@ -21,29 +21,43 @@ export class HigherEducationComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService
+    private uploadFilesService: UploadFilesService,
+    private formBuilder: FormBuilder
   ) {}
 
-  form!: FormGroup;
   showBlock: boolean = true;
+  disabled: boolean = false;
+  forms!: FormGroup 
+  
+  form = this.formBuilder.group({
+    educations: this.formBuilder.array([])
+  });
+  
+  get educations(){
+    return this.form.controls['educations'] as FormArray;
+  }
+
+  addEducation(){
+   this.forms = this.formBuilder.group({
+        university: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        degree: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        specialty: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        start: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        finish: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+    });
+    this.educations.push(this.forms);
+  }
+
 
   ngOnInit(): void {
-    this.getForm();
+    this.addEducation();
   }
 
   checkBox() {
     this.showBlock = !this.showBlock;
   }
 
-  getForm(): void {
-    this.form = new FormGroup({
-      university: new FormControl(null, [Validators.required, Validators.minLength(2)]),
-      degree: new FormControl(null, [Validators.required,Validators.minLength(2)]),
-      specialization: new FormControl(null, Validators.required),
-      periodFrom: new FormControl(null, Validators.required),
-      periodTo: new FormControl(null, Validators.required),
-    });
-  }
+  
 
   addSpaces(event: Event) {
     let inputLenth = (event.target as HTMLInputElement).value.length;
@@ -53,23 +67,16 @@ export class HigherEducationComponent {
     ) {
       (event.target as HTMLInputElement).value += DIVIDER;
     }
-  }
-
-  convertDate(date: string){
-    let convertedDate = date.split(" ".repeat(8))
-                .map((x: string) => x.trim())
-                .reverse()
-                .join('-')
-        return (+new Date(convertedDate) / 1000);
+    
   }
 
   onSubmit(form: FormGroup): void {
-    form.value.periodFrom = this.convertDate(form.value.periodFrom);
-    form.value.periodTo =  this.convertDate(form.value.periodTo);
+    form.value.certificates.find((elem: any) => {
+      elem.start = this.uploadFilesService.formateDate(elem.start)
+      elem.finish = this.uploadFilesService.formateDate(elem.finish)
+    });
 
-    this.uploadFilesService.form.append('education', JSON.stringify(form.value));
-
-    this.store$.dispatch(new LeadToFifthStep());
-    this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
+    // this.store$.dispatch(new LeadToFifthStep());
+    // this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
   }
 }

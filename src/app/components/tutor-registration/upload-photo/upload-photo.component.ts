@@ -2,9 +2,12 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { fromEvent } from 'rxjs';
+import { WARNING_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
 import { LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
@@ -17,17 +20,20 @@ export class UploadPhotoComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService
-    ) {}
-    
-    imageChangedEvent: Event | undefined;
-    croppedImage!: Blob | undefined | null;
-    edit!: boolean;
-    savedEvent!: Event | undefined;
-    savedFile!: Blob | undefined | null;
-    urlPhoto!: string | undefined;
-    @ViewChild('file', {static: true}) input!: ElementRef | undefined;
-    
+    private uploadFilesService: UploadFilesService,
+    private alertService: AlertService
+  ) {}
+
+  imageChangedEvent: Event | undefined;
+  croppedImage!: Blob | undefined | null;
+  edit!: boolean;
+  savedEvent!: Event | undefined;
+  savedFile!: Blob | undefined | null;
+  urlPhoto!: string | undefined;
+  fileName!: string;
+  alertTypes = AlertType;
+  @ViewChild('file', { static: true }) input!: ElementRef | undefined;
+
   ngOnInit() {
     this.setPreview();
   }
@@ -40,47 +46,66 @@ export class UploadPhotoComponent {
     this.input!.nativeElement.click();
   }
 
-  setPreview(){
-     fromEvent(this.fileInput, 'change')
-      .subscribe( event => {
-        let target = event?.target as HTMLInputElement;
-        let file = (target.files as FileList)[0];
-        
+  setPreview() {
+    fromEvent(this.fileInput, 'change').subscribe((event) => {
+      let target = event?.target as HTMLInputElement;
+      let file = (target.files as FileList)[0];
+
+      let fileSize = +(file.size * Math.pow(10, -6)).toFixed(1);
+
+      if (fileSize > 2) {
+        this.alertService.setAlert({
+          type: this.alertTypes.warning,
+          text: WARNING_UPLOAD_FILE,
+        });
+      } else {
+        this.fileName = file.name.replace(/\.[^/.]+$/, '');
         this.savedEvent = event;
-        this.savedFile = file;
-        this.uploadFilesService.fromBlobToBase64(file)
-          .subscribe(converted => {this.urlPhoto = converted});
-      })
+        this.uploadFilesService
+          .fromBlobToBase64(file)
+          .subscribe((converted) => {
+            this.urlPhoto = converted;
+          });
+      }
+    });
   }
 
-  editPhoto(){
+  editPhoto() {
     this.imageChangedEvent = this.savedEvent;
   }
-  
+
   imageCropped(event: ImageCroppedEvent) {
-    this.croppedImage  = event.blob;
+    this.croppedImage = event.blob;
   }
 
-  saveEditedPhoto(){
-    this.savedFile = this.croppedImage;
+  saveEditedPhoto() {
     this.imageChangedEvent = undefined;
-    this.uploadFilesService.fromBlobToBase64(this.croppedImage as Blob)
-          .subscribe(converted => {this.urlPhoto = converted});
+    this.uploadFilesService
+      .fromBlobToBase64(this.croppedImage as Blob)
+      .subscribe((converted) => {
+        this.urlPhoto = converted;
+      });
   }
 
-  cancelEditing(){
+  cancelEditing() {
     this.imageChangedEvent = undefined;
   }
 
-  deleteFile(){
+  deleteFile() {
     this.savedEvent = undefined;
     this.urlPhoto = undefined;
   }
 
   leadToUploadCertificate() {
-    this.uploadFilesService.form.append('photo_file', this.savedFile as Blob | File);
+    localStorage.setItem(
+      'uploadPhoto',
+      JSON.stringify({
+        fileName: this.fileName,
+        base64Content: this.urlPhoto,
+      })
+    );
+
     this.store$.dispatch(new LeadToThirdStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadCertificate);
   }
-  
 }

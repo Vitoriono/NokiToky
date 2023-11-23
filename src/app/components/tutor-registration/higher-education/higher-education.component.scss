@@ -15,7 +15,7 @@
 
 .forms-container {
 	margin: 40px auto;
-	max-height: 890px;
+	min-height: 295px;
 	width: 470px;
 	border-radius: 20px;
 	padding-top: 30px;
@@ -39,7 +39,7 @@ label {
 	&__input-block {
 		flex-direction: column;
 		justify-content: space-between;
-		height: 420px;
+		height: 380px;
 	}
 
 	&__sertificate {
@@ -115,6 +115,15 @@ label {
 	&__input:checked {
 		background-color: $grey-color;
 	}
+}
+
+.upper-gap{
+	margin-top: 40px;
+}
+
+.form-link{
+	margin-top: 20px;
+	display: block;
 }
 
 .submit-button {

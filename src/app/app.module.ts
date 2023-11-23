@@ -16,10 +16,12 @@ import { ComponentsModule } from './components/components.module';
 import { AuthModule } from './auth-module/auth.module';
 import { AppComponent } from './app.component';
 import { httpInterceptorProviders } from './interseptor';
+import { ExampleNestingComponent } from './example-nesting/example-nesting.component';
+import { ChildComponent } from './example-nesting/child/child.component';
 
 
 @NgModule({
-  declarations: [AppComponent],
+  declarations: [AppComponent, ExampleNestingComponent, ChildComponent],
   imports: [
     BrowserModule,
     AppRoutingModule,

@@ -23,6 +23,13 @@ export class UploadFilesService {
       })
   }
 
+  formateDate(date: string){
+    return  date.split(" ".repeat(8))
+      .map((x: string) => x.trim())
+      .reverse()
+      .join('-')
+  }
+
   private handleError(error: HttpErrorResponse) {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }

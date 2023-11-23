@@ -15,7 +15,7 @@
 
 .forms-container {
   margin: 40px auto;
-  max-height: 890px;
+  min-height: 295px;
   width: 470px;
   border-radius: 20px;
   padding-top: 30px;
@@ -48,7 +48,7 @@ label {
     margin-bottom: 20px;
   }
 
-  &__sertificate-name{
+  &__sertificate-name {
     margin: 0 12px 0 12px;
   }
 }
@@ -151,6 +151,8 @@ label {
   overflow: hidden;
   opacity: 0;
 }
+
+
 
 .submit-button {
   margin: 20px 0 30px 0;
