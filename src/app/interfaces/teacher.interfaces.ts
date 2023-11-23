@@ -6,7 +6,6 @@ export interface TeacherApiResponse {
   items: Teacher[];
 }
 
-
 export enum LanguageLevels {
   A1 = 'A1',
   A2 = 'A2',
@@ -17,9 +16,8 @@ export enum LanguageLevels {
   Native = 'Native'
 }
 
-
-
 export interface LanguageInfo {
+usage: any;
   id: number;
   slug: string;
   icon: string;
@@ -28,7 +26,6 @@ export interface LanguageInfo {
   level: LanguageLevels;
   cssClassNames: string;
 }
-
 
 export interface LessonPriceInfo {
   lessonName: string;
@@ -39,12 +36,10 @@ export interface Teacher {
   id: number;
   slug: string;
   photo: string;
-  videoUrl: string;
+  video: string;
   fullName: string;
-  teaches: LanguageInfo[];
-  talks: LanguageInfo[];
   languages: LanguageInfo[];
-  curentLessons: string;
+  completedLessons: string;
   description: string;
   minPrice?: number;
   teacherRait: string;

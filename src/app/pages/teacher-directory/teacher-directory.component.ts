@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-teacher-directory',
@@ -15,7 +16,8 @@ export class TeacherDirectoryComponent {
   visiblePages: (number | string)[]= [];
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
-  constructor(private teacherServ: TeachersService) {}
+  constructor(private teacherServ: TeachersService,
+    private router: Router,) {}
 
   searchByName(): void {
     const searchValueLowerCase = this.searchValue.toLowerCase();
@@ -46,6 +48,7 @@ export class TeacherDirectoryComponent {
   }
 
   setPages(): void {
+    this.searchValue = "";
     this.totalPages = Math.ceil(this.teachers.length / this.pageSize);
     this.visiblePages = [];
   
@@ -101,5 +104,10 @@ export class TeacherDirectoryComponent {
     if (isNaN(page)) return
     this.currentPage = page;
     this.setPages();
+  }
+
+  getTeacherInfo(teacher: Teacher){
+    this.teacherServ.getTeacherDataInfo(teacher)
+    this.router.navigate(['/teacher-page']);
   }
 }

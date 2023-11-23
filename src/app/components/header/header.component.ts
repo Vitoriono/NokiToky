@@ -45,7 +45,8 @@ export class HeaderComponent {
 
 
   showTeacherDectory() {
-    this.router.navigate(['/teacher-directory']);}
+    this.router.navigate(['/teacher-directory']);
+  }
 
   becomeTeacher(){
     this.showModal();

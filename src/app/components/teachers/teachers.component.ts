@@ -46,6 +46,11 @@ export class TeachersComponent {
     this.router.navigate(['/teacher-directory']);
   }
 
+  getTeacherInfo(teacher: Teacher){
+    this.teachersService.getTeacherDataInfo(teacher)
+    this.router.navigate(['/teacher-page']);
+  }
+
   ngOnInit(): void {
     this.teachersService.getDataTeachers().subscribe(
       (teachers) => {

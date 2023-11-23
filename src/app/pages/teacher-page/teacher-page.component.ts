@@ -3,6 +3,8 @@ import { TeachersService } from '../../services/teachers.service';
 import {
   Teacher
 } from '../../interfaces/teacher.interfaces';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-teacher-page',
@@ -10,16 +12,16 @@ import {
   styleUrls: ['./teacher-page.component.scss'],
 })
 export class TeacherPageComponent implements OnInit {
-  constructor(private teacherServ: TeachersService) {}
+teach: any;
+  constructor(private teacherServ: TeachersService,
+    private router: Router) {}
   teacherDataArr: Teacher = {
     id: 0,
     slug: '',
     photo: '',
-    videoUrl: '',
+    video: '',
     fullName: '',
-    teaches: [],
-    talks: [],
-    curentLessons: '',
+    completedLessons: '',
     description: '',
     minPrice: 0,
     teacherRait: '',
@@ -33,9 +35,11 @@ export class TeacherPageComponent implements OnInit {
     return this.languageLevelsStyles[prop] || 'level-a-1';
   }
 
+  showAllTeachers(){
+    this.router.navigate(['/teacher-directory'])
+  }
+
   ngOnInit(): void {
-    this.teacherServ.getTeacherDataArr().subscribe((data: Teacher) => {
-      this.teacherDataArr = data;
-    });
+      this.teacherDataArr = this.teacherServ.teacherDataArr;
   }
 }
