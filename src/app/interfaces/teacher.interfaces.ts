@@ -40,7 +40,7 @@ export interface Teacher {
   slug: string;
   photo: string;
   videoUrl: string;
-  name: string;
+  fullName: string;
   teaches: LanguageInfo[];
   talks: LanguageInfo[];
   languages: LanguageInfo[];

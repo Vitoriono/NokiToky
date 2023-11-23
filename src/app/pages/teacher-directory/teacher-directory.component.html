@@ -146,9 +146,44 @@
         </div>
       </div>
       <div class="input-container">
-        <input class="search" type="text" placeholder="Search by name"/>
+        <input class="search" type="text" placeholder="Search by name" [(ngModel)]="searchValue" (input)="searchByName()"/>
       </div>
     </div>
+
+      <ul class="teachers-list">
+        <li class="teachers-item" *ngFor="let teacher of visibleTeachers">
+            <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
+            <span class="teachers-item__info">
+                <span class="teachers-item__name">{{ teacher.fullName }}</span>
+                <span class="teachers-item__lang">
+                    <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">{{ lang.name }}<span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span></span>
+                </span>
+                <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
+                <span class="teachers-item__wrapper">
+                    <span class="teachers-item__price">
+                        <span class="teachers-item__price-subtitle">Start from</span>
+                        <span class="teachers-item__price-title">{{ teacher.minPrice | number:'1.2-2' }} USD</span>
+                    </span>
+                    <span class="teachers-item__reviews">
+                        <span class="teachers-item__reviews-subtitle">Reviews</span>
+                        <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
+                    </span>
+                </span>
+            </span>
+        </li>
+    </ul>
+
+    <div class="slide-controller">
+      <img class="previous-slide slide-arrow" (click)="previousPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
+      <ng-container *ngIf="visiblePages.length > 0">
+        <span class="page-number" *ngFor="let page of visiblePages" [class.selected-page]="currentPage === page" (click)="changePage(page)">{{ page }}</span>
+      </ng-container>
+      <img class="next-slide slide-arrow" (click)="nextPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
+    </div>
   </div>
+
+
+
 </section>
+
 

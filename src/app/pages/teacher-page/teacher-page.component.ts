@@ -16,7 +16,7 @@ export class TeacherPageComponent implements OnInit {
     slug: '',
     photo: '',
     videoUrl: '',
-    name: '',
+    fullName: '',
     teaches: [],
     talks: [],
     curentLessons: '',

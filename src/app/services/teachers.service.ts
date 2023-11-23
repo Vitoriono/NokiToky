@@ -35,7 +35,7 @@ export class TeachersService {
     slug: '',
     photo: '../../../assets/images/teacher-2.png',
     videoUrl: '../../../assets/images/teacher-2.png',
-    name: 'Marina',
+    fullName: 'Marina',
     teaches: [
       {
         id: 0,

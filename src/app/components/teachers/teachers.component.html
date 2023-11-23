@@ -5,7 +5,7 @@
             <li class="teachers-item" *ngFor="let teacher of teachers">
                 <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
                 <span class="teachers-item__info">
-                    <span class="teachers-item__name">{{ teacher.name }}</span>
+                    <span class="teachers-item__name">{{ teacher.fullName }}</span>
                     <span class="teachers-item__lang">
                         <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">{{ lang.name }}<span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span></span>
                     </span>
