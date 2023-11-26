@@ -4,7 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
-
+import { ImageCropperModule } from 'ngx-image-cropper';
 
 import {
   FaqComponent,
@@ -32,12 +32,15 @@ import {
   TeacherScheduleComponent,
   ScheduledLessonsComponent,
   CompletedLessonsComponent,
-  BookedLessonsComponent
+  BookedLessonsComponent,
+  PricesTutorFormComponent,
+  SettingsComponent,      
+  SettingsAccountComponent,
+  SettingsEmailComponent,  
+  SettingPasswordComponent,
+  SettingsPaymentComponent,
+  SettingsBalanceComponent,
 } from './index';
-import { ImageCropperModule } from 'ngx-image-cropper';
-import { PricesTutorFormComponent } from './tutor-registration/prices-tutor-form/prices-tutor-form.component';
-
-
 
 @NgModule({
   exports: [
@@ -91,7 +94,13 @@ import { PricesTutorFormComponent } from './tutor-registration/prices-tutor-form
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
-    PricesTutorFormComponent
+    PricesTutorFormComponent,
+    SettingsComponent,
+    SettingsAccountComponent,
+    SettingsEmailComponent,
+    SettingPasswordComponent,
+    SettingsPaymentComponent,
+    SettingsBalanceComponent,
   ],
   imports: [
     CommonModule,
@@ -101,6 +110,6 @@ import { PricesTutorFormComponent } from './tutor-registration/prices-tutor-form
     FormsModule,
     ReactiveFormsModule,
     ImageCropperModule
-  ],
+  , FormsModule, ReactiveFormsModule, ImageCropperModule],
 })
 export class ComponentsModule {}

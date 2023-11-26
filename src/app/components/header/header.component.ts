@@ -3,9 +3,15 @@ import { Store } from '@ngrx/store';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { selectChange } from 'src/app/reducers/change-template/change.selectors';
-import { SharedService } from 'src/app/shared/shared.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { Router } from '@angular/router';
+import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
+import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
+import { LogOutCurrentUser } from 'src/app/reducers/change-template/change.actions';
+import { CurrentUserService } from 'src/app/services/current-user.service';
+
 
 @Component({
   selector: 'app-header',
@@ -13,23 +19,36 @@ import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
   styleUrls: ['./header.component.scss'],
 })
 export class HeaderComponent {
-  changeTemplate!: boolean;
-
   constructor(
     private formSwichService: FormSwichService,
     private sharedService: SharedService,
-    private store$: Store<ChangeState>
-  ) {
-    this.store$
-      .select(selectChange)
-      .subscribe((value) => (this.changeTemplate = value));
-  }
-
+    private store$: Store<ChangeState>,
+    private authService: AuthService,
+    private router: Router,
+    private currentUserService: CurrentUserService
+    ) {
+      this.store$
+        .select(selectCurrentUser)
+        .subscribe((value) => (this.currentUser = value));
+    }
+    
+  currentUser: ICurrentUser | undefined;
+  currentBalance: string = '00.00'; 
   @ContentChild(ModalComponent) Content_Modal!: ModalComponent;
+      
+  ngOnInit(){}
 
   showModal(){
     this.Content_Modal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
     this.Content_Modal.modal.show();
+  }
+
+  becomeTeacher(){
+    this.showModal();
+    this.formSwichService.tutorValue$.subscribe((types) => {
+      this.Content_Modal.typeTutorComponent = types
+    })
+    this.Content_Modal.typeComponent = undefined;
   }
 
   logIn() {
@@ -40,11 +59,11 @@ export class HeaderComponent {
     this.Content_Modal.typeTutorComponent = undefined;
   }
 
-  becomeTeacher(){
-    this.showModal();
-    this.formSwichService.tutorValue$.subscribe((types) => {
-      this.Content_Modal.typeTutorComponent = types
-    })
-    this.Content_Modal.typeComponent = undefined;
+  logOut(){
+    this.authService.logOut().subscribe(() => {
+      this.router.navigate(['']);
+      this.store$.dispatch(new LogOutCurrentUser());
+      this.currentUserService.clearUser();
+    });
   }
 }

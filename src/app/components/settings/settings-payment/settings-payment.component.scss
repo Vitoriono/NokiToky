@@ -1,0 +1,121 @@
+@import "../../../../assets/styles/variables";
+
+h4.title {
+    margin-bottom: 12px;
+}
+.payment-descr {
+    margin-bottom: 30px;
+}
+.payment-systems {
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 38px;
+
+    &__item {
+        margin-right: 10px;
+
+        img {
+            max-height: 27px;
+        }
+    }
+}
+.active-card {
+    &__item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 21px;
+
+        img {
+            max-height: 27px;
+            margin-right: 12px;
+        }
+    }
+    &__actions {
+        display: flex;
+        margin-bottom: 30px;
+
+        .link-btn {
+            margin-right: 20px;
+        }
+    }
+
+}
+.remove-card__modal {
+    h3.title {
+        text-align: center;
+    }
+}
+.add-card__modal {
+    .form-group {
+        width: 100%;
+        margin-bottom: 20px;
+
+        
+        input {
+            width: 100%;
+            font-family: $main-font-family;
+            font-weight: $body-weight-text;
+            font-size: $body-size-text;
+            line-height: $subtitle-line-height;
+            color: $grey-color;
+            text-align: left;
+            background-color: $white-color;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 20px;
+            height: 50px;
+            border: 1px solid $light-grey-color;
+    
+            &:focus {
+              outline: none;
+            }
+            &[type="submit"] {
+              outline: none;
+            }
+            &::placeholder {
+                font-family: $main-font-family;
+                font-weight: $body-weight-text;
+                font-size: $body-size-text;
+                line-height: $subtitle-line-height;
+                color: rgba($grey-color, 0.5);
+                text-align: left;
+            }
+        }
+        &.card-number {
+            position: relative;
+            input {
+                padding-right: 128px;
+            }
+            .cards-labels {
+                position: absolute;
+                display: flex;
+                align-items: center;
+                right: 29px;
+                top: calc(50% - 13px);
+
+                img {
+                    max-height: 27px;
+                    margin-right: 9px;
+
+                    &:last-child {
+                        margin-right: 0;
+                    }
+                }
+            }
+        }
+        &.date-cvv {
+            input {
+                width: calc(50% - 10px);
+    
+                &:nth-child(2n + 1) {
+                    margin-right: 20px;
+                }
+            }
+        }
+    }
+    .settings-modal__btns .settings-action-btn {
+        width: 170px;
+        margin-right: 0;
+    }
+
+}

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { IAuth, IRegistration } from '../interfaces/auth.interfaces';
+import { IAuth, IRegistration } from 'src/app/interfaces/auth.interfaces';
 import {
   HttpClient,
   HttpHeaders,
@@ -29,14 +29,10 @@ export class AuthService {
     this.headers.append('Content-Type', 'application/json');
     return this.http
       .post<IAuth>(`${baseURL}user/login`, auth, {
+
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
-  }
-
-  getCurrentUser(): Observable<any> {
-    //Метод проверяет прошла ли авторизация
-    return this.http.get(`${baseURL}user/current`);
   }
 
   registrate(registration: IRegistration): Observable<string> {
@@ -59,5 +55,9 @@ export class AuthService {
   requestRegistration(wizards: IRegistration) {
     this.registration = { ...this.registration, ...wizards };
     return this.registrate(this.registration);
+  }
+
+  logOut(): Observable<unknown>{
+    return this.http.post(`${baseURL}user/logout`, {});
   }
 }

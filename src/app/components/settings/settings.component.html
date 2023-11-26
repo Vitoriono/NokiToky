@@ -1,0 +1,46 @@
+<section class="container settings-container">
+    <nav class="settings-nav">
+        <ul>
+            <li class="settings-nav__item">
+                <a (click)="changeSettings('settingsAccount')" [ngClass]="{'active': selectedSettings === 'settingsAccount'}">Account</a>
+            </li>
+            <li class="settings-nav__item">
+                <a (click)="changeSettings('settingsEmail')" [ngClass]="{'active': selectedSettings === 'settingsEmail'}">E-mail</a>
+            </li>
+            <li class="settings-nav__item">
+                <a (click)="changeSettings('settingsPassword')" [ngClass]="{'active': selectedSettings === 'settingsPassword'}">Password</a>
+            </li>
+            <li class="settings-nav__item">
+                <a (click)="changeSettings('settingsPayment')" [ngClass]="{'active': selectedSettings === 'settingsPayment'}">Payment methods</a>
+            </li>
+            <li class="settings-nav__item">
+                <a (click)="changeSettings('settingsBalance')" [ngClass]="{'active': selectedSettings === 'settingsBalance'}">My balance</a>
+            </li>
+        </ul>
+    </nav>
+    <div class="settings-inner">
+        <ng-container *ngIf="selectedSettings === 'settingsAccount'">
+            <app-settings-account></app-settings-account>
+        </ng-container>
+        <ng-container *ngIf="selectedSettings === 'settingsEmail'">
+            <app-settings-email></app-settings-email>
+        </ng-container>
+        <ng-container *ngIf="selectedSettings === 'settingsPassword'">
+            <app-setting-password></app-setting-password>
+        </ng-container>
+        <ng-container *ngIf="selectedSettings === 'settingsPayment'">
+            <app-settings-payment></app-settings-payment>
+        </ng-container>
+        <ng-container *ngIf="selectedSettings === 'settingsBalance'">
+            <app-settings-balance></app-settings-balance>
+        </ng-container>
+    </div>
+
+
+    <!-- <div class="lessons-empty">
+        <div class="lessons-empty__icon"></div>
+        <h4 class="title">No lessons yet</h4>
+        <p class="lessons-empty__text">As soon as you find a suitable tutor and book your first lesson, you'll see it here</p>
+        <a href="#" class="button wide-btn">Find your tutor</a>
+    </div> -->
+</section>

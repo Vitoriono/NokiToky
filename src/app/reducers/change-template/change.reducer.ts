@@ -1,3 +1,4 @@
+import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
 import { ChangeActions, changeActionsType } from './change.actions';
 
 const progressAxis = [
@@ -15,11 +16,13 @@ export const changeNode = 'change';
 export interface ChangeState {
   change: boolean;
   progressAxis: Array<string>;
+  currentUser: ICurrentUser | undefined;
 }
 
 const initialState: ChangeState = {
   change: false,
   progressAxis: progressAxis,
+  currentUser: undefined
 };
 
 export const changeReducer = (
@@ -84,6 +87,17 @@ export const changeReducer = (
         ...state,
         progressAxis: progressAxis,
       };
+      case changeActionsType.requestCurrentUser:
+      return {
+        ...state,
+        currentUser: action.payload.currentUser,
+      };
+      case changeActionsType.logOutCurrentUser:
+      return {
+        ...state,
+        currentUser: undefined,
+      };
+
     default:
       return state;
   }

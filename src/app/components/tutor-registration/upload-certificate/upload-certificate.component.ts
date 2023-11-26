@@ -97,10 +97,12 @@ export class UploadCertificateComponent {
   }
 
   onSubmit(form: FormGroup): void {
+
     form.value.certificates.find((elem: any) => {
       elem.periodFrom = this.uploadFilesService.formateDate(elem.periodFrom)
       elem.periodTo = this.uploadFilesService.formateDate(elem.periodTo)
     });
+
 
     if(!this.showBlock)
     localStorage.setItem('certificates', JSON.stringify(form.value));
