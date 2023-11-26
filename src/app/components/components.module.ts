@@ -35,6 +35,7 @@ import {
   BookedLessonsComponent
 } from './index';
 import { ImageCropperModule } from 'ngx-image-cropper';
+import { PricesTutorFormComponent } from './tutor-registration/prices-tutor-form/prices-tutor-form.component';
 
 
 
@@ -60,7 +61,8 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     UploadCertificateComponent,
     HigherEducationComponent,
     UploadVideoComponent,
-    AvailabilityComponent
+    AvailabilityComponent,
+    PricesTutorFormComponent
   ],
   declarations: [
     FaqComponent,
@@ -88,7 +90,8 @@ import { ImageCropperModule } from 'ngx-image-cropper';
     AvailabilityComponent,
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
-    BookedLessonsComponent
+    BookedLessonsComponent,
+    PricesTutorFormComponent
   ],
   imports: [
     CommonModule,

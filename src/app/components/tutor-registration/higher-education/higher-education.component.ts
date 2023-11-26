@@ -5,7 +5,7 @@ import {
   QUANTITY_FIRST_CHARS,
   QUANTITY_NEXT_CHARS,
   DIVIDER,
-} from 'src/app/constants/date-input.constants';
+} from 'src/app/constants/tutor-registration.constants';
 import { LeadToFifthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { UploadFilesService } from 'src/app/services/upload-files.service';
@@ -57,8 +57,6 @@ export class HigherEducationComponent {
     this.showBlock = !this.showBlock;
   }
 
-  
-
   addSpaces(event: Event) {
     let inputLenth = (event.target as HTMLInputElement).value.length;
     if (
@@ -71,12 +69,17 @@ export class HigherEducationComponent {
   }
 
   onSubmit(form: FormGroup): void {
-    form.value.certificates.find((elem: any) => {
+    form.value.educations.find((elem: any) => {
       elem.start = this.uploadFilesService.formateDate(elem.start)
       elem.finish = this.uploadFilesService.formateDate(elem.finish)
     });
 
-    // this.store$.dispatch(new LeadToFifthStep());
-    // this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
+    console.log(form.value);
+
+    if(this.showBlock)
+    localStorage.setItem('educations', JSON.stringify(form.value));
+
+    this.store$.dispatch(new LeadToFifthStep());
+    this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
   }
 }

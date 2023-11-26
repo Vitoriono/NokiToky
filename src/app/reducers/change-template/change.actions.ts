@@ -8,6 +8,7 @@ export enum changeActionsType {
   fourthStep = '[FOURTH_STEP] progressAxis',
   fifthStep = '[FIFTH_STEP] progressAxis',
   sixthStep = '[SIXTH_STEP] progressAxis',
+  seventhStep = '[SEVENTH_STEP] progressAxis',
   resetProgressAxis = '[RESET_FORMS] progressAxis'
 }
 
@@ -39,6 +40,10 @@ export class LeadToSixStep implements Action {
   readonly type = changeActionsType.sixthStep;
 }
 
+export class LeadToSeventhStep implements Action {
+  readonly type = changeActionsType.seventhStep;
+}
+
 export class LeadToInitialStep implements Action {
   readonly type = changeActionsType.resetProgressAxis;
 }
@@ -51,4 +56,5 @@ export type ChangeActions =
   | LeadToFourthStep
   | LeadToFifthStep
   | LeadToSixStep
+  | LeadToSeventhStep
   | LeadToInitialStep;

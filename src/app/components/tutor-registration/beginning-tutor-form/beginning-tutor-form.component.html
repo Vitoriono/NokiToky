@@ -4,11 +4,11 @@
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<div class="form-group__input-block">
 			<label class="label" for="name">Name</label>
-			<input #name required formControlName="name" id="name" type="text" class="form-control form-item" />
+			<input #name required formControlName="firstName" id="name" type="text" class="form-control form-item" />
 		</div>
 		<div class="form-group__input-block">
 			<label class="label" for="surname">Surname</label>
-			<input required formControlName="surname" id="text" type="text"
+			<input required formControlName="lastName" id="text" type="text"
 				class="form-control form-item" />
 		</div>
 		<div class="country-block">
@@ -91,7 +91,7 @@
 				I'm 18 years old 
 			</label>
 		</div>
-		<button  type="submit" class="submit-button btn">
+		<button [disabled]="disabled || form.invalid"  type="submit" class="submit-button btn">
 			Next
 		</button>
 	</form>

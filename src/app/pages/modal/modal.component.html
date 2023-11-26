@@ -17,7 +17,8 @@
 			<app-upload-certificate *ngSwitchCase="'upload-certificate'"></app-upload-certificate>
 			<app-higher-education *ngSwitchCase="'higher-education'"></app-higher-education>
 			<app-upload-video *ngSwitchCase="'upload-video'"></app-upload-video>
-			<app-availability (newItemEvent)="closeModal()" *ngSwitchCase="'availability'"></app-availability>
+			<app-availability *ngSwitchCase="'availability'"></app-availability>
+			<app-prices-tutor-form (newItemEvent)="closeModal()" *ngSwitchCase="'prices-form'"></app-prices-tutor-form>
 		</div>
 	</ng-template>
 </div>

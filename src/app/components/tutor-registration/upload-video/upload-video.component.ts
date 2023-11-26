@@ -29,6 +29,8 @@ export class UploadVideoComponent {
   fileName!: string;
   form!: FormGroup;
   alertTypes = AlertType;
+  disabled: boolean = !!this.fileName;
+  addCount: number = 0;
 
   ngOnInit(): void {
     this.setDescription();
@@ -70,12 +72,22 @@ export class UploadVideoComponent {
         });
       }
 
-      // let fileSize = `${((file.size) * Math.pow(10, -6)).toFixed(1)} Mb`
-      // this.inputDescription.nativeElement.value = this.fileName + ' - ' + fileSize;
+      
     });
   }
 
   onSubmit(form: FormGroup) {
+    localStorage.setItem(
+      'details',
+      JSON.stringify({
+        ...form.value,
+        video: {
+          fileName: this.fileName,
+          base64Content: this.savedFile,
+        }
+      })
+    );
+    
     this.store$.dispatch(new LeadToSixStep());
     this.formSwichService.setFormTutor(TutorFormList.availability);
   }

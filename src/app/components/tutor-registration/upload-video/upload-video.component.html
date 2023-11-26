@@ -9,6 +9,6 @@
 		<h4>Upload a video</h4>
 		<button (click)="handlingPick()" type="button" class="upload">Upload a video</button>
 		<input class="hidden" id="file" type="file" accept=".mp4" #file>
-		<button type="submit" class="submit-button btn">Next</button>
+		<button [disabled]="disabled || form.invalid" type="submit" class="submit-button btn">Next</button>
 	</form>
 </div>

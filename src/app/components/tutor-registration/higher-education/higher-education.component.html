@@ -51,7 +51,9 @@
 		</ng-container>
 		</ng-container>
 		<span *ngIf="showBlock" (click)="addEducation()" class="form-link">Add education</span>
-		<button type="submit" class="submit-button btn">
+		<button [disabled]="showBlock ? form.invalid : false" 
+					  [ngStyle]="{'margin-top':showBlock == true ? '' : '0px'}" type="submit" class="submit-button btn"
+		>
 			Next
 		</button>
 	</form>

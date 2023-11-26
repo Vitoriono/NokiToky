@@ -1,0 +1,59 @@
+@import "../../../../assets/styles/variables";
+
+.forms-container {
+	margin: 40px auto;
+	height: 406px;
+	width: 470px;
+	border-radius: 20px;
+	padding-top: 30px;
+}
+
+h4 {
+	margin: 20px 30px;
+}
+
+.notice-text {
+	margin: 0px 30px 11px 30px;
+	color: $grey-color;
+	font-size: $body-size-text;
+	font-weight: $body-weight-text;
+	line-height: $subtitle-line-height;
+}
+
+.currency{
+	position: absolute;
+	color: $grey-color;
+	font-size: $body-size-text;
+	font-weight: $body-weight-text;
+	line-height: $subtitle-line-height;
+	bottom: 10px;
+	left: 49px;
+}
+
+.form-item {
+	margin: 20px 0 0 0;
+	width: 249px;
+	padding-top: 10px;
+	padding-left: 0px;
+	font-size: 58px;
+	font-weight: $body-weight-text;
+	line-height: 81px;
+	background-color: $white-color;
+	outline: none;
+}
+
+.border-input{
+	position: relative;
+	width: 249px;
+	height: 81px;
+	margin: 0 0 0 30px;
+	border-bottom: 2px solid rgba($color: $light-grey-color, $alpha: 0.1);
+}
+
+.submit-button {
+	margin: 37px 30px 30px 30px;
+}
+
+
+
+

@@ -1,27 +1,69 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Education</h4>
-	<span>
+	<h4>Availability</h4>
+	<span class="suggestion-text">
 		Select the days of the week and time you want <br>
 		to teach
 	</span>
 	<div class="button-block">
-		<div class="button-block__list">
-			<button  *ngFor="let item of meetingList; index as i" 
-							[class.paint]="dayOfWeek == item.appointDay"
-							(click)="selectDay(item.appointDay)" painted type="button" class="btn button">
-					{{ item.appointDay }}
+		<div *ngFor="let item of schedule; let scheduleItemIndex = index"  class="button-block__list-days">
+			<button type="button" class="btn button">
+				{{ item.dayOfWeek }}
 			</button>
+			<div class="button-block__list-times">
+				<div class="button-block__item-time" *ngFor="let elem of item.time; let timeItemIndex = index">
+					<span (click)="getDeleteSign(timeItemIndex, scheduleItemIndex)" id="time_{{timeItemIndex}}" 
+								class="form-link"
+					>
+						{{elem.start}}-{{elem.finish}}
+					</span>
+				</div>
+				<div id="{{scheduleItemIndex}}" (click)="invokeSelector(scheduleItemIndex)">
+					<img src="assets/images/plus_in_circle.svg" alt="">
+				</div>
+			</div>
 		</div>
-		<div class="button-block__list">
-			<button [disabled]="!dayOfWeek" *ngFor="let time of timeList; index as i" 
-							(click)="selectTime(time)" painted type="button" class="btn button" id="{{ time }}">
-				{{ time }}
-			</button>
+		<div class="button-block__vertical-border"></div>
+		<div *ngIf="showSelector" [ngStyle]="{ 'margin-top': selectorY + 'px' }" class="time-selector">
+			<div (click)="showStartList = !showStartList" class="time-selector__select-block ">
+					<span class="time-selector__select-item">{{startTime | slice:0:2}}</span>
+					<ul style=" width: 75px; margin-top: 27px; overflow-y: scroll; height:200px;"
+							[ngClass]="showStartList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+						<li (click)="getStartTime(time, indexStartItem); !showStartList = showStartList" 
+						    *ngFor="let time of timeList; let indexStartItem = index" class="common-block__item"
+						>
+							<span>
+								{{time}}
+							</span>
+						</li>
+					</ul>
+			</div>
+			<div (click)=" showFinishList = !showFinishList" class="time-selector__select-block">
+				<span class="time-selector__select-item">{{finishTime | slice:0:2}}</span>
+				<ul style=" width: 75px; margin-top: 27px; overflow-y: scroll; height:200px;"
+						[ngClass]="showFinishList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"
+				>
+					<li (click)="getFinishTime(time); !showFinishList = showFinishList" 
+					    *ngFor="let time of timeList | slice:indexStartTime" class="common-block__item"
+					>
+						<span>
+							{{time}}
+						</span>
+					</li>
+				</ul>
+			</div>
+			<div (click)="addTime()" class="time-selector__adding"></div>
+		</div>
+		<div *ngIf="showDeleteItem" (click)="deleteTime()" class="delete-item"
+				 [ngStyle]="{ 'margin-left': deleteItemX + 'px', 'margin-top': deleteItemY + 'px' }"  
+		>
+			<span>
+				Delete
+			</span>
 		</div>
 	</div>
-	<button (click)="complete()" type="submit" class="submit-button btn">
-		Complete
+	<button [disabled]="disabled" (click)="complete()" type="submit" class="submit-button btn">
+		Next
 	</button>
 </div>
 

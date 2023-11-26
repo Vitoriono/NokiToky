@@ -7,6 +7,7 @@ const progressAxis = [
   'fourth_empty',
   'fifth_empty',
   'sixth_empty',
+  'seventh_empty'
 ];
 
 export const changeNode = 'change';
@@ -71,7 +72,14 @@ export const changeReducer = (
         ...state,
         progressAxis: updatedsixthdStep,
       };
-      case changeActionsType.resetProgressAxis:
+    case changeActionsType.seventhStep:
+      let updatedseventhdStep = [...state.progressAxis];
+      updatedseventhdStep.splice(6, 1, 'seventh_filled');
+      return {
+        ...state,
+        progressAxis: updatedseventhdStep,
+      };
+    case changeActionsType.resetProgressAxis:
       return {
         ...state,
         progressAxis: progressAxis,

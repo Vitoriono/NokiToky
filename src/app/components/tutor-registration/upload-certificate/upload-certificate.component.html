@@ -16,7 +16,10 @@
 						<input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
 						<label class="form-check-label check-block__label" for="radio-check"> I don't have any certificates </label>
 					</div>
-					<div [ngStyle]="{'display':showBlock == true ? 'none' : 'flex'}" class="form-group__input-block">
+					<div [ngClass]="i == 0 ? '' : 'upper-gap' " 
+							 [ngStyle]="{'display':showBlock == true ? 'none' : 'flex'}" 
+							 class="form-group__input-block"
+					>
 						<div class="form-group__input-item">
 							<label for="name">Certificate name</label>
 							<input required formControlName="sertificateName" id="name" type="text" class="form-control form-item" />
@@ -50,8 +53,9 @@
 			</ng-container>
 		</ng-container>
 		<span *ngIf="!showBlock" (click)="addCertificates()" class="form-link">Add certificate</span>
-		<button [ngStyle]="{'margin-top':showBlock == true ? '-20px' : ''}" [disabled]="disabled || form.invalid"
-			type="submit" class="submit-button btn">
+		<button [disabled]="!showBlock ? form.invalid : false" [ngStyle]="{'margin-top':showBlock == true ? '-20px' : ''}" 
+						type="submit" class="submit-button btn"
+		>
 			Next
 		</button>
 	</form>

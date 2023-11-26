@@ -6,7 +6,7 @@ import {
   DIVIDER,
   QUANTITY_FIRST_CHARS,
   QUANTITY_NEXT_CHARS,
-} from 'src/app/constants/date-input.constants';
+} from 'src/app/constants/tutor-registration.constants';
 import { LeadToFourthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { UploadFilesService } from 'src/app/services/upload-files.service';
@@ -27,8 +27,7 @@ export class UploadCertificateComponent {
   ) {}
 
   showBlock: boolean = false;
-  disabled: boolean = false;
-  forms!: FormGroup 
+  forms!: FormGroup
   
   form = this.formBuilder.group({
     certificates: this.formBuilder.array([])
@@ -51,8 +50,8 @@ export class UploadCertificateComponent {
         }),
     });
     this.certificates.push(this.forms);
+    
   }
-
 
   ngOnInit(): void {
     this.addCertificates();
@@ -60,7 +59,6 @@ export class UploadCertificateComponent {
 
   checkBox() {
     this.showBlock = !this.showBlock;
-    // this.disabled = false;
   }
 
   addSpaces(event: Event) {
@@ -98,27 +96,16 @@ export class UploadCertificateComponent {
       .certificateFile.base64Content = null;
   }
 
-
-
   onSubmit(form: FormGroup): void {
     form.value.certificates.find((elem: any) => {
       elem.periodFrom = this.uploadFilesService.formateDate(elem.periodFrom)
       elem.periodTo = this.uploadFilesService.formateDate(elem.periodTo)
     });
-  
 
+    if(!this.showBlock)
+    localStorage.setItem('certificates', JSON.stringify(form.value));
 
-    if (form.valid) {
-     this.disabled = false;
-      
-    } else {
-      this.disabled = true;
-    }
-      
     this.store$.dispatch(new LeadToFourthStep());
     this.formSwichService.setFormTutor(TutorFormList.higherEducation);
-
-      console.log(form.value);
   }
-
 }

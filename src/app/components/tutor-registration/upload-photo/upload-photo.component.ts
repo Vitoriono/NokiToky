@@ -24,15 +24,22 @@ export class UploadPhotoComponent {
     private alertService: AlertService
   ) {}
 
+  @ViewChild('file', { static: true }) input!: ElementRef | undefined;
+
   imageChangedEvent: Event | undefined;
   croppedImage!: Blob | undefined | null;
   edit!: boolean;
+
   savedEvent!: Event | undefined;
   savedFile!: Blob | undefined | null;
+
   urlPhoto!: string | undefined;
   fileName!: string;
   alertTypes = AlertType;
-  @ViewChild('file', { static: true }) input!: ElementRef | undefined;
+
+  disabled: boolean = true;
+  addCount: number = 0;
+  deleteCount: number = 0; 
 
   ngOnInit() {
     this.setPreview();
@@ -65,6 +72,9 @@ export class UploadPhotoComponent {
           .fromBlobToBase64(file)
           .subscribe((converted) => {
             this.urlPhoto = converted;
+            ++this.addCount;
+            this.disabled = this.uploadFilesService
+              .validExistItem(this.addCount, this.deleteCount);
           });
       }
     });
@@ -92,13 +102,16 @@ export class UploadPhotoComponent {
   }
 
   deleteFile() {
+    ++this.deleteCount;
+    this.disabled = this.uploadFilesService
+      .validExistItem(this.addCount, this.deleteCount);
     this.savedEvent = undefined;
     this.urlPhoto = undefined;
   }
 
   leadToUploadCertificate() {
     localStorage.setItem(
-      'uploadPhoto',
+      'photo',
       JSON.stringify({
         fileName: this.fileName,
         base64Content: this.urlPhoto,

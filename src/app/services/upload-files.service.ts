@@ -30,6 +30,12 @@ export class UploadFilesService {
       .join('-')
   }
 
+  validExistItem(addCount: number, deleteCount: number){
+    return addCount === deleteCount ?
+      true :
+      false;
+  }
+
   private handleError(error: HttpErrorResponse) {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }

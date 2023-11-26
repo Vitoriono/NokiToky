@@ -52,8 +52,9 @@ export class BeginningTutorFormComponent {
   teachingId!: number;
 
   index: number | undefined = undefined;
-  disabled: boolean = false;
   adult: boolean = false;
+  disabled: boolean = true;
+
 
   ngOnInit(): void {
     this.getForm();
@@ -63,8 +64,8 @@ export class BeginningTutorFormComponent {
     localStorage.setItem(
       'tutorBeginningDatas',
       JSON.stringify({
-        name: this.form.value.name,
-        surname: this.form.value.surname,
+        firstName: this.form.value.firstName,
+        lastName: this.form.value.lastName,
         countryId: this.countryId,
         adult: this.adult,
       })
@@ -81,11 +82,11 @@ export class BeginningTutorFormComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      name: new FormControl(this.savedPersonal.name, [
+      firstName: new FormControl(this.savedPersonal.name, [
         Validators.required,
         Validators.minLength(2),
       ]),
-      surname: new FormControl(this.savedPersonal.surname, [
+      lastName: new FormControl(this.savedPersonal.surname, [
         Validators.required,
         Validators.minLength(2),
       ]),
@@ -121,6 +122,10 @@ export class BeginningTutorFormComponent {
 
   deleteItem(i: number) {
     this.selectedLanguageList.splice(i, 1);
+
+    this.selectedLanguageList.length == 0 ?
+      this.disabled = true :
+      this.disabled = false;
   }
 
   setCountry(country: string, i: number) {
@@ -140,6 +145,10 @@ export class BeginningTutorFormComponent {
     this.teachingId = ++i;
     this.selectedTeaching = teaching;
     this.showTeachingList = false;
+
+    this.selectedLanguageList.length == 0 ?
+      this.disabled = true :
+      this.disabled = false;
   }
 
   onSubmit(form: FormGroup): void {
