@@ -2,11 +2,12 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
+import { ITeacherRegistartion } from '../interfaces/teacher-registration.interface';
 
 @Injectable({
   providedIn: 'root'
 })
-export class UploadFilesService {
+export class TeacherRegistrationService {
   constructor(private http: HttpClient) { }
 
   headers = new HttpHeaders();
@@ -40,13 +41,11 @@ export class UploadFilesService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  public upload(): Observable<unknown> {
-    this.headers.append('Content-Type', 'multipart/form-data');
-    return this.http.post(`${baseURL}teacher/upload`, this.form, {headers: this.headers})
+  public teacherRegistrate(registrate: ITeacherRegistartion): Observable<unknown> {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http.post<ITeacherRegistartion>(`${baseURL}teacher-application/register`, registrate, {headers: this.headers})
       .pipe(catchError(this.handleError));
   }
-
-  
 }
 
 

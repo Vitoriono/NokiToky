@@ -80,7 +80,6 @@ img{
 	position: absolute;
 	display: flex;
 	align-items: center;
-	// top: 30px;
 	right: 10px;
 	width: 208px;
 	height: 54px;
@@ -160,8 +159,6 @@ img{
 	}
 }
 
-
-
 .button {
 	font-size: $body-size-text;
 	font-weight: $body-weight-text;
@@ -172,13 +169,6 @@ img{
 	border: 1.5px solid $grey-color;
 	outline: 1px solid rgba($color: $grey-color, $alpha: 0.5);
 	border-radius: 9px;
-
-	
-
-	// &:hover {
-	// 	color: $white-color;
-	// 	background-color: $grey-color;
-	// }
 }
 
 .paint {
@@ -193,7 +183,6 @@ img{
 .submit-button {
 	margin:  30px;
 }
-
 
 .common-block {
 	&__list {

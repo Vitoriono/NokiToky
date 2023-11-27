@@ -1,11 +1,10 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
 import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
 
 @Component({
@@ -17,7 +16,6 @@ export class BeginningTutorFormComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService
   ) {}
 
   countryList = ['Ukraine', 'England', 'Poland'];
@@ -67,7 +65,7 @@ export class BeginningTutorFormComponent {
         firstName: this.form.value.firstName,
         lastName: this.form.value.lastName,
         countryId: this.countryId,
-        adult: this.adult,
+        isAdult: this.adult,
       })
     );
     localStorage.setItem(

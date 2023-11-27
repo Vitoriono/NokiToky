@@ -5,7 +5,7 @@ import { fromEvent } from 'rxjs';
 import { SUCCESS_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
 import { LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
@@ -20,7 +20,7 @@ export class UploadVideoComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService,
+    private teacherRegistrationService: TeacherRegistrationService,
     private alertService: AlertService
   ) {}
 
@@ -59,11 +59,11 @@ export class UploadVideoComponent {
       let target = event?.target as HTMLInputElement;
       let file = (target.files as FileList)[0];
 
-      this.uploadFilesService.fromBlobToBase64(file).subscribe((converted) => {
+      this.teacherRegistrationService.fromBlobToBase64(file).subscribe((converted) => {
         this.savedFile = converted;
       });
 
-      this.fileName = file.name.replace(/\.[^/.]+$/, '');
+      this.fileName = file.name;
 
       if (this.fileName) {
         this.alertService.setAlert({
@@ -83,7 +83,7 @@ export class UploadVideoComponent {
         ...form.value,
         video: {
           fileName: this.fileName,
-          base64Content: this.savedFile,
+          base64Content: this.savedFile.split(",").slice(1).join(","),
         }
       })
     );

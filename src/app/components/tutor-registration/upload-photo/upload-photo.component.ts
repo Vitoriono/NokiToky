@@ -5,7 +5,7 @@ import { fromEvent } from 'rxjs';
 import { WARNING_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
 import { LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
@@ -20,7 +20,7 @@ export class UploadPhotoComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService,
+    private teacherRegistrationService: TeacherRegistrationService,
     private alertService: AlertService
   ) {}
 
@@ -66,14 +66,14 @@ export class UploadPhotoComponent {
           text: WARNING_UPLOAD_FILE,
         });
       } else {
-        this.fileName = file.name.replace(/\.[^/.]+$/, '');
+        this.fileName = file.name;
         this.savedEvent = event;
-        this.uploadFilesService
+        this.teacherRegistrationService
           .fromBlobToBase64(file)
           .subscribe((converted) => {
             this.urlPhoto = converted;
             ++this.addCount;
-            this.disabled = this.uploadFilesService
+            this.disabled = this.teacherRegistrationService
               .validExistItem(this.addCount, this.deleteCount);
           });
       }
@@ -90,7 +90,7 @@ export class UploadPhotoComponent {
 
   saveEditedPhoto() {
     this.imageChangedEvent = undefined;
-    this.uploadFilesService
+    this.teacherRegistrationService
       .fromBlobToBase64(this.croppedImage as Blob)
       .subscribe((converted) => {
         this.urlPhoto = converted;
@@ -103,7 +103,7 @@ export class UploadPhotoComponent {
 
   deleteFile() {
     ++this.deleteCount;
-    this.disabled = this.uploadFilesService
+    this.disabled = this.teacherRegistrationService
       .validExistItem(this.addCount, this.deleteCount);
     this.savedEvent = undefined;
     this.urlPhoto = undefined;
@@ -114,9 +114,10 @@ export class UploadPhotoComponent {
       'photo',
       JSON.stringify({
         fileName: this.fileName,
-        base64Content: this.urlPhoto,
+        base64Content: this.urlPhoto!.split(",").slice(1).join(","),
       })
     );
+    
 
     this.store$.dispatch(new LeadToThirdStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadCertificate);

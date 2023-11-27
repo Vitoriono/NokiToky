@@ -1,9 +1,9 @@
-import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
+import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
-import { LeadToInitialStep, LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
@@ -15,8 +15,7 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 export class AvailabilityComponent {
   constructor(
     private store$: Store<ChangeState>,
-    private renderer: Renderer2,
-    private uploadFilesService: UploadFilesService,
+    private teacherRegistrationService: TeacherRegistrationService,
     private formSwichService: FormSwichService,
   ) {}
 
@@ -97,7 +96,7 @@ export class AvailabilityComponent {
 
   addTime(){
     ++this.addCount;
-    this.disabled = this.uploadFilesService
+    this.disabled = this.teacherRegistrationService
               .validExistItem(this.addCount, this.deleteCount);
 
     this.schedule[this.indexScheduleItem].time
@@ -125,7 +124,7 @@ export class AvailabilityComponent {
 
   deleteTime(){
     ++this.deleteCount;
-    this.disabled = this.uploadFilesService
+    this.disabled = this.teacherRegistrationService
               .validExistItem(this.addCount, this.deleteCount);
 
     this.schedule[this.indexScheduleItem].time

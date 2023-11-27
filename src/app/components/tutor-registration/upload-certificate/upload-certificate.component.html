@@ -22,7 +22,7 @@
 					>
 						<div class="form-group__input-item">
 							<label for="name">Certificate name</label>
-							<input required formControlName="sertificateName" id="name" type="text" class="form-control form-item" />
+							<input required formControlName="name" id="name" type="text" class="form-control form-item" />
 						</div>
 						<div class="form-group__input-item">
 							<label for="description">Description</label>
@@ -30,17 +30,17 @@
 						</div>
 						<div class="form-group__input-item">
 							<label for="issued">Certificate issued</label>
-							<input required formControlName="issued" type="text" class="form-control form-item" />
+							<input required formControlName="authority" type="text" class="form-control form-item" />
 						</div>
 						<div class="form-group__input-item">
 							<label for="period">Period of study</label>
 							<div class="input-item__date">
 								<div class="input-item__date-start">
-									<input required formControlName="periodFrom" (keyup)="addSpaces($event)" id="periodFrom" type="text"
+									<input required formControlName="start" (keyup)="addSpaces($event)" id="periodFrom" type="text"
 										class="form-control form-item input-item__date-item" />
 								</div>
 								<div class="input-item__date-completion">
-									<input required formControlName="periodTo" (keyup)="addSpaces($event)" id="periodTo" type="text"
+									<input required formControlName="finish" (keyup)="addSpaces($event)" id="periodTo" type="text"
 										class="form-control form-item input-item__date-item" />
 								</div>
 							</div>

@@ -8,7 +8,7 @@ import {
 } from 'src/app/constants/tutor-registration.constants';
 import { LeadToFifthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
@@ -21,7 +21,7 @@ export class HigherEducationComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService,
+    private teacherRegistrationService: TeacherRegistrationService,
     private formBuilder: FormBuilder
   ) {}
 
@@ -70,11 +70,9 @@ export class HigherEducationComponent {
 
   onSubmit(form: FormGroup): void {
     form.value.educations.find((elem: any) => {
-      elem.start = this.uploadFilesService.formateDate(elem.start)
-      elem.finish = this.uploadFilesService.formateDate(elem.finish)
+      elem.start = this.teacherRegistrationService.formateDate(elem.start)
+      elem.finish = this.teacherRegistrationService.formateDate(elem.finish)
     });
-
-    console.log(form.value);
 
     if(this.showBlock)
     localStorage.setItem('educations', JSON.stringify(form.value));
