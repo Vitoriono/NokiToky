@@ -48,7 +48,7 @@ import { CardExpirationPipe } from './pipes/card-expiration.pipe';
     EffectsModule.forRoot([ChangeEffects]),
     StoreRouterConnectingModule.forRoot(),
   ],
-  providers: [httpInterceptorProvidersBsModalService, CookieService],
+  providers: [httpInterceptorProviders, BsModalService, CookieService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}
