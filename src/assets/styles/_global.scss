@@ -78,7 +78,8 @@ ol > li {
   color: $grey-color;
   text-align: left;
 }
-a, button {
+a,
+button {
   font-family: $main-font-family;
   transition: all 0.5s;
   cursor: pointer;
@@ -109,7 +110,7 @@ img {
   border: 0px solid $extra-light-grey-color;
 }
 
-.form-link{
+.form-link {
   color: $rose-color;
   font-size: $body-size-text;
   font-weight: $body-weight-text;
@@ -334,14 +335,14 @@ img {
   height: 48px;
   width: fit-content;
   color: $white-color;
-  background-color: $rose-color; 
+  background-color: $rose-color;
   border: none;
 
   &:hover {
-      background-color: $grey-color; 
+    background-color: $grey-color;
   }
   &:active {
-      background-color: $rose-color; 
+    background-color: $rose-color;
   }
 }
 .settings-modal__btns {
@@ -350,11 +351,11 @@ img {
   margin-top: 30px;
 
   .settings-action-btn {
-      width: 144px;
-      margin-right: 12px;
+    width: 144px;
+    margin-right: 12px;
   }
   .settings-cancel-btn {
-      width: 144px;
+    width: 144px;
   }
 }
 .settings-cancel-btn {
@@ -363,13 +364,13 @@ img {
   width: fit-content;
   color: $white-color;
   background-color: $grey-color;
-  border: none; 
+  border: none;
 
   &:hover {
-      background-color: $rose-color; 
+    background-color: $rose-color;
   }
   &:active {
-      background-color: $grey-color;
+    background-color: $grey-color;
   }
 }
 .link-btn {
@@ -434,14 +435,13 @@ img {
   margin-bottom: 30px;
 }
 
-
 // .ngx-ic-overlay {
 //   width: 100%!important;
 //   height: 100%!important;
 //   margin: 0!important;
 // }
 image-cropper {
-  padding: 0!important;
+  padding: 0 !important;
 }
 // .ngx-ic-cropper {
 //   width: 100%!important;
@@ -449,3 +449,10 @@ image-cropper {
 //   margin: 0!important;
 //   top: 0!important;
 // }
+
+@media screen and (max-width: 377px) {
+  .container {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+}

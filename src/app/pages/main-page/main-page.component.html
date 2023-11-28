@@ -25,7 +25,7 @@
   <div class="container">
     <div class="languages-inner">
       <h3 class="languages-title">Choose your teacher</h3>
-      <ul class="languages-list">
+      <ul class="languages-list" (scroll)="onScroll()">
         <li class="languages-item">
           <a href="">
             <span
@@ -88,7 +88,13 @@
             </span>
           </a>
         </li>
+        <li class="scroll-block" *ngIf="!scrollingLanguages">
+          <div class="scroll">
+            <img src="../assets/images/arrow-right-btn-icon.svg" alt="" />
+          </div>
+        </li>
       </ul>
+
     </div>
   </div>
 </section>
