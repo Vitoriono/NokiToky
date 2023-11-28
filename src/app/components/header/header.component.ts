@@ -43,12 +43,18 @@ export class HeaderComponent {
     this.Content_Modal.modal.show();
   }
 
+
+  showTeacherDectory() {
+    this.router.navigate(['/teacher-directory']);
+  }
+
   becomeTeacher(){
     this.showModal();
     this.formSwichService.tutorValue$.subscribe((types) => {
       this.Content_Modal.typeTutorComponent = types
     })
     this.Content_Modal.typeComponent = undefined;
+
   }
 
   logIn() {
