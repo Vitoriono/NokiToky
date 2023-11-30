@@ -5,11 +5,11 @@
             <li class="teachers-item" *ngFor="let teacher of teachers">
                 <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
                 <span class="teachers-item__info">
-                    <span class="teachers-item__name">{{ teacher.name }}</span>
+                    <span class="teachers-item__name">{{ teacher.fullName }}</span>
                     <span class="teachers-item__lang">
                         <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">{{ lang.name }}<span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span></span>
                     </span>
-                    <a href="#" class="wide-btn button about-teachers__btn">About this teacher</a>
+                    <a (click)="getTeacherInfo(teacher)" class="wide-btn button about-teachers__btn">About this teacher</a>
                     <span class="teachers-item__wrapper">
                         <span class="teachers-item__price">
                             <span class="teachers-item__price-subtitle">Start from</span>
@@ -23,6 +23,6 @@
                 </span>
             </li>
         </ul>
-        <a class="teachers-more secondary-btn button">Find more teachers</a>
+        <a class="teachers-more secondary-btn button" (click)="showTeacherDectory()">Find more teachers</a>
     </div>
 </section>

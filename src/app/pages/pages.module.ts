@@ -7,12 +7,14 @@ import { TeacherPageComponent } from './teacher-page/teacher-page.component';
 import { ModalComponent } from './modal/modal.component';
 import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { AuthModule } from '../auth-module/auth.module';
+import { TeacherDirectoryComponent } from './teacher-directory/teacher-directory.component';
+import { FormsModule } from '@angular/forms';
 
 
 @NgModule({
   exports: [MainPageComponent, ModalComponent, PersonalPageComponent ],
-  declarations: [MainPageComponent, TeacherPageComponent, ModalComponent, PersonalPageComponent],
-  imports: [CommonModule, PagesRoutingModule, ComponentsModule, AuthModule],
+  declarations: [MainPageComponent, TeacherPageComponent, ModalComponent, PersonalPageComponent, TeacherDirectoryComponent],
+  imports: [CommonModule, PagesRoutingModule, ComponentsModule, AuthModule, FormsModule],
 
 })
 export class PagesModule {}

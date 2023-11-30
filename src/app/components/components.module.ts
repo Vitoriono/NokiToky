@@ -4,6 +4,7 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { ComponentsRoutingModule } from './components-routing.module';
 import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
+import { SwiperModule } from 'swiper/angular';
 import { ImageCropperModule } from 'ngx-image-cropper';
 
 import {
@@ -41,6 +42,7 @@ import {
   SettingsPaymentComponent,
   SettingsBalanceComponent,
 } from './index';
+
 
 @NgModule({
   exports: [
@@ -109,7 +111,9 @@ import {
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    ImageCropperModule
-  , FormsModule, ReactiveFormsModule, ImageCropperModule],
+    ImageCropperModule,
+    SwiperModule,
+  ],
+
 })
 export class ComponentsModule {}

@@ -1,70 +1,28 @@
 <section class="reviews">
-    <div class="container">
-        <h2 class="title">Reviews</h2>
-        <ul class="reviews-list">
-            <span class="prev-btn circle-button"></span>
-            <span class="next-btn circle-button"></span>
-            <li class="reviews-item">
-                <p class="reviews-item__title">
-                    <img src="../assets/images/Nikola-review.png" class="reviews-item__title-photo" alt="">
-                    <span class="reviews-item__title-name">Nikola</span>
-                </p>
-                <p class="reviews-item__text">Lorem ipsum dolor sit amet consectetur. Vitae vitae ipsum velit nulla elementum amet. A cum duis sed euismod. Vel mauris arcu magna ... <a href="">more</a></p>
-                <div class="reviews-item__rate">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <span class="reviews-item__rate-number">4.8/5</span>
-                </div>
-            </li>
-            <li class="reviews-item">
-                <p class="reviews-item__title">
-                    <img src="../assets/images/Katya-review.png" class="reviews-item__title-photo" alt="">
-                    <span class="reviews-item__title-name">Katya</span>
-                </p>
-                <p class="reviews-item__text">Lorem ipsum dolor sit amet consectetur. Vitae vitae ipsum velit nulla elementum amet. A cum duis sed euismod. Vel mauris arcu magna ... <a href="">more</a></p>
-                <div class="reviews-item__rate">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-transparent.svg" alt="" class="reviews-item__rate-star">
-                    <span class="reviews-item__rate-number">4.8/5</span>
-                </div>
-            </li>
-            <li class="reviews-item">
-                <p class="reviews-item__title">
-                    <img src="../assets/images/Elizabeth-review.png" class="reviews-item__title-photo" alt="">
-                    <span class="reviews-item__title-name">Elizabeth</span>
-                </p>
-                <p class="reviews-item__text">Lorem ipsum dolor sit amet consectetur. Vitae vitae ipsum velit nulla elementum amet. A cum duis sed euismod. Vel mauris arcu magna ... <a href="">more</a></p>
-                <div class="reviews-item__rate">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-transparent.svg" alt="" class="reviews-item__rate-star">
-                    <span class="reviews-item__rate-number">4.8/5</span>
-                </div>
-            </li>
-            <li class="reviews-item">
-                <p class="reviews-item__title">
-                    <img src="../assets/images/Stefan-review.png" class="reviews-item__title-photo" alt="">
-                    <span class="reviews-item__title-name">Stefan</span>
-                </p>
-                <p class="reviews-item__text">Lorem ipsum dolor sit amet consectetur. Vitae vitae ipsum velit nulla elementum amet. A cum duis sed euismod. Vel mauris arcu magna ... <a href="">more</a></p>
-                <div class="reviews-item__rate">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <img src="../assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
-                    <span class="reviews-item__rate-number">4.8/5</span>
-                </div>
-            </li>
-        </ul>
-
-    </div>
+  <div class="container">
+    <h2 class="title">Reviews</h2>
+		<ul class="reviews-list">
+			<button class="prev-btn circle-button" [disabled]="edgeOfLeft" (click)="slidePrev()"></button>
+			<button class="next-btn circle-button" [disabled]="edgeOfRight" (click)="slideNext()"></button>
+			<swiper id="swips" #swiper [virtual]="true" [slidesPerView]="4" [spaceBetween]="30">
+				<ng-template *ngFor="let reviewItem of reviewList" swiperSlide>
+					<li class="reviews-item ">
+						<p class="reviews-item__title">
+							<img src="{{reviewItem.userAvatar}}" class="reviews-item__title-photo" alt="">
+							<span class="reviews-item__title-name">{{reviewItem.userName}}</span>
+						</p>
+						<p class="reviews-item__text">{{reviewItem.text}}<a href="">more</a></p>
+						<div class="reviews-item__rate">
+								<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+								<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+								<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+								<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+								<img src="assets/images/star-transparent.svg" alt="" class="reviews-item__rate-star">
+								<span class="reviews-item__rate-number">{{reviewItem.grade}}/5</span>
+						</div>
+					</li>
+				</ng-template>
+			</swiper>
+		</ul>
+	</div>
 </section>
