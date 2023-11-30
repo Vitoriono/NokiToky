@@ -102,6 +102,13 @@ img{
 			cursor: pointer;
 		}
 
+	&__dropdown-time{
+		 width: 75px; 
+		 height:200px;
+		 margin-top: 27px; 
+		 overflow-y: scroll; 
+	}
+
 	&__select-block{
 		position: relative;
 		width: 61px;

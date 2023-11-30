@@ -1,8 +1,8 @@
 import { Levels } from './auth.interfaces';
 
 export interface ITeacherRegistartion {
-  name: string;
-  surname: string;
+  firstName: string;
+  lastName: string;
   countryId: number;
   languages: Array<ITeacherLanguage>;
   isAdult: boolean;
@@ -29,8 +29,8 @@ export interface ICertificates {
   name: string;
   description: string;
   authority: string;
-  start: string;
-  finish: string;
+  start: Date;
+  finish: Date;
   certificateFile: IFileUpload;
 }
 
@@ -38,8 +38,8 @@ export interface IEducation {
   university: string;
   degree: string;
   specialty: string;
-  start: string;
-  finish: string;
+  start: Date;
+  finish: Date;
 }
 
 export interface IDetails {

@@ -25,10 +25,12 @@ export class TeacherRegistrationService {
   }
 
   formateDate(date: string){
-    return  date.split(" ".repeat(8))
+    let formatedDate =  date.split(" ".repeat(8))
       .map((x: string) => x.trim())
       .reverse()
       .join('-')
+
+    return new Date(formatedDate); 
   }
 
   validExistItem(addCount: number, deleteCount: number){
