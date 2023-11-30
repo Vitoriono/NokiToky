@@ -14,14 +14,15 @@ const routes: Routes = [
     component: PersonalPageComponent, 
     canActivate: [authGuard],
     children: [
+      { path: 'messages', redirectTo: 'messages/all-message', pathMatch: 'prefix' },
       { path: 'messages', component: MessagesComponent,
-    children:[
-      { path: ':id-message', component: MessageItemComponent },
-    ]
-    },
+        children:[
+          { path: ':id-message', component: MessageItemComponent },
+        ]
+      },
       { path: 'lessons', component: LessonsComponent },
       { path: 'settings', component: SettingsComponent },
-      { path: '', redirectTo: 'messages/all-message', pathMatch: 'full' },
+      { path: '', redirectTo: 'settings', pathMatch: 'full' },
     ],
   },
 ];
