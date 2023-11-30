@@ -1,9 +1,7 @@
-@import '../../../assets/styles/variables';
-@import '../../components/teachers/teachers.component.scss';
-
+@import "../../../assets/styles/variables";
+@import "../../components/teachers/teachers.component.scss";
 
 /* TEACHER DATA SECTION */
-
 
 .teacher-data {
   margin: auto;
@@ -11,6 +9,10 @@
   min-height: 208px;
   display: flex;
   justify-content: space-between;
+}
+
+.teacher-data-photo{
+  width: 80px;
 }
 
 .teacher-data__preview {
@@ -32,6 +34,7 @@
   color: $grey-color;
   line-height: 140%;
 }
+
 
 .teacher-data__name {
   display: inline-block;
@@ -76,12 +79,7 @@
   width: 370px;
   height: 208px;
 }
-iframe {
-  width: 370px;
-  height: 208px;
-  border-radius: 20px 20px 0 0;
-  margin-top: auto;
-}
+
 
 .about-teacher-navigate {
   display: flex;
@@ -266,7 +264,7 @@ iframe {
 .lesson-price-unit {
   display: flex;
   justify-content: space-between;
-  align-items:center;
+  align-items: center;
 }
 
 .lesson-price-name {
@@ -333,4 +331,102 @@ iframe {
   margin-bottom: 50px;
 }
 
+@media only screen and (max-width: 377px) {
+  .teacher-data {
+    margin: auto;
+    max-width: 375px;
+    min-height: 514px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column-reverse;
+  }
 
+  .teacher-data__preview {
+    background-color: $extra-light-grey-color;
+    padding: 20px;
+    margin-top: 30px;
+  }
+
+  .teacher-data__preview-list {
+    padding-top: 13px;
+  }
+
+  .teacher-data__block-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    color: $grey-color;
+    line-height: 140%;
+  }
+  .teacher-data__block-list-mobile {
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+  }
+
+  .teacher-data__block-list-mobile li:nth-child(-n+2) {
+    margin-left: -92px;
+  }
+  .teacher-data__block-list-mobile li:nth-child(3) {
+    margin: 10px 0 26px 0;
+  }
+
+  .teacher-data_dot {
+    width: 3px;
+    height: 3px;
+  }
+
+  .teacher-data_photo {
+    width: 49%;
+    height: 80px;
+    background-position: center;
+  }
+  .teacher-data__greating-video {
+    margin: 30px 20px;
+    width: 335px;
+    height: 188px;
+  }
+
+  .teacher-data__greating-video-mobile{
+    margin: 30px 20px;
+    width: 335px;
+    height: 188px;
+  }
+
+  .about-teacher-navigate {
+    display: flex;
+    margin: 34px 0 14px 30px;
+  }
+
+  .about-teacher-navigate_container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 60px;
+  }
+
+  .about-teacher-navigate_title {
+    color: $light-grey-color;
+    font-size: $subtitle-size-text;
+    font-weight: $subtitle-weight-text;
+    opacity: 0.5;
+    text-decoration: none;
+  }
+
+  .about-teacher-navigate_title:hover {
+    cursor: pointer;
+    color: $grey-color;
+    transition: 0.5s;
+    opacity: 1;
+  }
+
+  .about-teacher-nav_underline {
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  .about-teacher-navigate_title:hover + .about-teacher-nav_underline {
+    opacity: 1;
+  }
+}

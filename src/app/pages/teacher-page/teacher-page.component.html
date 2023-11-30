@@ -3,18 +3,18 @@
     <div class="teacher-data__preview">
       <div
         class="teacher-data_photo"
-        [style.background-image]="'url(' + teacherDataArr.photo + ')'"
-      ></div>
-
+        [style.background-image]="'url(' + teacherDataArr.photo + ')'">
+      </div>
       <ul class="teacher-data__preview-list">
         <li class="teacher-data__block-list">
           <span class="teacher-data__name">{{ teacherDataArr.fullName }}</span
           ><img
             src="/assets/images/Frame 90.svg"
             alt="Check mark"
-            class="teacher-data_name-accent"
+            class="teacher-data_name-accent services-item__img"
           />
         </li>
+        <div class="teacher-data__block-list-mobile">
         <li class="teacher-data__block-list">
           Преподаёт:
           <span *ngFor="let teach of teacherDataArr.languages; let last = last">
@@ -40,6 +40,7 @@
             teacherDataArr.completedLessons
           }}</span>
         </li>
+      </div>
       </ul>
     </div>
     <ul class="about-teacher-navigate">
@@ -89,7 +90,7 @@
     </ul>
   </div>
   <div class="teacher-data__greating-video">
-    <div class="teacher-data__greating-video teachers-item">
+    <div class="teacher-data__greating-video  teachers-item">
       <span
         class="teachers-item__photo"
         [style.background-image]="'url(' + teacherDataArr.video + ')'"
