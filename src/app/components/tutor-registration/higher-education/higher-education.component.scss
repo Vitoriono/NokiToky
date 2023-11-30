@@ -1,131 +1,198 @@
 @import "../../../../assets/styles/variables";
 
 @mixin input-slash {
-	content: "";
-	position: absolute;
-	top: 12px;
-	height: 30px;
-	width: 7px;
-	background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='7' height='14' viewBox='0 0 7 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath opacity='0.5' d='M5.228 0.211999H6.446L1.826 13.4H0.608L5.228 0.211999Z' fill='%235B6574'/%3e%3c/svg%3e");
-	background-size: contain;
-	background-repeat: no-repeat no-repeat;
-	background-position: center center;
-	cursor: pointer;
-}
-
-.forms-container {
-	margin: 40px auto;
-	min-height: 295px;
-	width: 470px;
-	border-radius: 20px;
-	padding-top: 30px;
+  content: "";
+  position: absolute;
+  top: 12px;
+  height: 30px;
+  width: 7px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='7' height='14' viewBox='0 0 7 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath opacity='0.5' d='M5.228 0.211999H6.446L1.826 13.4H0.608L5.228 0.211999Z' fill='%235B6574'/%3e%3c/svg%3e");
+  background-size: contain;
+  background-repeat: no-repeat no-repeat;
+  background-position: center center;
+  cursor: pointer;
 }
 
 h4 {
-	margin: 20px 0 15px 30px;
+  margin: 0px 0px 15px 0px;
 }
 
 label {
-	font-size: $body-size-text;
-	font-weight: $body-weight-text;
-	line-height: 1.4;
-	margin-bottom: 5px;
-	color: $grey-color;
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: 1.4;
+  margin-bottom: 5px;
+  color: $grey-color;
 }
 
 .form-group {
-	margin-left: 30px;
+  padding: 20px 30px 30px 30px;
 
-	&__input-block {
-		flex-direction: column;
-		justify-content: space-between;
-		height: 380px;
-	}
+  @media (max-width: 425px) {
+    padding: 20px 20px 30px 20px;
+  }
 
-	&__sertificate {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		width: 337px;
-		margin-bottom: 20px;
-	}
+  &__input-block {
+    flex-direction: column;
+    justify-content: space-between;
+    height: 380px;
+  }
+
+  &__sertificate {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    width: 337px;
+    margin-bottom: 20px;
+  }
 }
 
-
 .input-item {
-	&__date {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		width: 410px;
-	}
+  &__date {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 410px;
 
-	&__date-start {
-		position: relative;
+    @media (max-width: 425px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 410px;
+    }
+  }
 
-		&:before {
-			@include input-slash;
-			left: 50px;
-		}
+  &__date-start {
+    position: relative;
 
-		&:after {
-			@include input-slash;
-			left: 105px;
-		}
-	}
+    @media (max-width: 425px) {
+      margin-bottom: 20px;
+    }
 
-	&__date-completion {
-		position: relative;
+    &:before {
+      @include input-slash;
+      left: 50px;
+    }
 
-		&:before {
-			@include input-slash;
-			left: 50px;
-		}
+    &:after {
+      @include input-slash;
+      left: 105px;
+    }
+  }
 
-		&:after {
-			@include input-slash;
-			left: 105px;
-		}
-	}
+  &__date-completion {
+    position: relative;
 
-	&__date-item {
-		width: 195px;
-	}
+    &:before {
+      @include input-slash;
+      left: 50px;
+    }
+
+    &:after {
+      @include input-slash;
+      left: 105px;
+    }
+  }
+
+  &__date-item {
+    width: 195px;
+  }
+}
+
+#period-from,
+#period-to {
+  display: none;
 }
 
 .check-block {
-	display: flex;
-	align-items: center;
-	margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
 
-	&__input {
-		width: 18px;
-		height: 18px;
-		background-color: $white-color;
-		color: $white-color;
-		border: 2px solid $grey-color;
-		cursor: pointer;
-		margin: 2px 9px 0px 0px;
-	}
+  &__input {
+    width: 18px;
+    height: 18px;
+    background-color: $white-color;
+    color: $white-color;
+    border: 2px solid $grey-color;
+    cursor: pointer;
+    margin: 2px 9px 0px 0px;
+  }
 
-	&__label {
-		margin-top: 8px;
-	}
+  &__label {
+    margin-top: 8px;
+  }
 
-	&__input:checked {
-		background-color: $grey-color;
-	}
+  &__input:checked {
+    background-color: $grey-color;
+  }
 }
 
-.upper-gap{
-	margin-top: 40px;
+.upper-gap {
+  margin-top: 40px;
+  @media (max-width: 425px) {
+    margin-top: 120px;
+  }
 }
 
-.form-link{
-	margin-top: 20px;
-	display: block;
+.form-link {
+  margin-top: 20px;
+  display: block;
 }
 
 .submit-button {
-	margin: 20px 0 30px 0;
+  margin-top: 20px;
+}
+
+@media (max-width: 425px) {
+  .form-group__input-item {
+    margin-bottom: 20px;
+  }
+
+  #period-study {
+    display: none;
+  }
+
+  .input-item__date-item {
+    width: 100%;
+    padding-left: 30px;
+  }
+
+  #period-from,
+  #period-to {
+    display: block;
+  }
+
+  .form-link {
+    margin-top: 100px;
+    display: block;
+  }
+
+  .input-item__date-start {
+    &:before {
+      @include input-slash;
+      top: 35px;
+      left: 60px;
+    }
+
+    &:after {
+      @include input-slash;
+      top: 35px;
+      left: 125px;
+    }
+  }
+
+  .input-item__date-completion {
+    &:before {
+      @include input-slash;
+      top: 35px;
+      left: 60px;
+    }
+
+    &:after {
+      @include input-slash;
+      top: 35px;
+      left: 125px;
+    }
+  }
 }

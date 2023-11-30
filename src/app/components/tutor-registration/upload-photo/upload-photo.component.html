@@ -1,7 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Upload a photo</h4>
 	<div [ngStyle]="{'display':imageChangedEvent ? 'none' : 'block'}" class="common-block">
+		<h4>Upload a photo</h4>
 		<div *ngIf="urlPhoto" class="thumbnail">
 			<img  class="thumbnail__photo" [src]="urlPhoto" alt="">
 			<div class="thumbnail__edit-box"></div>

@@ -1,60 +1,107 @@
 <div class="forms-container modal-content">
-	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Education</h4>
-	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-		<ng-container formArrayName="educations">
-
-		<ng-container *ngFor="let certificateForm of educations.controls; let i = index">
-		
-		<div [formGroupName]="i">
-
-		<div *ngIf="i == 0" class="check-block">
-			<input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
-			<label class="form-check-label check-block__label" for="radio-check"> I don't have a higher education </label>
-		</div>
-		<div [ngClass]="i == 0 ? '' : 'upper-gap' " 
-				 [ngStyle]="{'display':showBlock == true ? 'flex' : 'none'}" 
-				 class="form-group__input-block"
-		>
-			<div class="form-group__input-item">
-				<label   for="university">University</label>
-				<input required formControlName="university" id="university" type="text" class="form-control form-item" />
-			</div>
-			<div class="form-group__input-item">
-				<label for="degree">Degree</label>
-				<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
-			</div>
-			<div class="form-group__input-item">
-				<label for="specialization">Speciality</label>
-				<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item" />
-			</div>
-			<div class="form-group__input-item">
-				<label for="period">Period of study</label>
-				<div class="input-item__date">
-					<div class="input-item__date-start">
-						<input required formControlName="start" 
-									 (keyup)="addSpaces($event)" id="periodFrom" type="text"
-									 class="form-control form-item input-item__date-item" 
-						/>
-					</div>
-					<div class="input-item__date-completion">
-						<input required formControlName="finish" 
-								   (keyup)="addSpaces($event)" id="periodTo" type="text"
-							class="form-control form-item input-item__date-item" 
-						/>
-					</div>
-				</div>
-			</div>
-		</div>
-
-		</div>
-		</ng-container>
-		</ng-container>
-		<span *ngIf="showBlock" (click)="addEducation()" class="form-link">Add education</span>
-		<button [disabled]="showBlock ? form.invalid : false" 
-					  [ngStyle]="{'margin-top':showBlock == true ? '' : '0px'}" type="submit" class="submit-button btn"
-		>
-			Next
-		</button>
-	</form>
+  <app-header-tutor-forms></app-header-tutor-forms>
+  <form
+	class="form-group"
+	novalidate
+	[formGroup]="form"
+	(ngSubmit)="onSubmit(form)"
+  >
+  <h4>Education</h4>
+    <ng-container formArrayName="educations">
+      <ng-container
+        *ngFor="let certificateForm of educations.controls; let i = index"
+      >
+        <div [formGroupName]="i">
+          <div *ngIf="i == 0" class="check-block">
+            <input
+              (click)="checkBox()"
+              class="form-check-input check-block__input"
+              type="checkbox"
+              id="radio-check"
+            />
+            <label
+              class="form-check-label check-block__label"
+              for="radio-check"
+            >
+              I don't have a higher education
+            </label>
+          </div>
+          <div
+            [ngClass]="i == 0 ? '' : 'upper-gap'"
+            [ngStyle]="{ display: showBlock == true ? 'flex' : 'none' }"
+            class="form-group__input-block"
+          >
+            <div class="form-group__input-item">
+              <label for="university">University</label>
+              <input
+                required
+                formControlName="university"
+                id="university"
+                type="text"
+                class="form-control form-item"
+              />
+            </div>
+            <div class="form-group__input-item">
+              <label for="degree">Degree</label>
+              <input
+                required
+                formControlName="degree"
+                id="degree"
+                type="text"
+                class="form-control form-item"
+              />
+            </div>
+            <div class="form-group__input-item">
+              <label for="specialization">Speciality</label>
+              <input
+                required
+                formControlName="specialty"
+                id="specialization"
+                type="text"
+                class="form-control form-item"
+              />
+            </div>
+            <div class="form-group__input-item">
+              <label id="period-study" for="period">Period of study</label>
+              <div class="input-item__date">
+                <div class="input-item__date-start">
+                  <label id="period-from">Study period from</label>
+                  <input
+                    required
+                    formControlName="start"
+                    (keyup)="addSpaces($event)"
+                    id="periodFrom"
+                    type="text"
+                    class="form-control form-item input-item__date-item"
+                  />
+                </div>
+                <div class="input-item__date-completion">
+                  <label id="period-to">Study period to</label>
+                  <input
+                    required
+                    formControlName="finish"
+                    (keyup)="addSpaces($event)"
+                    id="periodTo"
+                    type="text"
+                    class="form-control form-item input-item__date-item"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+    <span *ngIf="showBlock" (click)="addEducation()" class="form-link"
+      >Add education</span
+    >
+    <button
+      [disabled]="showBlock ? form.invalid : false"
+      [ngStyle]="{ 'margin-top': showBlock == true ? '' : '0px' }"
+      type="submit"
+      class="submit-button btn"
+    >
+      Next
+    </button>
+  </form>
 </div>

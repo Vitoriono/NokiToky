@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
@@ -35,6 +35,9 @@ export class BeginningTutorFormComponent {
     usage: LanguageUsage;
   }> = JSON.parse(localStorage.getItem('languages') || '[]');
 
+  resizeWindow!: number;
+  languageLevelText!: string;
+
   form!: FormGroup;
   showCountryList!: boolean;
   showLanguageList!: boolean;
@@ -53,10 +56,23 @@ export class BeginningTutorFormComponent {
   adult: boolean = false;
   disabled: boolean = true;
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any){
+    let resizeWindow =  event.target.innerWidth;
+    this.changeLevelText(resizeWindow);
+  }
 
   ngOnInit(): void {
     this.getForm();
+    let resizeWindow = window.screen.width;
+    this.changeLevelText(resizeWindow);
   }
+
+  changeLevelText(resizeWindow: number){
+      resizeWindow <= 425 ?
+      this.languageLevelText = 'lang. lev.' :
+      this.languageLevelText = 'language level';
+    }
 
   saveDataInStorage() {
     localStorage.setItem(

@@ -1,7 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Fill the data</h4>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<h4>Fill the data</h4>
 		<div class="form-group__input-block">
 			<label class="label" for="name">Name</label>
 			<input #name required formControlName="firstName" id="name" type="text" class="form-control form-item" />
@@ -55,7 +55,7 @@
 			</li>
 			<ng-template #anotherOption>
 				<li (click)="getItemIndex(i); showLevelList = !showLevelList" class="selected-language__level">
-					<span class="form-link ">language level</span>
+					<span class="form-link ">{{languageLevelText}}</span>
 					<ul [ngClass]="i == index && showLevelList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 						<li (click)="getLevelValue(lng.languageName!, level); 
 								!showLevelList = showLevelList" 

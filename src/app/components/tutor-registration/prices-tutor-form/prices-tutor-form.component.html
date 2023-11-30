@@ -1,8 +1,8 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Prices</h4>
-	<span class="notice-text">Set the price of a language lesson.</span>
-	<form novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<h4>Prices</h4>
+		<span class="notice-text">Set the price of a language lesson.</span>
 		<div class="border-input">
 			<input  (keyup)="addSpaces($event)" required formControlName="price" id="email" type="text" class="form-item" />
 			<span [ngStyle]="{ 'margin-left': modalX + 'px' }" id="UAH" class="currency">UAH/hour</span>

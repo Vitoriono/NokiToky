@@ -13,16 +13,8 @@
   cursor: pointer;
 }
 
-.forms-container {
-  margin: 40px auto;
-  min-height: 295px;
-  width: 470px;
-  border-radius: 20px;
-  padding-top: 30px;
-}
-
 h4 {
-  margin: 20px 0 15px 30px;
+  margin: 0px 0px 15px 0px;
 }
 
 label {
@@ -34,7 +26,11 @@ label {
 }
 
 .form-group {
-  margin-left: 30px;
+  padding: 20px 30px 30px 30px;
+
+  @media (max-width: 425px) {
+    padding: 20px 20px 30px 20px;
+  }
 
   &__input-block {
     flex-direction: column;
@@ -53,12 +49,25 @@ label {
   }
 }
 
+@media (max-width: 425px) {
+  .form-group__input-item {
+    margin-bottom: 20px;
+  }
+}
+
 .input-item {
   &__date {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    width: 410px;
+    max-width: 410px;
+
+    @media (max-width: 425px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 410px;
+    }
   }
 
   &__date-start {
@@ -72,6 +81,10 @@ label {
     &:after {
       @include input-slash;
       left: 105px;
+    }
+
+    @media (max-width: 425px) {
+      margin-bottom: 20px;
     }
   }
 
@@ -91,7 +104,17 @@ label {
 
   &__date-item {
     width: 195px;
+
+    @media (max-width: 425px) {
+      width: 100%;
+      padding-left: 30px;
+    }
   }
+}
+
+#period-from,
+#period-to {
+  display: none;
 }
 
 .check-block {
@@ -152,8 +175,54 @@ label {
   opacity: 0;
 }
 
-
+.upper-gap {
+  margin-top: 40px;
+}
 
 .submit-button {
-  margin: 20px 0 30px 0;
+  margin-top: 20px;
+}
+
+@media (max-width: 425px) {
+  #period-study {
+    display: none;
+  }
+
+  #period-from,
+  #period-to {
+    display: block;
+  }
+
+  .form-link {
+    margin-top: 50px;
+    display: block;
+  }
+
+  .input-item__date-start {
+    &:before {
+      @include input-slash;
+      top: 35px;
+      left: 60px;
+    }
+
+    &:after {
+      @include input-slash;
+      top: 35px;
+      left: 125px;
+    }
+  }
+
+  .input-item__date-completion {
+    &:before {
+      @include input-slash;
+      top: 35px;
+      left: 60px;
+    }
+
+    &:after {
+      @include input-slash;
+      top: 35px;
+      left: 125px;
+    }
+  }
 }
