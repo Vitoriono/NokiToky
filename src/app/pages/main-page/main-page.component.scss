@@ -288,6 +288,25 @@
   align-items: center;
   justify-content: space-between;
 }
+.contact-form__legend {
+  text-align: center;
+  font-size: $subtitle-size-text;
+  font-weight: $title-weight-text;
+  line-height: $body-line-height;
+  margin-bottom: 30px;
+}
+.contact-form__label {
+  font-size: 14px;
+  font-weight: $body-weight-text;
+  line-height: $subtitle-line-height;
+  margin-bottom: 4px;
+}
+.contact-form__inp{
+  margin-bottom: 20px;
+}
+.contact-form__btn{
+  margin: auto;
+}
 .contact-form__img {
   width: 50%;
 }
@@ -453,7 +472,7 @@
   }
   .description-inner {
     flex-direction: column;
-    padding-top: 45px;
+    padding-top: 15px;
     padding-bottom: 0;
     max-width: 375px;
     margin: 0 auto;
@@ -541,28 +560,60 @@
     background-color: $extra-light-grey-color;
   }
   .contact-form .container {
-    padding-top: 80px;
-    padding-bottom: 92px;
+    padding-top: 50px;
+    padding-bottom: 80px;
   }
   .contact-form__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-direction: column;
+  }
+  .contact-form__legend {
+    text-align: center;
+    font-size: $subtitle-size-text;
+    font-weight: $title-weight-text;
+    line-height: $body-line-height;
+    margin-bottom: 30px;
+  }
+  .contact-form__label {
+    font-size: 14px;
+    font-weight: $body-weight-text;
+    line-height: $subtitle-line-height;
+    margin-bottom: 4px;
+  }
+  .contact-form__inp{
+    margin-bottom: 14px;
+  }
+  .contact-form__btn{
+    margin-top: 6px;
+    margin-bottom: 0;
+  }
+  .form-item{
+    width: 295px;
+    padding: 0;
+ 
+  }
+  .form-container{
+    padding: 30px 0;
   }
   .contact-form__img {
-    width: 50%;
+    width: 220px;
+    height: 220px;
+    margin-bottom: 50px;
   }
-  .contact-form__img img {
-    max-height: 570px;
-  }
+
   .contact-form form {
-    width: 50%;
+    width: 335px;
+    height: 424px;
   }
   .form-container {
+    display: flex;
+    justify-content: center;
     max-width: 470px;
-    min-height: 494px;
+    min-height: 424px;
     margin: 0 0 0 auto;
-    padding: 44px 46px;
+    padding: 30px 0;
     background-color: $white-color;
     border-radius: 20px;
   }

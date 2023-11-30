@@ -1,83 +1,173 @@
-@import '../../../assets/styles/variables';
+@import "../../../assets/styles/variables";
 
 .reviews .container {
-    padding-top: 58px;
-    padding-bottom: 140px;
+  padding-top: 58px;
+  padding-bottom: 140px;
 }
 .reviews-list {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: relative;
-    padding-left: 52px;
-    padding-right: 52px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  padding-left: 52px;
+  padding-right: 52px;
 
-    .prev-btn {
-        position: absolute;
-        left: 0;
-        top: calc(50% - 16px);
-    }
-    .next-btn {
-        position: absolute;
-        right: 0;
-        top: calc(50% - 16px);
-    }
+  .prev-btn {
+    position: absolute;
+    left: 0;
+    top: calc(50% - 16px);
+  }
+  .next-btn {
+    position: absolute;
+    right: 0;
+    top: calc(50% - 16px);
+  }
 }
 .reviews-item {
-    width: calc(25% - 22.5px);
-    margin-right: 30px;
-    background-color: $extra-light-grey-color;
+  width: calc(25% - 22.5px);
+  margin-right: 30px;
+  background-color: $extra-light-grey-color;
+  border-radius: 20px;
+  padding: 14px;
+
+  &:last-child {
+    margin-right: 0;
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  &__title-photo {
+    max-height: 45px;
+    border-radius: 50%;
+    margin-right: 10px;
+  }
+  &__title-name {
+    font-weight: $title-weight-text;
+    font-size: $body-size-text;
+    line-height: $body-line-height;
+    text-align: left;
+    color: $grey-color;
+  }
+  &__text {
+    font-weight: $body-weight-text;
+    font-size: $body-size-text;
+    line-height: $body-line-height;
+    color: $grey-color;
+    text-align: left;
+    margin-bottom: 12px;
+  }
+  &__text > a {
+    color: $rose-color;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+  }
+  &__text > a:hover {
+    text-decoration-color: $rose-color;
+  }
+  &__rate {
+    display: flex;
+  }
+  &__rate > img {
+    margin: 2px;
+  }
+  &__rate-number {
+    margin-left: 6px;
+    font-weight: $title-weight-text;
+    font-size: $body-size-text;
+    line-height: $body-line-height;
+    color: $grey-color;
+  }
+}
+
+@media only screen and (max-width: 377px) {
+  .reviews .container {
+    padding-top: 0;
+    padding-bottom: 80px;
+  }
+
+  .title {
+    font-size: 38px;
+    font-style: normal;
+    font-weight: $subtitle-weight-text;
+    line-height: $title-line-height;
+    margin-bottom: 50px;
+  }
+
+  .reviews-list {
+    justify-content: start;
+    align-items: center;
+    padding-left: 0;
+    padding-right: 0;
+    overflow-x: auto;
+    margin-top: 10px;
+
+    .prev-btn {
+      display: none;
+    }
+    .next-btn {
+      display: none;
+    }
+  }
+  .reviews-list::-webkit-scrollbar {
+    display: none;
+  }
+  .reviews-item {
+    width: 270px;
+    margin-right: 20px;
     border-radius: 20px;
     padding: 14px;
 
     &:last-child {
-        margin-right: 0;
+      margin-right: 0;
     }
 
     &__title {
-        display: flex;
-        align-items: center;
-        margin-bottom: 12px;
-    }
-    &__title-photo {
-        max-height: 45px;
-        border-radius: 50%;
-        margin-right: 10px;
+      font-size: 38px;
+      font-weight: $subtitle-weight-text;
+      line-height: $base-line-height;
+      margin-bottom: 12px;
     }
     &__title-name {
-        font-weight: $title-weight-text;
-        font-size: $body-size-text;
-        line-height: $body-line-height;
-        text-align: left;
-        color: $grey-color;
+      font-weight: $title-weight-text;
+      font-size: $body-size-text;
+      line-height: $body-line-height;
+      text-align: left;
+      color: $grey-color;
     }
     &__text {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $body-line-height;
-        color: $grey-color;
-        text-align: left;
-        margin-bottom: 12px;
-    }
-    &__text > a {
+      width: 242px;
+      height: 90px;
+      font-weight: $body-weight-text;
+      font-size: $body-size-text;
+      line-height: $body-line-height;
+      color: $grey-color;
+      text-align: left;
+      margin-bottom: 12px;
+
+      &__text > a {
         color: $rose-color;
         text-decoration: underline;
         text-decoration-color: transparent;
-    }
-    &__text > a:hover {
+      }
+      &__text > a:hover {
         text-decoration-color: $rose-color;
-    }
-    &__rate {
+      }
+      &__rate {
         display: flex;
-    }
-    &__rate > img {
+      }
+      &__rate > img {
         margin: 2px;
-    }
-    &__rate-number {
+      }
+      &__rate-number {
         margin-left: 6px;
         font-weight: $title-weight-text;
         font-size: $body-size-text;
         line-height: $body-line-height;
         color: $grey-color;
+      }
     }
+  }
 }
