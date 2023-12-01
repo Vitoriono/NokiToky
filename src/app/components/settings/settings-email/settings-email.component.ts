@@ -9,9 +9,8 @@ import { CurrentUserService } from 'src/app/services/current-user.service';
 })
 export class SettingsEmailComponent {
   settingEmailForm: FormGroup;
-  defaultUserData = {
-    userEmail: 'Ilona.karpenko98@gmail.com'
-  };
+
+  currentUserEmail!: string;
 
   constructor(private formBuilder: FormBuilder, private currentUserService: CurrentUserService) { 
     this.settingEmailForm = this.formBuilder.group ({
@@ -22,7 +21,8 @@ export class SettingsEmailComponent {
   ngOnInit() {
     this.currentUserService.getCurrentUserSettings().subscribe(
       (userData) => {
-        this.settingEmailForm.get('userEmail')?.setValue(userData.email);
+        this.currentUserEmail = userData.email;
+        this.settingEmailForm.patchValue({ userEmail: this.currentUserEmail });
       },
       (error) => {
         console.error('Failed to load user data', error);
@@ -30,10 +30,21 @@ export class SettingsEmailComponent {
     );
   }
 
-  onSaveEmail() {
+  onSaveEmail(): void {
     if (this.settingEmailForm.valid) {
-      console.log('Email was saved');
-      this.settingEmailForm.reset();
+      const newEmail = this.settingEmailForm.value.userEmail;
+
+      this.currentUserService.updateCurrentUserEmail(newEmail).subscribe(
+        (response) => {
+          console.log('Email updated successfully:', response);
+          this.currentUserEmail = newEmail;
+        },
+        (error) => {
+          console.error('Error updating email:', error);
+        }
+      )
+    } else {
+      console.log('Invalid email');
     }
   }
 }

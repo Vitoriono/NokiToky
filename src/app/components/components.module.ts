@@ -113,7 +113,9 @@ import { SettingsBalanceComponent } from './settings/settings-balance/settings-b
     SharedModule,
     FormsModule,
     ReactiveFormsModule,
-    ImageCropperModule
-  , FormsModule, ReactiveFormsModule, ImageCropperModule],
+    ImageCropperModule, 
+    FormsModule, 
+    ReactiveFormsModule, 
+  ],
 })
 export class ComponentsModule {}

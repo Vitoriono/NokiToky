@@ -1,11 +1,11 @@
 <div class="settings-item__container">
     <h3 class="title">Account Settings</h3>
-    <form [formGroup]="settingAccountForm">
+    <form [formGroup]="settingAccountForm" (ngSubmit)="onSaveAccountChanges()">
         <div class="form-group form-group__file">
             <span class="form-group__label">Profile image</span>
             <div class="form-group__file-inner">
                 <div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + (userAccountSettings.avatar || userDefaultAvatar) + ')'" *ngIf="userAccountSettings || isCroppedImage || isPhotoDeleted">
-                    <button class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)">Edit</button>
+                    <span class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)" *ngIf="isNewAvatarLoaded">Edit</span>
                 </div>
                 <div class="form-group__file-input">
                     <label for="userPhoto">Upload photo <img src="../../../../assets/images/icon-upload-file.svg" alt=""></label>
@@ -18,26 +18,26 @@
         </div>
         <div class="form-group">
             <label for="firstName">First name</label>
-            <input type="text" id="firstName" formControlName="userFirstName" required>
+            <input type="text" id="firstName" formControlName="userFirstName">
         </div>
         <div class="form-group">
             <label for="userLastName">Last name</label>
-            <input type="text" id="userLastName" formControlName="userLastName" required>
+            <input type="text" id="userLastName" formControlName="userLastName">
         </div>
         <div class="form-group">
             <label for="phoneNumber">Phone number</label>
             <div class="select-phone">
-                <select type="text" id="userPhoneCode" formControlName="userPhoneCode" required>
+                <select type="text" id="userPhoneCode" formControlName="userPhoneCode">
                     <ng-container *ngFor="let userPhoneCode of userPhoneCodes">
                         <option [value]="userPhoneCode">{{ userPhoneCode.countryFlag }}</option>
                     </ng-container>
                 </select>
-                <input type="text" id="phoneNumber" formControlName="userPhoneNumber" required>
+                <input type="text" id="phoneNumber" formControlName="userPhoneNumber">
             </div>
         </div>
         <div class="form-group">
             <label for="userTimezone">Timezone</label>
-            <select type="text" id="userTimezone" formControlName="userTimezone" required>
+            <select type="text" id="userTimezone" formControlName="userTimezone">
               <ng-container *ngFor="let userTimezone of userTimezones">
                 <option [value]="userTimezone">{{ userTimezone.name }}</option>
               </ng-container>
@@ -45,9 +45,9 @@
         </div>
         <div class="form-group">
             <label for="userLanguage">Languages</label>
-            <select type="text" id="userLanguage" formControlName="userLanguage" required>
+            <select type="text" id="userLanguage" formControlName="userLanguage">
               <ng-container *ngFor="let userLanguage of userLanguages">
-                <option [value]="userLanguage">{{ userLanguage.name }}</option>
+                <option [value]="userLanguage.id">{{ userLanguage.name }}</option>
               </ng-container>
             </select>
         </div>
