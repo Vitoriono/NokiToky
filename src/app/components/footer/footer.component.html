@@ -66,7 +66,7 @@
             </li>
           </ul>
         </div>
-        <div>
+        <div class="lessons_mobile">
           <h3 class="footer-menu__title">Lessons</h3>
           <ul class="footer-lessons__list footer-menu__list">
             <li>
@@ -94,6 +94,22 @@
           <p class="footer-copyright footer-copyright-mobile">© 2023 noki toki</p>
         </div>
       </div>
+      <div *ngIf="contentMobileBlock && isMobileScreen" class="teacher-page_footer-block">
+
+            <div class="teach-page__btn-block teach-page__btn-heart"><img src="../assets/images/heart.svg" alt="heart"></div>
+            <div class="teach-page__btn-block"><img src="../assets/images/message.svg" alt="message"></div>
+            <button class="connection-info-btn">
+              <img
+                class="img-light"
+                src="/assets/images/light-gray.svg"
+                alt="light"
+              />Book lesson
+            </button>
+
+  
+      </div>
     </nav>
+
   </div>
+
 </footer>

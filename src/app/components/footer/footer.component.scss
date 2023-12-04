@@ -6,7 +6,6 @@
 .footer .container {
   padding-top: 50px;
   padding-bottom: 50px;
-  margin-bottom: 70px;
 }
 .footer-nav {
   display: flex;
@@ -118,7 +117,7 @@
       padding-left: 0;
     }
     &__title {
-      margin-bottom:20px;
+      margin-bottom: 20px;
     }
   }
   .footer-menu__list {
@@ -126,5 +125,85 @@
   }
   .footer-lessons__list {
     margin-bottom: 33px;
+  }
+
+  .lessons_mobile {
+    height: 399px;
+  }
+
+  .teacher-page_footer-block {
+    width: 375px;
+    height: 79px;
+    background-color: $white-color;
+    margin-left: -20px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+  }
+
+
+  .connection-info-btn {
+    display: flex;
+    padding: 15px 30px 16px 30px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    border-radius: 10px;
+    width: 188px;
+    height: 49px;
+    margin-left: 24px;
+    background-color: #fff;
+    color: $grey-color;
+    text-align: center;
+    font-size: $button-size-text;
+    border: 2px solid $grey-color;
+  }
+  
+  .connection-info-btn:hover {
+    cursor: pointer;
+    background-color: $rose-color;
+    color: #fff;
+    border: 2px solid transparent;
+  }
+  
+  .connection-info-btn:hover .img-light {
+    content: url(/assets/images/light-white.svg);
+  }
+  
+  .connection-info-btn:active .img-light {
+    content: url(/assets/images/light-gray.svg);
+  }
+  
+  .connection-info-btn:active {
+    color: #323f51;
+    box-shadow: 0 2px 5px #323f51;
+  }
+  
+  .teach-page__btn-block {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 15.5px 16px 15.5px;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid $grey-color;
+    margin-left: 24px;
+    background-color: #fff;
+  }
+  .teach-page__btn-heart{
+    margin-left: 20px;
+  }
+  .teach-page__btn-block:hover{
+    cursor: pointer;
+    background-color: $rose-color;
+    color: #fff;
+    border: 2px solid transparent;
+  }
+
+  .teach-page__btn-block:active {
+    box-shadow: 0 2px 5px #323f51;
   }
 }

@@ -56,6 +56,7 @@
     <div *ngFor="let reviewItem of studentReviewArr">
 
       <div  class="review_one-person-block">
+        <div class="review_one-person-block-mobile">
         <div class="review_one-person-img" [style.background-image]="'url('+ reviewItem.imageUrl +')'"></div>
         <div class="reviw_one-person-detail">
           <div class="one-person-block">
@@ -74,6 +75,10 @@
             {{reviewItem.commentText}} 
           </p>
         </div>
+      </div>
+        <p class="one-person-comment-mobile">
+          {{reviewItem.commentText}} 
+        </p>
         
       </div>
       <div class="review_top-line"></div>
