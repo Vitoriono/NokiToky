@@ -14,5 +14,6 @@ export enum TutorFormList {
   uploadCertificate = 'upload-certificate',
   higherEducation = 'higher-education',
   uploadVideo = 'upload-video',
-  availability = 'availability'
+  availability = 'availability',
+  pricesForm = 'prices-form'
 }

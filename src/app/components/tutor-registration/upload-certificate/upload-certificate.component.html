@@ -2,50 +2,60 @@
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<h4>Your certificates</h4>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-		<div *ngIf="sertificateName" class="form-group__sertificate">
-			<img src="assets/images/document_img.svg" alt="">
-			<span class="form-group__sertificate-name">{{sertificateName}}</span>
-			<span (click)="deleteFile()" class="form-link">Delete</span>
-		</div>
-		<div *ngIf="!sertificateName" class="check-block">
-			<input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
-			<label class="form-check-label check-block__label" for="radio-check"> I don't have any certificates </label>
-		</div>
-		<div [ngStyle]="{'display':showBlock == true ? 'flex' : 'none'}"  class="form-group__input-block">
-			<div class="form-group__input-item">
-				<label for="name">Certificate name</label>
-				<input required formControlName="sertificateName" id="name" type="text" class="form-control form-item" />
-			</div>
-			<div class="form-group__input-item">
-				<label for="description">Description</label>
-				<input required formControlName="description"  type="text" class="form-control form-item" />
-			</div>
-			<div class="form-group__input-item">
-				<label for="issued">Certificate issued</label>
-				<input required formControlName="issued"  type="text" class="form-control form-item" />
-			</div>
-			<div class="form-group__input-item">
-				<label for="period">Period of study</label>
-				<div class="input-item__date">
-					<div class="input-item__date-start">
-						<input required formControlName="periodFrom" 
-									 (keyup)="addSpaces($event)" id="periodFrom" type="text"
-									 class="form-control form-item input-item__date-item" 
-						/>
+		<ng-container formArrayName="certificates">
+			<ng-container *ngFor="let certificateForm of certificates.controls; let i = index">
+				<div [formGroupName]="i">
+					<div *ngIf="certificateForm.value.certificateFile.fileName" class="form-group__sertificate">
+						<img src="assets/images/document_img.svg" alt="">
+						<span class="form-group__sertificate-name">
+							{{certificateForm.value.certificateFile.fileName}}
+						</span>
+						<span (click)="deleteFile(i)" class="form-link">Delete</span>
 					</div>
-					<div class="input-item__date-completion">
-						<input required formControlName="periodTo" 
-							     (keyup)="addSpaces($event)" id="periodTo" type="text"
-									 class="form-control form-item input-item__date-item" 
-						/>
+					<div *ngIf="!certificateForm.value.certificateFile.fileName && i == 0" class="check-block">
+						<input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
+						<label class="form-check-label check-block__label" for="radio-check"> I don't have any certificates </label>
 					</div>
+					<div [ngClass]="i == 0 ? '' : 'upper-gap' " 
+							 [ngStyle]="{'display':showBlock == true ? 'none' : 'flex'}" 
+							 class="form-group__input-block"
+					>
+						<div class="form-group__input-item">
+							<label for="name">Certificate name</label>
+							<input required formControlName="name" id="name" type="text" class="form-control form-item" />
+						</div>
+						<div class="form-group__input-item">
+							<label for="description">Description</label>
+							<input required formControlName="description" type="text" class="form-control form-item" />
+						</div>
+						<div class="form-group__input-item">
+							<label for="issued">Certificate issued</label>
+							<input required formControlName="authority" type="text" class="form-control form-item" />
+						</div>
+						<div class="form-group__input-item">
+							<label for="period">Period of study</label>
+							<div class="input-item__date">
+								<div class="input-item__date-start">
+									<input required formControlName="start" (keyup)="addSpaces($event)" id="periodFrom" type="text"
+										class="form-control form-item input-item__date-item" />
+								</div>
+								<div class="input-item__date-completion">
+									<input required formControlName="finish" (keyup)="addSpaces($event)" id="periodTo" type="text"
+										class="form-control form-item input-item__date-item" />
+								</div>
+							</div>
+						</div>
+						<button (click)="handlingPick(i)" type="button" class="upload">Upload a certificate</button>
+					</div>
+					<input (change)="onFilePicked($event)" required class="hidden" id="file_{{i}}" type="file"
+						accept=".odt, .pdf, .doc">
 				</div>
-			</div>
-			<button (click)="handlingPick()" type="button" class="upload">Upload a certificate</button>
-			<span class="form-link">Add certificate</span>
-		</div>
-		<input class="hidden" id="file" type="file" accept=".odt, .pdf, .doc" #file>
-		<button  type="submit" class="submit-button btn">
+			</ng-container>
+		</ng-container>
+		<span *ngIf="!showBlock" (click)="addCertificates()" class="form-link">Add certificate</span>
+		<button [disabled]="!showBlock ? form.invalid : false" [ngStyle]="{'margin-top':showBlock == true ? '-20px' : ''}" 
+						type="submit" class="submit-button btn"
+		>
 			Next
 		</button>
 	</form>

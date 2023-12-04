@@ -9,11 +9,11 @@
 		</div>
 		<div [ngClass]="!!savedEvent == true ? 'during-upload' : 'before-upload'" >
 			<button (click)="handlingPick()" class="upload-btn">Upload a photo</button>
-			<input class="hidden" id="file" type="file" accept="image/*" #file>
+			<input class="hidden" id="file" type="file" accept=".jpg, .png" #file>
 			<span *ngIf="urlPhoto" (click)="deleteFile()" class="form-link">Delete photo</span>
 			<span *ngIf="!urlPhoto" class="size-limit">Maximum size - 2MB. JPG or PNG format.</span>
 		</div>
-		<button id="upload"  (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
+		<button [disabled]="disabled" id="upload"  (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
 	</div>
 	<div *ngIf="imageChangedEvent" class="edit-block">
 		<image-cropper [imageChangedEvent]="imageChangedEvent" format="png" (imageCropped)="imageCropped($event)">
