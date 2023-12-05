@@ -4,11 +4,11 @@
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<div class="form-group__input-block">
 			<label class="label" for="name">Name</label>
-			<input #name required formControlName="name" id="name" type="text" class="form-control form-item" />
+			<input #name required formControlName="firstName" id="name" type="text" class="form-control form-item" />
 		</div>
 		<div class="form-group__input-block">
 			<label class="label" for="surname">Surname</label>
-			<input required formControlName="surname" id="text" type="text"
+			<input required formControlName="lastName" id="text" type="text"
 				class="form-control form-item" />
 		</div>
 		<div class="country-block">
@@ -19,8 +19,8 @@
 			/>
 			<div (click)="showCountryList = !showCountryList" class="arrow-bottom" ></div>
 				<ul [ngClass]="showCountryList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
-					<li *ngFor="let country of countryList" class="common-block__item">
-						<span (click)="setCountry(country)">{{country}}</span>
+					<li *ngFor="let country of countryList; index as i" class="common-block__item">
+						<span (click)="setCountry(country, i)">{{country}}</span>
 					</li>
 				</ul>
 		</div>
@@ -32,8 +32,8 @@
 			/>
 			<div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
 			<ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-				<li *ngFor="let lng of languageList" class="common-block__item">
-					<span (click)="setLanguage(lng)">{{lng}}</span>
+				<li *ngFor="let lng of languageList; index as i" class="common-block__item">
+					<span (click)="setLanguage(lng, i)">{{lng}}</span>
 				</li>
 			</ul>
 		</div>
@@ -45,10 +45,10 @@
 		</span>
 		<ul class="selected-language" *ngFor="let lng of selectedLanguageList; index as i">
 			<li id="flag">
-				<img class="selected-language__flag" src="assets/images/{{ lng.language}}.svg" alt="">
+				<img class="selected-language__flag" src="assets/images/{{ lng.languageName}}.svg" alt="">
 			</li>
 			<li id="language-name">
-				{{lng.language}}
+				{{lng.languageName}}
 			</li>
 			<li *ngIf="!!lng.level; else anotherOption">
 				<img src="assets/images/{{lng.level}}.svg" alt="">
@@ -57,7 +57,7 @@
 				<li (click)="getItemIndex(i); showLevelList = !showLevelList" class="selected-language__level">
 					<span class="form-link ">language level</span>
 					<ul [ngClass]="i == index && showLevelList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-						<li (click)="getLevelValue(lng.language, level); 
+						<li (click)="getLevelValue(lng.languageName!, level); 
 								!showLevelList = showLevelList" 
 								*ngFor="let level of levelList" class="common-block__item"
 						>
@@ -80,8 +80,8 @@
 				class="form-control form-item" />
 			<div (click)="showTeachingList = !showTeachingList" class="arrow-bottom"></div>
 			<ul [ngClass]="showTeachingList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-				<li *ngFor="let teach of selectedLanguageList" class="common-block__item">
-					<span (click)="setTeaching(teach.language)">{{teach.language}}</span>
+				<li *ngFor="let teach of selectedLanguageList; index as i" class="common-block__item">
+					<span (click)="setTeaching(teach.languageName!, i)">{{teach.languageName}}</span>
 				</li>
 			</ul>
 		</div>
@@ -91,7 +91,7 @@
 				I'm 18 years old 
 			</label>
 		</div>
-		<button  type="submit" class="submit-button btn">
+		<button [disabled]="disabled || form.invalid"  type="submit" class="submit-button btn">
 			Next
 		</button>
 	</form>

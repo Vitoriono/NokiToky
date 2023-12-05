@@ -23,6 +23,7 @@ import { CardExpirationPipe } from './pipes/card-expiration.pipe';
 
 
 @NgModule({
+
   declarations: [AppComponent, CardNumberPipe, CardExpirationPipe],
   imports: [
     BrowserModule,

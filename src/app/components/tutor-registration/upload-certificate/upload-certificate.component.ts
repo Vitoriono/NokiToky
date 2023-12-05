@@ -1,17 +1,17 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
-import { FormGroup, FormControl, Validators } from '@angular/forms';
+import { Component } from '@angular/core';
+import { FormGroup, FormControl, Validators, FormBuilder, FormArray } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import { fromEvent } from 'rxjs';
 import {
   DIVIDER,
   QUANTITY_FIRST_CHARS,
   QUANTITY_NEXT_CHARS,
-} from 'src/app/constants/date-input.constants';
+} from 'src/app/constants/tutor-registration.constants';
 import { LeadToFourthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 
 @Component({
   selector: 'app-upload-certificate',
@@ -22,32 +22,42 @@ export class UploadCertificateComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService
+    private teacherRegistrationService: TeacherRegistrationService,
+    private formBuilder: FormBuilder
   ) {}
 
-  @ViewChild('file', {static: true}) input!: ElementRef;
-  form!: FormGroup;
-  sertificateName: string = '';
-  showBlock: boolean = true;
-  savedFile!: File | undefined;
+  showBlock: boolean = false;
+  forms!: FormGroup
+  
+  form = this.formBuilder.group({
+    certificates: this.formBuilder.array([])
+  });
+  
+  get certificates(){
+    return this.form.controls['certificates'] as FormArray;
+  }
+
+  addCertificates(){
+   this.forms = this.formBuilder.group({
+        name: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        description: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        authority: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        start: new FormControl ('',[Validators.required, dateValidator.dateValid]),
+        finish: new FormControl ('',[Validators.required, dateValidator.dateValid]),
+        certificateFile: new FormGroup ({
+          fileName: new FormControl (null,Validators.required),
+          base64Content: new FormControl (null,Validators.required),
+        }),
+    }, {validators: groupValidator});
+    this.certificates.push(this.forms);
+  }
 
   ngOnInit(): void {
-    this.getForm();
-    this.setDescription();
+    this.addCertificates();
   }
 
   checkBox() {
     this.showBlock = !this.showBlock;
-  }
-
-  getForm(): void {
-    this.form = new FormGroup({
-      sertificateName: new FormControl(null, [Validators.required, Validators.minLength(2)]),
-      description: new FormControl(null, [Validators.required, Validators.minLength(2)]),
-      issued: new FormControl(null, Validators.required),
-      periodFrom: new FormControl(null, Validators.required),
-      periodTo: new FormControl(null, Validators.required),
-    });
   }
 
   addSpaces(event: Event) {
@@ -60,46 +70,42 @@ export class UploadCertificateComponent {
     }
   }
 
-  private get fileInput(): HTMLInputElement {
-    return this.input.nativeElement;
+  handlingPick(index: any): void {
+    const element: HTMLElement | null = document.getElementById(`file_${index}`);
+      element?.click()
   }
 
-  handlingPick(): void {
-    this.input.nativeElement.click();
-    console.log(this.sertificateName);
+  onFilePicked(event: Event){
+    let target = event?.target as HTMLInputElement;
+    let file = (target.files! as FileList)[0];
+
+    this.teacherRegistrationService.fromBlobToBase64(file)
+        .subscribe(converted => {
+          this.forms.controls['certificateFile'].setValue({
+            fileName:  file.name,
+            base64Content: converted.split(",").slice(1).join(","),
+          })
+        });
   }
 
-  setDescription(){
-    return fromEvent(this.fileInput, 'change')
-      .subscribe( event => {
-        let target = event?.target as HTMLInputElement;
-        let file = (target.files as FileList)[0];
-        this.savedFile = file;
-
-        this.sertificateName = file.name.replace(/\.[^/.]+$/, "");
-      })
+  deleteFile(index: number){
+    (this.form.value.certificates![index] as any)
+      .certificateFile.fileName = null;
+    (this.form.value.certificates![index] as any)
+      .certificateFile.base64Content = null;
   }
 
-  convertDate(date: string){
-    let convertedDate = date.split(" ".repeat(8))
-      .map((x: string) => x.trim())
-      .reverse()
-      .join('-')
-    return (+new Date(convertedDate) / 1000);
-  }
-
-    deleteFile(){
-    this.sertificateName = '';
-  }
-  
   onSubmit(form: FormGroup): void {
-      form.value.periodFrom = this.convertDate(form.value.periodFrom);
-      form.value.periodTo =  this.convertDate(form.value.periodTo);
-      
-      this.uploadFilesService.form.append('certificate_description', JSON.stringify(form.value));
-      this.uploadFilesService.form.append('certificate_file', this.savedFile as File);
-      this.store$.dispatch(new LeadToFourthStep());
-      this.formSwichService.setFormTutor(TutorFormList.higherEducation);
-  }
 
+    form.value.certificates.find((elem: any) => {
+      elem.start = this.teacherRegistrationService.formateDate(elem.start)
+      elem.finish = this.teacherRegistrationService.formateDate(elem.finish)
+    });
+
+    if(!this.showBlock)
+    localStorage.setItem('certificates', JSON.stringify(form.value));
+
+    this.store$.dispatch(new LeadToFourthStep());
+    this.formSwichService.setFormTutor(TutorFormList.higherEducation);
+  }
 }

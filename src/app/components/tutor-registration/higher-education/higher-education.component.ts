@@ -1,16 +1,17 @@
 import { Component } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { FormArray, FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import {
   QUANTITY_FIRST_CHARS,
   QUANTITY_NEXT_CHARS,
   DIVIDER,
-} from 'src/app/constants/date-input.constants';
+} from 'src/app/constants/tutor-registration.constants';
 import { LeadToFifthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 
 @Component({
   selector: 'app-higher-education',
@@ -21,28 +22,39 @@ export class HigherEducationComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService
+    private teacherRegistrationService: TeacherRegistrationService,
+    private formBuilder: FormBuilder
   ) {}
 
-  form!: FormGroup;
   showBlock: boolean = true;
+  disabled: boolean = false;
+  forms!: FormGroup 
+  
+  form = this.formBuilder.group({
+    educations: this.formBuilder.array([])
+  });
+  
+  get educations(){
+    return this.form.controls['educations'] as FormArray;
+  }
+
+  addEducation(){
+   this.forms = this.formBuilder.group({
+        university: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        degree: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        specialty: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        start: new FormControl ('',[Validators.required, dateValidator.dateValid]),
+        finish: new FormControl ('',[Validators.required, dateValidator.dateValid]),
+    }, {validators: groupValidator});
+    this.educations.push(this.forms);
+  }
 
   ngOnInit(): void {
-    this.getForm();
+    this.addEducation();
   }
 
   checkBox() {
     this.showBlock = !this.showBlock;
-  }
-
-  getForm(): void {
-    this.form = new FormGroup({
-      university: new FormControl(null, [Validators.required, Validators.minLength(2)]),
-      degree: new FormControl(null, [Validators.required,Validators.minLength(2)]),
-      specialization: new FormControl(null, Validators.required),
-      periodFrom: new FormControl(null, Validators.required),
-      periodTo: new FormControl(null, Validators.required),
-    });
   }
 
   addSpaces(event: Event) {
@@ -55,19 +67,14 @@ export class HigherEducationComponent {
     }
   }
 
-  convertDate(date: string){
-    let convertedDate = date.split(" ".repeat(8))
-                .map((x: string) => x.trim())
-                .reverse()
-                .join('-')
-        return (+new Date(convertedDate) / 1000);
-  }
-
   onSubmit(form: FormGroup): void {
-    form.value.periodFrom = this.convertDate(form.value.periodFrom);
-    form.value.periodTo =  this.convertDate(form.value.periodTo);
+    form.value.educations.find((elem: any) => {
+      elem.start = this.teacherRegistrationService.formateDate(elem.start)
+      elem.finish = this.teacherRegistrationService.formateDate(elem.finish)
+    });
 
-    this.uploadFilesService.form.append('education', JSON.stringify(form.value));
+    if(this.showBlock)
+    localStorage.setItem('educations', JSON.stringify(form.value));
 
     this.store$.dispatch(new LeadToFifthStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadVideo);

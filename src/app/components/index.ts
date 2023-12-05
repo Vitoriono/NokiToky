@@ -24,6 +24,7 @@ export * from './teacher-schedule/teacher-schedule.component';
 export * from './lessons/scheduled-lessons/scheduled-lessons.component';
 export * from './lessons/completed-lessons/completed-lessons.component';
 export * from './lessons/booked-lessons/booked-lessons.component';
+export * from './tutor-registration/prices-tutor-form/prices-tutor-form.component';
 export * from './settings/settings.component';
 export * from './settings/settings-account/settings-account.component';
 export * from './settings/settings-email/settings-email.component';

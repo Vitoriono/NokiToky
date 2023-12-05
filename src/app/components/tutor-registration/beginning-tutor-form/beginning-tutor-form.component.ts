@@ -1,11 +1,11 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
 
 @Component({
   selector: 'app-beginning-tutor-form',
@@ -16,32 +16,62 @@ export class BeginningTutorFormComponent {
   constructor(
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
-    private uploadFilesService: UploadFilesService
   ) {}
 
-  countryList = ['Ukraine', 'Germany', 'Great Britain', 'Spain'];
+  countryList = ['Ukraine', 'England', 'Poland'];
 
-  languageList = ['Ukrainian', 'German', 'Spanish', 'English'];
+  languageList = ['English', 'German', 'French', 'Spanish'];
 
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-  selectedLanguageList: Array<{ level:string; language:string }>= [];
+  savedPersonal = JSON.parse(
+    localStorage.getItem('tutorBeginningDatas') || '{}'
+  );
+
+  selectedLanguageList: Array<{
+    languageName?: string;
+    languageId: number;
+    level: string;
+    usage: LanguageUsage;
+  }> = JSON.parse(localStorage.getItem('languages') || '[]');
+
   form!: FormGroup;
   showCountryList!: boolean;
   showLanguageList!: boolean;
   showLevelList!: boolean;
   showTeachingList!: boolean;
-  
-  selectedCountry: string = '';
+
+  selectedCountry: string = localStorage.getItem('selectedCountry') || '';
   selectedLanguage: string = '';
   selectedTeaching: string = '';
 
+  countryId!: number;
+  languageId!: number;
+  teachingId!: number;
+
   index: number | undefined = undefined;
-  disabled: boolean = false;
   adult: boolean = false;
+  disabled: boolean = true;
+
 
   ngOnInit(): void {
     this.getForm();
+  }
+
+  saveDataInStorage() {
+    localStorage.setItem(
+      'tutorBeginningDatas',
+      JSON.stringify({
+        firstName: this.form.value.firstName,
+        lastName: this.form.value.lastName,
+        countryId: this.countryId,
+        isAdult: this.adult,
+      })
+    );
+    localStorage.setItem(
+      'languages',
+      JSON.stringify(this.selectedLanguageList)
+    );
   }
 
   checkBox() {
@@ -50,24 +80,38 @@ export class BeginningTutorFormComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      name: new FormControl(null, [Validators.required,Validators.minLength(2)]),
-      surname: new FormControl(null, [Validators.required,Validators.minLength(2)]),
+      firstName: new FormControl(this.savedPersonal.name, [
+        Validators.required,
+        Validators.minLength(2),
+      ]),
+      lastName: new FormControl(this.savedPersonal.surname, [
+        Validators.required,
+        Validators.minLength(2),
+      ]),
     });
   }
 
   getLanguageValue() {
-    const index = this.selectedLanguageList.findIndex(elem => elem.language == this.selectedLanguage)
-      if(index == -1){
-        this.selectedLanguageList.push({ language: this.selectedLanguage, level: ''});
-      }
-   }
+    const index = this.selectedLanguageList.findIndex(
+      (elem) => elem.languageName == this.selectedLanguage
+    );
+    if (index == -1) {
+      this.selectedLanguageList.push({
+        languageName: this.selectedLanguage,
+        languageId: this.languageId,
+        level: '',
+        usage: LanguageUsage.Talks,
+      });
+    }
+  }
 
   getLevelValue(language: string, level: string) {
     this.selectedLanguageList.find((elem) => {
-      if (elem.language === language) {
-        elem.level  = level;
+      if (elem.languageName === language) {
+        elem.level = level;
       }
     });
+    this.saveDataInStorage();
   }
 
   getItemIndex(i: number) {
@@ -76,37 +120,47 @@ export class BeginningTutorFormComponent {
 
   deleteItem(i: number) {
     this.selectedLanguageList.splice(i, 1);
+
+    this.selectedLanguageList.length == 0 ?
+      this.disabled = true :
+      this.disabled = false;
   }
 
-  setCountry(country: string){
-    this.selectedCountry = country;
+  setCountry(country: string, i: number) {
+    this.countryId = ++i;
+    localStorage.setItem('selectedCountry', country);
+    this.selectedCountry = localStorage.getItem('selectedCountry') || '';
     this.showCountryList = false;
   }
 
-  setLanguage(language: string){
+  setLanguage(language: string, i: number) {
+    this.languageId = ++i;
     this.selectedLanguage = language;
     this.showLanguageList = false;
-    
   }
 
-  setTeaching(teaching: string){
+  setTeaching(teaching: string, i: number) {
+    this.teachingId = ++i;
     this.selectedTeaching = teaching;
     this.showTeachingList = false;
-    
+
+    this.selectedLanguageList.length == 0 ?
+      this.disabled = true :
+      this.disabled = false;
   }
 
   onSubmit(form: FormGroup): void {
-    let tutor = {
-      ...form.value, 
-      country: this.selectedCountry,
-      languages: this.selectedLanguageList,
-      teaching: this.selectedLanguage,
-      adult: this.adult
-    }
-    this.uploadFilesService.form.append('tutor', JSON.stringify(tutor));
+    this.selectedLanguageList.map((elem) => {
+      delete elem.languageName;
+      if (elem.languageId == this.languageId) {
+        elem.usage = LanguageUsage.Teaches;
+      }
+    });
+
+    this.saveDataInStorage();
+    localStorage.removeItem('selectedCountry');
 
     this.store$.dispatch(new LeadToSecondStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
   }
-
 }

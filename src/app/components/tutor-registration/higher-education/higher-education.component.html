@@ -2,13 +2,22 @@
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<h4>Education</h4>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-		<div class="check-block">
+		<ng-container formArrayName="educations">
+
+		<ng-container *ngFor="let certificateForm of educations.controls; let i = index">
+		
+		<div [formGroupName]="i">
+
+		<div *ngIf="i == 0" class="check-block">
 			<input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
 			<label class="form-check-label check-block__label" for="radio-check"> I don't have a higher education </label>
 		</div>
-		<div [ngStyle]="{'display':showBlock == true ? 'flex' : 'none'}" class="form-group__input-block">
+		<div [ngClass]="i == 0 ? '' : 'upper-gap' " 
+				 [ngStyle]="{'display':showBlock == true ? 'flex' : 'none'}" 
+				 class="form-group__input-block"
+		>
 			<div class="form-group__input-item">
-				<label for="university">University</label>
+				<label   for="university">University</label>
 				<input required formControlName="university" id="university" type="text" class="form-control form-item" />
 			</div>
 			<div class="form-group__input-item">
@@ -16,29 +25,35 @@
 				<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
 			</div>
 			<div class="form-group__input-item">
-				<label for="specialization">Specialization</label>
-				<input required formControlName="specialization" id="specialization" type="text" class="form-control form-item" />
+				<label for="specialization">Speciality</label>
+				<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item" />
 			</div>
 			<div class="form-group__input-item">
 				<label for="period">Period of study</label>
 				<div class="input-item__date">
 					<div class="input-item__date-start">
-						<input required formControlName="periodFrom" 
+						<input required formControlName="start" 
 									 (keyup)="addSpaces($event)" id="periodFrom" type="text"
 									 class="form-control form-item input-item__date-item" 
 						/>
 					</div>
 					<div class="input-item__date-completion">
-						<input required formControlName="periodTo" 
+						<input required formControlName="finish" 
 								   (keyup)="addSpaces($event)" id="periodTo" type="text"
 							class="form-control form-item input-item__date-item" 
 						/>
 					</div>
 				</div>
 			</div>
-			<span class="form-link">Add education</span>
 		</div>
-		<button type="submit" class="submit-button btn">
+
+		</div>
+		</ng-container>
+		</ng-container>
+		<span *ngIf="showBlock" (click)="addEducation()" class="form-link">Add education</span>
+		<button [disabled]="showBlock ? form.invalid : false" 
+					  [ngStyle]="{'margin-top':showBlock == true ? '' : '0px'}" type="submit" class="submit-button btn"
+		>
 			Next
 		</button>
 	</form>

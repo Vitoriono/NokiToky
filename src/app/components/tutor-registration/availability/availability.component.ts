@@ -1,8 +1,11 @@
-import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
+import { Component } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { LeadToInitialStep } from 'src/app/reducers/change-template/change.actions';
+import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
+import { LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { UploadFilesService } from 'src/app/services/upload-files.service';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
   selector: 'app-availability',
@@ -12,11 +15,9 @@ import { UploadFilesService } from 'src/app/services/upload-files.service';
 export class AvailabilityComponent {
   constructor(
     private store$: Store<ChangeState>,
-    private renderer: Renderer2,
-    private uploadFilesService: UploadFilesService
+    private teacherRegistrationService: TeacherRegistrationService,
+    private formSwichService: FormSwichService,
   ) {}
-
-  @Output() newItemEvent = new EventEmitter();
 
   timeList: Array<string> = [
     '07:00',
@@ -37,65 +38,123 @@ export class AvailabilityComponent {
     '22:00',
   ];
 
-  meetingList: Array<{ appointDay: string; selectedTimeList: Array<string> }> =
+  schedule: Array<{ 
+    dayOfWeek: string; 
+    time: Array<{start: string, finish: string}> 
+  }> =
     [
-      { appointDay: 'Monday', selectedTimeList: [] },
-      { appointDay: 'Tuesday', selectedTimeList: [] },
-      { appointDay: 'Wednesday', selectedTimeList: [] },
-      { appointDay: 'Thursday', selectedTimeList: [] },
-      { appointDay: 'Friday', selectedTimeList: [] },
-      { appointDay: 'Saturday', selectedTimeList: [] },
-      { appointDay: 'Sunday', selectedTimeList: [] },
+      { dayOfWeek: 'Monday', time: [],    },
+      { dayOfWeek: 'Tuesday', time: [],   },
+      { dayOfWeek: 'Wednesday', time: [], },
+      { dayOfWeek: 'Thursday', time: [],  },
+      { dayOfWeek: 'Friday', time: [],    },
+      { dayOfWeek: 'Saturday', time: [],  },
+      { dayOfWeek: 'Sunday', time: [],    },
     ];
+    
+  showSelector!: boolean;
+  showStartList!: boolean;
+  showFinishList!: boolean; 
+  showDeleteItem!: boolean; 
+  
+  startTime: string = '';
+  finishTime: string = '';
 
-  dayOfWeek!: string;
+  indexStartTime!: number;
+  indexScheduleItem!: number;
+  indexDeleteTime!: number;
+
+  selectorY?: number;
+  deleteItemX?: number;
+  deleteItemY?: number;
+
+  disabled: boolean = true;
+
+  addCount: number = 0;
+  deleteCount: number = 0; 
 
   ngOnInit(): void {}
 
-  filterList(filterItem: string) {
-    return this.meetingList.filter((elem) => {
-      return elem.appointDay == filterItem;
-    })[0].selectedTimeList;
+  getStartTime(time: string, index: number){
+    this.startTime = time;
+    this.indexStartTime = ++index;
   }
 
-  removeClassItem(id: string) {
-    const element: HTMLElement | null = document.getElementById(id);
-    this.renderer.removeClass(element, 'paint');
+  getFinishTime(time: string){
+    this.finishTime = time
   }
 
-  selectDay(dayOfWeek: string): void {
-    this.dayOfWeek = dayOfWeek;
-    let diff = this.timeList.filter((elem) => {
-      return !~this.filterList(dayOfWeek).indexOf(elem);
-    });
+  invokeSelector(index: number){
+    const element: HTMLElement | null = document.getElementById(
+      index.toString()
+    );
 
-    diff.map((elem) => {
-      this.removeClassItem(elem);
-    });
-
-    this.filterList(dayOfWeek).map((elem: string) => {
-      const element: HTMLElement | null = document.getElementById(elem);
-      this.renderer.addClass(element, 'paint');
-    });
+    this.selectorY = element?.offsetTop! + SELECTOR_TIME_TOP;
+    this.showSelector = true;
+    this.indexScheduleItem = index;
   }
 
-  selectTime(selectedTime: string) {
-    if (!this.filterList(this.dayOfWeek).includes(selectedTime)) {
-      this.filterList(this.dayOfWeek).push(selectedTime);
-    } else if (this.filterList(this.dayOfWeek).includes(selectedTime)) {
-      this.removeClassItem(
-        `${this.filterList(this.dayOfWeek).splice(
-          this.filterList(this.dayOfWeek).indexOf(selectedTime), 1
-        )}`
-      );
-    }
+  addTime(){
+    ++this.addCount;
+    this.disabled = this.teacherRegistrationService
+              .validExistItem(this.addCount, this.deleteCount);
+
+    this.schedule[this.indexScheduleItem].time
+      .push({start: this.startTime, finish: this.finishTime})
+    this.showSelector = false;
+    this.startTime = '';
+    this.finishTime = '';
+  }
+
+  getDeleteSign(indexTimeItem: number, indexScheduleItem: number){
+    const elementTime: HTMLElement | null = document.getElementById(
+      `time_${indexTimeItem}`
+    );
+
+    const elementSchedule: HTMLElement | null = document.getElementById(
+      indexScheduleItem.toString()
+    );
+
+    this.deleteItemY = elementSchedule?.offsetTop! + DELETE_SIGN_TOP;
+    this.deleteItemX = elementTime?.offsetLeft! - DELETE_SIGN_LEFT;
+    this.indexDeleteTime = indexTimeItem;
+    this.indexScheduleItem = indexScheduleItem;
+    this.showDeleteItem = true;
+  }
+
+  deleteTime(){
+    ++this.deleteCount;
+    this.disabled = this.teacherRegistrationService
+              .validExistItem(this.addCount, this.deleteCount);
+
+    this.schedule[this.indexScheduleItem].time
+      .splice(this.indexDeleteTime, 1);
+    this.showDeleteItem = false;  
   }
 
   complete() {
-    this.uploadFilesService.form.append('availability', JSON.stringify(this.meetingList));
-    this.uploadFilesService.upload().subscribe(data => console.log(data));
+    let schedule: Array<{ 
+      dayOfWeek: string; 
+      time: Array<{start: string, finish: string}> 
+    }>  = [];
 
-    this.newItemEvent.emit();
-    this.store$.dispatch(new LeadToInitialStep());
+     this.schedule.find((elem: any) => {
+        if(elem.time.length !== 0){
+          schedule.push(elem);
+      }
+    });
+
+    localStorage.setItem('scheduleList', JSON.stringify({
+      schedule
+    }))
+
+   
+    
+    this.store$.dispatch(new LeadToSeventhStep());
+    this.formSwichService.setFormTutor(TutorFormList.pricesForm);
   }
 }
+
+    
+    
+    

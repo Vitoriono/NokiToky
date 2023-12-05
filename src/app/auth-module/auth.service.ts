@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import { IAuth, IRegistration } from 'src/app/interfaces/auth.interfaces';
-
 import {
   HttpClient,
   HttpHeaders,
@@ -26,16 +25,16 @@ export class AuthService {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }
 
-  authenticate(auth: IAuth): Observable<any> {
+  authenticate(auth: IAuth): Observable<unknown> {
     this.headers.append('Content-Type', 'application/json');
     return this.http
-      .post<unknown>(`${baseURL}user/login`, auth, {
+      .post<IAuth>(`${baseURL}user/login`, auth, {
+
         headers: this.headers,
       })
       .pipe(catchError(this.handleError));
   }
 
-  
   registrate(registration: IRegistration): Observable<string> {
     this.headers.append('Content-Type', 'application/json');
     return this.http

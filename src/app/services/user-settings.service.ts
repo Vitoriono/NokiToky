@@ -1,10 +1,16 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { baseURL } from 'src/environments/environment';
+import { LanguagesAccountSettings } from '../interfaces/user-settings.interfaces';
 
 @Injectable({
   providedIn: 'root'
 })
 export class UserSettingsService {
-
+  constructor(
+    private http: HttpClient
+    ) { }
   // getUserAccountSettings() {
   //   return [
   //     {
@@ -30,15 +36,18 @@ export class UserSettingsService {
     ]
   }
 
-  getUserLanguages() {
-    return [
-      { id: 1, name: 'English' },
-      { id: 2, name: 'French' },
-      { id: 3, name: 'German' },
-      { id: 4, name: 'Spanish' },
-      { id: 5, name: 'Chinese' },
-      { id: 6, name: 'Japanese' },
-    ]
+  // getUserLanguages() {
+  //   return [
+  //     { id: 1, name: 'English' },
+  //     { id: 2, name: 'French' },
+  //     { id: 3, name: 'German' },
+  //     { id: 4, name: 'Spanish' },
+  //     { id: 5, name: 'Chinese' },
+  //     { id: 6, name: 'Japanese' },
+  //   ]
+  // }
+  getUserLanguages(): Observable<LanguagesAccountSettings[]>{
+    return this.http.get<LanguagesAccountSettings[]>(`${baseURL}languages/all`)
   }
 
   getUserPhoneCodes() {

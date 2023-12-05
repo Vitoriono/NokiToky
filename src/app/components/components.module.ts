@@ -34,11 +34,12 @@ import {
   ScheduledLessonsComponent,
   CompletedLessonsComponent,
   BookedLessonsComponent,
-  SettingsComponent,
-  SettingsAccountComponent, 
-  SettingsEmailComponent, 
-  SettingPasswordComponent, 
-  SettingsPaymentComponent, 
+  PricesTutorFormComponent,
+  SettingsComponent,      
+  SettingsAccountComponent,
+  SettingsEmailComponent,  
+  SettingPasswordComponent,
+  SettingsPaymentComponent,
   SettingsBalanceComponent,
 } from './index';
 
@@ -65,7 +66,8 @@ import {
     UploadCertificateComponent,
     HigherEducationComponent,
     UploadVideoComponent,
-    AvailabilityComponent
+    AvailabilityComponent,
+    PricesTutorFormComponent
   ],
   declarations: [
     FaqComponent,
@@ -94,6 +96,7 @@ import {
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
+    PricesTutorFormComponent,
     SettingsComponent,
     SettingsAccountComponent,
     SettingsEmailComponent,
