@@ -197,7 +197,6 @@
   justify-content: center;
 
   .item-number {
-    font-family: "Montserrat";
     width: 28px;
     height: 28px;
     display: flex;
@@ -240,7 +239,6 @@
   }
 }
 .description-inner__item-text {
-  font-family: "Montserrat";
   display: block;
   font-weight: $title-weight-text;
   font-size: $subtitle-size-text;
@@ -484,7 +482,6 @@
     background-position: 0;
 
     .item-number {
-      font-family: "Montserrat";
       width: 28px;
       height: 28px;
       display: flex;
@@ -530,7 +527,6 @@
     }
   }
   .description-inner__item-text {
-    font-family: "Montserrat";
     display: block;
     font-weight: $title-weight-text;
     font-size: $subtitle-size-text;
