@@ -79,9 +79,13 @@
     color: $rose-color;
     text-decoration-color: $rose-color;
   }
-}
-.footer-lessons__list {
-  margin-bottom: 33px;
+  .footer-lessons__list {
+    margin-bottom: 33px;
+  }
+
+  .teacher-page_footer-block {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 377px) {
@@ -141,7 +145,6 @@
     margin-bottom: 25px;
   }
 
-
   .connection-info-btn {
     display: flex;
     padding: 15px 30px 16px 30px;
@@ -159,27 +162,27 @@
     font-size: $button-size-text;
     border: 2px solid $grey-color;
   }
-  
+
   .connection-info-btn:hover {
     cursor: pointer;
     background-color: $rose-color;
     color: #fff;
     border: 2px solid transparent;
   }
-  
+
   .connection-info-btn:hover .img-light {
     content: url(/assets/images/light-white.svg);
   }
-  
+
   .connection-info-btn:active .img-light {
     content: url(/assets/images/light-gray.svg);
   }
-  
+
   .connection-info-btn:active {
     color: #323f51;
     box-shadow: 0 2px 5px #323f51;
   }
-  
+
   .teach-page__btn-block {
     width: 49px;
     height: 49px;
@@ -193,10 +196,10 @@
     margin-left: 24px;
     background-color: #fff;
   }
-  .teach-page__btn-heart{
+  .teach-page__btn-heart {
     margin-left: 20px;
   }
-  .teach-page__btn-block:hover{
+  .teach-page__btn-block:hover {
     cursor: pointer;
     background-color: $rose-color;
     color: #fff;

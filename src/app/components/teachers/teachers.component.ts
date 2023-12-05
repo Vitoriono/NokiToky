@@ -28,6 +28,8 @@ import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
+import { FooterService } from 'src/app/services/footer.service';
+
 
 @Component({
   selector: 'app-teachers',
@@ -39,14 +41,16 @@ export class TeachersComponent {
 
   constructor(
     private teachersService: TeachersService,
-    private router: Router
+    private router: Router,
+    private footerService: FooterService
   ) {}
 
-  showTeacherDectory() {
+  showTeacherDirectory() {
     this.router.navigate(['/teacher-directory']);
   }
 
   getTeacherInfo(teacher: Teacher){
+    this.footerService.checkIfMobile();
     this.teachersService.getTeacherDataInfo(teacher)
     this.router.navigate(['/teacher-page']);
   }

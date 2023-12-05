@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
+import { FooterService } from 'src/app/services/footer.service';
+
 
 @Component({
   selector: 'app-teacher-directory',
@@ -17,7 +19,8 @@ export class TeacherDirectoryComponent {
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
   constructor(private teacherServ: TeachersService,
-    private router: Router,) {}
+    private router: Router,
+    private footerService: FooterService) {}
 
   searchByName(): void {
     const searchValueLowerCase = this.searchValue.toLowerCase();
@@ -44,7 +47,6 @@ export class TeacherDirectoryComponent {
         console.error('Error fetching teachers', error);
       }
     );
- 
   }
 
   setPages(): void {
@@ -107,6 +109,7 @@ export class TeacherDirectoryComponent {
   }
 
   getTeacherInfo(teacher: Teacher){
+    this.footerService.checkIfMobile();
     this.teacherServ.getTeacherDataInfo(teacher)
     this.router.navigate(['/teacher-page']);
   }
