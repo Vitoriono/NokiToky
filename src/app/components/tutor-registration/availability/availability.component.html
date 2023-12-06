@@ -8,9 +8,9 @@
 		</span>
 		<div class="button-block">
 			<div *ngFor="let item of schedule; let scheduleItemIndex = index" class="button-block__list-days">
-				<button type="button" class="btn button">
+				<div class="btn button">
 					{{ resizeWindow <= 425 ? (item.dayOfWeek | slice:0:3) : item.dayOfWeek}}
-				</button>
+				</div>
 				<div class="button-block__list-times">
 					<div class="button-block__item-time" *ngFor="let elem of item.time; let timeItemIndex = index">
 						<span (click)="getDeleteSign(timeItemIndex, scheduleItemIndex)" id="time_{{timeItemIndex}}" class="form-link">

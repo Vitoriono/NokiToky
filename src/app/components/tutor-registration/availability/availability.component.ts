@@ -156,8 +156,6 @@ export class AvailabilityComponent {
       schedule
     }))
 
-   
-    
     this.store$.dispatch(new LeadToSeventhStep());
     this.formSwichService.setFormTutor(TutorFormList.pricesForm);
   }
