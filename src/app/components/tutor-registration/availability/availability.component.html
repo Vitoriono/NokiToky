@@ -40,7 +40,7 @@
 				</div>
 				<div (click)=" showFinishList = !showFinishList" class="time-selector__select-block">
 					<span class="time-selector__select-item">{{finishTime | slice:0:2}}</span>
-					<ul style=" width: 75px; margin-top: 27px; overflow-y: scroll; height:200px;"
+					<ul class="time-selector__dropdown-time"
 						[ngClass]="showFinishList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 						<li (click)="getFinishTime(time); !showFinishList = showFinishList"
 							*ngFor="let time of timeList | slice:indexStartTime" class="common-block__item">
