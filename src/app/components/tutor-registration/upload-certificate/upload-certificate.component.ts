@@ -11,6 +11,7 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 
 @Component({
   selector: 'app-upload-certificate',
@@ -41,15 +42,14 @@ export class UploadCertificateComponent {
         name: new FormControl ('',[Validators.required, Validators.minLength(2)]),
         description: new FormControl ('',[Validators.required, Validators.minLength(2)]),
         authority: new FormControl ('',[Validators.required, Validators.minLength(2)]),
-        start: new FormControl ('',[Validators.required, Validators.minLength(2)]),
-        finish: new FormControl ('',[Validators.required, Validators.minLength(2)]),
+        start: new FormControl ('',[Validators.required, dateValidator.dateValid]),
+        finish: new FormControl ('',[Validators.required, dateValidator.dateValid]),
         certificateFile: new FormGroup ({
           fileName: new FormControl (null,Validators.required),
           base64Content: new FormControl (null,Validators.required),
         }),
-    });
+    }, {validators: groupValidator});
     this.certificates.push(this.forms);
-    
   }
 
   ngOnInit(): void {
@@ -101,7 +101,6 @@ export class UploadCertificateComponent {
       elem.start = this.teacherRegistrationService.formateDate(elem.start)
       elem.finish = this.teacherRegistrationService.formateDate(elem.finish)
     });
-
 
     if(!this.showBlock)
     localStorage.setItem('certificates', JSON.stringify(form.value));
