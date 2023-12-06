@@ -22,28 +22,12 @@ export class InterestsComponent {
   disabled: boolean = true;
   registration!: IRegistration;
 
-  buttonLabels: Array<string> = [
-    'Music',
-    'Sports',
-    'Food',
-    'Movies',
-    'Reading',
-    'Art',
-    'History',
-    'Science',
-    'Business',
-    'Finance',
-    'Medicine',
-    'Technology',
-    'Animals',
-    'Games',
-    'Travel',
-    'Marketing',
-    'Fashion',
-    'Nature',
-  ];
+  buttonLabels!: Array<{id: number, name: string}>;
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.authService.getAllInterests()
+      .subscribe(interests => this.buttonLabels = interests);
+  }
 
   @Output() newItemEvent = new EventEmitter();
 
@@ -66,9 +50,6 @@ export class InterestsComponent {
   }
 
   completeResult(): any {
-    this.selectedInterests.forEach((elem, i) => {
-      this.selectedInterests[i] += 1;
-    });
     return {
       language: { 
                   languageId: +localStorage.getItem('languageId')!,

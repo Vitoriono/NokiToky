@@ -60,4 +60,9 @@ export class AuthService {
   logOut(): Observable<unknown>{
     return this.http.post(`${baseURL}user/logout`, {});
   }
+
+  getAllInterests(): Observable<Array<{id: number, name: string}>>{
+    return this.http
+      .get<Array<{id: number, name: string}>>(`${baseURL}interests/all`)
+  }
 }

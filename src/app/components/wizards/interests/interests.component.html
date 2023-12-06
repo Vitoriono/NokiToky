@@ -5,9 +5,9 @@
   </div>
   <section>
     <div class="button-block">
-      <div *ngFor="let btn of buttonLabels; index as i" (click)="changeColor(i)">
-        <button painted type="button" class="btn button" id="{{ i }}">
-          {{ btn }}
+      <div *ngFor="let btn of buttonLabels;" (click)="changeColor(btn.id)">
+        <button painted type="button" class="btn button" id="{{ btn.id }}">
+          {{ btn.name }}
         </button>
       </div>
     </div>
