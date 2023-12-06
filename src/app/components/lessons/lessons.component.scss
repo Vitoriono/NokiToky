@@ -137,14 +137,18 @@
             color: $grey-color;
         }
     }
+    &__inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        width: calc(100% - 96px);
+    }
     &__actions {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         align-items: flex-end;
-        height: calc(100% - 44px);
-        position: absolute;
-        right: 30px;
+        height: 100%;
     }
     &__actions-list {
         display: flex;
@@ -221,5 +225,121 @@
     .wide-btn {
         min-width: 220px;
         margin: 0 auto;
+    }
+}
+
+
+@media (max-width: 992px) {
+    .lessons-container {
+        flex-direction: column;
+        padding-top: 0;
+    }
+    .lessons-nav {
+        width: 100%;
+        margin-right: 0;
+        border-bottom: 1px solid rgba($light-grey-color, 0.2);
+        margin-bottom: 32px;
+
+        ul {
+            display: flex;
+        }
+        &__item {
+            border-bottom: none;
+        }
+        &__item a {
+            padding: 24px 30px 24px 0;
+        }
+    }
+    .lessons-inner {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .lessons-nav {
+        overflow-x: hidden;
+
+
+        &::-webkit-scrollbar-thumb {
+            background-color: transparent;
+        }
+        ul {
+            overflow-x: auto;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+        }
+        ul::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+    }
+    .lessons-inner {
+        padding: 24px 16px;
+    }
+    :host ::ng-deep .lessons-item {
+
+        &__inner {
+            flex-direction: column;
+        }
+        &__info {
+            width: 100%;
+        }
+        &__actions {
+            margin-top: 14px;
+            width: 100%;
+            align-items: flex-start;
+        }
+        &__actions-list {
+            display: none;
+        }
+    }
+}
+
+
+@media (max-width: 480px) {
+    .lessons-nav {
+        margin-bottom: 20px;
+
+        &__item a {
+            padding: 16px 27px 16px 0;
+        }
+    }
+    .lessons-inner {
+        padding: 20px 10px;
+    }
+    :host ::ng-deep h3.title {
+        font-size: 16px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    :host ::ng-deep .lessons-item {
+        padding: 10px 10px;
+        margin-bottom: 10px;
+
+
+        &__photo {
+            margin-right: 14px;
+        }
+        &__date {
+            margin-right: 30px;
+        }
+        &__time {
+            margin-right: 30px;
+        }
+        &__actions {
+            margin-top: 10px;
+        }
+    }
+}
+
+@media (max-width: 375px) {
+    :host ::ng-deep .lessons-item {
+        &__date {
+            margin-right: 10px;
+        }
+        &__time {
+            margin-right: 10px;
+        }
     }
 }
