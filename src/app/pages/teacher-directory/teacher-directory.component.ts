@@ -23,10 +23,15 @@ export class TeacherDirectoryComponent {
     private footerService: FooterService) {}
 
   searchByName(): void {
+    if (this.searchValue == ''){
+      this.setPages()
+    }
+    else {
     const searchValueLowerCase = this.searchValue.toLowerCase();
     this.visibleTeachers = this.teachers.filter((teacher) =>
       teacher.fullName.toLowerCase().includes(searchValueLowerCase)
     );
+  }
   }
 
   ngOnInit(): void {

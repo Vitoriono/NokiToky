@@ -81,6 +81,7 @@
   border-radius: 10px;
   border: 1px solid rgba(91, 101, 116, 0.5);
   cursor: pointer;
+  position: relative;
 }
 
 .teacher-schedule-timezone_select {
@@ -104,7 +105,7 @@
   border: 2px solid $extra-light-grey-color;
   width: 300px;
   opacity: 0.3;
-  top: 600px;
+  top: 110%;
 }
 
 .teacher-schedule-timezone:hover .gmt-list {
