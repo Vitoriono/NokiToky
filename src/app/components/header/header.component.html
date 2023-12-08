@@ -5,10 +5,11 @@
       <a href="#" class="header-logo">
         <img src="../../assets/images/header-logo.svg" alt="" />
       </a>
-      <div class="header-menu">
+      <div class="header-menu" [class.show]="mobMenuVisible">
+        <button class="header-menu__burger-close" (click)="toggleBurgerMenu()"></button>
         <ul class="header-menu__list">
-          <li class="header-menu__item has-children">
-            <a href="#">English</a>
+          <li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-1'">
+            <a href="#" (click)="toggleSubMenu('item-1')">English</a>
             <ul class="header-submenu__list">
               <li class="header-submenu__item active-item">
                 <a href="#">English</a>
@@ -21,8 +22,8 @@
               </li>
             </ul>
           </li>
-          <li class="header-menu__item has-children">
-            <a href="#">USD</a>
+          <li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-2'">
+            <a href="#" (click)="toggleSubMenu('item-2')">USD</a>
             <ul class="header-submenu__list">
               <li class="header-submenu__item active-item">
                 <a href="#">USD</a>
@@ -62,31 +63,32 @@
           <div class="header-account__data">
             <div class="header-account__messages"></div>
             <div class="header-account__likes"></div>
-            <div class="header-account__avatar">
-              <ul class="header-submenu__list header-submenu__list-account">
-                <li class="header-submenu__item">
-                  <a [routerLink]="['']">Home</a>
-                </li>
-                <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/messages/all-message']">Messages</a>
-                </li>
-                <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/lessons']">My lessons</a>
-                </li>
-                <li class="header-submenu__item">
-                  <a href="#">Saved tuttors</a>
-                </li>
-                <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/settings']">Settings</a>
-                </li>
-                <li class="header-submenu__item">
-                  <a (click)="logOut()">Log out</a>
-                </li>
-              </ul>
-            </div>
+            <div class="header-account__avatar" (click)="toggleAccountMenu()"></div>
           </div>
+          <ul class="header-submenu__list header-submenu__list-account" [class.show]="accountMenuVisible">
+            <li class="header-submenu__item">
+              <a [routerLink]="['']">Home</a>
+            </li>
+            <li class="header-submenu__item">
+              <a [routerLink]="['/personal/messages/all-message']">Messages</a>
+            </li>
+            <li class="header-submenu__item">
+              <a [routerLink]="['/personal/lessons']">My lessons</a>
+            </li>
+            <li class="header-submenu__item">
+              <a href="#">Saved tuttors</a>
+            </li>
+            <li class="header-submenu__item">
+              <a [routerLink]="['/personal/settings']">Settings</a>
+            </li>
+            <li class="header-submenu__item">
+              <a (click)="logOut()">Log out</a>
+            </li>
+          </ul>
         </div>
       </div>
+      <button class="header-menu__burger" (click)="toggleBurgerMenu()"></button>
     </nav>
   </div>
+  <div class="header-menu__body-bg" [class.show]="mobMenuBgVisible"></div>
 </header>
