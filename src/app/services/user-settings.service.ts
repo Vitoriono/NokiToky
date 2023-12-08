@@ -1,13 +1,14 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 import { LanguagesAccountSettings } from '../interfaces/user-settings.interfaces';
-
+import { NewPassword }from 'src/app/interfaces/user-settings.interfaces';
 @Injectable({
   providedIn: 'root'
 })
 export class UserSettingsService {
+  headers = new HttpHeaders();
   constructor(
     private http: HttpClient
     ) { }
@@ -84,5 +85,9 @@ export class UserSettingsService {
     ]
   }
 
+
+  changePassword(pass: NewPassword): Observable<unknown>{
+    return this.http.post(`${baseURL}user/change-password`, pass, {});
+  }
 
 }
