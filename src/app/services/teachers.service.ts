@@ -6,7 +6,7 @@ import {
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
-import { Observable } from 'rxjs';
+import { Observable, Subject } from 'rxjs';
 import { baseURL  } from 'src/environments/environment';
 
 
@@ -44,5 +44,12 @@ export class TeachersService {
         });
       })
     );
+  }
+
+  private hideFooter$ = new Subject<boolean>();
+  public hideItemValue$ = this.hideFooter$.asObservable();
+
+  setHideFooter(toggleHide: boolean): void {
+    this.hideFooter$.next(toggleHide);
   }
 }
