@@ -10,44 +10,126 @@
   background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='62' height='4' viewBox='0 0 62 4' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M2 2L60 1.99999' stroke='%23FF345A' stroke-width='3' stroke-linecap='round'/%3e%3c/svg%3e");
 }
 
+@mixin arrow_toggle {
+  content: "";
+  display: block;
+  height: 18px;
+  width: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.93431 13.0657C9.24673 13.3781 9.75327 13.3781 10.0657 13.0657L15.1569 7.97452C15.4693 7.6621 15.4693 7.15557 15.1569 6.84315C14.8444 6.53073 14.3379 6.53073 14.0255 6.84315L9.5 11.3686L4.97452 6.84315C4.6621 6.53073 4.15557 6.53073 3.84315 6.84315C3.53073 7.15557 3.53073 7.6621 3.84315 7.97452L8.93431 13.0657ZM8.7 11.5L8.7 12.5L10.3 12.5L10.3 11.5L8.7 11.5Z' fill='%23323F51'/%3E%3C/svg%3E%0A");
+  background-repeat: no-repeat no-repeat;
+  background-position: center center;
+  background-size: contain;
+  transition: all 0.5s;
+}
+
+.container {
+  @media (max-width: 377px) {
+    margin: 0 5px 0 5px;
+  }
+}
+
+.message-item {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  background-color: $extra-light-grey-color;
+}
+
 .sub-nav {
+  position: relative;
   display: flex;
   align-items: center;
   width: 100%;
   height: 71px;
   background-color: $extra-light-grey-color;
+  transition: 0.4s all ease-out;
+
+  @media (max-width: 377px) {
+    width: 100%;
+    height: 50px;
+    margin-top: 4px;
+  }
+
+  &__link {
+    font-size: $subtitle-size-text;
+    font-weight: $subtitle-weight-text;
+    line-height: $body-line-height;
+    color: $light-grey-color;
+    opacity: 0.5;
+
+    @media (max-width: 377px) {
+      font-size: $body-size-text;
+      font-weight: $body-weight-text;
+    }
+  }
+
 
   &__refs {
     display: flex;
     justify-content: space-between;
-    width: 536px;
+    max-width: 536px;
     height: 33px;
     margin: 3px 0 0 10px;
+
+    @media (max-width: 377px) {
+      flex-direction: column;
+      margin: 0px;
+      height: 18px;
+      overflow: hidden;
+      transition: 0.4s all ease-out;
+    }
   }
 }
 
-.sub-nav__container {
-  width: 1170px;
-  margin: 0 auto;
+@media (max-width: 377px) {
+  .resize {
+    height: 152px;
+  }
+
+  .resize .sub-nav__refs {
+    height: 120px;
+  }
 }
 
-a {
-  font-size: $subtitle-size-text;
-  font-weight: $subtitle-weight-text;
-  line-height: $body-line-height;
-  color: $light-grey-color;
-  opacity: 0.5;
+.arrow-toggle {
+  display: none;
+}
+
+@media (max-width: 377px) {
+  .arrow-toggle {
+    top: 16px;
+    left: 107px;
+    position: absolute;
+    display: block;
+  }
+
+  .arrow-toggle:after {
+    @include arrow_toggle;
+  }
+
+  .arrow-toggle.rotate {
+    transition: all 0.4s ease;
+    transform: rotate(180deg);
+  }
 }
 
 .active {
   color: $grey-color;
   opacity: 1;
+
+  @media (max-width: 377px) {
+    font-weight: $subtitle-weight-text;
+  }
 }
 
 .home {
   &::after {
     right: 3%;
     @include underline;
+
+    @media (max-width: 377px) {
+      display: none;
+    }
   }
 }
 
@@ -55,6 +137,10 @@ a {
   &::after {
     left: 17%;
     @include underline;
+
+    @media (max-width: 377px) {
+      display: none;
+    }
   }
 }
 
@@ -62,6 +148,10 @@ a {
   &::after {
     left: 20%;
     @include underline;
+
+    @media (max-width: 377px) {
+      display: none;
+    }
   }
 }
 
@@ -69,5 +159,53 @@ a {
   &::after {
     left: 10%;
     @include underline;
+
+    @media (max-width: 377px) {
+      display: none;
+    }
+  }
+}
+
+.item-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 4px;
+  width: 100%;
+  height: 80px;
+  background-color: $extra-light-grey-color;
+}
+
+.inner-container {
+  display: flex;
+  align-items: center;
+  width: 335px;
+  height: 60px;
+  font-size: $body-size-text;
+  color: $grey-color;
+  line-height: $body-line-height;
+
+  &__img {
+    width: 60px;
+    height: 60px;
+    border-radius: 5.61px;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 14px;
+    width: 300px;
+    height: 44px;
+  }
+
+  &__text-name {
+    font-weight: 700;
+  }
+
+  &__text-notice {
+    font-weight: 500;
+    opacity: 0.5;
   }
 }
