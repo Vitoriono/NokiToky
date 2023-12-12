@@ -1,24 +1,29 @@
 @import "variables";
 
-.forms-container {
-  height: 531px;
-  width: 470px;
-  margin: 209px auto;
-  border-radius: 20px;
-  padding-top: 30px;
-}
-
 h3 {
   margin: 1px 0 30px 30px;
+
+  @media (max-width: 425px) {
+    margin: 0px 0px 20px 30px;
+  }
 }
 
 .level-list {
   height: 50px;
-  width: 468px;
+  max-width: 468px;
+  width: 100%;
   display: flex;
   align-items: center;
   padding-left: 12px;
   cursor: pointer;
+
+  @media (max-width: 425px) {
+    max-width: 425px;
+  }
+
+  @media (max-width: 375px) {
+    max-width: 375px;
+  }
 
   &:hover {
     background-color: $extra-light-grey-color;
@@ -43,11 +48,11 @@ img {
 .submit-block {
   display: flex;
   flex-direction: column;
-  margin: 5px 0 0 1px;
+  padding: 20px 30px 30px 30px;
 }
 
 .submit-button {
-  margin: 24px 0 17px 29px;
+  margin: 0px 0px 20px 0px;
 }
 
 .submit-block > span {

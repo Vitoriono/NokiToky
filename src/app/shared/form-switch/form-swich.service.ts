@@ -9,14 +9,14 @@ export class FormSwichService {
   [x: string]: any;
   constructor() {}
 
-  private formsUser$ = new BehaviorSubject<UserFormList>(UserFormList.authentication);
+  private formsUser$ = new BehaviorSubject<UserFormList>( UserFormList.registration );
   public userValue$ = this.formsUser$.asObservable();
 
   setFormUser(forms: UserFormList): void {
     this.formsUser$.next(forms);
   }
 
-  private formsTutor$ = new BehaviorSubject<TutorFormList>(TutorFormList.beginningForm);
+  private formsTutor$ = new BehaviorSubject<TutorFormList>( TutorFormList.beginningForm );
   public tutorValue$ = this.formsTutor$.asObservable();
 
   setFormTutor(forms: TutorFormList): void {

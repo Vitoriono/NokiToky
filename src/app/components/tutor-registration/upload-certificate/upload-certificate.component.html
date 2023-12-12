@@ -1,7 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Your certificates</h4>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<h4>Your certificates</h4>
 		<ng-container formArrayName="certificates">
 			<ng-container *ngFor="let certificateForm of certificates.controls; let i = index">
 				<div [formGroupName]="i">
@@ -32,19 +32,25 @@
 							<label for="issued">Certificate issued</label>
 							<input required formControlName="authority" type="text" class="form-control form-item" />
 						</div>
+
 						<div class="form-group__input-item">
-							<label for="period">Period of study</label>
+							<label id="period-study" for="period">Period of study</label>
 							<div class="input-item__date">
+
 								<div class="input-item__date-start">
+									<label id="period-from">Study period from</label>
 									<input required formControlName="start" (keyup)="addSpaces($event)" id="periodFrom" type="text"
 										class="form-control form-item input-item__date-item" />
 								</div>
 								<div class="input-item__date-completion">
+									<label id="period-to">Study period to</label>
 									<input required formControlName="finish" (keyup)="addSpaces($event)" id="periodTo" type="text"
 										class="form-control form-item input-item__date-item" />
+
 								</div>
 							</div>
 						</div>
+
 						<button (click)="handlingPick(i)" type="button" class="upload">Upload a certificate</button>
 					</div>
 					<input (change)="onFilePicked($event)" required class="hidden" id="file_{{i}}" type="file"
