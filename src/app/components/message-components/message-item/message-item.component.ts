@@ -21,7 +21,8 @@ export class MessageItemComponent {
   constructor(
     private messageService: MessagesService,
     private sharedService: SharedService,
-    private activatedRoute: ActivatedRoute
+    private activatedRoute: ActivatedRoute,
+    private messagesService: MessagesService
   ) {}
 
   contacts!: Array<IContact>;
@@ -35,6 +36,7 @@ export class MessageItemComponent {
 
   onSelectItem(item: IContact) {
     this.activeItem = item;
+    this.messagesService.setItem(item);
   }
 
   ngOnInit() {

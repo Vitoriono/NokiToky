@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
@@ -15,7 +15,7 @@ import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface
 export class BeginningTutorFormComponent {
   constructor(
     private formSwichService: FormSwichService,
-    private store$: Store<ChangeState>,
+    private store$: Store<ChangeState>
   ) {}
 
   countryList = ['Ukraine', 'England', 'Poland'];
@@ -24,16 +24,15 @@ export class BeginningTutorFormComponent {
 
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
-  savedPersonal = JSON.parse(
-    localStorage.getItem('tutorBeginningDatas') || '{}'
-  );
-
   selectedLanguageList: Array<{
     languageName?: string;
     languageId: number;
     level: string;
     usage: LanguageUsage;
-  }> = JSON.parse(localStorage.getItem('languages') || '[]');
+  }> = [];
+
+  resizeWindow!: number;
+  languageLevelText!: string;
 
   form!: FormGroup;
   showCountryList!: boolean;
@@ -41,7 +40,7 @@ export class BeginningTutorFormComponent {
   showLevelList!: boolean;
   showTeachingList!: boolean;
 
-  selectedCountry: string = localStorage.getItem('selectedCountry') || '';
+  selectedCountry: string = '';
   selectedLanguage: string = '';
   selectedTeaching: string = '';
 
@@ -49,13 +48,26 @@ export class BeginningTutorFormComponent {
   languageId!: number;
   teachingId!: number;
 
-  index: number | undefined = undefined;
+  index: number = 0;
   adult: boolean = false;
   disabled: boolean = true;
 
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any) {
+    let resizeWindow = event.target.innerWidth;
+    this.changeLevelText(resizeWindow);
+  }
 
   ngOnInit(): void {
     this.getForm();
+    let resizeWindow = window.screen.width;
+    this.changeLevelText(resizeWindow);
+  }
+
+  changeLevelText(resizeWindow: number) {
+    resizeWindow <= 425
+      ? (this.languageLevelText = 'lang. lev.')
+      : (this.languageLevelText = 'language level');
   }
 
   saveDataInStorage() {
@@ -80,11 +92,11 @@ export class BeginningTutorFormComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      firstName: new FormControl(this.savedPersonal.name, [
+      firstName: new FormControl('', [
         Validators.required,
         Validators.minLength(2),
       ]),
-      lastName: new FormControl(this.savedPersonal.surname, [
+      lastName: new FormControl('', [
         Validators.required,
         Validators.minLength(2),
       ]),
@@ -103,6 +115,7 @@ export class BeginningTutorFormComponent {
         usage: LanguageUsage.Talks,
       });
     }
+    this.showLevelList = false;
   }
 
   getLevelValue(language: string, level: string) {
@@ -111,25 +124,24 @@ export class BeginningTutorFormComponent {
         elem.level = level;
       }
     });
-    this.saveDataInStorage();
+    this.showLevelList = true;
   }
 
-  getItemIndex(i: number) {
-    this.index = i;
+  showLevels() {
+    this.showLevelList = !this.showLevelList;
   }
 
   deleteItem(i: number) {
     this.selectedLanguageList.splice(i, 1);
 
-    this.selectedLanguageList.length == 0 ?
-      this.disabled = true :
-      this.disabled = false;
+    this.selectedLanguageList.length == 0
+      ? (this.disabled = true)
+      : (this.disabled = false);
   }
 
   setCountry(country: string, i: number) {
     this.countryId = ++i;
-    localStorage.setItem('selectedCountry', country);
-    this.selectedCountry = localStorage.getItem('selectedCountry') || '';
+    this.selectedCountry = country;
     this.showCountryList = false;
   }
 
@@ -144,9 +156,9 @@ export class BeginningTutorFormComponent {
     this.selectedTeaching = teaching;
     this.showTeachingList = false;
 
-    this.selectedLanguageList.length == 0 ?
-      this.disabled = true :
-      this.disabled = false;
+    this.selectedLanguageList.length == 0
+      ? (this.disabled = true)
+      : (this.disabled = false);
   }
 
   onSubmit(form: FormGroup): void {
@@ -158,7 +170,6 @@ export class BeginningTutorFormComponent {
     });
 
     this.saveDataInStorage();
-    localStorage.removeItem('selectedCountry');
 
     this.store$.dispatch(new LeadToSecondStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { IMessage } from 'src/app/interfaces/message.interfaces';
+import { MessagesService } from 'src/app/services/messages.service';
 
 const SENT = [
   {
@@ -28,11 +29,28 @@ const SENT = [
   styleUrls: ['./chat-box.component.scss'],
 })
 export class ChatBoxComponent {
+  constructor(private messagesService: MessagesService) {}
+
   messages: Array<IMessage> = SENT;
   form!: FormGroup;
 
+  @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
+
+  movingDOMElement(resizeWindow: number) {
+    this.messagesService.messageItemValue$.subscribe(() => {
+      if (resizeWindow <= 377 && this.chatinput) {
+        const inputElement: HTMLElement | null =
+          document.querySelector('.form-item');
+        let anotherBlock = this.chatinput?.nativeElement;
+        anotherBlock.insertBefore(inputElement, anotherBlock.firstChild);
+        console.log(resizeWindow);
+      }
+    });
+  }
+
   ngOnInit(): void {
     this.getForm();
+    this.movingDOMElement(window.screen.width);
   }
 
   getForm(): void {

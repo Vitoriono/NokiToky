@@ -7,6 +7,7 @@ import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-teacher-directory',
   templateUrl: './teacher-directory.component.html',
@@ -94,9 +95,8 @@ export class TeacherDirectoryComponent {
   visiblePages: (number | string)[] = [];
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
-  @ViewChild('baseFilter', { static: true }) baseFilter!:
-    | ElementRef
-    | undefined;
+
+  @ViewChild('baseFilter', { static: true }) baseFilter!: ElementRef | undefined;
 
   constructor(
     private teacherServ: TeachersService,
@@ -214,10 +214,15 @@ export class TeacherDirectoryComponent {
   }
 
   searchByName(): void {
+    if (this.searchValue == ''){
+      this.setPages()
+    }
+    else {
     const searchValueLowerCase = this.searchValue.toLowerCase();
     this.visibleTeachers = this.teachers.filter((teacher) =>
       teacher.fullName.toLowerCase().includes(searchValueLowerCase)
     );
+  }
   }
 
   ngOnInit(): void {

@@ -4,8 +4,12 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 470px;
+  max-width: 470px;
   height: 80px;
+
+  @media (max-width: 377px) {
+    max-width: 375px;
+  }
 }
 
 .inner-container {
@@ -16,6 +20,10 @@
   font-size: $body-size-text;
   color: $grey-color;
   line-height: $body-line-height;
+
+  @media (max-width: 377px) {
+    max-width: 335px;
+  }
 
   &__img {
     width: 60px;
@@ -39,17 +47,25 @@
   &__text-notice {
     font-weight: 500;
     opacity: 0.5;
+
+    @media (max-width: 377px) {
+      width: 215px;
+    }
   }
 
   &__menu {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    margin-left: 41px;
+    margin-left: auto;
     height: 47px;
+
+    @media (max-width: 377px) {
+      margin-left: 16px;
+    }
   }
 
-  &__menu-time > span {
+  &__menu-time>span {
     font-weight: 500;
     opacity: 0.5;
   }
@@ -58,7 +74,7 @@
     display: none;
   }
 
-  &__menu-counter > img {
+  &__menu-counter>img {
     float: right;
   }
 
@@ -66,9 +82,13 @@
     display: none;
   }
 
-  &__menu-dropdown > img {
+  &__menu-dropdown>img {
     float: right;
     margin-bottom: 3px;
+
+    @media (max-width: 377px) {
+      display: none;
+    }
   }
 }
 
@@ -83,49 +103,51 @@
 }
 
 .message-box {
+  &__find {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    width: 220px;
+    height: 206px;
+    margin-top: 175px;
+    margin-left: 100px;
+    font-size: $body-size-text;
+    line-height: $subtitle-line-height;
+    color: $grey-color;
+  }
 
-	&__find {
-		// display: flex;
-		display: none;
-		flex-direction: column;
-		justify-content: space-between;
-		text-align: center;
-		width: 220px;
-		height: 206px;
-		margin-top: 175px;
-		margin-left: 100px;
-		font-size: $body-size-text;
-		line-height: $subtitle-line-height;
-		color: $grey-color;
-	}
+  &__find-question {
+    font-weight: 700;
+  }
 
-	&__find-question {
-		font-weight: 700;
-	}
+  &__find-invite {
+    font-weight: $body-weight-text;
+  }
 
-	&__find-invite {
-		font-weight: $body-weight-text;
-	}
-
-	&__find-button {
-		width: 220px;
-		height: 48px;
-		font-size: $subtitle-size-text;
-		font-weight: $subtitle-weight-text;
-		line-height: $subtitle-line-height;
-		background-color: $rose-color;
+  &__find-button {
+    width: 220px;
+    height: 48px;
+    font-size: $subtitle-size-text;
+    font-weight: $subtitle-weight-text;
+    line-height: $subtitle-line-height;
+    background-color: $rose-color;
     color: white;
 
-		&:hover {
+    &:hover {
       background-color: #fb5574;
-		}
-	}
+    }
+  }
 }
 
-.message-box__find > img {
-	margin: 5px auto 8px auto;
-	width: 45px;
-	height: 45px;
+.message-box__find>img {
+  margin: 5px auto 8px auto;
+  width: 45px;
+  height: 45px;
+}
+
+.modal-dialog {
+  height: 6vh;
 }
 
 .modal-block {
@@ -138,8 +160,8 @@
   color: $grey-color;
   background-color: $white-color;
   cursor: pointer;
-  
-  &__inner{
+
+  &__inner {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -151,10 +173,3 @@
     background-color: $extra-light-grey-color;
   }
 }
-
-
-
-
-
-
-

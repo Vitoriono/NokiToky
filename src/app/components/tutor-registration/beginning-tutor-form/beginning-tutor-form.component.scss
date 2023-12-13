@@ -1,32 +1,23 @@
 @import "variables";
 
 @mixin arrow-bottom {
-	content: "";
-	position: absolute;
-	bottom: 16px;
-	right: 46px;
-	height: 18px;
-	width: 18px;
-	background-image: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.93431 13.0657C9.24673 13.3781 9.75327 13.3781 10.0657 13.0657L15.1569 7.97452C15.4693 7.6621 15.4693 7.15557 15.1569 6.84315C14.8444 6.53073 14.3379 6.53073 14.0255 6.84315L9.5 11.3686L4.97452 6.84315C4.6621 6.53073 4.15557 6.53073 3.84315 6.84315C3.53073 7.15557 3.53073 7.6621 3.84315 7.97452L8.93431 13.0657ZM8.7 11.5L8.7 12.5L10.3 12.5L10.3 11.5L8.7 11.5Z' fill='%23323F51'/%3E%3C/svg%3E%0A");
-	background-size: contain;
-	cursor: pointer;
-}
-
-.forms-container {
-  margin: 40px auto;
-  min-height: 770px;
-  width: 470px;
-  border-radius: 20px;
-  padding-top: 30px;
-}
-
-h4 {
-  margin: 20px 0  0 30px;
+  content: "";
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  height: 18px;
+  width: 18px;
+  background-image: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.93431 13.0657C9.24673 13.3781 9.75327 13.3781 10.0657 13.0657L15.1569 7.97452C15.4693 7.6621 15.4693 7.15557 15.1569 6.84315C14.8444 6.53073 14.3379 6.53073 14.0255 6.84315L9.5 11.3686L4.97452 6.84315C4.6621 6.53073 4.15557 6.53073 3.84315 6.84315C3.53073 7.15557 3.53073 7.6621 3.84315 7.97452L8.93431 13.0657ZM8.7 11.5L8.7 12.5L10.3 12.5L10.3 11.5L8.7 11.5Z' fill='%23323F51'/%3E%3C/svg%3E%0A");
+  background-size: contain;
+  cursor: pointer;
 }
 
 .form-group {
-  margin-bottom: 30px;
-	margin-left: 30px;
+  padding: 20px 30px 30px 30px;
+
+  @media (max-width: 425px) {
+    padding: 20px 20px 30px 20px;
+  }
 }
 
 .label {
@@ -34,29 +25,28 @@ h4 {
   margin-bottom: 5px;
 }
 
-.teaching-label{
+.teaching-label {
   margin-bottom: 5px;
 }
 
-.arrow-bottom{
-	position: relative;
+.arrow-bottom {
+  position: relative;
 }
 
-.country-block, 
-.language-block, 
-.teaching-block{
-	div:after {
-		@include arrow-bottom;
-	}
+.country-block,
+.language-block,
+.teaching-block {
+  div:after {
+    @include arrow-bottom;
+  }
 }
 
 .country-block:active,
 .language-block:active,
-.teaching-block:active
-{
-	div:after{
-		background-image: $rose-arrow-bottom;
-	}
+.teaching-block:active {
+  div:after {
+    background-image: $rose-arrow-bottom;
+  }
 }
 
 .check-block {
@@ -123,34 +113,33 @@ h4 {
   display: none;
 }
 
-.add-language-link{
-	margin-top: 6px;
+.add-language-link {
+  margin-top: 6px;
 }
 
-.selected-language{
-	display: flex;
-	width: 410px;
+.selected-language {
+  display: flex;
+  max-width: 410px;
   margin: 20px 0 28px 0;
 
-	&__level{
-		position: relative;
+  &__level {
+    position: relative;
 
-		&:after{
-			@include arrow-bottom;
-			right: -22px;
-			top: 0px;
-			background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.43431 12.5657C8.74673 12.8781 9.25327 12.8781 9.56569 12.5657L14.6569 7.47452C14.9693 7.1621 14.9693 6.65557 14.6569 6.34315C14.3444 6.03073 13.8379 6.03073 13.5255 6.34315L9 10.8686L4.47452 6.34315C4.1621 6.03073 3.65557 6.03073 3.34315 6.34315C3.03073 6.65557 3.03073 7.1621 3.34315 7.47452L8.43431 12.5657ZM8.2 11L8.2 12L9.8 12L9.8 11L8.2 11Z' fill='%23FF345A'/%3E%3C/svg%3E%0A");
-		}
-	}
+    &:after {
+      @include arrow-bottom;
+      right: -22px;
+      top: 0px;
+      background-image: url("data:image/svg+xml,%3Csvg width='18' height='18' viewBox='0 0 18 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.43431 12.5657C8.74673 12.8781 9.25327 12.8781 9.56569 12.5657L14.6569 7.47452C14.9693 7.1621 14.9693 6.65557 14.6569 6.34315C14.3444 6.03073 13.8379 6.03073 13.5255 6.34315L9 10.8686L4.47452 6.34315C4.1621 6.03073 3.65557 6.03073 3.34315 6.34315C3.03073 6.65557 3.03073 7.1621 3.34315 7.47452L8.43431 12.5657ZM8.2 11L8.2 12L9.8 12L9.8 11L8.2 11Z' fill='%23FF345A'/%3E%3C/svg%3E%0A");
+    }
+  }
 
-	&__cross{
-		margin: 0 13px 0 auto;
-		cursor: pointer;
-	}
+  &__cross {
+    margin: 0 13px 0 auto;
+    cursor: pointer;
+  }
 }
 
-#flag, #language-name{
-	margin-right: 12px;
+#flag,
+#language-name {
+  margin-right: 12px;
 }
-
-

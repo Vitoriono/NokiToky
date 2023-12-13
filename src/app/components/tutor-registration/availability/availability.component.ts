@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
 import { LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
@@ -19,6 +19,7 @@ export class AvailabilityComponent {
     private formSwichService: FormSwichService,
   ) {}
 
+  resizeWindow!: number; 
   timeList: Array<string> = [
     '07:00',
     '08:00',
@@ -73,7 +74,14 @@ export class AvailabilityComponent {
   addCount: number = 0;
   deleteCount: number = 0; 
 
-  ngOnInit(): void {}
+  @HostListener('window:resize', ['$event'])
+  onResize(event: any){
+   this.resizeWindow =  event.target.innerWidth;
+  }
+
+  ngOnInit(): void {
+    this.resizeWindow = window.screen.width;
+  }
 
   getStartTime(time: string, index: number){
     this.startTime = time;
@@ -148,8 +156,6 @@ export class AvailabilityComponent {
       schedule
     }))
 
-   
-    
     this.store$.dispatch(new LeadToSeventhStep());
     this.formSwichService.setFormTutor(TutorFormList.pricesForm);
   }

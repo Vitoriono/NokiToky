@@ -3,8 +3,6 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { Store } from '@ngrx/store';
 import { selectChange } from 'src/app/reducers/change-template/change.selectors';
 
-import { TeachersService } from 'src/app/services/teachers.service';
-
 @Component({
   selector: 'app-footer',
   templateUrl: './footer.component.html',

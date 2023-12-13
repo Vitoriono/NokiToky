@@ -1,5 +1,5 @@
 @import "../../pages/teacher-page/teacher-page.component.scss";
-@import '../../../assets/styles/variables';
+@import "../../../assets/styles/variables";
 
 .reviews {
   width: 770px;
@@ -52,7 +52,7 @@
 }
 
 .reviews_star {
-  background-image: url(/assets/images/star-red.svg); 
+  background-image: url(/assets/images/star-red.svg);
   background-size: cover;
   display: inline-block;
 }
@@ -64,7 +64,6 @@
 .white-star {
   background-image: url(/assets/images/star-transparent.svg);
 }
-
 
 .review_quantity {
   color: $grey-color;
@@ -97,8 +96,6 @@
   height: 20px;
 }
 
-
-
 .review__chart-line {
   border-radius: 100px;
   width: 364px;
@@ -108,7 +105,7 @@
 }
 
 .review__chart-line::before {
-  content: '';
+  content: "";
   display: block;
   border-radius: 100px;
   background-color: $light-grey-color;
@@ -127,7 +124,6 @@
   height: 6px;
   background-color: $rose-color;
 }
-
 
 .review__quantity {
   color: $grey-color;
@@ -149,7 +145,15 @@
   display: flex;
 }
 
-.teacher-data_photo{
+.review_one-person-block-mobile {
+  display: flex;
+}
+
+.one-person-comment-mobile {
+  display: none;
+}
+
+.teacher-data_photo {
   width: 160px;
   height: 60px;
 }
@@ -164,10 +168,9 @@
   margin-right: 7px;
 }
 
-.reviw_one-person-detail{
+.reviw_one-person-detail {
   margin-left: 7px;
 }
-
 
 .one-person-block {
   display: flex;
@@ -227,4 +230,69 @@
 
 .show-reviews-btn::after {
   transform: rotate(90deg);
+}
+
+@media only screen and (max-width: 377px) {
+  .reviews {
+    width: 335px;
+    margin-bottom: 20px;
+    margin: auto;
+  }
+
+  .review_conteiner {
+    padding: 20px;
+  }
+
+  .reviews_reiting-chart-block {
+    width: 335px;
+  }
+
+  .review_lateral-line {
+    display: none;
+  }
+
+  .review_chart-container {
+    display: none;
+  }
+
+  .review_top-line {
+    width: 335px;
+    height: 1px;
+    background-color: $light-grey-color;
+    opacity: 0.2;
+    margin: 20px 0 20px -20px;
+  }
+
+  .review_one-person-block {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .review_one-person-block-mobile {
+    display: flex;
+  }
+
+  .one-person-comment-mobile {
+    margin-top: 10px;
+    display: block;
+  }
+  .one-person-name {
+    margin: 7px 0 6px 0;
+  }
+
+  .one-person-comment {
+    display: none;
+  }
+
+  .show-reviews-block {
+    margin-top: 20px;
+  }
+
+  .show-reviews-btn {
+    margin: 0 auto;
+  }
+
+  .show-reviews-btn::after {
+    transform: rotate(0);
+  }
 }
