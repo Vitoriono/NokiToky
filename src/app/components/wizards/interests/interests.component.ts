@@ -4,6 +4,7 @@ import { SUCCESS_REGIST_ALERT } from 'src/app/constants/ids-modal-constants';
 import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { FormsApiService } from 'src/app/shared/services/forms-api.service';
 
 @Component({
   selector: 'app-interests',
@@ -15,6 +16,7 @@ export class InterestsComponent {
     private authService: AuthService, 
     private renderer: Renderer2,
     private alertService: AlertService,
+    private formsApiService: FormsApiService
     ) {}
 
    alertTypes = AlertType;  
@@ -25,7 +27,7 @@ export class InterestsComponent {
   buttonLabels!: Array<{id: number, name: string}>;
 
   ngOnInit(): void {
-    this.authService.getAllInterests()
+    this.formsApiService.getAllInterests()
       .subscribe(interests => this.buttonLabels = interests);
   }
 
