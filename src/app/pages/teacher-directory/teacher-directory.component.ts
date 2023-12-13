@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
-import { FooterService } from 'src/app/services/footer.service';
 
 
 @Component({
@@ -19,8 +18,7 @@ export class TeacherDirectoryComponent {
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
   constructor(private teacherServ: TeachersService,
-    private router: Router,
-    private footerService: FooterService) {}
+    private router: Router) {}
 
   searchByName(): void {
     if (this.searchValue == ''){
@@ -114,7 +112,6 @@ export class TeacherDirectoryComponent {
   }
 
   getTeacherInfo(teacher: Teacher){
-    this.footerService.checkIfMobile();
     this.teacherServ.getTeacherDataInfo(teacher)
     this.router.navigate(['/teacher-page']);
   }

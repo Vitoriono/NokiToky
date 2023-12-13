@@ -1,20 +1,18 @@
-import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
-import { FooterService } from 'src/app/services/footer.service';
 
 @Component({
   selector: 'app-teacher-page',
   templateUrl: './teacher-page.component.html',
   styleUrls: ['./teacher-page.component.scss'],
 })
-export class TeacherPageComponent implements OnInit, OnDestroy {
+export class TeacherPageComponent implements OnInit {
   teach: any;
   constructor(
     private teacherServ: TeachersService,
     private router: Router,
-    private footerService: FooterService
   ) {}
   teacherDataArr: Teacher = {
     id: 0,
@@ -43,23 +41,5 @@ export class TeacherPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.teacherDataArr = this.teacherServ.teacherDataArr;
-    this.checkScreenSize();
-  }
-
-  checkScreenSize() {
-    if (window.screen.width >= 377) {
-      this.footerService.removeFooterMobileContent();
-    } else {
-      this.footerService.checkIfMobile();
-    }
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onResize(event: Event) {
-    this.checkScreenSize();
-  }
-
-  ngOnDestroy(): void {
-    this.footerService.removeFooterMobileContent();
   }
 }

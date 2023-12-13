@@ -29,7 +29,6 @@ export class SettingPasswordComponent implements OnInit {
     if (this.settingPasswordForm.valid) {
       this.settingsServise.changePassword(newPassword).subscribe(
         (data) => {
-          console.log(data)
           this.alertService.setAlert({
             type: this.alertTypes.success,
             text: SUCCESS_PASS_CHANGE ,

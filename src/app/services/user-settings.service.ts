@@ -12,21 +12,6 @@ export class UserSettingsService {
   constructor(
     private http: HttpClient
     ) { }
-  // getUserAccountSettings() {
-  //   return [
-  //     {
-  //       userFirstName: 'John',
-  //       userLastName: 'Doe',
-  //       userCountryFlag: 'US',
-  //       userPhonePrefix: '+1',
-  //       userPhoneNumber: '0983543478',
-  //       userPhoneCode: { id: 1, phonePrefix: '+38', countryFlag: 'EN' },
-  //       userTimezone: 'GMT',
-  //       userLanguage: 'en',
-  //       userPhoto: '../../../../assets/images/account-settings-photo.png'
-  //     }
-  //   ]
-  // }
   
 
   getUserTimezones() {
@@ -37,16 +22,6 @@ export class UserSettingsService {
     ]
   }
 
-  // getUserLanguages() {
-  //   return [
-  //     { id: 1, name: 'English' },
-  //     { id: 2, name: 'French' },
-  //     { id: 3, name: 'German' },
-  //     { id: 4, name: 'Spanish' },
-  //     { id: 5, name: 'Chinese' },
-  //     { id: 6, name: 'Japanese' },
-  //   ]
-  // }
   getUserLanguages(): Observable<LanguagesAccountSettings[]>{
     return this.http.get<LanguagesAccountSettings[]>(`${baseURL}languages/all`)
   }
@@ -84,7 +59,6 @@ export class UserSettingsService {
       }
     ]
   }
-
 
   changePassword(pass: NewPassword): Observable<unknown>{
     return this.http.post(`${baseURL}user/change-password`, pass, {});
