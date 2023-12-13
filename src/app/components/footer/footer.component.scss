@@ -1,82 +1,133 @@
-@import '../../../assets/styles/variables';
+@import "../../../assets/styles/variables";
 
 .footer {
-    background-color: $light-grey-color;
+  background-color: $light-grey-color;
 }
 .footer .container {
-    padding-top: 50px;
-    padding-bottom: 50px;
+  padding-top: 50px;
+  padding-bottom: 50px;
 }
 .footer-nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
 }
 .footer__logo-copyright {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 .footer-copyright {
+  font-weight: $body-weight-text;
+  font-size: $body-size-text;
+  line-height: $subtitle-line-height;
+  color: $white-color;
+  text-align: left;
+}
+.footer-copyright-mobile {
+  display: none;
+}
+.footer-logo {
+  min-width: 165px;
+
+  img {
+    max-height: 54px;
+  }
+}
+.footer-menu {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 80%;
+  padding-left: 54px;
+
+  > div {
+    padding-left: 20px;
+  }
+  &__title {
+    font-weight: $title-weight-text;
+    font-size: $subtitle-size-text;
+    line-height: $body-line-height;
+    text-align: left;
+    color: $white-color;
+    margin-bottom: 20px;
+  }
+  &__list {
+    padding: 0;
+  }
+  &__list > li {
+    margin-bottom: 12px;
+    padding: 0;
+  }
+  &__list > li:last-child {
+    margin-bottom: 0;
+  }
+  &__list > li > a {
+    display: block;
+    font-weight: $body-weight-text;
+    font-size: $body-size-text;
+    line-height: $subtitle-line-height;
+    text-align: left;
+    color: $white-color;
+    text-decoration: underline;
+    text-decoration-color: transparent;
+  }
+  &__list > li > a:hover {
+    text-decoration-color: $white-color;
+  }
+  &__list > li > a:active {
+    color: $rose-color;
+    text-decoration-color: $rose-color;
+  }
+  .footer-lessons__list {
+    margin-bottom: 33px;
+  }
+}
+
+@media screen and (max-width: 377px) {
+  .footer .container {
+    padding: 30px 20px;
+  }
+  .footer-nav {
+    flex-direction: column;
+  }
+  .footer__logo-copyright {
+    flex-direction: column;
+  }
+  .footer-copyright {
     font-weight: $body-weight-text;
     font-size: $body-size-text;
     line-height: $subtitle-line-height;
     color: $white-color;
     text-align: left;
-}
-.footer-logo {
-    min-width: 165px;
-
-    img {
-        max-height: 54px;
-    }
-}
-.footer-menu {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    width: 80%;
-    padding-left: 54px;
+    display: none;
+  }
+  .footer-copyright-mobile {
+    display: block;
+    margin-top: 50px;
+  }
+  .footer-logo {
+    margin-bottom: 30px;
+  }
+  .footer-menu {
+    flex-direction: column;
+    padding-left: 0;
 
     > div {
-        padding-left: 20px;
+      padding-left: 0;
     }
     &__title {
-        font-weight: $title-weight-text;
-        font-size: $subtitle-size-text;
-        line-height: $body-line-height;
-        text-align: left;
-        color: $white-color;
-        margin-bottom: 20px;
+      margin-bottom: 20px;
     }
-    &__list {
-        padding: 0;
-    }
-    &__list > li {
-        margin-bottom: 12px;
-        padding: 0;
-    }
-    &__list > li:last-child {
-        margin-bottom: 0;
-    }
-    &__list > li > a {
-        display: block;
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        text-align: left;
-        color: $white-color;
-        text-decoration: underline;
-        text-decoration-color: transparent;
-    }
-    &__list > li > a:hover {
-        text-decoration-color: $white-color;
-    }
-    &__list > li > a:active {
-        color: $rose-color;
-        text-decoration-color: $rose-color;
-    }
-}
-.footer-lessons__list {
+  }
+  .footer-menu__list {
+    margin-bottom: 50px;
+  }
+  .footer-lessons__list {
     margin-bottom: 33px;
+  }
+
+  .lessons_mobile {
+    height: 399px;
+  }
 }

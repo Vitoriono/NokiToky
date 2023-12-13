@@ -29,7 +29,7 @@ export class UploadVideoComponent {
   fileName!: string;
   form!: FormGroup;
   alertTypes = AlertType;
-  disabled: boolean = !!this.fileName;
+  disabled: boolean = true;
   addCount: number = 0;
 
   ngOnInit(): void {
@@ -59,20 +59,21 @@ export class UploadVideoComponent {
       let target = event?.target as HTMLInputElement;
       let file = (target.files as FileList)[0];
 
-      this.teacherRegistrationService.fromBlobToBase64(file).subscribe((converted) => {
-        this.savedFile = converted;
-      });
+      this.teacherRegistrationService
+        .fromBlobToBase64(file)
+        .subscribe((converted) => {
+          this.savedFile = converted;
+        });
 
       this.fileName = file.name;
-
+      
       if (this.fileName) {
         this.alertService.setAlert({
           type: this.alertTypes.success,
           text: SUCCESS_UPLOAD_FILE,
         });
+        this.disabled = false;
       }
-
-      
     });
   }
 
@@ -83,11 +84,11 @@ export class UploadVideoComponent {
         ...form.value,
         video: {
           fileName: this.fileName,
-          base64Content: this.savedFile.split(",").slice(1).join(","),
-        }
+          base64Content: this.savedFile.split(',').slice(1).join(','),
+        },
       })
     );
-    
+
     this.store$.dispatch(new LeadToSixStep());
     this.formSwichService.setFormTutor(TutorFormList.availability);
   }

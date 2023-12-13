@@ -118,7 +118,6 @@ export class UploadPhotoComponent {
       })
     );
     
-
     this.store$.dispatch(new LeadToThirdStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadCertificate);
   }

@@ -1,25 +1,21 @@
 <div class="forms-container modal-content">
   <section class="header">
     <h3>Sign up as a student</h3>
-    <p> Already have an account?<span class="form-link" (click)="leadToRegistration()">Log in</span>
+    <p> Already have an account?<span class="form-link" (click)="leadToRegistration()"> Log in</span>
     </p>
     <div class="header__button-block">
       <button type="button" class="auth-button btn btn-google">
-        <img
-          style="margin-right: 90px"
-          src="assets/images/bi_google.svg"
-          alt="google logo"
-        />
+        <img class="social-img" src="assets/images/bi_google.svg" alt="google logo" />
         Continue with Google
       </button>
       <button type="button" class="auth-button btn btn-facebook">
-        <img src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
+        <img class="social-img" src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
         Continue with Facebook
       </button>
     </div>
   </section>
-  <h4>Log in with E-mail</h4>
   <form [formGroup]="form" (ngSubmit)="onSubmit(form)" novalidate action="">
+    <h4>Log in with E-mail</h4>
     <div class="input-block">
       <label for="name">Name</label>
       <input
@@ -47,7 +43,7 @@
         class="form-control form-item"
       />
     </div>
-    <div class="input-block">
+    <div class="input-block input-password">
       <label for="password">Password</label>
       <input
         formControlName="password"
@@ -77,11 +73,11 @@
     >
       Sign up
     </button>
+    <section>
+      <p>
+        By clicking Log in or Continue with, you agree to Noki
+        Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
+      </p>
+    </section>
   </form>
-  <section>
-    <p>
-      By clicking Log in or Continue with, you agree to Noki <br />
-      Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
-    </p>
-  </section>
 </div>

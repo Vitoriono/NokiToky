@@ -1,18 +1,19 @@
 @import "variables";
 
-.form-container {
-  max-height: 473px;
-  width: 470px;
-  margin: 30px auto;
-  border-radius: 20px;
-  padding: 30px 0 0 0;
-}
-
 .header {
   display: flex;
-  width: 410px;
-  margin: 0 0 13px 30px;
+  margin-bottom: 20px;
   justify-content: space-between;
+
+  @media (max-width: 425px) {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 425px) {
+  h3 {
+    margin-bottom: 20px;
+  }
 }
 
 p {
@@ -23,10 +24,8 @@ p {
 }
 
 .button-block {
-  margin: 16px 0 7px 30px;
   display: flex;
   flex-wrap: wrap;
-  width: 400px;
   flex-direction: row;
   gap: 13px;
 }
@@ -47,17 +46,13 @@ p {
   }
 }
 
-.submit-block {
-  display: flex;
-  flex-direction: column;
-  margin-left: 1px;
-}
-
 .submit-button {
-  margin: 24px 0 17px 29px;
+  margin-top: 20px;
 }
 
 .paint {
-  background-color: $grey-color;
   color: $white-color;
+  background-color: $rose-color;
+  border: 1.5px solid $rose-color;
+  outline: 1px solid rgba($color: $rose-color, $alpha: 0.5);
 }

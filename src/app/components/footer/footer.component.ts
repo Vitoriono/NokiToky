@@ -3,6 +3,7 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { Store } from '@ngrx/store';
 import { selectChange } from 'src/app/reducers/change-template/change.selectors';
 
+
 @Component({
   selector: 'app-footer',
   templateUrl: './footer.component.html',
@@ -12,8 +13,11 @@ export class FooterComponent {
   changeTemplate!: boolean;
 
   constructor(private store$: Store<ChangeState>) {
+
     this.store$
       .select(selectChange)
       .subscribe((value) => (this.changeTemplate = value));
   }
+
+  
 }

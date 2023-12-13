@@ -61,3 +61,9 @@ export interface LanguagesAccountSettings {
     slug: string;
     icon: string;
 }
+
+export interface NewPassword {
+    currentPassword: string;
+    newPassword: string;
+    confirmNewPassword: string;
+  }

@@ -10,27 +10,34 @@
     <img src="assets/images/{{ lng }}.svg" alt="" />
     <span class="language-list__items">{{ lng }}</span>
   </div>
-  <div class="language-block">
-    <input #languageVar readonly required  
-           id="text" type="text" placeholder="Another language"
-      class="form-control form-item" />
-    <div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
-    <ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-      <li *ngFor="let lng of anotherLanguageList" class="common-block__item">
-        <span (click)="languageVar.value = lng; showLanguageList = false">{{lng}}</span>
-      </li>
-    </ul>
+
+
+  
+  <div class="form-block">
+
+    <div class="language-block">
+      <input #languageVar readonly required id="text" type="text" placeholder="Another language"
+        class="form-control form-item" />
+      <div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
+      <ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+        <li *ngFor="let lng of anotherLanguageList" class="common-block__item">
+          <span (click)="languageVar.value = lng; showLanguageList = false">{{lng}}</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div class="submit-block">
+      <button
+        [disabled]="disabled"
+        (click)="leadToLevels()"
+        type="submit"
+        class="btn submit-button"
+      >
+        Next
+      </button>
+      <span class="form-link" (click)="invokeParent()">Skip</span>
+    </div>
   </div>
-  <div class="submit-block">
-    <button
-      [disabled]="disabled"
-      (click)="leadToLevels()"
-      type="submit"
-      class="btn submit-button"
-    >
-      Next
-    </button>
-    <span class="form-link" (click)="invokeParent()">Skip</span>
-  </div>
+ 
 </div>
 

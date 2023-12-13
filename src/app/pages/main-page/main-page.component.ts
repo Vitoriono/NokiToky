@@ -6,5 +6,10 @@ import { Component } from '@angular/core';
   styleUrls: ['./main-page.component.scss'],
 })
 export class MainPageComponent {
+  scrollingLanguages = false;
   constructor() {}
+
+  onScroll() {
+    this.scrollingLanguages = true;
+  }
 }

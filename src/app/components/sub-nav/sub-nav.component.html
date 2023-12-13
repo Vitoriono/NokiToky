@@ -1,19 +1,37 @@
-<nav class="sub-nav">
-  <div class="sub-nav__container">
-    <ul class="sub-nav__refs">
-      <li>
-        <a [routerLink]="['/']" routerLinkActive="active home" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+<nav *ngIf="!messageItem; else anotherOption" [ngClass]="{'resize': showList}" class="sub-nav">
+  <div class="container">
+    <ul #subnav class="sub-nav__refs">
+      <li class="sub-nav__refs-home">
+        <a [routerLink]="['/']" class="sub-nav__link" routerLinkActive="active home"
+          [routerLinkActiveOptions]="{ exact: true }">Home</a>
       </li>
-      <li>
-        <a [routerLink]="['/personal', 'messages']"  routerLinkActive="active message" [routerLinkActiveOptions]="{ exact: false }">Messages</a>
+      <li class="sub-nav__refs-message">
+        <a [routerLink]="['/personal', 'messages']" class="sub-nav__link" routerLinkActive="active message"
+          [routerLinkActiveOptions]="{ exact: false }">Messages</a>
       </li>
-      <li>
-        <a [routerLink]="['/personal', 'lessons']" routerLinkActive="active lesson">My lessons</a>
+      <li class="sub-nav__refs-lesson">
+        <a [routerLink]="['/personal', 'lessons']" class="sub-nav__link" routerLinkActive="active lesson">My lessons</a>
       </li>
-      <li>
-        <a [routerLink]="['/personal', 'settings']" routerLinkActive="active settings" >Settings</a>
+      <li class="sub-nav__refs-settings">
+        <a [routerLink]="['/personal', 'settings']" class="sub-nav__link"
+          routerLinkActive="active settings">Settings</a>
       </li>
     </ul>
+    <a (click)="getList()" class="arrow-toggle" [ngClass]="{'rotate': showList}"></a>
   </div>
 </nav>
-
+<ng-template #anotherOption>
+  <div class="item-container">
+    <section class="inner-container">
+      <img class="inner-container__img" src="{{ messageItem.img }}" alt="" />
+      <div class="inner-container__text">
+        <div class="inner-container__text-name">
+          <span>{{ messageItem.name }}</span>
+        </div>
+        <div class="inner-container__text-notice">
+          <span>Online - 1 minute ago</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</ng-template>

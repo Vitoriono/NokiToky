@@ -1,7 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Description</h4>
-	<form  novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<h4>Description</h4>
 		<div class="input-block" >
 			<label for="description">Description</label>
 			<input class="form-control form-item" required formControlName="description" />

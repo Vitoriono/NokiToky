@@ -1,7 +1,5 @@
 @import "../../pages/teacher-page/teacher-page.component.scss";
 
-
-
 .teacher-schedule {
   width: 770px;
   min-height: 456px;
@@ -83,6 +81,7 @@
   border-radius: 10px;
   border: 1px solid rgba(91, 101, 116, 0.5);
   cursor: pointer;
+  position: relative;
 }
 
 .teacher-schedule-timezone_select {
@@ -95,6 +94,7 @@
 }
 
 .gmt-list {
+  z-index: 1;
   margin: 0;
   padding: 0;
   background-color: #fff;
@@ -105,7 +105,7 @@
   border: 2px solid $extra-light-grey-color;
   width: 300px;
   opacity: 0.3;
-  top: 600px;
+  top: 110%;
 }
 
 .teacher-schedule-timezone:hover .gmt-list {
@@ -114,6 +114,7 @@
 }
 
 .gmt-list-item {
+  z-index: 1;
   width: 100%;
   padding: 5px;
   text-align: center;
@@ -141,7 +142,6 @@
   width: 32px;
   height: 32px;
 }
-
 
 .teacher-schedule-timezone_img {
   width: 20px;
@@ -189,4 +189,90 @@ th {
 .full-schedule-block {
   margin-top: 30px;
   display: flex;
+  min-height: 0;
+}
+
+@media only screen and (max-width: 377px) {
+  .teacher-schedule {
+    width: 335px;
+    margin: 0 auto 20px;
+  }
+
+  .teacher-schedule-block {
+    width: 335px;
+    padding: 20px;
+    min-height: 0;
+  }
+
+  .teacher-schedule_date-container {
+    flex-wrap: wrap;
+    height: 86px;
+  }
+
+  .scrollbar {
+    width: 295px;
+    height: 6px;
+    border-radius: 100px;
+    background-color: rgba(91, 101, 116, 0.2);
+    margin: 20px auto;
+    position: relative;
+  }
+
+  .scroll {
+    width: 187px;
+    height: 6px;
+    border-radius: 100px;
+    background: rgba(91, 101, 116, 0.5);
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .teacher-schedule_date {
+    margin: 0 0 0 14px;
+  }
+
+  .teacher-schedule-timezone {
+    display: flex;
+    justify-content: flex-end;
+    gap: 74px;
+    align-items: center;
+    width: 295px;
+    height: 40px;
+    padding: 4px 4px 4px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(91, 101, 116, 0.5);
+    cursor: pointer;
+  }
+
+  .teacher-schedule-timezone_select {
+    margin-right: auto;
+    color: $grey-color;
+    font-size: $body-size-text;
+    font-style: normal;
+    width: 254px;
+    font-weight: $body-weight-text;
+  }
+
+  .gmt-list {
+    top: 850px;
+  }
+
+  .teacher-schedule-timezone:hover .gmt-list {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+
+  .table-container::-webkit-scrollbar {
+    display: none;
+  }
+
+  .teacher-schedule-table {
+    width: 434px;
+    overflow-x: scroll;
+  }
 }

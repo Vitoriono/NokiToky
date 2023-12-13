@@ -7,18 +7,21 @@ import { MessageItemComponent } from '../components/message-components/message-i
 import { SettingsComponent } from '../components/settings/settings.component';
 import { authGuard } from '../shared/services/auth.guard';
 
-
 const routes: Routes = [
   {
     path: 'personal',
-    component: PersonalPageComponent, 
-    canActivate: [authGuard],
+    component: PersonalPageComponent,
+    // canActivate: [authGuard],
     children: [
-      { path: 'messages', redirectTo: 'messages/all-message', pathMatch: 'prefix' },
-      { path: 'messages', component: MessagesComponent,
-        children:[
-          { path: ':id-message', component: MessageItemComponent },
-        ]
+      {
+        path: 'messages',
+        redirectTo: 'messages/all-message',
+        pathMatch: 'prefix',
+      },
+      {
+        path: 'messages',
+        component: MessagesComponent,
+        children: [{ path: ':id-message', component: MessageItemComponent }],
       },
       { path: 'lessons', component: LessonsComponent },
       { path: 'settings', component: SettingsComponent },
