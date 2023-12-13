@@ -1,4 +1,8 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import {
+  Component,
+  ElementRef,
+  ViewChild,
+} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
@@ -94,7 +98,10 @@ export class TeacherDirectoryComponent {
     | ElementRef
     | undefined;
 
-  constructor(private teacherServ: TeachersService, private router: Router) {}
+  constructor(
+    private teacherServ: TeachersService,
+    private router: Router
+  ) {}
 
   resizePage() {
     if (window.screen.width <= 377) {
@@ -106,6 +113,14 @@ export class TeacherDirectoryComponent {
     }
   }
 
+  hideFooter(hide: boolean) {
+    Array.from(document.body.children[0].children).map((item) =>
+      item.getAttribute('id') == 'footer' && hide
+        ? item.setAttribute('style', 'display: none')
+        : item.setAttribute('style', 'display: block')
+    );
+  }
+
   getLanguageList() {
     this.showLanguageList = !this.showLanguageList;
     if (
@@ -114,12 +129,13 @@ export class TeacherDirectoryComponent {
       !this.showDropDownList
     ) {
       this.hideCatalogue = true;
-      this.teacherServ.setHideFooter(true);
+      this.hideFooter(this.hideCatalogue);
     } else if (this.showDropDownList) {
-      this.teacherServ.setHideFooter(true);
+      this.hideCatalogue = true;
+      this.hideFooter(this.hideCatalogue);
     } else {
       this.hideCatalogue = false;
-      this.teacherServ.setHideFooter(false);
+      this.hideFooter(this.hideCatalogue);
     }
   }
 
@@ -149,19 +165,22 @@ export class TeacherDirectoryComponent {
 
   dropDownList() {
     this.showDropDownList = !this.showDropDownList;
-    this.teacherServ.setHideFooter(true);
+    this.hideFooter(this.showDropDownList);
   }
 
   applyFilter() {
     this.showDropDownList = !this.showDropDownList;
-    this.teacherServ.setHideFooter(false);
+    this.hideFooter(this.showDropDownList);
   }
 
   setLanguageItem(language: string) {
     this.languageItem = language;
     this.showLanguageList = false;
     this.hideCatalogue = false;
-    this.teacherServ.setHideFooter(false);
+
+    if (!this.showDropDownList) {
+      this.hideFooter(this.showDropDownList);
+    }
   }
 
   setPriceItem(price: string) {

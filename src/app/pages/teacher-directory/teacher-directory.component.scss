@@ -38,7 +38,7 @@
   flex-direction: column;
 
   @media (max-width: 377px) {
-    height: 752px;
+    height: 812px;
     padding-top: 10px;
     padding-bottom: 0px;
     max-width: 335px;
@@ -76,6 +76,15 @@
   @media (max-width: 377px) {
     display: block;
   }
+}
+
+.hide-slide {
+  height: 0;
+}
+
+.show-slide {
+  height: 100%;
+  transition: height 0.7s;
 }
 
 .basic-filters_block-content {
@@ -263,7 +272,7 @@ input::placeholder {
     }
   }
 
-  &__item > span {
+  &__item>span {
     display: block;
     padding: 8px 20px;
     font-weight: $body-weight-text;
@@ -273,11 +282,11 @@ input::placeholder {
     cursor: pointer;
   }
 
-  &__item:hover > span {
+  &__item:hover>span {
     background-color: $extra-light-grey-color;
   }
 
-  &__item:active > span {
+  &__item:active>span {
     background-color: $extra-light-grey-color;
     color: $rose-color;
   }
@@ -361,6 +370,7 @@ input::placeholder {
 
   .container {
     max-width: 335px;
+    height: fit-content;
     padding: 0;
   }
 

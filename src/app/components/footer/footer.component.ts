@@ -15,15 +15,10 @@ export class FooterComponent {
   contentMobileBlock: boolean = false;
 
   constructor(
-    private store$: Store<ChangeState>,
-    private teachersService: TeachersService
+    private store$: Store<ChangeState>
   ) {
     this.store$
       .select(selectChange)
       .subscribe((value) => (this.changeTemplate = value));
-
-    this.teachersService.hideItemValue$.subscribe((value) => {
-      this.changeTemplate = value;
-    });
-  }
+    }
 }

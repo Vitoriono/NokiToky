@@ -45,11 +45,4 @@ export class TeachersService {
       })
     );
   }
-
-  private hideFooter$ = new Subject<boolean>();
-  public hideItemValue$ = this.hideFooter$.asObservable();
-
-  setHideFooter(toggleHide: boolean): void {
-    this.hideFooter$.next(toggleHide);
-  }
 }
