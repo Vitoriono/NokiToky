@@ -3,6 +3,7 @@ import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-teacher-directory',
   templateUrl: './teacher-directory.component.html',
@@ -17,13 +18,18 @@ export class TeacherDirectoryComponent {
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
   constructor(private teacherServ: TeachersService,
-    private router: Router,) {}
+    private router: Router) {}
 
   searchByName(): void {
+    if (this.searchValue == ''){
+      this.setPages()
+    }
+    else {
     const searchValueLowerCase = this.searchValue.toLowerCase();
     this.visibleTeachers = this.teachers.filter((teacher) =>
       teacher.fullName.toLowerCase().includes(searchValueLowerCase)
     );
+  }
   }
 
   ngOnInit(): void {
@@ -44,7 +50,6 @@ export class TeacherDirectoryComponent {
         console.error('Error fetching teachers', error);
       }
     );
- 
   }
 
   setPages(): void {

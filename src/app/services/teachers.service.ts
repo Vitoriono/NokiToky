@@ -19,7 +19,6 @@ export class TeachersService {
 
   getTeacherDataInfo(teacherData: Teacher){
     this.teacherDataArr = teacherData
-    console.log(this.teacherDataArr)
   }
 
   languageLevelsStyles: { [key: string]: string } = {

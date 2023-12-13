@@ -23,6 +23,23 @@
 					</li>
 				</ng-template>
 			</swiper>
+			<div class="mobile-content" *ngFor="let reviewItem of reviewList">
+				<li class="reviews-item ">
+					<p class="reviews-item__title">
+						<img src="{{reviewItem.userAvatar}}" class="reviews-item__title-photo" alt="">
+						<span class="reviews-item__title-name">{{reviewItem.userName}}</span>
+					</p>
+					<p class="reviews-item__text">{{reviewItem.text}}<a href="">more</a></p>
+					<div class="reviews-item__rate">
+							<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+							<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+							<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+							<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
+							<img src="assets/images/star-transparent.svg" alt="" class="reviews-item__rate-star">
+							<span class="reviews-item__rate-number">{{reviewItem.grade}}/5</span>
+					</div>
+				</li>
+			</div>
 		</ul>
 	</div>
 </section>

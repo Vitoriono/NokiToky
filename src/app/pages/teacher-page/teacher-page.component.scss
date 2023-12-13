@@ -1,9 +1,7 @@
-@import '../../../assets/styles/variables';
-@import '../../components/teachers/teachers.component.scss';
-
+@import "../../../assets/styles/variables";
+@import "../../components/teachers/teachers.component.scss";
 
 /* TEACHER DATA SECTION */
-
 
 .teacher-data {
   margin: auto;
@@ -11,6 +9,10 @@
   min-height: 208px;
   display: flex;
   justify-content: space-between;
+}
+
+.teacher-data-photo {
+  width: 80px;
 }
 
 .teacher-data__preview {
@@ -75,12 +77,6 @@
   margin-bottom: auto;
   width: 370px;
   height: 208px;
-}
-iframe {
-  width: 370px;
-  height: 208px;
-  border-radius: 20px 20px 0 0;
-  margin-top: auto;
 }
 
 .about-teacher-navigate {
@@ -151,6 +147,10 @@ iframe {
   margin-bottom: 18px;
 }
 
+.connection-info_mobile {
+  display: none;
+}
+
 .connection-info_list {
   display: flex;
   flex-direction: column;
@@ -202,7 +202,7 @@ iframe {
 }
 
 .connection-info-btn:active .img-light {
-  content: url(/assets/images//light-gray.svg);
+  content: url(/assets/images/light-gray.svg);
 }
 
 .connection-info-btn:active {
@@ -266,7 +266,7 @@ iframe {
 .lesson-price-unit {
   display: flex;
   justify-content: space-between;
-  align-items:center;
+  align-items: center;
 }
 
 .lesson-price-name {
@@ -331,4 +331,254 @@ iframe {
   justify-content: center;
   align-items: center;
   margin-bottom: 50px;
+}
+
+.connection-mobile-block {
+  display: none;
+}
+
+@media only screen and (max-width: 377px) {
+  .teacher-data {
+    margin: auto;
+    max-width: 375px;
+    min-height: 514px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column-reverse;
+  }
+
+  .teacher-data__preview {
+    background-color: $extra-light-grey-color;
+    padding: 20px;
+    margin-top: 30px;
+  }
+
+  .teacher-data__preview-list {
+    padding-top: 13px;
+  }
+
+  .teacher-data__block-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    color: $grey-color;
+    line-height: 140%;
+  }
+  .teacher-data__block-list-mobile {
+    display: flex;
+    flex-direction: column-reverse;
+    position: relative;
+  }
+
+  .teacher-data__block-list-mobile li:nth-child(-n + 2) {
+    margin-left: -92px;
+  }
+  .teacher-data__block-list-mobile li:nth-child(3) {
+    margin: 10px 0 26px 0;
+  }
+
+  .teacher-data_dot {
+    width: 3px;
+    height: 3px;
+  }
+
+  .teacher-data_photo {
+    width: 49%;
+    height: 80px;
+    background-position: center;
+  }
+  .teacher-data__greating-video {
+    margin: 30px 20px;
+    width: 335px;
+    height: 188px;
+  }
+
+  .teacher-data__greating-video-mobile {
+    margin: 30px 20px;
+    width: 335px;
+    height: 188px;
+  }
+
+  .connection-info_mobile {
+    display: flex;
+    padding: 0 20px 20px 20px;
+    background-color: $extra-light-grey-color;
+    margin: 0;
+  }
+
+  .teachers-item {
+    margin: 0;
+  }
+
+  .about-teacher-navigate {
+    display: none;
+  }
+
+  // SECTIONS
+
+  .section-group {
+    max-width: 375px;
+    overflow-x: hidden;
+  }
+
+  .main-teacher-container {
+    max-width: 375px;
+    overflow-x: hidden;
+  }
+
+  .connection {
+    margin: 30px;
+  }
+
+  .connection-block {
+    display: none;
+  }
+
+  .connection-info_list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ABOUT TEACHER */
+
+  .about-teacher {
+    margin: 0 auto 20px;
+    width: 335px;
+  }
+
+  .about-teacher-block {
+    padding: 20px;
+    width: 335px;
+  }
+
+  .teacher-page_title {
+    margin: 0 0 10px 0;
+    font-size: $button-size-text;
+    font-weight: $subtitle-weight-text;
+    line-height: $body-line-height;
+  }
+
+  /* LESSON PRISE*/
+
+  .lesson-price {
+    width: 335px;
+    min-height: 0;
+    margin: 20px auto 30px;
+  }
+
+  .lesson-price-block {
+    padding: 20px;
+  }
+
+  .lesson-price-title {
+    margin: 0 0 20px 0;
+  }
+
+  .lesson-price_list {
+    min-width: 200px;
+    max-width: 300px;
+  }
+
+  .lesson-price_btn-block {
+    margin: 0;
+    display: none;
+  }
+
+  .lesson-price_btn:hover .img-light {
+    content: url(/assets/images/light-white.svg);
+  }
+
+  .lesson-price_btn:active .img-light {
+    content: url(/assets/images/light-gray.svg);
+  }
+
+  .lesson-price_btn:active {
+    color: #323f51;
+    box-shadow: 0 2px 5px #323f51;
+  }
+
+  .show-all-teachers {
+    width: 375px;
+    margin-bottom: 30px;
+  }
+
+  .secondary-btn::after {
+    color: #323f51;
+    background-image: url("../../../assets/images/arrow-bottom-btn-icon.svg");
+  }
+
+  .connection-mobile-block {
+    width: 375px;
+    height: 79px;
+    background-color: $white-color;
+    display: flex;
+    align-items: center;
+  }
+
+  .connection-mobile__btn-block {
+    user-select: none; 
+    width: 49px;
+    height: 49px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 15.5px 16px 15.5px;
+    gap: 8px;
+    border-radius: 10px;
+    border: 1px solid $grey-color;
+    margin-left: 24px;
+    background-color: #fff;
+  }
+  .connection-mobile__btn-heart {
+    margin-left: 20px;
+  }
+  .connection-mobile__btn-block:hover {
+    cursor: pointer;
+    background-color: $rose-color;
+    color: #fff;
+    border: 2px solid transparent;
+  }
+
+  .connection-mobile__btn-block:active {
+    box-shadow: 0 2px 5px #323f51;
+  }
+
+  .connection-info-btn-mob {
+    display: flex;
+    padding: 15px 30px 16px 30px;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+    border-radius: 10px;
+    width: 188px;
+    height: 49px;
+    margin-left: 24px;
+    background-color: #fff;
+    color: $grey-color;
+    text-align: center;
+    font-size: $button-size-text;
+    border: 2px solid $grey-color;
+  }
+
+  .connection-info-btn-mob:hover {
+    cursor: pointer;
+    background-color: $rose-color;
+    color: #fff;
+    border: 2px solid transparent;
+  }
+
+  .connection-info-btn-mob:hover .img-light {
+    content: url(/assets/images/light-white.svg);
+  }
+
+  .connection-info-btn-mob:active .img-light {
+    content: url(/assets/images/light-gray.svg);
+  }
+
+  .connection-info-btn-mob:active {
+    color: #323f51;
+    box-shadow: 0 2px 5px #323f51;
+  }
+
 }

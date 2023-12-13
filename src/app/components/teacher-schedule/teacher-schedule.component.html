@@ -42,7 +42,11 @@
       </div>
     </div>
     <div>
-      <table class="teacher-schedule-table">
+      <div class="scrollbar">
+        <div class="scroll"></div>
+      </div>
+      <div class="table-container" (scroll)="onScroll($event)">
+        <table class="teacher-schedule-table">
         <th>
           <img
             src="/assets/images/table-line-gray.svg"
@@ -156,6 +160,7 @@
           <td class="teacher-table_time"></td>
         </tr>
       </table>
+      </div>
     </div>
     <div class="full-schedule-block">
       <button class="full-schedule-btn button secondary-btn">Полное расписание</button>

@@ -3,18 +3,18 @@
     <div class="teacher-data__preview">
       <div
         class="teacher-data_photo"
-        [style.background-image]="'url(' + teacherDataArr.photo + ')'"
-      ></div>
-
+        [style.background-image]="'url(' + teacherDataArr.photo + ')'">
+      </div>
       <ul class="teacher-data__preview-list">
         <li class="teacher-data__block-list">
           <span class="teacher-data__name">{{ teacherDataArr.fullName }}</span
           ><img
             src="/assets/images/Frame 90.svg"
             alt="Check mark"
-            class="teacher-data_name-accent"
+            class="teacher-data_name-accent services-item__img"
           />
         </li>
+        <div class="teacher-data__block-list-mobile">
         <li class="teacher-data__block-list">
           Преподаёт:
           <span *ngFor="let teach of teacherDataArr.languages; let last = last">
@@ -40,8 +40,30 @@
             teacherDataArr.completedLessons
           }}</span>
         </li>
+      </div>
       </ul>
     </div>
+    <ul class="connection-info connection-info_mobile">
+      <li class="connection-info_list">
+        <span class="connection-info_title">Start from</span
+        ><span class="connection-info_value"
+          >{{ teacherDataArr.minPrice | number : "1.2-2" }} USD</span
+        >
+      </li>
+      <li class="connection-info_list">
+        <span class="connection-info_title">Reviews</span
+        ><span class="connection-info_value"
+          ><img
+            src="/assets/images/star-red.svg"
+            alt="star"
+            class="connection-info_icon-start"
+          />
+          <span>4.8</span>
+          <!-- <span>{{ teacherDataArr.teacherRait }}</span> -->
+          /5</span
+        >
+      </li>
+    </ul>
     <ul class="about-teacher-navigate">
       <li class="about-teacher-navigate_container">
         <a
@@ -89,7 +111,7 @@
     </ul>
   </div>
   <div class="teacher-data__greating-video">
-    <div class="teacher-data__greating-video teachers-item">
+    <div class="teacher-data__greating-video  teachers-item">
       <span
         class="teachers-item__photo"
         [style.background-image]="'url(' + teacherDataArr.video + ')'"
@@ -159,6 +181,14 @@
         <button (click)="showAllTeachers()" class="secondary-btn button">
           Показать всех преподователей
         </button>
+      </div>
+        <div class="connection-mobile-block">
+            <div class="connection-mobile__btn-block connection-mobile__btn-heart"><img src="../assets/images/heart.svg" alt="heart"></div>
+            <div class="connection-mobile__btn-block"><img src="../assets/images/message.svg" alt="message"></div>
+              <button class="connection-info-btn-mob">
+                          <img class="img-light"
+                            src="/assets/images/light-gray.svg" alt="light"/>Book lesson
+              </button>
       </div>
     </div>
 

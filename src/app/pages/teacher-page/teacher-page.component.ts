@@ -1,10 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
-import {
-  Teacher
-} from '../../interfaces/teacher.interfaces';
+import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
-
 
 @Component({
   selector: 'app-teacher-page',
@@ -12,9 +9,11 @@ import { Router } from '@angular/router';
   styleUrls: ['./teacher-page.component.scss'],
 })
 export class TeacherPageComponent implements OnInit {
-teach: any;
-  constructor(private teacherServ: TeachersService,
-    private router: Router) {}
+  teach: any;
+  constructor(
+    private teacherServ: TeachersService,
+    private router: Router,
+  ) {}
   teacherDataArr: Teacher = {
     id: 0,
     slug: '',
@@ -29,17 +28,18 @@ teach: any;
     languages: [],
   };
 
-  languageLevelsStyles: { [key: string]: string } = this.teacherServ.languageLevelsStyles
-  
+  languageLevelsStyles: { [key: string]: string } =
+    this.teacherServ.languageLevelsStyles;
+
   getClass(prop: any) {
     return this.languageLevelsStyles[prop] || 'level-a-1';
   }
 
-  showAllTeachers(){
-    this.router.navigate(['/teacher-directory'])
+  showAllTeachers() {
+    this.router.navigate(['/teacher-directory']);
   }
 
   ngOnInit(): void {
-      this.teacherDataArr = this.teacherServ.teacherDataArr;
+    this.teacherDataArr = this.teacherServ.teacherDataArr;
   }
 }
