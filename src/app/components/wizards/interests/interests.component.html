@@ -1,21 +1,26 @@
-<div class="form-container modal-content">
+<div class="forms-container modal-content">
   <div class="header">
     <h3>I'm interested ...</h3>
     <p>Selected {{ selectedInterests.length }}/5</p>
   </div>
   <section>
     <div class="button-block">
-      <div *ngFor="let btn of buttonLabels; index as i" (click)="changeColor(i)">
+      <div
+        *ngFor="let btn of buttonLabels; index as i"
+        (click)="changeColor(i)"
+      >
         <button painted type="button" class="btn button" id="{{ i }}">
           {{ btn }}
         </button>
       </div>
     </div>
-    <div class="submit-block">
-      <button [disabled]="disabled" (click)="submit()"  type="submit" class="btn submit-button">
-        Finish
-      </button>
-    </div>
+    <button
+      [disabled]="disabled"
+      (click)="submit()"
+      type="submit"
+      class="btn submit-button"
+    >
+      Finish
+    </button>
   </section>
 </div>
-

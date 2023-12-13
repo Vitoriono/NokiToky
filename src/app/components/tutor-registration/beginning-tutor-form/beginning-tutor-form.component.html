@@ -1,7 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<h4>Fill the data</h4>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<h4>Fill the data</h4>
 		<div class="form-group__input-block">
 			<label class="label" for="name">Name</label>
 			<input #name required formControlName="firstName" id="name" type="text" class="form-control form-item" />
@@ -18,9 +18,9 @@
 						 type="text" class="form-control form-item" 
 			/>
 			<div (click)="showCountryList = !showCountryList" class="arrow-bottom" ></div>
-				<ul [ngClass]="showCountryList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
+				<ul [ngClass]="showCountryList ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
 					<li *ngFor="let country of countryList; index as i" class="common-block__item">
-						<span (click)="setCountry(country, i)">{{country}}</span>
+						<span (click)="setCountry(country, i)">{{ country }}</span>
 					</li>
 				</ul>
 		</div>
@@ -31,21 +31,21 @@
 						 type="text" class="form-control form-item" 
 			/>
 			<div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
-			<ul [ngClass]="showLanguageList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+			<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 				<li *ngFor="let lng of languageList; index as i" class="common-block__item">
-					<span (click)="setLanguage(lng, i)">{{lng}}</span>
+					<span (click)="setLanguage(lng, i)">{{ lng }}</span>
 				</li>
 			</ul>
 		</div>
 		<span (click)="getLanguageValue()" 
-		      [ngStyle]="{'display':!!selectedLanguage == true ? 'block' : 'none'}" 
+		      [ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" 
 					class="form-link add-language-link"
 		>
 			Add language
 		</span>
 		<ul class="selected-language" *ngFor="let lng of selectedLanguageList; index as i">
 			<li id="flag">
-				<img class="selected-language__flag" src="assets/images/{{ lng.languageName}}.svg" alt="">
+				<img class="selected-language__flag" src="assets/images/{{ lng.languageName }}.svg" alt="">
 			</li>
 			<li id="language-name">
 				{{lng.languageName}}
@@ -54,15 +54,14 @@
 				<img src="assets/images/{{lng.level}}.svg" alt="">
 			</li>
 			<ng-template #anotherOption>
-				<li (click)="getItemIndex(i); showLevelList = !showLevelList" class="selected-language__level">
-					<span class="form-link ">language level</span>
-					<ul [ngClass]="i == index && showLevelList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-						<li (click)="getLevelValue(lng.languageName!, level); 
-								!showLevelList = showLevelList" 
+				<li (click)="showLevels(); " class="selected-language__level">
+					<span class="form-link ">{{ languageLevelText }}</span>
+					<ul [ngClass]="showLevelList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+						<li (click)="getLevelValue(lng.languageName!, level);" 
 								*ngFor="let level of levelList" class="common-block__item"
 						>
 							<span >
-								<img src="assets/images/{{level}}.svg" alt="">
+								<img src="assets/images/{{ level }}.svg" alt="">
 							</span>
 						</li>
 					</ul>
@@ -79,9 +78,9 @@
 			<input [value]="selectedTeaching" readonly required  id="text" type="text"
 				class="form-control form-item" />
 			<div (click)="showTeachingList = !showTeachingList" class="arrow-bottom"></div>
-			<ul [ngClass]="showTeachingList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+			<ul [ngClass]="showTeachingList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 				<li *ngFor="let teach of selectedLanguageList; index as i" class="common-block__item">
-					<span (click)="setTeaching(teach.languageName!, i)">{{teach.languageName}}</span>
+					<span (click)="setTeaching(teach.languageName!, i)">{{ teach.languageName }}</span>
 				</li>
 			</ul>
 		</div>

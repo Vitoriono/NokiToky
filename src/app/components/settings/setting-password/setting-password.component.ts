@@ -25,7 +25,6 @@ export class SettingPasswordComponent implements OnInit {
 
   onSavePassword(settingPasswordForm: FormGroup): void {
     const newPassword = { ...settingPasswordForm.value };
-    console.log(newPassword)
     if (this.settingPasswordForm.valid) {
       this.settingsServise.changePassword(newPassword).subscribe(
         (data) => {

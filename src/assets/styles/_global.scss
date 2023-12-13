@@ -97,12 +97,24 @@ img {
   padding: 0 15px;
 }
 
+.forms-container {
+  max-width: 470px;
+  border-radius: 20px;
+  padding-top: 29px;
+
+  @media (max-width: 425px) {
+    max-width: 390px;
+  }
+
+  @media (max-width: 375px) {
+    max-width: 335px;
+  }
+}
+
 .form-item {
-  padding-left: 20px;
   font-size: $body-size-text;
   font-weight: $body-weight-text;
   line-height: $subtitle-line-height;
-  width: 410px;
   height: 50px;
   border-radius: $submit-btn-radius;
   background-color: $extra-light-grey-color;
@@ -110,11 +122,11 @@ img {
   border: 0px solid $extra-light-grey-color;
 }
 
-.form-link {
-  color: $rose-color;
+.form-link{
   font-size: $body-size-text;
   font-weight: $body-weight-text;
   line-height: $subtitle-line-height;
+  color: $rose-color;
   cursor: pointer;
 
   &:hover {
@@ -148,14 +160,16 @@ img {
   line-height: 1.6;
   text-align: justify;
   height: 50px;
-  width: 410px;
+  max-width: 410px;
   border-radius: $submit-btn-radius;
   color: $white-color;
 }
 
+
 .submit-button {
   height: 48px;
-  width: 410px;
+  max-width: 410px;
+  width: 100%;
   padding-top: 7px;
   font-size: $subtitle-size-text;
   font-weight: $subtitle-weight-text;
