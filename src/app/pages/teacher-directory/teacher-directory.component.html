@@ -17,8 +17,8 @@
                 <span class="basic-filters_select">{{ languageItem }}</span>
                 <ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__position-basic'] : 'invisible-block'">
                   <li  *ngFor="let language of languageList" class="common-block__item">
-                    <span (click)="setLanguageItem(language)">
-                      {{ language }}
+                    <span (click)="setLanguageItem(language.name, language.id)">
+                      {{ language.name }}
                     </span>
                   </li>
                 </ul>
@@ -191,7 +191,7 @@
                 class="input-container"
           >
             <span class="basic-filters_label mobile-label">Search by name</span>
-            <input class="search" type="text" placeholder="Search by name" [(ngModel)]="searchValue" (input)="searchByName()"/>
+              <input [formControl]="searchForm" type="text" class="search form-control" placeholder="Search by name" />
           </div>
           <button (click)="applyFilter()" class="apply-btn">Apply filters</button>
         <!-- secondary-filters_block -->

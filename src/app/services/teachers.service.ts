@@ -44,4 +44,37 @@ export class TeachersService {
       })
     );
   }
+
+  getTeachersByParameter(param: string): Observable<Array<Teacher>> {
+    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?${param}`).pipe(
+      map((response) => {
+        return response.items.map((teacher) => {
+          const minPrice = Math.min(
+            ...teacher.languages.map((lang) => lang.price)
+          );
+          return { ...teacher, minPrice };
+        });
+      })
+    );
+  }
+
+
+
+
+
+
+
+  getByLanguageSkill(id: number): Observable<Array<Teacher>> {
+    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?languageId=${id}`).pipe(
+      map((response) => {
+        return response.items.map((teacher) => {
+          return { ...teacher };
+        });
+      })
+    );
+  }
+
+  getAllLanguages(): Observable<Array<{id: number, name: string, slug: string, icon: string}>> {
+    return this.http.get<Array<{id: number, name: string, slug: string, icon: string}>>(`${baseURL}languages/all`)
+  }
 }

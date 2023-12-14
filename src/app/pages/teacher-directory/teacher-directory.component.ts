@@ -1,12 +1,10 @@
-import {
-  Component,
-  ElementRef,
-  ViewChild,
-} from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
-
+import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { FormControl } from '@angular/forms';
+import { baseURL } from 'src/environments/environment';
 
 @Component({
   selector: 'app-teacher-directory',
@@ -16,21 +14,21 @@ import { Router } from '@angular/router';
 export class TeacherDirectoryComponent {
   // These lists should be replaced with data from the backend!
 
-  languageList: Array<string> = [
-    'Polish',
-    'Spanish',
-    'Japanese',
-    'Chinese',
-    'German',
-    'French',
-    'Italian',
-  ];
+  languageList!: Array<{
+    id: number;
+    name: string;
+    slug: string;
+    icon: string;
+  }>;
 
   priceList: Array<string> = [
-    '50 UAH - 1100 UAH',
-    '1100 UAH - 1500 UAH',
-    '1500 UAH - 1900 UAH',
-    '1900 UAH - 2500 UAH',
+    '0.00 USD - 3.00 USD',
+    '3.00 USD - 6.00 USD',
+    '6.00 USD - 12.00 USD',
+    '12.00 USD - 20.00 USD',
+    '25.00 USD - 50.00 USD',
+    '100.00 USD - 200.00 USD',
+    '200.00 USD - 500.00 USD',
   ];
 
   countryList: Array<string> = ['Ukraine', 'Spanish', 'Japanese'];
@@ -67,10 +65,10 @@ export class TeacherDirectoryComponent {
 
   alsoSpeaksList: Array<string> = ['English', 'Polish', 'German', 'French'];
 
-  moreInfoList: Array<string> = ['info', 'info', 'info', 'info'];
+  moreInfoList: Array<string> = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'Native'];
 
   languageItem: string = 'English';
-  priceItem: string = '50 UAH - 1100 UAH';
+  priceItem: string = '0.00 USD - 3.00 USD';
   countryItem: string = 'Any country';
   availableItem: string = 'Any time';
   specialityItem: string = 'Specialities';
@@ -88,6 +86,9 @@ export class TeacherDirectoryComponent {
   hideCatalogue!: boolean;
   showDropDownList!: boolean;
 
+  searchForm!: FormControl;
+  searchRequest: string = `${baseURL}teachers/page?`;
+
   teachers: Teacher[] = [];
   totalPages: number = 0;
   currentPage: number = 1;
@@ -96,12 +97,11 @@ export class TeacherDirectoryComponent {
   visibleTeachers: Teacher[] = [];
   searchValue: string = '';
 
-  @ViewChild('baseFilter', { static: true }) baseFilter!: ElementRef | undefined;
+  @ViewChild('baseFilter', { static: true }) baseFilter!:
+    | ElementRef
+    | undefined;
 
-  constructor(
-    private teacherServ: TeachersService,
-    private router: Router
-  ) {}
+  constructor(private teacherServ: TeachersService, private router: Router) {}
 
   resizePage() {
     if (window.screen.width <= 377) {
@@ -121,59 +121,43 @@ export class TeacherDirectoryComponent {
     );
   }
 
-  getLanguageList() {
-    this.showLanguageList = !this.showLanguageList;
-    if (
-      this.pageSize === 5 &&
-      this.showLanguageList &&
-      !this.showDropDownList
-    ) {
-      this.hideCatalogue = true;
-      this.hideFooter(this.hideCatalogue);
-    } else if (this.showDropDownList) {
-      this.hideCatalogue = true;
-      this.hideFooter(this.hideCatalogue);
-    } else {
-      this.hideCatalogue = false;
-      this.hideFooter(this.hideCatalogue);
-    }
+  phraze: string = '';
+  languageId: number = 1;
+  languageLevel: string = '';
+
+  searchByName(): void {
+    this.searchForm = new FormControl();
+    this.searchForm.valueChanges
+      .pipe(
+        map((value) => {
+          return value;
+        }),
+        debounceTime(700),
+        distinctUntilChanged()
+      )
+      .subscribe((value) => {
+        this.phraze = value;
+        this.teacherServ
+          .getTeachersByParameter(
+            `phraze=${value}&languageId=${this.languageId}&languageLevel=${this.languageLevel}`
+          )
+          .subscribe((teachers) => {
+            this.visibleTeachers = teachers;
+          });
+      });
   }
 
-  getPriceList() {
-    this.showPriceList = !this.showPriceList;
-  }
+  setLanguageItem(language: string, id: number) {
+    this.languageId = id;
 
-  getCountryList() {
-    this.showCountryList = !this.showCountryList;
-  }
+    this.teacherServ
+      .getTeachersByParameter(
+        `phraze=${this.phraze}&languageId=${id}&languageLevel=${this.languageLevel}`
+      )
+      .subscribe((teachers) => {
+        this.visibleTeachers = teachers;
+      });
 
-  getAvailableList() {
-    this.showAvailableList = !this.showAvailableList;
-  }
-
-  getSpecialityList() {
-    this.showSpecialityList = !this.showSpecialityList;
-  }
-
-  getAlsoSpeaksList() {
-    this.showAlsoSpeaksList = !this.showAlsoSpeaksList;
-  }
-
-  getMoreInfoList() {
-    this.showMoreInfoList = !this.showMoreInfoList;
-  }
-
-  dropDownList() {
-    this.showDropDownList = !this.showDropDownList;
-    this.hideFooter(this.showDropDownList);
-  }
-
-  applyFilter() {
-    this.showDropDownList = !this.showDropDownList;
-    this.hideFooter(this.showDropDownList);
-  }
-
-  setLanguageItem(language: string) {
     this.languageItem = language;
     this.showLanguageList = false;
     this.hideCatalogue = false;
@@ -183,52 +167,17 @@ export class TeacherDirectoryComponent {
     }
   }
 
-  setPriceItem(price: string) {
-    this.priceItem = price;
-    this.showPriceList = false;
-  }
-
-  setCountryItem(country: string) {
-    this.countryItem = country;
-    this.showCountryList = false;
-  }
-
-  setAvailableItem(time: string) {
-    this.availableItem = time;
-    this.showAvailableList = false;
-  }
-
-  setSpecialityItem(speciality: string) {
-    this.specialityItem = speciality;
-    this.showSpecialityList = false;
-  }
-
-  setAlsoSpeaksItem(alsoSpeaks: string) {
-    this.alsoSpeaksItem = alsoSpeaks;
-    this.showAlsoSpeaksList = false;
-  }
-
-  setMoreInfoItem(moreInfo: string) {
-    this.moreInfoItem = moreInfo;
-    this.showMoreInfoList = false;
-  }
-
-  searchByName(): void {
-    if (this.searchValue == ''){
-      this.setPages()
-    }
-    else {
-    const searchValueLowerCase = this.searchValue.toLowerCase();
-    this.visibleTeachers = this.teachers.filter((teacher) =>
-      teacher.fullName.toLowerCase().includes(searchValueLowerCase)
-    );
-  }
-  }
-
   ngOnInit(): void {
+    this.teacherServ.getAllLanguages().subscribe((language) => {
+      this.languageList = language;
+    });
+
+    this.searchByName();
+
     this.teacherServ.getDataTeachers().subscribe(
       (teachers) => {
         this.teachers = teachers;
+        console.log(teachers);
 
         for (let i = 0; i < 10; i++) {
           for (let j = 0; j < 12; j++) {
@@ -309,5 +258,115 @@ export class TeacherDirectoryComponent {
   getTeacherInfo(teacher: Teacher) {
     this.teacherServ.getTeacherDataInfo(teacher);
     this.router.navigate(['/teacher-page']);
+  }
+
+  getLanguageList() {
+    this.showLanguageList = !this.showLanguageList;
+    if (
+      this.pageSize === 5 &&
+      this.showLanguageList &&
+      !this.showDropDownList
+    ) {
+      this.hideCatalogue = true;
+      this.hideFooter(this.hideCatalogue);
+    } else if (this.showDropDownList) {
+      this.hideCatalogue = true;
+      this.hideFooter(this.hideCatalogue);
+    } else {
+      this.hideCatalogue = false;
+      this.hideFooter(this.hideCatalogue);
+    }
+  }
+
+  setPriceItem(price: string) {
+    let lowerLevelPrice = +price.split('.')[0];
+    let topLevelPrice = +price.split('.')[1].slice(9);
+
+    if (this.visibleTeachers.length !== 0) {
+      this.visibleTeachers = this.visibleTeachers.filter(
+        (teachers) =>
+          teachers.minPrice! >= lowerLevelPrice &&
+          teachers.minPrice! <= topLevelPrice
+      );
+    } else if (this.visibleTeachers.length == 0) {
+      this.teacherServ.getDataTeachers().subscribe((teachers) => {
+        this.visibleTeachers = teachers.filter(
+          (teachers) =>
+            teachers.minPrice! >= lowerLevelPrice &&
+            teachers.minPrice! <= topLevelPrice
+        );
+      });
+    }
+
+    this.priceItem = price;
+    this.showPriceList = false;
+  }
+
+  setCountryItem(country: string) {
+    this.countryItem = country;
+    this.showCountryList = false;
+  }
+
+  setAvailableItem(time: string) {
+    this.availableItem = time;
+    this.showAvailableList = false;
+  }
+
+  setSpecialityItem(speciality: string) {
+    this.specialityItem = speciality;
+    this.showSpecialityList = false;
+  }
+
+  setAlsoSpeaksItem(alsoSpeaks: string) {
+    this.alsoSpeaksItem = alsoSpeaks;
+    this.showAlsoSpeaksList = false;
+  }
+
+  setMoreInfoItem(moreInfo: string) {
+    this.languageLevel = moreInfo;
+    this.teacherServ
+      .getTeachersByParameter(
+        `phraze=${this.phraze}&languageId=${this.languageId}&languageLevel=${moreInfo}`
+      )
+      .subscribe((teachers) => {
+        this.visibleTeachers = teachers;
+      });
+
+    this.moreInfoItem = moreInfo;
+    this.showMoreInfoList = false;
+  }
+
+  getPriceList() {
+    this.showPriceList = !this.showPriceList;
+  }
+
+  getCountryList() {
+    this.showCountryList = !this.showCountryList;
+  }
+
+  getAvailableList() {
+    this.showAvailableList = !this.showAvailableList;
+  }
+
+  getSpecialityList() {
+    this.showSpecialityList = !this.showSpecialityList;
+  }
+
+  getAlsoSpeaksList() {
+    this.showAlsoSpeaksList = !this.showAlsoSpeaksList;
+  }
+
+  getMoreInfoList() {
+    this.showMoreInfoList = !this.showMoreInfoList;
+  }
+
+  dropDownList() {
+    this.showDropDownList = !this.showDropDownList;
+    this.hideFooter(this.showDropDownList);
+  }
+
+  applyFilter() {
+    this.showDropDownList = !this.showDropDownList;
+    this.hideFooter(this.showDropDownList);
   }
 }
