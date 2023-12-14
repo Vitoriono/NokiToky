@@ -46,7 +46,7 @@
         <div class="scroll"></div>
       </div>
       <div class="table-container" (scroll)="onScroll($event)">
-        <table class="teacher-schedule-table">
+        <table  class="teacher-schedule-table">
         <th>
           <img
             src="/assets/images/table-line-gray.svg"
@@ -114,51 +114,11 @@
           <td class="teacher-table_day-numb">24</td>
           <td class="teacher-table_day-numb">25</td>
         </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time">16:00</td>
-          <td class="teacher-table_time">14:00</td>
-          <td class="teacher-table_time">10:00</td>
-          <td class="teacher-table_time">9:00</td>
-          <td class="teacher-table_time">12:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time">16:00</td>
-          <td class="teacher-table_time">14:00</td>
-          <td class="teacher-table_time">10:00</td>
-          <td class="teacher-table_time">9:00</td>
-          <td class="teacher-table_time">12:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time">14:00</td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">16:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">20:00</td>
-          <td class="teacher-table_time">16:00</td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-        </tr>
+          <tr *ngFor="let row of formattedData">
+              <td *ngFor="let timeSlot of row" class="teacher-table_time" (click)="getTimeSlotInfo(timeSlot)">
+                {{ timeSlot.start | slice: 0:5}} - {{ timeSlot.finish  | slice: 0:5 }}
+              </td>
+          </tr>
       </table>
       </div>
     </div>

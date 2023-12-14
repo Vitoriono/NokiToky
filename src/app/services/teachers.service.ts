@@ -15,10 +15,12 @@ import { baseURL  } from 'src/environments/environment';
 })
 export class TeachersService {
   teacherDataArr!: Teacher;
+  currentTeacherId: number | undefined;
   constructor(private http: HttpClient) { }
 
   getTeacherDataInfo(teacherData: Teacher){
-    this.teacherDataArr = teacherData
+    this.teacherDataArr = teacherData;
+    this.currentTeacherId = teacherData.id
   }
 
   languageLevelsStyles: { [key: string]: string } = {
@@ -30,6 +32,10 @@ export class TeachersService {
     [LanguageLevels.C2]: 'level-c2',
     [LanguageLevels.Native]: 'level-native',
   };
+
+  getSchedule(){
+    return this.http.get(`${baseURL}teachers/schedule?id=${this.currentTeacherId}`);
+  }
 
   getDataTeachers(): Observable<Teacher[]> {
     return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page`).pipe(
