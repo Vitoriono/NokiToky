@@ -9,11 +9,12 @@ import { PersonalPageComponent } from './personal-page/personal-page.component';
 import { AuthModule } from '../auth-module/auth.module';
 import { TeacherDirectoryComponent } from './teacher-directory/teacher-directory.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { FiltersBlockComponent } from './teacher-directory/filters-block/filters-block.component';
 
 
 @NgModule({
   exports: [MainPageComponent, ModalComponent, PersonalPageComponent ],
-  declarations: [MainPageComponent, TeacherPageComponent, ModalComponent, PersonalPageComponent, TeacherDirectoryComponent],
+  declarations: [MainPageComponent, TeacherPageComponent, ModalComponent, PersonalPageComponent, TeacherDirectoryComponent, FiltersBlockComponent],
   imports: [CommonModule, PagesRoutingModule, ComponentsModule, AuthModule, FormsModule,  FormsModule,
     ReactiveFormsModule],
 
