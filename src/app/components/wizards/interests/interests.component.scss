@@ -1,19 +1,5 @@
 @import "variables";
 
-.forms-container {
-  max-width: 470px;
-  border-radius: 20px;
-  padding: 30px;
-
-  @media (max-width: 425px) {
-    max-width: 390px;
-  }
-
-  @media (max-width: 375px) {
-    max-width: 335px;
-  }
-}
-
 .header {
   display: flex;
   margin-bottom: 20px;
