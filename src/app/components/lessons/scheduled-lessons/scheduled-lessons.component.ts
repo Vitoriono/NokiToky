@@ -23,27 +23,12 @@ export class ScheduledLessonsComponent {
     });
   }
 
-  // openActionsModal(index: number) {
-  //   if (this.selectedIndex === -1) {
-  //     this.selectedIndex = index;
-  //     this.showShadowBg = true;
-  //     this.showModal[index] = true;
-  //   } else if (this.selectedIndex === index) {
-  //     this.selectedIndex = -1;
-  //     this.showShadowBg = false;
-  //     this.showModal[index] = false;
-  //   }
-  // }
-
-
-  handleItemBlockClick(index: number) {
+  openModalLessonActions(index: number) {
     if (window.innerWidth < 480) {
-      // Для екранів шириною менше 480px, відкривати модальне вікно по кліку на весь блок
       this.selectedIndex = this.selectedIndex === index ? -1 : index;
       this.showShadowBg = this.selectedIndex !== -1;
       this.showModal[index] = this.selectedIndex !== -1;
     } else {
-      // Для екранів шириною 480px і більше, відкривати модальне вікно по кліку на lessons-item__actions-list
       if (this.selectedIndex === -1) {
         this.selectedIndex = index;
         this.showShadowBg = true;
@@ -56,21 +41,6 @@ export class ScheduledLessonsComponent {
     }
   }
   
-  handleActionsClick(event: Event, index: number) {
-    if (window.innerWidth >= 480) {
-      // Для екранів шириною 480px і більше, відкривати модальне вікно по кліку на lessons-item__actions-list
-      event.stopPropagation(); // Зупинка вспливання події
-      if (this.selectedIndex === -1) {
-        this.selectedIndex = index;
-        this.showShadowBg = true;
-        this.showModal[index] = true;
-      } else if (this.selectedIndex === index) {
-        this.selectedIndex = -1;
-        this.showShadowBg = false;
-        this.showModal[index] = false;
-      }
-    }
-  }
   closeActionsModal(event: MouseEvent) {
     if (this.selectedIndex !== -1) {
       const modalElement = document.getElementById('modal' + this.selectedIndex);

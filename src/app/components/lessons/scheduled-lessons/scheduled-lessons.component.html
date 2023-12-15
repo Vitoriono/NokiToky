@@ -1,6 +1,6 @@
 <h3 class="title">Scheduled lessons</h3>
 <ul class="lessons-list">
-    <li class="lessons-item" *ngFor="let lessonItem of lessonItems; let i = index" (click)="handleItemBlockClick(i)">
+    <li class="lessons-item" *ngFor="let lessonItem of lessonItems; let i = index" (click)="openModalLessonActions(i)">
         <div class="lessons-item__photo" style="background-image: url('{{ lessonItem.photo }}');"></div>
         <div class="lessons-item__inner">
             <div class="lessons-item__info">
@@ -20,7 +20,7 @@
                 </span>
             </div>
             <div class="lessons-item__actions">
-                <div class="lessons-item__actions-list" (click)="handleActionsClick($event, i)">
+                <div class="lessons-item__actions-list">
                     <span class="lessons-item__actions-dots"></span>
                 </div>
                 <div class="lessons-modal" [ngClass]="{'show': showModal[i]}" [attr.id]="'modal' + i" tabindex="-1" role="dialog">
