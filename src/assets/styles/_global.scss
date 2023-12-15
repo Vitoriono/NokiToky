@@ -1,5 +1,7 @@
 $button-radius: 10px;
-
+.sub-nav {
+  display: none!important;
+}
 * {
   box-sizing: border-box;
   -webkit-box-sizing: border-box;
@@ -426,6 +428,7 @@ img {
   background-color: $white-color;
   border-radius: 20px;
   border: none;
+  margin: 0 auto;
 }
 .settings-modal {
   padding: 30px 30px;
@@ -449,3 +452,39 @@ image-cropper {
 //   margin: 0!important;
 //   top: 0!important;
 // }
+
+
+
+@media (max-width: 480px) {
+  .settings-action-btn {
+    width: 100%;
+  }
+  .modal-content {
+    width: calc(100% - 40px);
+  }
+  .settings-modal {
+    padding: 20px 10px;
+  }
+  .settings-modal h3.title {
+    margin-bottom: 20px;
+    font-size: 16px;
+    text-align: center;
+  }
+  .settings-modal__btns {
+    margin-top: 20px;
+    flex-direction: column;
+
+    .settings-action-btn {
+      width: 100%;
+      margin-bottom: 20px;
+      margin-right: 0;
+      padding: 11px 15px;
+      height: 42px;
+    }
+    .settings-cancel-btn {
+      width: 100%;
+      padding: 11px 15px;
+      height: 42px;
+    }
+  }
+}
