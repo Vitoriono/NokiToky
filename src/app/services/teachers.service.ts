@@ -58,22 +58,6 @@ export class TeachersService {
     );
   }
 
-
-
-
-
-
-
-  getByLanguageSkill(id: number): Observable<Array<Teacher>> {
-    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?languageId=${id}`).pipe(
-      map((response) => {
-        return response.items.map((teacher) => {
-          return { ...teacher };
-        });
-      })
-    );
-  }
-
   getAllLanguages(): Observable<Array<{id: number, name: string, slug: string, icon: string}>> {
     return this.http.get<Array<{id: number, name: string, slug: string, icon: string}>>(`${baseURL}languages/all`)
   }
