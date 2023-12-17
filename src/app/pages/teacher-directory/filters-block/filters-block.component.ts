@@ -1,9 +1,9 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { Router } from '@angular/router';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { Teacher } from 'src/app/interfaces/teacher.interfaces';
 import { TeachersService } from 'src/app/services/teachers.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 import { baseURL } from 'src/environments/environment';
 
 @Component({
@@ -12,7 +12,10 @@ import { baseURL } from 'src/environments/environment';
   styleUrls: ['./filters-block.component.scss']
 })
 export class FiltersBlockComponent {
-   constructor(private teacherServ: TeachersService, private router: Router) {}
+   constructor(
+    private teacherServ: TeachersService, 
+    private sharedService: SharedService
+  ) {}
 
    @ViewChild('baseFilter', { static: true }) baseFilter!: ElementRef  | undefined;
 
@@ -162,7 +165,7 @@ export class FiltersBlockComponent {
   }
 
   ngOnInit(): void {
-    this.teacherServ.getAllLanguages().subscribe((language) => {
+    this.sharedService.getAllLanguages().subscribe((language) => {
       this.languageList = language;
     });
     this.searchByName();

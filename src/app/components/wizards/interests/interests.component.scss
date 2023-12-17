@@ -1,5 +1,13 @@
 @import "variables";
 
+.modal-content{
+  padding: 30px;
+
+  @media (max-width: 425px) {
+    padding: 30px 20px;
+  }
+}
+
 .header {
   display: flex;
   margin-bottom: 20px;

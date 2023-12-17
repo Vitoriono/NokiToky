@@ -184,6 +184,7 @@ export class TeacherDirectoryComponent {
     );
 
     this.visibleTeachers = this.teachers.slice(startIndex, endIndex + 1);
+    
   }
 
   previousPage(): void {
