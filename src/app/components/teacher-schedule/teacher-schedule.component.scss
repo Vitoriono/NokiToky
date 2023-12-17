@@ -179,7 +179,15 @@ th {
   text-align: center;
   font-weight: $subtitle-weight-text;
   line-height: 140%;
-  padding-top: 10px;
+  min-width: 97px;
+  padding: 2px 3px;
+  cursor: pointer;
+  border-radius: 15px;
+  user-select: none;
+}
+
+.select-by-current-user {
+  color: rgb(58, 137, 58);
 }
 
 .full-schedule-btn {

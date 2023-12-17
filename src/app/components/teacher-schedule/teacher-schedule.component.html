@@ -106,16 +106,10 @@
           <td class="teacher-table_day-numb">Вс</td>
         </tr>
         <tr>
-          <td class="teacher-table_day-numb">19</td>
-          <td class="teacher-table_day-numb">20</td>
-          <td class="teacher-table_day-numb">21</td>
-          <td class="teacher-table_day-numb">22</td>
-          <td class="teacher-table_day-numb">23</td>
-          <td class="teacher-table_day-numb">24</td>
-          <td class="teacher-table_day-numb">25</td>
+          <td *ngFor="let day of this.scheduleDates " class="teacher-table_day-numb">{{day}}</td>
         </tr>
           <tr *ngFor="let row of formattedData">
-              <td *ngFor="let timeSlot of row" class="teacher-table_time" (click)="getTimeSlotInfo(timeSlot)">
+              <td *ngFor="let timeSlot of row" class="teacher-table_time" (click)="changeStatus($event)">
                 {{ timeSlot.start | slice: 0:5}} - {{ timeSlot.finish  | slice: 0:5 }}
               </td>
           </tr>
