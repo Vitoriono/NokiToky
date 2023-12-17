@@ -17,11 +17,11 @@ export class FiltersBlockComponent {
    @ViewChild('baseFilter', { static: true }) baseFilter!: ElementRef  | undefined;
 
    languageList!: Array<{
-    id: number;
-    name: string;
-    slug: string;
-    icon: string;
-  }>;
+      id: number;
+      name: string;
+      slug: string;
+      icon: string;
+    }>;
 
   priceList: Array<string> = [
     '0.00 USD - 3.00 USD',
@@ -166,6 +166,7 @@ export class FiltersBlockComponent {
       this.languageList = language;
     });
     this.searchByName();
+    this.resizePage();
   }
 
   getLanguageList() {

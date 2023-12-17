@@ -31,6 +31,9 @@ export class TeachersService {
     [LanguageLevels.Native]: 'level-native',
   };
 
+
+
+
   getDataTeachers(): Observable<Teacher[]> {
     return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page`).pipe(
       map((response) => {
@@ -45,6 +48,8 @@ export class TeachersService {
     );
   }
 
+  
+  
   getTeachersByParameter(param: string): Observable<Array<Teacher>> {
     return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?${param}`).pipe(
       map((response) => {
@@ -56,6 +61,10 @@ export class TeachersService {
         });
       })
     );
+  }
+
+  getPaginateParams(pageSize: number, page: number): Observable<TeacherApiResponse> {
+    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?pageSize=${pageSize}&page=${page}`);
   }
 
   getAllLanguages(): Observable<Array<{id: number, name: string, slug: string, icon: string}>> {

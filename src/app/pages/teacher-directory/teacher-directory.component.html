@@ -13,34 +13,47 @@
       >
       </app-filters-block>
     </div>
-    <ul [style.display]=" hideCatalogue ? 'none' : ''" 
-        [ngClass]="showDropDownList ? 'hide__teacher-list'  : 'show__teacher-list'" class="teachers-list"
+    <ng-container *ngIf="visibleTeachers.length == 0 && completedRequest">
+      <h2 class="nomatches-text">No matches found...</h2>
+    </ng-container>
+    <ng-container *ngIf="visibleTeachers.length == 0 && !completedRequest">
+      <div class="spinner-border text-secondary spinner" role="status">
+        <span class="visually-hidden"></span>
+      </div>
+    </ng-container>
+    <ng-container *ngIf="visibleTeachers.length !== 0 && completedRequest">
+      <ul [style.display]=" hideCatalogue ? 'none' : ''" 
+          [ngClass]="showDropDownList ? 'hide__teacher-list'  : 'show__teacher-list'" class="teachers-list"
+      >
+        <li class="teachers-item" *ngFor="let teacher of visibleTeachers">
+          <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
+          <span class="teachers-item__info">
+            <span class="teachers-item__name">{{ teacher.fullName }}</span>
+            <span class="teachers-item__lang">
+              <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">
+                {{ lang.name }}
+                <span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span>
+              </span>
+            </span>
+            <a (click)="getTeacherInfo(teacher)" class="wide-btn button about-teachers__btn">About this teacher</a>
+            <span class="teachers-item__wrapper">
+              <span class="teachers-item__price">
+                <span class="teachers-item__price-subtitle">Start from</span>
+                <span class="teachers-item__price-title">{{ teacher.minPrice | number:'1.2-2' }} USD</span>
+              </span>
+              <span class="teachers-item__reviews">
+                <span class="teachers-item__reviews-subtitle">Reviews</span>
+                <span class="teachers-item__reviews-title"><img src="/assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
+              </span>
+            </span>
+          </span>
+        </li>
+      </ul>
+    </ng-container>
+    <div [ngClass]="hideCatalogue ? 'hide-slide' : 'show-slide'" 
+         [style.margin-top]="visibleTeachers.length == 0 ? '300px' : ''"
+         class="slide-controller"
     >
-      <li class="teachers-item" *ngFor="let teacher of visibleTeachers">
-        <span class="teachers-item__photo" [style.background-image]="'url(' + teacher.photo + ')'"></span>
-        <span class="teachers-item__info">
-          <span class="teachers-item__name">{{ teacher.fullName }}</span>
-          <span class="teachers-item__lang">
-            <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">
-              {{ lang.name }}
-              <span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span>
-            </span>
-          </span>
-          <a (click)="getTeacherInfo(teacher)" class="wide-btn button about-teachers__btn">About this teacher</a>
-          <span class="teachers-item__wrapper">
-            <span class="teachers-item__price">
-              <span class="teachers-item__price-subtitle">Start from</span>
-              <span class="teachers-item__price-title">{{ teacher.minPrice | number:'1.2-2' }} USD</span>
-            </span>
-            <span class="teachers-item__reviews">
-              <span class="teachers-item__reviews-subtitle">Reviews</span>
-              <span class="teachers-item__reviews-title"><img src="/assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
-            </span>
-          </span>
-        </span>
-      </li>
-    </ul>
-    <div [ngClass]="hideCatalogue ? 'hide-slide' : 'show-slide'" class="slide-controller">
       <img class="previous-slide slide-arrow" (click)="previousPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
       <ng-container *ngIf="visiblePages.length > 0">
         <span class="page-number" *ngFor="let page of visiblePages" 
