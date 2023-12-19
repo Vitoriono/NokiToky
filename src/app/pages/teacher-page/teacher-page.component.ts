@@ -10,6 +10,8 @@ import { Router } from '@angular/router';
 })
 export class TeacherPageComponent implements OnInit {
   teach: any;
+  talksCount: number = 0;
+  teachCount: number = 0;
   constructor(
     private teacherServ: TeachersService,
     private router: Router,
@@ -41,5 +43,7 @@ export class TeacherPageComponent implements OnInit {
 
   ngOnInit(): void {
     this.teacherDataArr = this.teacherServ.teacherDataArr;
+    this.talksCount = this.teacherDataArr.languages.filter(talk => talk.usage === 'Talks').length;
+    this.teachCount = this.teacherDataArr.languages.filter(teach => teach.usage === 'Teach').length;
   }
 }

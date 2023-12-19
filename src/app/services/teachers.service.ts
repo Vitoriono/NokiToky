@@ -3,6 +3,7 @@ import {
   LanguageLevels,
   TeacherApiResponse,
   Teacher,
+  LessonDetails
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -32,6 +33,10 @@ export class TeachersService {
     [LanguageLevels.C2]: 'level-c2',
     [LanguageLevels.Native]: 'level-native',
   };
+
+  bookLesson(lesson: LessonDetails): Observable<unknown>{
+    return this.http.post(`${baseURL}lessons/book`, lesson, {});
+  }
 
   getSchedule(){
     return this.http.get(`${baseURL}teachers/schedule?id=${this.currentTeacherId}`);

@@ -17,11 +17,13 @@
         <div class="teacher-data__block-list-mobile">
         <li class="teacher-data__block-list">
           Преподаёт:
-          <span *ngFor="let teach of teacherDataArr.languages; let last = last">
+          <span *ngFor="let teach of teacherDataArr.languages; let last = last;">
             <ng-container *ngIf="teach.usage === 'Teaches'">
               <span class="teacher-data__language-name">{{ teach.name }}</span>
               <span class="teachers-item__lang-level" [ngClass]="getClass(teach.level)">{{ teach.level }}</span>
-              <div *ngIf="!last" class="teacher-data_dot"></div>
+              <ng-container *ngIf="teachCount > 1">
+                <div *ngIf="!last" class="teacher-data_dot"></div>
+              </ng-container>
             </ng-container>
           </span>
         </li>
@@ -31,7 +33,11 @@
             <ng-container *ngIf="talk.usage === 'Talks'">
               <span class="teacher-data__language-name">{{ talk.name }}</span>
               <span class="teachers-item__lang-level" [ngClass]="getClass(talk.level)">{{ talk.level }}</span>
-              <div *ngIf="!last" class="teacher-data_dot"></div>
+              <ng-container *ngIf="teacherDataArr.languages.length > 1">
+                <ng-container *ngIf="talksCount > 1">
+                  <div *ngIf="!last" class="teacher-data_dot"></div>
+                </ng-container>
+            </ng-container>
             </ng-container>
           </span>
         </li>

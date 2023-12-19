@@ -19,6 +19,26 @@
         </div>
         <p class="teacher-schedule_date">Август 15 – 21, 2023</p>
       </div>
+
+      <div class="teacher-schedule-lang">
+        <ng-container *ngIf="teacherDataArr">
+          <span class="teacher-schedule-lang_select">{{ teacherDataArr.languages[0].name | slice:0:3 }}</span>
+
+          <ul class="lang-list" *ngFor="let teach of teacherDataArr.languages;">
+            <ng-container *ngIf="teach.usage === 'Teaches'">
+            <li class="lang-list-item">{{ teach.name | slice: 0:3 }}</li>
+            </ng-container>
+          </ul>
+          <div class="teacher-schedule__img-container">
+            <img
+              src="/assets/images/arrow-right-btn-icon.svg"
+              alt="arrow"
+              class="teacher-schedule-timezone_img"
+            />
+          </div>
+        </ng-container>
+      </div>
+
       <div class="teacher-schedule-timezone">
         <span class="teacher-schedule-timezone_select"
           >США/Нью-Йорк GMT +10:00</span
@@ -109,7 +129,7 @@
           <td *ngFor="let day of this.scheduleDates " class="teacher-table_day-numb">{{day}}</td>
         </tr>
           <tr *ngFor="let row of formattedData">
-              <td *ngFor="let timeSlot of row" class="teacher-table_time" (click)="changeStatus($event)">
+              <td *ngFor="let timeSlot of row" class="teacher-table_time" (click)="bookLesson($event, timeSlot)">
                 {{ timeSlot.start | slice: 0:5}} - {{ timeSlot.finish  | slice: 0:5 }}
               </td>
           </tr>

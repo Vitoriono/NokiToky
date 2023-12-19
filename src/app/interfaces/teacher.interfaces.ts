@@ -46,3 +46,10 @@ export interface Teacher {
   lessonsPrices: LessonPriceInfo [];
 }
 
+export interface LessonDetails {
+  teacherId: number;
+  languageId: number;
+  scheduled: string;
+  duration: string;
+}
+
