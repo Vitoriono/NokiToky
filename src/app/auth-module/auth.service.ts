@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { IAuth, IRegistration } from 'src/app/interfaces/auth.interfaces';
+import { IAuth, IRegistration, RegisterValidate } from 'src/app/interfaces/auth.interfaces';
 import {
   HttpClient,
   HttpHeaders,
@@ -23,6 +23,10 @@ export class AuthService {
 
   private handleError(error: HttpErrorResponse) {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
+  }
+
+  private validateError(error: HttpErrorResponse) {
+    return throwError(() => new Error(`${error.error.errors.email[0]}`))
   }
 
   authenticate(auth: IAuth): Observable<unknown> {
@@ -56,6 +60,12 @@ export class AuthService {
     this.registration = { ...this.registration, ...wizards };
     return this.registrate(this.registration);
   }
+
+  validateRegister(register: RegisterValidate): Observable<unknown>{
+    return this.http.post<unknown>(`${baseURL}user/validate-register`, register)
+    .pipe(catchError(this.validateError));
+  }
+
 
   logOut(): Observable<unknown>{
     return this.http.post(`${baseURL}user/logout`, {});

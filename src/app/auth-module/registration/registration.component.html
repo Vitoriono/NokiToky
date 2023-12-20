@@ -24,6 +24,10 @@
         type="text"
         class="form-control form-item form-email"
       />
+      <span class="input-correct" *ngIf="form.controls['firstName'].valid"></span>
+      <div class="error-block" *ngIf="form.controls['firstName'].invalid && form.controls['firstName'].touched">
+        <span class="form-link error-notice">Error</span>
+      </div>
     </div>
     <div class="input-block">
       <label for="name">Last name</label>
@@ -33,6 +37,10 @@
         type="text"
         class="form-control form-item form-email"
       />
+      <span class="input-correct" *ngIf="form.controls['lastName'].valid"></span>
+      <div class="error-block" *ngIf="form.controls['lastName'].invalid && form.controls['lastName'].touched">
+        <span class="form-link error-notice">Error</span>
+      </div>
     </div>
     <div class="input-block">
       <label for="email">E-mail</label>
@@ -42,6 +50,10 @@
         type="email"
         class="form-control form-item"
       />
+      <span class="input-correct" *ngIf="form.controls['email'].valid"></span>
+      <div class="error-block" *ngIf="form.controls['email'].invalid && form.controls['email'].touched">
+        <span class="form-link error-notice">Error</span>
+      </div>
     </div>
     <div class="input-block input-password">
       <label for="password">Password</label>
@@ -51,9 +63,13 @@
         [type]="!swap ? password : text"
         class="form-control form-item"
       />
-      <div (click)="swap = !swap" class="input-block__show-password">
+      <span class="input-correct" *ngIf="form.controls['password'].valid"></span>
+      <div *ngIf="form.controls['password'].invalid" (click)="swap = !swap" class="input-block__show-password">
         <img *ngIf="!swap" src="assets/images/iconamoon_eye-off-fill.svg" />
         <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
+      </div>
+      <div class="error-block" *ngIf="form.controls['password'].invalid && form.controls['password'].touched">
+        <span class="form-link error-notice">Error</span>
       </div>
     </div>
     <div (click)="checkBox()" class="check-block">

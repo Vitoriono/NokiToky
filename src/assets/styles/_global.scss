@@ -112,10 +112,11 @@ img {
 }
 
 .form-item {
+  height: 50px;
+  padding-left: 18px;
   font-size: $body-size-text;
   font-weight: $body-weight-text;
   line-height: $subtitle-line-height;
-  height: 50px;
   border-radius: $submit-btn-radius;
   background-color: $extra-light-grey-color;
   color: $grey-color;
