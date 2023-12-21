@@ -51,6 +51,20 @@ h4 {
   margin-bottom: 20px;
 }
 
+.input-correct{
+  top: 44%;
+  right: 10%;
+}
+
+.error-notice {
+  margin-left: 18px;
+  text-decoration: none;
+}
+
+.error-block {
+  padding-top: 4px;
+}
+
 label {
   font-size: $body-size-text;
   font-weight: $body-weight-text;
@@ -67,4 +81,16 @@ label {
   line-height: 0;
   overflow: hidden;
   opacity: 0;
+}
+
+.form-link {
+  text-align: center;
+}
+.submit-button{
+  margin-bottom: 20px;
+}
+
+.submit-block {
+  display: flex;
+  flex-direction: column;
 }

@@ -13,7 +13,10 @@
 			<span *ngIf="urlPhoto" (click)="deleteFile()" class="form-link">Delete photo</span>
 			<span *ngIf="!urlPhoto" class="size-limit">Maximum size - 2MB. JPG or PNG format.</span>
 		</div>
-		<button [disabled]="disabled" id="upload"  (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
+		<div class="submit-block">
+			<button [disabled]="disabled" id="upload"  (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
+			<span (click)="backToPrevious()" class="form-link">Back</span>
+		</div>
 	</div>
 	<div *ngIf="imageChangedEvent" class="edit-block">
 		<image-cropper [imageChangedEvent]="imageChangedEvent" format="png" (imageCropped)="imageCropped($event)">

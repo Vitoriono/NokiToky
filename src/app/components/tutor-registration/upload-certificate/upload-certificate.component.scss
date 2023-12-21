@@ -25,8 +25,28 @@ label {
   color: $grey-color;
 }
 
+.input-block {
+  position: relative;
+}
+
+.error-notice {
+  display: block;
+  margin: 5px 0 0 18px;
+  text-decoration: none;
+}
+
+.error-block {
+  padding-top: 4px;
+}
+
+.forms-container {
+  position: absolute;
+  top: 12%;
+  right: 10%;
+}
+
 .form-group {
-  padding: 20px 30px 30px 30px;
+  padding: 20px 30px 20px 30px;
 
   @media (max-width: 425px) {
     padding: 20px 20px 30px 20px;
@@ -183,6 +203,11 @@ label {
   margin-top: 20px;
 }
 
+.edu-link {
+  margin-top: 20px;
+  display: block;
+}
+
 @media (max-width: 425px) {
   #period-study {
     display: none;
@@ -226,3 +251,17 @@ label {
     }
   }
 }
+
+.submit-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.submit-block > span {
+  text-align: center;
+}
+
+.submit-button {
+  margin-bottom: 20px;
+}
+

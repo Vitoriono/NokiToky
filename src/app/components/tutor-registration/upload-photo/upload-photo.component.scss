@@ -104,7 +104,7 @@ h4 {
 }
 
 .common-block {
-  padding: 20px 30px 30px 30px;
+  padding: 20px 30px 20px 30px;
   position: relative;
 
   @media (max-width: 425px) {
@@ -143,4 +143,17 @@ h4 {
     color: $white-color;
     background-color: $rose-color;
   }
+}
+
+.form-link {
+  text-align: center;
+}
+
+.submit-button {
+  margin-bottom: 20px;
+}
+
+.submit-block {
+  display: flex;
+  flex-direction: column;
 }

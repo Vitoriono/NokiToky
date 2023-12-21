@@ -3,7 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { fromEvent } from 'rxjs';
 import { SUCCESS_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
-import { LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToFourthStep, LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
@@ -75,6 +75,10 @@ export class UploadVideoComponent {
         this.disabled = false;
       }
     });
+  }
+
+  backToPrevious(){
+    this.formSwichService.setFormTutor(TutorFormList.higherEducation);
   }
 
   onSubmit(form: FormGroup) {

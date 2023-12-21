@@ -13,6 +13,26 @@
   cursor: pointer;
 }
 
+.input-block {
+  position: relative;
+}
+
+.error-notice {
+  display: block;
+  margin: 5px 0 0 18px;
+  text-decoration: none;
+}
+
+.error-block {
+  padding-top: 4px;
+}
+
+.forms-container{
+  position: absolute;
+  top: 12%;
+  right: 10%;
+}
+
 h4 {
   margin: 0px 0px 15px 0px;
 }
@@ -26,7 +46,7 @@ label {
 }
 
 .form-group {
-  padding: 20px 30px 30px 30px;
+  padding: 20px 30px 20px 30px;
 
   @media (max-width: 425px) {
     padding: 20px 20px 30px 20px;
@@ -135,7 +155,7 @@ label {
   }
 }
 
-.form-link {
+.edu-link {
   margin-top: 20px;
   display: block;
 }
@@ -163,7 +183,7 @@ label {
     display: block;
   }
 
-  .form-link {
+  .edu-link {
     margin-top: 100px;
     display: block;
   }
@@ -195,4 +215,17 @@ label {
       left: 125px;
     }
   }
+}
+
+.submit-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.submit-block>span {
+  text-align: center;
+}
+
+.submit-button {
+  margin-bottom: 20px;
 }

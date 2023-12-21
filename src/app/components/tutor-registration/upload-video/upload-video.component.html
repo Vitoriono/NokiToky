@@ -5,10 +5,17 @@
 		<div class="input-block" >
 			<label for="description">Description</label>
 			<input class="form-control form-item" required formControlName="description" />
+			<span class="input-correct" *ngIf="form.controls['description'].valid"></span>
+			<div class="error-block" *ngIf="form.controls['description'].invalid && form.controls['description'].touched">
+				<span class="form-link error-notice">Error</span>
+			</div>
 		</div>
 		<h4>Upload a video</h4>
 		<button (click)="handlingPick()" type="button" class="upload">Upload a video</button>
 		<input class="hidden" id="file" type="file" accept=".mp4" #file>
-		<button [disabled]="disabled || form.invalid" type="submit" class="submit-button btn">Next</button>
+		<div class="submit-block">
+			<button [disabled]="disabled || form.invalid" type="submit" class="submit-button btn">Next</button>
+			<span (click)="backToPrevious()" class="form-link">Back</span>
+		</div>
 	</form>
 </div>

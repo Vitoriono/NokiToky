@@ -16,9 +16,9 @@ export class dateValidator {
     let value = formateDate(control.value);
 
     if (!(value instanceof Date) || isNaN(+value)) {
-      return { dateValidator: { value: 'Date is the incorrect!' } };
+      return { "dateValidator": { value: 'Date is the incorrect!' } };
     } else if (value > new Date()) {
-      return { dateValidator: { value: 'Date in the future!' } };
+      return { "dateValidator": { value: 'Date in the future!' } };
     } else {
       return null;
     }
@@ -32,6 +32,6 @@ export function groupValidator(
   const finishDate = group.get('finish');
 
   return formateDate(startDate!.value) > formateDate(finishDate!.value)
-    ? { value: 'Unexpected date range!' }
+    ? { "rangeValidate": { value: 'Unexpected date range!' }}
     : null;
 }

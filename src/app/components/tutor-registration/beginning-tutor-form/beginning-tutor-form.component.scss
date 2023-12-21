@@ -12,6 +12,23 @@
   cursor: pointer;
 }
 
+.input-block {
+  position: relative;
+}
+
+.input-correct {
+  top: 59px;
+}  
+
+.error-notice {
+  margin-left: 18px;
+  text-decoration: none;
+}
+
+.error-block {
+  padding-top: 4px;
+}
+
 .form-group {
   padding: 20px 30px 30px 30px;
 

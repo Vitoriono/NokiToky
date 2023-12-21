@@ -20,37 +20,94 @@
 							 [ngStyle]="{'display':showBlock == true ? 'none' : 'flex'}" 
 							 class="form-group__input-block"
 					>
-						<div class="form-group__input-item">
+						<div class="form-group__input-item input-block">
 							<label for="name">Certificate name</label>
 							<input required formControlName="name" id="name" type="text" class="form-control form-item" />
+							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('name')?.valid"></span>
+							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('name')?.invalid && 
+							                 form.controls['certificates'].controls[i].get('name')?.touched">
+								<span class="form-link error-notice">Error</span>
+							</div>
 						</div>
-						<div class="form-group__input-item">
+						<div class="form-group__input-item input-block">
 							<label for="description">Description</label>
 							<input required formControlName="description" type="text" class="form-control form-item" />
+							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('description')?.valid"></span>
+							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('description')?.invalid && 
+														                 form.controls['certificates'].controls[i].get('description')?.touched">
+								<span class="form-link error-notice">Error</span>
+							</div>
 						</div>
-						<div class="form-group__input-item">
+						<div class="form-group__input-item input-block">
 							<label for="issued">Certificate issued</label>
 							<input required formControlName="authority" type="text" class="form-control form-item" />
+							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('authority')?.valid"></span>
+							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('authority')?.invalid && 
+																					                 form.controls['certificates'].controls[i].get('authority')?.touched">
+								<span class="form-link error-notice">Error</span>
+							</div>
 						</div>
-
-						<div class="form-group__input-item">
+						<div class="form-group__input-item ">
 							<label id="period-study" for="period">Period of study</label>
 							<div class="input-item__date">
-
-								<div class="input-item__date-start">
+								<div class="input-item__date-start input-block">
 									<label id="period-from">Study period from</label>
-									<input required formControlName="start" (keyup)="addSpaces($event)" id="periodFrom" type="text"
-										class="form-control form-item input-item__date-item" />
+									<input 
+										required
+                    [style.border]="form.controls['certificates'].controls[i].get('start')?.invalid && 
+                                    form.controls['certificates'].controls[i].get('start')?.touched ||
+                                    form.controls['certificates'].controls[i].hasError('rangeValidate') ? 
+                                    '2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+                                    form.controls['certificates'].controls[i].get('start')?.valid ?
+                                    '2.5px solid rgba(10, 102, 24, 0.4)' :
+                                    ''
+                                    "
+                    formControlName="start"
+                    type="text"
+                    class="period-froms"
+                    id="dd-mm-yyyy"
+                    data-slots="dmyh"
+                    class="form-control form-item input-item__date-item some"
+									/>
+									<div *ngIf="form.controls['certificates'].controls[i].get('start')?.hasError('dateValidator') && 
+									                                    	form.controls['certificates'].controls[i].get('start')?.touched">
+										<span class="form-link error-notice">
+											{{ form.controls['certificates'].controls[i].get('start')?.errors!['dateValidator'].value }}
+										</span>
+									</div>
 								</div>
-								<div class="input-item__date-completion">
+								<div class="input-item__date-completion input-block">
 									<label id="period-to">Study period to</label>
-									<input required formControlName="finish" (keyup)="addSpaces($event)" id="periodTo" type="text"
-										class="form-control form-item input-item__date-item" />
-
+									<input 
+										required
+                    [style.border]="form.controls['certificates'].controls[i].get('finish')?.invalid && 
+                                    form.controls['certificates'].controls[i].get('finish')?.touched ||
+                                    form.controls['certificates'].controls[i].hasError('rangeValidate') ? 
+                                    '2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+                                    form.controls['certificates'].controls[i].get('finish')?.valid ?
+                                    '2.5px solid rgba(10, 102, 24, 0.4)' :
+                                    ''
+                                    "
+                    formControlName="finish"
+                    type="text"
+                    id="dd-mm-yyyy"
+                    data-slots="dmyh"
+                    class="form-control form-item input-item__date-item"
+									/>
+									<div *ngIf="form.controls['certificates'].controls[i].get('finish')?.hasError('dateValidator') && 
+									                  	form.controls['certificates'].controls[i].get('finish')?.touched">
+										<span class="form-link error-notice">
+											{{ form.controls['certificates'].controls[i].get('finish')?.errors!['dateValidator'].value }}
+										</span>
+									</div>
+									<div *ngIf="form.controls['certificates'].controls[i].hasError('rangeValidate')">
+										<span class="form-link error-notice">
+											{{ form.controls['certificates'].controls[i].errors!['rangeValidate'].value }}
+										</span>
+									</div>
 								</div>
 							</div>
 						</div>
-
 						<button (click)="handlingPick(i)" type="button" class="upload">Upload a certificate</button>
 					</div>
 					<input (change)="onFilePicked($event)" required class="hidden" id="file_{{i}}" type="file"
@@ -58,11 +115,14 @@
 				</div>
 			</ng-container>
 		</ng-container>
-		<span *ngIf="!showBlock" (click)="addCertificates()" class="form-link">Add certificate</span>
-		<button [disabled]="!showBlock ? form.invalid : false" [ngStyle]="{'margin-top':showBlock == true ? '-20px' : ''}" 
-						type="submit" class="submit-button btn"
-		>
-			Next
-		</button>
+		<span *ngIf="!showBlock" (click)="addCertificates()" class="form-link edu-link">Add certificate</span>
+		<div class="submit-block">
+			<button [disabled]="!showBlock ? form.invalid : false" [ngStyle]="{'margin-top':showBlock == true ? '-20px' : ''}"
+				type="submit" class="submit-button btn"
+			>
+				Next
+			</button>
+			<span (click)="backToPrevious()" class="form-link">Back</span>
+		</div>
 	</form>
 </div>
