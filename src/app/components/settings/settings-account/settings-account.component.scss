@@ -198,3 +198,88 @@
     }
 }
 
+@media (max-width: 768px) {
+    .form-group {
+        .select-phone {
+            width: 100%;
+            position: relative;
+        }
+    }
+
+    .form-group__file {
+
+        &-photo {
+            width: 140px;
+            height: 140px;
+            margin-right: 20px;
+        }
+        .link-btn {
+            margin-top: 18px;
+        }
+        label {
+            min-width: 180px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .form-group__file {
+
+        &-inner {
+            position: relative;
+            width: 100%;
+            padding-bottom: 65px;
+        }
+        &-photo {
+            width: 129px;
+            height: 129px;
+            margin-right: 14px;
+        }
+        label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            min-width: 100%;
+            justify-content: center;
+            margin-bottom: 0;
+        }
+        .form-group__label {
+            display: none;
+        }
+        .link-btn {
+            margin-bottom: 21px;
+        }
+    }
+    .form-group__file {
+        margin-bottom: 20px;
+    }
+    .form-group__networks {
+        margin-top: 20px;
+        margin-bottom: 20px;
+    }
+    .form-group__networks-inner {
+        width: 100%;
+    }
+    .form-group__networks .form-group__label {
+        margin-bottom: 14px;
+    }
+    .form-group__networks-item {
+        flex-direction: column;
+        align-items: flex-start;
+        width: 100%;
+    }
+    .form-group__networks-item .link-btn {
+        margin-top: 10px;
+    }
+    .form-group__networks .secondary-btn {
+        min-width: 100%;
+    }
+    .edit-photo {
+        flex-direction: column;
+
+        &__editor {
+            margin: 0 auto 20px;
+        }
+    }
+}

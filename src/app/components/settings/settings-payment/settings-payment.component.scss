@@ -50,7 +50,6 @@ h4.title {
         width: 100%;
         margin-bottom: 20px;
 
-        
         input {
             width: 100%;
             font-family: $main-font-family;
@@ -118,4 +117,27 @@ h4.title {
         margin-right: 0;
     }
 
+}
+
+@media (max-width: 480px) {
+    .settings-modal h3.title {
+        text-align: left;
+    }
+    .add-card__modal .settings-modal__btns .settings-action-btn {
+        width: 100%;
+        margin-bottom: 0;
+    }
+    .add-card__modal .form-group {
+        margin-bottom: 14px;
+    }
+    .add-card__modal .form-group.date-cvv input:nth-child(2n+1) {
+        margin-right: 11px;
+    }
+    .add-card__modal .form-group.date-cvv input {
+        width: calc(50% - 6px);
+    }
+    .settings-action-btn {
+        padding: 11px 15px;
+        height: 42px;
+    }
 }

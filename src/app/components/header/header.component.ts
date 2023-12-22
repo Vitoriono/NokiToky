@@ -35,14 +35,35 @@ export class HeaderComponent {
   currentUser: ICurrentUser | undefined;
   currentBalance: string = '00.00'; 
   @ContentChild(ModalComponent) Content_Modal!: ModalComponent;
-      
+
+  mobMenuVisible: boolean = false;
+  mobMenuBgVisible: boolean = false;
+  showSubMenu: string = '';
+  accountMenuVisible: boolean = false;
+
+  toggleBurgerMenu(): void {
+    this.mobMenuVisible = !this.mobMenuVisible;
+    this.mobMenuBgVisible = !this.mobMenuBgVisible;
+  }
+  
+  toggleSubMenu(menuItem: string) {
+    if (this.showSubMenu === menuItem) {
+      this.showSubMenu = '';
+    } else {
+      this.showSubMenu = menuItem;
+    }
+  }
+
+  toggleAccountMenu(): void {
+    this.accountMenuVisible = !this.accountMenuVisible;
+  }
+
   ngOnInit(){}
 
   showModal(){
     this.Content_Modal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
     this.Content_Modal.modal.show();
   }
-
 
   showTeacherDectory() {
     this.router.navigate(['/teacher-directory']);
