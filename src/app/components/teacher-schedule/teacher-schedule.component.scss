@@ -168,7 +168,7 @@
   transition: all 0.2s;
   border-radius: 13px;
   border: 2px solid $extra-light-grey-color;
-  width: 70px;
+  width: 120px;
   opacity: 0.3;
   top: 110%;
 }
@@ -332,10 +332,6 @@ th {
     font-weight: $body-weight-text;
   }
 
-  .gmt-list {
-    top: 850px;
-  }
-
   .teacher-schedule-timezone:hover .gmt-list {
     visibility: visible;
     opacity: 1;
@@ -367,5 +363,9 @@ th {
     border: 1px solid rgba(91, 101, 116, 0.5);
     cursor: pointer;
     margin: 10px auto;
+  }
+
+  .lang-list {
+    width: 300px;
   }
 }

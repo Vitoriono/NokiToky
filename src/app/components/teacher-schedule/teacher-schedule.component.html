@@ -22,11 +22,11 @@
 
       <div class="teacher-schedule-lang">
         <ng-container *ngIf="teacherDataArr">
-          <span class="teacher-schedule-lang_select">{{ teacherDataArr.languages[0].name | slice:0:3 }}</span>
+          <span class="teacher-schedule-lang_select">{{selectedLanguage}}</span>
 
           <ul class="lang-list" *ngFor="let teach of teacherDataArr.languages;">
             <ng-container *ngIf="teach.usage === 'Teaches'">
-            <li class="lang-list-item">{{ teach.name | slice: 0:3 }}</li>
+            <li (click)="selectLanguage(teach)" class="lang-list-item">{{ teach.name}}</li>
             </ng-container>
           </ul>
           <div class="teacher-schedule__img-container">
