@@ -6,13 +6,14 @@ import { PasswordRecoveryComponent } from './password-recovery/password-recovery
 import { AuthRoutingModule } from './auth-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { SharedModule } from '../shared/shared.module';
+import { ResetPasswordComponent } from './reset-password/reset-password.component';
 
 
 
 @NgModule({
   exports: [AuthComponent, RegistrationComponent, PasswordRecoveryComponent],
 
-  declarations: [AuthComponent, RegistrationComponent, PasswordRecoveryComponent],
+  declarations: [AuthComponent, RegistrationComponent, PasswordRecoveryComponent, ResetPasswordComponent],
 
   imports: [CommonModule, AuthRoutingModule, FormsModule, ReactiveFormsModule, SharedModule],
 })

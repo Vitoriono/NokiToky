@@ -19,6 +19,7 @@ export class PasswordRecoveryComponent implements OnInit{
   ) {}
   alertTypes = AlertType;
   form!: FormGroup;
+  formValid: boolean = false;
   disabled: boolean = false;
   ngOnInit(): void {
     this.getForm();
@@ -28,6 +29,11 @@ export class PasswordRecoveryComponent implements OnInit{
       email: new FormControl(null, [Validators.required, eMailValidator.email]),
     });
   }
+
+  changeFormStatus(){
+    this.formValid = !this.formValid
+  }
+
   onSubmit(form: FormGroup): void {
     const passwordRecovery = { ...form.value};
     if (form.valid) {
