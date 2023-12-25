@@ -10,8 +10,8 @@ import { Router } from '@angular/router';
   templateUrl: './reset-password.component.html',
   styleUrls: ['./reset-password.component.scss'],
 })
-export class ResetPasswordComponent implements OnInit{
-  tokenValid: boolean = false;
+export class ResetPasswordComponent implements OnInit {
+  tokenValid: boolean = true;
   showUserPasswordNew: boolean = false;
   showUserPasswordVerify: boolean = false;
   form!: FormGroup;
@@ -55,10 +55,23 @@ export class ResetPasswordComponent implements OnInit{
 
     this.authService.validateToken(userData).subscribe(
         (data) => {
-          if(data !== false){
+          if(data === false){
           this.tokenValid = !this.tokenValid
         }
         })
+  }
+
+  togglePasswordField(field: string) {
+    switch (field) {
+      case 'new':
+        this.showUserPasswordNew = !this.showUserPasswordNew;
+        break;
+      case 'verify':
+        this.showUserPasswordVerify = !this.showUserPasswordVerify;
+        break;
+      default:
+        break;
+    }
   }
 
   ngOnInit(): void {
@@ -67,7 +80,6 @@ export class ResetPasswordComponent implements OnInit{
       this.token = params['token'];
       this.currentEmail = params['email'];
     });
-
     this.validateToken(this.currentEmail, this.token)
   }
 }
