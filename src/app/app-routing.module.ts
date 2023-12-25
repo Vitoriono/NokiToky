@@ -3,12 +3,14 @@ import { RouterModule, Routes } from '@angular/router';
 import { MainPageComponent } from './pages/main-page/main-page.component';
 import { TeacherPageComponent } from './pages/teacher-page/teacher-page.component';
 import { TeacherDirectoryComponent } from './pages/teacher-directory/teacher-directory.component';
+import { ResetPasswordComponent } from './auth-module/reset-password/reset-password.component';
 
 
 const routes: Routes = [
   { path: '', component: MainPageComponent },
   { path: 'teacher-page', component: TeacherPageComponent },
-  { path: 'teacher-directory', component: TeacherDirectoryComponent}
+  { path: 'teacher-directory', component: TeacherDirectoryComponent},
+  { path: 'reset-password', component: ResetPasswordComponent}
 ];
 
 @NgModule({
