@@ -3,7 +3,6 @@ import { CurrentUserService } from 'src/app/services/current-user.service';
 import { TeachersService } from 'src/app/services/teachers.service';
 import { LessonDetails } from '../../interfaces/teacher.interfaces';
 import { Teacher } from '../../interfaces/teacher.interfaces';
-import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-teacher-schedule',
@@ -13,9 +12,12 @@ import { FormsModule } from '@angular/forms';
 export class TeacherScheduleComponent implements OnInit {
   currentTeacherID: number | undefined;
   selectedLanguage: string = '';
+
+  // МАССИВ currentScheduleArray ВРЕМЕННО ДЛЯ ДЕМОНСТРАЦИИ РАБОТЫ ПОСЛЕ.
+  // ПОЗЖЕ МАССИВ УБРАТЬ И РАСКОМЕНТИРОВАТЬ СТРОКУ 'this.currentScheduleArray = data;' В ngOnInit
   currentScheduleArray = [
     {
-      date: '2023-21-12',
+      date: '2023-29-12',
       timeSlots: [
         { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
         { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
@@ -28,24 +30,30 @@ export class TeacherScheduleComponent implements OnInit {
       ],
     },
     {
-      date: '2023-22-12',
-      timeSlots: [
-
-      ],
-    },
-    {
-      date: '2023-23-12',
+      date: '2024-03-01',
       timeSlots: [
         { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
         { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
         { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
         { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
         { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
-
+        { start: '14:00:00.0000000', finish: '15:00:00.0000000' },
+        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
+        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
+        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
       ],
     },
     {
-      date: '2023-24-12',
+      date: '2024-04-01',
+      timeSlots: [
+        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
+        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
+        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+      ],
+    },
+    {
+      date: '2024-10-01',
       timeSlots: [
         { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
         { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
@@ -54,7 +62,8 @@ export class TeacherScheduleComponent implements OnInit {
       ],
     },
   ];
-  scheduleDates: Number[] = [];
+  
+  scheduleDates: Date [] = [];
   languageId: number = 0;
   formattedData: any;
   currentUserId: number | undefined;
@@ -79,15 +88,50 @@ export class TeacherScheduleComponent implements OnInit {
     private currentUserService: CurrentUserService
   ) {}
 
-  cteateDatesArray() {
-    const today: Date = new Date();
-    this.scheduleDates.push(new Date(today).getDate());
-    for (let i = 1; i <= 6; i++) {
+  processScheduleDates() {
+    const today = new Date();
+  
+    this.currentScheduleArray = this.currentScheduleArray.filter(obj => {
+      const dateParts = obj.date.split('-');
+      const objDate = new Date(`${dateParts[0]}-${dateParts[2]}-${dateParts[1]}`);
+      return objDate >= today;
+    });
+  
+    const scheduleDates = [];
+    for (let i = 0; i <= 6; i++) {
       const nextDay = new Date();
       nextDay.setDate(today.getDate() + i);
-      this.scheduleDates.push(nextDay.getDate());
+      scheduleDates.push(nextDay);
+      this.scheduleDates.push(nextDay)
     }
+  
+    scheduleDates.forEach(date => {
+      const dateStr = this.getFormattedDateString(date);
+
+      if (!this.currentScheduleArray.find(obj => obj.date === dateStr) ) {
+        this.currentScheduleArray.push({
+          date: dateStr,
+          timeSlots: []
+        });
+      }
+    });
+  
+    this.currentScheduleArray.sort((a, b) => {
+      const dateA = new Date(`${a.date.split('-')[0]}-${a.date.split('-')[2]}-${a.date.split('-')[1]}`);
+      const dateB = new Date(`${b.date.split('-')[0]}-${b.date.split('-')[2]}-${b.date.split('-')[1]}`);
+      return dateA.getTime() - dateB.getTime();
+    });
+    return this.currentScheduleArray;
   }
+  
+  getFormattedDateString(date: Date): string {
+    const year = date.getFullYear();
+    const month = (date.getMonth() + 1).toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, '0');
+    return `${year}-${day}-${month}`;
+  }
+
+
 
   onScroll(event: Event) {
     let scrollContainer = event.target as HTMLElement;
@@ -100,14 +144,22 @@ export class TeacherScheduleComponent implements OnInit {
     this.renderer.setStyle(scrollIndicator, 'left', `${scrollProgress}%`);
   }
 
-  bookLesson(event: Event, timeSlot: any) {
-    console.log(timeSlot);
+  bookLesson(event: Event, timeSlot: any, selectedDate: any) {
+    const formateTime = timeSlot.start.slice(0,11);
+    const date = new Date(selectedDate);
+    const year = date.getFullYear();
+    const month = ('0' + (date.getMonth() + 1)).slice(-2);
+    const day = ('0' + date.getDate()).slice(-2);
+    const formattedDate = `${year}-${month}-${day}`;
     const lessonDetails: LessonDetails = {
       teacherId: this.teachersService.teacherDataArr.id,
-      languageId: 3,
-      scheduled: '2023-12-18T17:12:55.873Z',
+      languageId: this.languageId,
+      scheduled: `${formattedDate}T${formateTime}Z`,
       duration: 'Hour',
     };
+    
+   
+
     if (this.currentUserId) {
       const clickedElement = event.target as HTMLElement;
       if (clickedElement.textContent === '  -  ') {
@@ -115,21 +167,25 @@ export class TeacherScheduleComponent implements OnInit {
       } else {
         clickedElement.classList.toggle('select-by-current-user');
       }
-      this.teachersService.bookLesson(lessonDetails).subscribe((data) => {});
+      this.teachersService.setlessonDetails(lessonDetails);
     }
   }
 
   prepareData(currentScheduleArray: any[]) {
+    while (currentScheduleArray.length > 7){
+      currentScheduleArray.pop()
+    }
     const minLength = 5;
     const maxLength = Math.max(
       ...currentScheduleArray.map((item) => item.timeSlots.length)
     );
 
     const formattedData = [];
-    for (let i = 0; i < maxLength; i++) {
+    for (let i = 0; i < maxLength - 1; i++) {
       const row = currentScheduleArray.map((schedule) => {
         return schedule.timeSlots[i] || { start: '', finish: '' };
       });
+
       while (row.length < 7) {
         row.push({ start: '', finish: '' });
       }
@@ -154,18 +210,16 @@ export class TeacherScheduleComponent implements OnInit {
   ngOnInit(): void {
     this.teachersService.getSchedule().subscribe((data: any) => {
       // this.currentScheduleArray = data;
-      console.log(this.currentScheduleArray);
-
-      this.prepareData(this.currentScheduleArray);
+    this.processScheduleDates()
+    this.prepareData(this.currentScheduleArray);
     });
 
     this.currentUserService.getCurrentUser().subscribe((user: any) => {
       this.currentUserId = user.id;
     });
-    this.cteateDatesArray();
+
     this.teacherDataArr = this.teachersService.teacherDataArr;
     this.languageId = this.teacherDataArr.languages[0].id;
     this.selectedLanguage = this.teacherDataArr.languages[0].name;
-    console.log(this.teachersService.teacherDataArr);
   }
 }

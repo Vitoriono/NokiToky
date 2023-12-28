@@ -126,12 +126,17 @@
           <td class="teacher-table_day-numb">Вс</td>
         </tr>
         <tr>
-          <td *ngFor="let day of this.scheduleDates " class="teacher-table_day-numb">{{day}}</td>
+          <td *ngFor="let day of this.scheduleDates " class="teacher-table_day-numb">{{day | date: 'd'}}</td>
         </tr>
           <tr *ngFor="let row of formattedData">
-              <td *ngFor="let timeSlot of row" class="teacher-table_time" (click)="bookLesson($event, timeSlot)">
-                {{ timeSlot.start | slice: 0:5}} - {{ timeSlot.finish  | slice: 0:5 }}
+            <ng-container *ngFor="let timeSlot of row; let i = index">
+              <td
+                class="teacher-table_time"
+                (click)="bookLesson($event, timeSlot, scheduleDates[i])"
+              >
+                {{ timeSlot.start | slice: 0:5 }} - {{ timeSlot.finish | slice: 0:5 }}
               </td>
+            </ng-container>
           </tr>
       </table>
       </div>

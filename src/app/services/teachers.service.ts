@@ -9,6 +9,7 @@ import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable, Subject } from 'rxjs';
 import { baseURL  } from 'src/environments/environment';
+import { BehaviorSubject } from 'rxjs';
 
 
 @Injectable({
@@ -17,7 +18,16 @@ import { baseURL  } from 'src/environments/environment';
 export class TeachersService {
   teacherDataArr!: Teacher;
   currentTeacherId: number | undefined;
+
+
+  private info = new BehaviorSubject<any>(null);
+  lessonDetails = this.info.asObservable();
+
   constructor(private http: HttpClient) { }
+
+  setlessonDetails(data: any) {
+    this.info.next(data);
+  }
 
   getTeacherDataInfo(teacherData: Teacher){
     this.teacherDataArr = teacherData;
