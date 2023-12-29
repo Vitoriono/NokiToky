@@ -12,19 +12,13 @@ export class TeacherPageComponent implements OnInit {
   teach: any;
   talksCount: number = 0;
   teachCount: number = 0;
-  lessonDetails: LessonDetails = 
-  {
-    teacherId: 0,
-    languageId: 0,
-    scheduled: '',
-    duration: '',
-  };
+  reservedLessons: any;
   constructor(
     private teachersService: TeachersService,
     private router: Router,
   ) {
     this.teachersService.lessonDetails.subscribe(data => {
-      this.lessonDetails = data;
+      this.reservedLessons = data;
     });
   }
   teacherDataArr: Teacher = {
@@ -45,8 +39,11 @@ export class TeacherPageComponent implements OnInit {
     this.teachersService.languageLevelsStyles;
   
   bookLesson(){
-    this.teachersService.bookLesson(this.lessonDetails).subscribe((data) => {
+    this.reservedLessons.forEach((element: LessonDetails) => {
+      this.teachersService.bookLesson(element).subscribe((data) => {
+      });
     });
+
   } 
 
   getClass(prop: any) {

@@ -63,6 +63,7 @@ export class TeacherScheduleComponent implements OnInit {
     },
   ];
   
+  reservedLessons: LessonDetails [] = []
   scheduleDates: Date [] = [];
   languageId: number = 0;
   formattedData: any;
@@ -157,9 +158,8 @@ export class TeacherScheduleComponent implements OnInit {
       scheduled: `${formattedDate}T${formateTime}Z`,
       duration: 'Hour',
     };
-    
-   
-
+  
+    this.reservedLessons.push(lessonDetails)
     if (this.currentUserId) {
       const clickedElement = event.target as HTMLElement;
       if (clickedElement.textContent === '  -  ') {
@@ -167,7 +167,7 @@ export class TeacherScheduleComponent implements OnInit {
       } else {
         clickedElement.classList.toggle('select-by-current-user');
       }
-      this.teachersService.setlessonDetails(lessonDetails);
+      this.teachersService.setlessonDetails(this.reservedLessons);
     }
   }
 

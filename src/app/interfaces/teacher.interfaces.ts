@@ -47,6 +47,7 @@ export interface Teacher {
 }
 
 export interface LessonDetails {
+  [x: string]: any;
   teacherId: number;
   languageId: number;
   scheduled: string;
