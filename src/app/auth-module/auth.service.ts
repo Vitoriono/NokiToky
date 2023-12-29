@@ -60,4 +60,12 @@ export class AuthService {
   logOut(): Observable<unknown>{
     return this.http.post(`${baseURL}user/logout`, {});
   }
+
+  resetPassword(pass:{[key: string]: string}): Observable<unknown>{
+        return this.http.post<string>(`${baseURL}user/reset-password`, pass, {});
+  }
+
+  validateToken(pass:{[key: string]: string}): Observable<unknown>{
+    return this.http.post<string>(`${baseURL}user/validate-reset-token`, pass, {});
+  }
 }

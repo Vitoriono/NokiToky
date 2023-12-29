@@ -44,8 +44,6 @@
     }
 }
 
-
-
 :host ::ng-deep {
 
     h3.title {
@@ -134,4 +132,115 @@
         }
     }
 
+}
+
+@media (max-width: 992px) {
+    .settings-container {
+        flex-direction: column;
+        padding-top: 0;
+    }
+    .settings-nav {
+        width: 100%;
+        margin-right: 0;
+        border-bottom: 1px solid rgba($light-grey-color, 0.2);
+        margin-bottom: 32px;
+
+        ul {
+            display: flex;
+        }
+        &__item {
+            border-bottom: none;
+        }
+        &__item a {
+            padding: 24px 30px 24px 0;
+        }
+    }
+    .settings-inner {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .settings-nav {
+        overflow-x: hidden;
+
+        &::-webkit-scrollbar-thumb {
+            background-color: transparent;
+        }
+        ul {
+            overflow-x: auto;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+        }
+        ul::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+    }
+    .settings-inner {
+        padding: 0;
+    }
+    :host ::ng-deep {
+
+        .form-group {
+            flex-direction: column;
+
+            &__btns {
+                margin-left: 0;
+                flex-direction: row;
+            }
+        }
+        .form-group label, .form-group__label {
+            width: 100%;
+            min-width: 100%;
+            margin-bottom: 4px;
+        }
+        .form-group input:not([type="file"]), .form-group select {
+            width: 100%;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-nav {
+        margin-bottom: 20px;
+
+        &__item a {
+            padding: 16px 27px 16px 0;
+        }
+    }
+    :host ::ng-deep h3.title {
+        font-size: 16px;
+        margin-bottom: 20px;
+    }
+    :host ::ng-deep {
+        .settings-item__container {
+            padding: 20px 10px;
+        }
+    
+        .form-group {
+            margin-bottom: 14px;
+    
+            &__btns {
+                margin-top: 10px;
+            }
+        }
+        .form-group__file {
+            margin-bottom: 20px;
+        }
+        .form-group__btns {
+            flex-direction: column;
+        }
+        .form-group input.save-btn[type="submit"] {
+            margin-right: 0;
+            margin-bottom: 20px;
+            padding: 11px 15px;
+            height: 42px;
+        }
+        .form-group input.delete-btn[type="submit"] {
+            padding: 11px 15px;
+            height: 42px;
+        }
+    }
 }
