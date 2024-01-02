@@ -43,3 +43,10 @@
     opacity: 1;
     top: 0;
 }
+
+@media (max-width: 768px) {
+    .lessons-item__actions .lessons-modal {
+        top: calc(50% - 39px);
+        right: 16px;
+    }
+}

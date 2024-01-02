@@ -3,30 +3,36 @@
     <p class="settings-balance">$ 40.59</p>
     <button class="button settings-action-btn">Top up the balance</button>
 </div>
-<div class="settings-item__container">
-    <h3 class="title">Transaction Detail</h3>
-    <table class="transactions">
-        <tbody>
-            <tr class="transactions-titles">
-                <th>Time</th>
-                <th>Description</th>
-                <th>Amount (USD)</th>
-                <th>Status</th>
-                <th>Actions</th>
-            </tr>
-            <tr *ngFor="let transaction of transactions" class="transactions-item">
-                <td>{{ transaction.time | date: 'MMM d, y HH:mm' }}</td>
-                <td>{{ transaction.description }}</td>
-                <td>{{ transaction.amount| number: '1.2-2'}}</td>
-                <td>{{ transaction.status }}</td>
-                <td>
-                    <button (click)="openTransactionDetailsModal(transactionDetailsModal, transaction)" class="link-btn">View details</button>
-                    <br>
-                    <a href="#" class="link-btn">Download Receipt</a>
-                </td>
-            </tr>
-        </tbody>
-    </table>
+<div class="settings-balance__wrap">
+    <div class="settings-balance__inner">
+        <div class="settings-item__container">
+            <div class="settings-item__inner">
+                <h3 class="title">Transaction Detail</h3>
+                <table class="transactions">
+                    <tbody>
+                        <tr class="transactions-titles">
+                            <th>Time</th>
+                            <th>Description</th>
+                            <th>Amount (USD)</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        <tr *ngFor="let transaction of transactions" class="transactions-item">
+                            <td>{{ transaction.time | date: 'MMM d, y HH:mm' }}</td>
+                            <td>{{ transaction.description }}</td>
+                            <td>{{ transaction.amount| number: '1.2-2'}}</td>
+                            <td>{{ transaction.status }}</td>
+                            <td>
+                                <button (click)="openTransactionDetailsModal(transactionDetailsModal, transaction)" class="link-btn">View details</button>
+                                <br>
+                                <a href="#" class="link-btn">Download Receipt</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
 </div>
 
 <ng-template #transactionDetailsModal>

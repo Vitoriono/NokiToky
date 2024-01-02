@@ -1,0 +1,19 @@
+.form-group input.save-btn {
+    margin-right: 0;
+}
+
+@media (max-width: 768px) {
+    .form-group input.save-btn {
+        max-width: 208px;
+    }
+}
+
+@media (max-width: 480px) {
+    .form-group__btns {
+        margin-top: 20px;
+    }
+    .form-group input.save-btn[type=submit] {
+        margin-bottom: 0;
+        max-width: 100%;
+    }
+}

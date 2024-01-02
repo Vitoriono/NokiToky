@@ -92,9 +92,23 @@ img {
   max-height: 100%;
 }
 .container {
-  max-width: 1200px;
+  max-width: 1210px;
   margin: 0 auto;
-  padding: 0 15px;
+  padding: 0 20px;
+}
+
+.forms-container {
+  max-width: 470px;
+  border-radius: 20px;
+  padding-top: 29px;
+
+  @media (max-width: 425px) {
+    max-width: 390px;
+  }
+
+  @media (max-width: 375px) {
+    max-width: 335px;
+  }
 }
 
 .forms-container {
@@ -454,6 +468,7 @@ img {
   background-color: $white-color;
   border-radius: 20px;
   border: none;
+  margin: 0 auto;
 }
 .settings-modal {
   padding: 30px 30px;
@@ -461,21 +476,43 @@ img {
 .settings-modal h3.title {
   margin-bottom: 30px;
 }
-
-// .ngx-ic-overlay {
-//   width: 100%!important;
-//   height: 100%!important;
-//   margin: 0!important;
-// }
 image-cropper {
   padding: 0 !important;
 }
-// .ngx-ic-cropper {
-//   width: 100%!important;
-//   height: 100%!important;
-//   margin: 0!important;
-//   top: 0!important;
-// }
+
+@media (max-width: 480px) {
+  .settings-action-btn {
+    width: 100%;
+  }
+  .modal-content {
+    width: calc(100% - 40px);
+  }
+  .settings-modal {
+    padding: 20px 10px;
+  }
+  .settings-modal h3.title {
+    margin-bottom: 20px;
+    font-size: 16px;
+    text-align: center;
+  }
+  .settings-modal__btns {
+    margin-top: 20px;
+    flex-direction: column;
+
+    .settings-action-btn {
+      width: 100%;
+      margin-bottom: 20px;
+      margin-right: 0;
+      padding: 11px 15px;
+      height: 42px;
+    }
+    .settings-cancel-btn {
+      width: 100%;
+      padding: 11px 15px;
+      height: 42px;
+    }
+  }
+}
 
 @media screen and (max-width: 377px) {
   .container {
