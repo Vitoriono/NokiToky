@@ -123,12 +123,10 @@ export class FiltersBlockComponent {
         debounceTime(700),
         distinctUntilChanged()
       )
-      .subscribe((value) => {
-        this.phraze = value;
+      .subscribe((name) => {
+        this.phraze = name;
         this.teacherServ
-          .getTeachersByParameter(
-            `phraze=${value}&languageId=${this.languageId}&languageLevel=${this.languageLevel}`
-          )
+          .filterTeachers(name, this.languageId, this.languageLevel)
           .subscribe((teachers) => {
             this.filtersApplyEvent.emit(teachers)
           });
@@ -146,9 +144,7 @@ export class FiltersBlockComponent {
   setLanguageItem(language: string, id: number) {
     this.languageId = id;
     this.teacherServ
-      .getTeachersByParameter(
-        `phraze=${this.phraze}&languageId=${id}&languageLevel=${this.languageLevel}`
-      )
+      .filterTeachers(this.phraze, id, this.languageLevel)
       .subscribe((teachers) => {
         this.filtersApplyEvent.emit(teachers)
       });
@@ -241,9 +237,7 @@ export class FiltersBlockComponent {
   setMoreInfoItem(moreInfo: string) {
     this.languageLevel = moreInfo;
     this.teacherServ
-      .getTeachersByParameter(
-        `phraze=${this.phraze}&languageId=${this.languageId}&languageLevel=${moreInfo}`
-      )
+      .filterTeachers(this.phraze, this.languageId, moreInfo)
       .subscribe((teachers) => {
         this.filtersApplyEvent.emit(teachers)
       });
