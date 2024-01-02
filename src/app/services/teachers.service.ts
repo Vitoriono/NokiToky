@@ -47,8 +47,10 @@ export class TeachersService {
 
   // Method for filtration
   
-  getTeachersByParameter(param: string): Observable<Array<Teacher>> {
-    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?${param}`).pipe(
+  filterTeachers(nameTeacher: string, languageId: number, languageLevel: string): Observable<Array<Teacher>> {
+    return this.http.get<TeacherApiResponse>(
+      `${baseURL}teachers/page?phraze=${nameTeacher}&languageId=${languageId}&languageLevel=${languageLevel}`
+      ).pipe(
       map((response) => {
         return response.items.map((teacher) => {
           const minPrice = Math.min(
