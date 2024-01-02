@@ -81,3 +81,53 @@
         font-weight: $title-weight-text;
     }
 }
+
+@media (max-width: 768px) {
+    .settings-balance__wrap {
+        overflow-x: hidden;
+        margin-right: -20px;
+    
+        &::-webkit-scrollbar-thumb {
+            background-color: transparent;
+        }
+        .settings-item__container {
+            border-radius: 20px 0 0 20px;
+            padding: 0;
+        }
+
+        .settings-item__inner {
+            overflow-x: auto;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+            white-space: nowrap;
+            padding: 20px 10px;
+        }
+        .settings-item__inner::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .settings-action-btn {
+        padding: 11px 15px;
+        height: 42px;
+        width: 100%;
+    }
+    .transaction-details {
+        li {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 14px;
+        }
+        li > p:first-child {
+            margin-bottom: 4px;
+        }
+    }
+    .transaction__modal .settings-action-btn {
+        width: 100%;
+        margin-bottom: 0;
+    }
+    
+}

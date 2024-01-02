@@ -23,18 +23,24 @@ export class ScheduledLessonsComponent {
     });
   }
 
-  openActionsModal(index: number) {
-    if (this.selectedIndex === -1) {
-      this.selectedIndex = index;
-      this.showShadowBg = true;
-      this.showModal[index] = true;
-    } else if (this.selectedIndex === index) {
-      this.selectedIndex = -1;
-      this.showShadowBg = false;
-      this.showModal[index] = false;
+  openModalLessonActions(index: number) {
+    if (window.innerWidth < 480) {
+      this.selectedIndex = this.selectedIndex === index ? -1 : index;
+      this.showShadowBg = this.selectedIndex !== -1;
+      this.showModal[index] = this.selectedIndex !== -1;
+    } else {
+      if (this.selectedIndex === -1) {
+        this.selectedIndex = index;
+        this.showShadowBg = true;
+        this.showModal[index] = true;
+      } else if (this.selectedIndex === index) {
+        this.selectedIndex = -1;
+        this.showShadowBg = false;
+        this.showModal[index] = false;
+      }
     }
   }
-
+  
   closeActionsModal(event: MouseEvent) {
     if (this.selectedIndex !== -1) {
       const modalElement = document.getElementById('modal' + this.selectedIndex);

@@ -53,6 +53,7 @@
     position: absolute;
     right: 30px;
     top: calc(50% - 16px);
+    user-select: none;
   }
   &:hover .arrow-btn {
     background-color: $extra-light-grey-color;
