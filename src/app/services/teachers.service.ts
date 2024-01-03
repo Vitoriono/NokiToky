@@ -44,4 +44,27 @@ export class TeachersService {
       })
     );
   }
+
+  // Method for filtration
+  
+  filterTeachers(nameTeacher: string, languageId: number, languageLevel: string): Observable<Array<Teacher>> {
+    return this.http.get<TeacherApiResponse>(
+      `${baseURL}teachers/page?phraze=${nameTeacher}&languageId=${languageId}&languageLevel=${languageLevel}`
+      ).pipe(
+      map((response) => {
+        return response.items.map((teacher) => {
+          const minPrice = Math.min(
+            ...teacher.languages.map((lang) => lang.price)
+          );
+          return { ...teacher, minPrice };
+        });
+      })
+    );
+  }
+
+  // Method for pagination
+
+  getPaginateParams(pageSize: number, page: number): Observable<TeacherApiResponse> {
+    return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?pageSize=${pageSize}&page=${page}`);
+  }
 }

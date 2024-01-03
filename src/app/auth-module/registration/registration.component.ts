@@ -46,18 +46,15 @@ export class RegistrationComponent {
     });
   }
 
-  onSubmit(form: FormGroup): void {
-    const registration = { ...form.value, rememberMe: this.rememberMe };
+    onSubmit(form: FormGroup): void {
+    // const registration = { ...form.value, rememberMe: this.rememberMe };
     if (form.valid) {
-      this.authService.registrate(registration).subscribe(
-        (data) => {
-          this.authService.setRegistration({
-            ...form.value,
-            rememberMe: this.rememberMe,
-          });
-          this.formSwichService.setFormUser(UserFormList.languages);
-        }
-    )}
+      this.authService.setRegistration({
+        ...form.value,
+        rememberMe: this.rememberMe,
+      });
+      this.formSwichService.setFormUser(UserFormList.languages);
+    }
     this.disabled = true;
   }
 

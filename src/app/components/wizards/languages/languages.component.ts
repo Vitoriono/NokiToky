@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { Output, EventEmitter } from '@angular/core';
+import { SharedService } from 'src/app/shared/services/shared.service';
+import { IRequestLanguages } from 'src/app/interfaces/request-data.interfaces';
 
 @Component({
   selector: 'app-languages',
@@ -9,34 +11,35 @@ import { Output, EventEmitter } from '@angular/core';
   styleUrls: ['./languages.component.scss'],
 })
 export class LanguagesComponent implements OnInit {
-  constructor(private formSwichService: FormSwichService) {}
+  constructor(
+    private formSwichService: FormSwichService,
+    private sharedService: SharedService
+  ) {}
 
   languageId!: number;
   index!: number | undefined;
   disabled: boolean = true;
   showLanguageList!: boolean;
 
-  languageList: Array<string> = [
-    'English',
-    'French',
-    'German',
-    'Spanish',
-    'Chinese',
-    'Japanese',
-  ];
+  languageList!: Array<IRequestLanguages>;
 
   anotherLanguageList = ['Portuguese', 'Vietnamese', 'Greek', 'Italian'];
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.sharedService.getAllLanguages()
+      .subscribe(languages => {
+        this.languageList = languages
+      });
+  }
 
   @Output() newItemEvent = new EventEmitter();
   invokeParent() {
     this.newItemEvent.emit();
   }
 
-  setLanguage(index: number): void {
-    this.languageId = index + 1;
-    this.index = index;
+  setLanguage(id: number): void {
+    this.languageId = id;
+    this.index = id;
     this.disabled = false;
   }
 
