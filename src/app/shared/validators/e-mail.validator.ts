@@ -9,7 +9,7 @@ export class eMailValidator {
     if (result) {
       return null;
     } else {
-      return { emailIncorrect: { value } };
+      return { "emailIncorrect": { value: 'Incorrect email format' } };
     }
   }
 }

@@ -74,10 +74,10 @@ h3 {
   }
 }
 
-.input-block {
-  position: relative;
-  margin-bottom: 20px;
-}
+// .input-block {
+//   position: relative;
+//   margin-bottom: 20px;
+// }
 
 .input-block__show-password {
   right: 25px;
@@ -100,15 +100,6 @@ form {
   @media (max-width: 425px) {
     margin: 20px 20px 30px 20px;
   }
-}
-
-.error-notice{
-  margin-left: 18px;
-  text-decoration: none;
-}
-
-.error-block{
-  padding-top: 4px;
 }
 
 label {

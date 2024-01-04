@@ -24,14 +24,10 @@ export class TeacherRegistrationService {
       })
   }
 
-  formateDate(date: string){
-    let formatedDate =  date.split(" ".repeat(8))
-      .map((x: string) => x.trim())
-      .reverse()
-      .join('-')
-
-    return new Date(formatedDate); 
-  }
+  formateDate(date: string) {
+    let formatedDate = `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`
+    return new Date(formatedDate);
+  };
 
   validExistItem(addCount: number, deleteCount: number){
     return addCount === deleteCount ?

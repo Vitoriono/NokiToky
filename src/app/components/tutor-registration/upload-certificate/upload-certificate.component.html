@@ -26,7 +26,7 @@
 							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('name')?.valid"></span>
 							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('name')?.invalid && 
 							                 form.controls['certificates'].controls[i].get('name')?.touched">
-								<span class="form-link error-notice">Error</span>
+								<span class="form-link error-education">Error</span>
 							</div>
 						</div>
 						<div class="form-group__input-item input-block">
@@ -35,7 +35,7 @@
 							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('description')?.valid"></span>
 							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('description')?.invalid && 
 														                 form.controls['certificates'].controls[i].get('description')?.touched">
-								<span class="form-link error-notice">Error</span>
+								<span class="form-link error-education">Error</span>
 							</div>
 						</div>
 						<div class="form-group__input-item input-block">
@@ -44,7 +44,7 @@
 							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('authority')?.valid"></span>
 							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('authority')?.invalid && 
 																					                 form.controls['certificates'].controls[i].get('authority')?.touched">
-								<span class="form-link error-notice">Error</span>
+								<span class="form-link error-education">Error</span>
 							</div>
 						</div>
 						<div class="form-group__input-item ">
@@ -63,15 +63,12 @@
                                     ''
                                     "
                     formControlName="start"
-                    type="text"
-                    class="period-froms"
-                    id="dd-mm-yyyy"
-                    data-slots="dmyh"
-                    class="form-control form-item input-item__date-item some"
+					[mask]="dateMask"				
+            		class="period-froms form-control form-item input-item__date-item some"
 									/>
 									<div *ngIf="form.controls['certificates'].controls[i].get('start')?.hasError('dateValidator') && 
 									                                    	form.controls['certificates'].controls[i].get('start')?.touched">
-										<span class="form-link error-notice">
+										<span class="form-link error-education">
 											{{ form.controls['certificates'].controls[i].get('start')?.errors!['dateValidator'].value }}
 										</span>
 									</div>
@@ -89,19 +86,17 @@
                                     ''
                                     "
                     formControlName="finish"
-                    type="text"
-                    id="dd-mm-yyyy"
-                    data-slots="dmyh"
+                    [mask]="dateMask"
                     class="form-control form-item input-item__date-item"
 									/>
 									<div *ngIf="form.controls['certificates'].controls[i].get('finish')?.hasError('dateValidator') && 
 									                  	form.controls['certificates'].controls[i].get('finish')?.touched">
-										<span class="form-link error-notice">
+										<span class="form-link error-education">
 											{{ form.controls['certificates'].controls[i].get('finish')?.errors!['dateValidator'].value }}
 										</span>
 									</div>
 									<div *ngIf="form.controls['certificates'].controls[i].hasError('rangeValidate')">
-										<span class="form-link error-notice">
+										<span class="form-link error-education">
 											{{ form.controls['certificates'].controls[i].errors!['rangeValidate'].value }}
 										</span>
 									</div>
@@ -111,7 +106,7 @@
 						<button (click)="handlingPick(i)" type="button" class="upload">Upload a certificate</button>
 					</div>
 					<input (change)="onFilePicked($event)" required class="hidden" id="file_{{i}}" type="file"
-						accept=".odt, .pdf, .doc">
+						accept=".odt, .pdf, .doc, .docx">
 				</div>
 			</ng-container>
 		</ng-container>

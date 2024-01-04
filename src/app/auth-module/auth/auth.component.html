@@ -26,7 +26,7 @@
       />
       <span class="input-correct" *ngIf="form.controls['email'].valid"></span>
       <div class="error-block" *ngIf="form.controls['email'].invalid && form.controls['email'].touched">
-        <span class="form-link error-notice">Error</span>
+        <span class="form-link error-block__notice">Error</span>
       </div>
     </div>
     <div class="input-block input-password">
@@ -38,13 +38,13 @@
         [type]="!swap ? password : text"
         class="form-control form-item"
       />
-      <span class="input-correct" *ngIf="form.controls['password'].valid"></span>
       <div *ngIf="form.controls['password'].invalid" (click)="swap = !swap" class="input-block__show-password">
         <img *ngIf="!swap" src="assets/images/iconamoon_eye-off-fill.svg" />
         <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
       </div>
+      <span class="input-correct" *ngIf="form.controls['password'].valid"></span>
       <div class="error-block" *ngIf="form.controls['password'].invalid && form.controls['password'].touched">
-        <span class="form-link error-notice">Error</span>
+        <span class="form-link error-block__notice">Error</span>
       </div>
     </div>
     <span class="form-link" (click)="leadToPassRecovery()"

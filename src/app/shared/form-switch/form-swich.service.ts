@@ -16,7 +16,7 @@ export class FormSwichService {
     this.formsUser$.next(forms);
   }
 
-  private formsTutor$ = new BehaviorSubject<TutorFormList>( TutorFormList.uploadCertificate );
+  private formsTutor$ = new BehaviorSubject<TutorFormList>( TutorFormList.beginningForm );
   public tutorValue$ = this.formsTutor$.asObservable();
 
   setFormTutor(forms: TutorFormList): void {

@@ -2,12 +2,12 @@
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<h4>Description</h4>
-		<div class="input-block" >
+		<div class="input-block upload-block" >
 			<label for="description">Description</label>
 			<input class="form-control form-item" required formControlName="description" />
-			<span class="input-correct" *ngIf="form.controls['description'].valid"></span>
+			<span class="input-correct upload-correct" *ngIf="form.controls['description'].valid"></span>
 			<div class="error-block" *ngIf="form.controls['description'].invalid && form.controls['description'].touched">
-				<span class="form-link error-notice">Error</span>
+				<span class="form-link error-block__notice">Error</span>
 			</div>
 		</div>
 		<h4>Upload a video</h4>

@@ -149,6 +149,20 @@ img {
   cursor: pointer;
 }
 
+.input-block {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.error-block{
+  padding-top: 4px;
+
+  &__notice{
+    margin-left: 18px;
+    text-decoration: none;
+  }
+}
+
 .form-link{
   font-size: $body-size-text;
   font-weight: $body-weight-text;

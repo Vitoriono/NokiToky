@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators, FormBuilder, FormArray } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import {
-  DIVIDER,
-  QUANTITY_FIRST_CHARS,
-  QUANTITY_NEXT_CHARS,
-} from 'src/app/constants/tutor-registration.constants';
+import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { LeadToFourthStep, LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
@@ -28,6 +24,7 @@ export class UploadCertificateComponent {
 
   showBlock: boolean = false;
   forms!: FormGroup
+  dateMask = `00${DIVIDER}00${DIVIDER}0000`;
   
   form = this.formBuilder.group({
     certificates: this.formBuilder.array([])
@@ -35,50 +32,6 @@ export class UploadCertificateComponent {
   
   get certificates(){
     return this.form.controls['certificates'] as FormArray;
-  }
-
-  maskOfDate(){
-    setTimeout(() => {
-      for (const elem of document.querySelectorAll('#dd-mm-yyyy')) {
-      
-        const val: any = elem.getAttribute('id'),
-              pattern = val.replace(/-/g, DIVIDER),
-              slots = new Set((elem as HTMLInputElement).dataset['slots'] || '_'),
-              prev = ((j) => Array.from(pattern, (item, i) => (slots.has(item as string) ? (j = i + 1) : j)))(0),
-              first = [...pattern].findIndex((item) => slots.has(item)),
-              accept = new RegExp((elem as HTMLInputElement).dataset['accept'] || '\\d', 'g'),
-
-        clean = (input: any) => {
-          input = input.match(accept) || [];
-          return Array.from(pattern, (item) =>
-            input[0] === item || slots.has(item as string) ? input.shift() || item : item
-          );
-        },
-
-        format = () => {
-          const [i, j] = [(elem as HTMLInputElement).selectionStart, (elem as HTMLInputElement).selectionEnd ]
-                .map((i) => { i = clean((elem as HTMLInputElement).value.slice(0, i as number))
-                  .findIndex((item) => slots.has(item));
-                    return i < 0 ? prev[prev.length - 1] : back ? prev[i - 1] || first : i;
-                });
-
-          (elem as HTMLInputElement).value = clean((elem as HTMLInputElement).value).join(``);
-          let repl = (elem as HTMLInputElement).value.toString();
-        
-          if ((elem as HTMLInputElement).value !== '') {
-            (elem as HTMLInputElement).value = repl.replace(/[A-Za-zА-Яа-яЁё]/g, '');
-          }
-          (elem as HTMLInputElement).setSelectionRange(i, j);
-          back = false;
-        };
-
-        let back = false;
-        elem.addEventListener('keydown', (e) => (back = (e as any).key === 'Backspace'));
-        elem.addEventListener('input', format);
-        elem.addEventListener('focus', format);
-        elem.addEventListener( 'blur', () => (elem as HTMLInputElement).value === pattern && ((elem as HTMLInputElement).value = ''));
-      }
-    }, 200)
   }
 
   addCertificates(){
@@ -94,7 +47,6 @@ export class UploadCertificateComponent {
         }),
     }, {validators: groupValidator});
     this.certificates.push(this.forms);
-    this.maskOfDate();
   }
 
   ngOnInit(): void {
@@ -135,6 +87,7 @@ export class UploadCertificateComponent {
   }
 
   onSubmit(form: FormGroup): void {
+
 
     form.value.certificates.find((elem: any) => {
       elem.start = this.teacherRegistrationService.formateDate(elem.start)

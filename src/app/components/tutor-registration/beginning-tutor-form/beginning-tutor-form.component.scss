@@ -1,5 +1,4 @@
 @import "variables";
-
 @mixin arrow-bottom {
   content: "";
   position: absolute;
@@ -12,22 +11,9 @@
   cursor: pointer;
 }
 
-.input-block {
-  position: relative;
-}
-
-.input-correct {
+.begin-correct {
   top: 59px;
-}  
-
-.error-notice {
-  margin-left: 18px;
-  text-decoration: none;
-}
-
-.error-block {
-  padding-top: 4px;
-}
+} 
 
 .form-group {
   padding: 20px 30px 30px 30px;

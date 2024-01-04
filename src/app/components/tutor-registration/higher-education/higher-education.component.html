@@ -24,7 +24,7 @@
                  *ngIf="form.controls['educations'].controls[i].get('university')?.invalid && 
                  form.controls['educations'].controls[i].get('university')?.touched"
             >
-              <span class="form-link error-notice">Error</span>
+              <span class="form-link error-education">Error</span>
             </div>
             </div>
             <div class="form-group__input-item input-block">
@@ -35,7 +35,7 @@
                    *ngIf="form.controls['educations'].controls[i].get('degree')?.invalid && 
                    form.controls['educations'].controls[i].get('degree')?.touched"
               >
-                <span class="form-link error-notice">Error</span>
+                <span class="form-link error-education">Error</span>
               </div>
             </div>
             <div class="form-group__input-item input-block">
@@ -46,7 +46,7 @@
                    *ngIf="form.controls['educations'].controls[i].get('specialty')?.invalid && 
                    form.controls['educations'].controls[i].get('specialty')?.touched"
               >
-                <span class="form-link error-notice">Error</span>
+                <span class="form-link error-education">Error</span>
               </div>
             </div>
             <div class="form-group__input-item">
@@ -65,15 +65,12 @@
                                     ''
                                     "
                     formControlName="start"
-                    type="text"
-                    class="period-froms"
-                    id="dd-mm-yyyy"
-                    data-slots="dmyh"
-                    class="form-control form-item input-item__date-item "
+                    [mask]="dateMask"
+                    class="form-control form-item input-item__date-item period-froms"
                   />
                   <div *ngIf="form.controls['educations'].controls[i].get('start')?.hasError('dateValidator') && 
                                     	form.controls['educations'].controls[i].get('start')?.touched">
-                    <span class="form-link error-notice">
+                    <span class="form-link error-education">
                       {{ form.controls['educations'].controls[i].get('start')?.errors!['dateValidator'].value }}
                     </span>
                   </div>
@@ -91,19 +88,17 @@
                                     ''
                                     "
                     formControlName="finish"
-                    type="text"
-                    id="dd-mm-yyyy"
-                    data-slots="dmyh"
+                    [mask]="dateMask"
                     class="form-control form-item input-item__date-item"
                   />
                   <div *ngIf="form.controls['educations'].controls[i].get('finish')?.hasError('dateValidator') && 
                   	form.controls['educations'].controls[i].get('finish')?.touched">
-                    <span class="form-link error-notice">
+                    <span class="form-link error-education">
                       {{ form.controls['educations'].controls[i].get('finish')?.errors!['dateValidator'].value }}
                     </span>
                   </div>
                   <div *ngIf="form.controls['educations'].controls[i].hasError('rangeValidate')">
-                    <span class="form-link error-notice">
+                    <span class="form-link error-education">
                       {{ form.controls['educations'].controls[i].errors!['rangeValidate'].value }}
                     </span>
                   </div>

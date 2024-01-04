@@ -6,6 +6,7 @@ import { AuthModule } from '../auth-module/auth.module';
 import { SharedModule } from '../shared/shared.module';
 import { SwiperModule } from 'swiper/angular';
 import { ImageCropperModule } from 'ngx-image-cropper';
+import { NgxMaskModule } from 'ngx-mask';
 
 import {
   FaqComponent,
@@ -113,6 +114,7 @@ import {
     ReactiveFormsModule,
     ImageCropperModule,
     SwiperModule,
+    NgxMaskModule.forRoot()
   ],
 
 })

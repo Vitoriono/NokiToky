@@ -21,7 +21,6 @@ import { BsModalService } from 'ngx-bootstrap/modal';
 import { CardNumberPipe } from './pipes/card-number.pipe';
 import { CardExpirationPipe } from './pipes/card-expiration.pipe';
 
-
 @NgModule({
 
   declarations: [AppComponent, CardNumberPipe, CardExpirationPipe],
