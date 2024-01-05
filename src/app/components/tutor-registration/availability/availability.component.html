@@ -59,9 +59,12 @@
 				</span>
 			</div>
 		</div>
-		<button [disabled]="disabled" (click)="complete()" type="submit" class="submit-button btn">
-			Next
-		</button>
+		<div class="submit-block">
+			<button [disabled]="disabled" (click)="complete()" type="submit" class="submit-button btn">
+				Next
+			</button>
+			<span (click)="backToPrevious()" class="form-link">Back</span>
+		</div>
 	</div>
 </div>
 

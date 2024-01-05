@@ -92,14 +92,8 @@ export class BeginningTutorFormComponent {
 
   getForm(): void {
     this.form = new FormGroup({
-      firstName: new FormControl('', [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
-      lastName: new FormControl('', [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
+      firstName: new FormControl('', [ Validators.required, Validators.minLength(2)]),
+      lastName: new FormControl('', [ Validators.required, Validators.minLength(2)]),
     });
   }
 

@@ -1,9 +1,9 @@
-import { Component, ElementRef, ViewChild } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { fromEvent } from 'rxjs';
 import { WARNING_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
-import { LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToInitialStep, LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
@@ -25,6 +25,7 @@ export class UploadPhotoComponent {
   ) {}
 
   @ViewChild('file', { static: true }) input!: ElementRef | undefined;
+
 
   imageChangedEvent: Event | undefined;
   croppedImage!: Blob | undefined | null;
@@ -107,6 +108,10 @@ export class UploadPhotoComponent {
       .validExistItem(this.addCount, this.deleteCount);
     this.savedEvent = undefined;
     this.urlPhoto = undefined;
+  }
+
+  backToPrevious() {
+    this.formSwichService.setFormTutor(TutorFormList.beginningForm);
   }
 
   leadToUploadCertificate() {

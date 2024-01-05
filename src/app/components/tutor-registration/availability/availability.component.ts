@@ -1,7 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
-import { LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToFifthStep, LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
@@ -138,6 +138,10 @@ export class AvailabilityComponent {
     this.schedule[this.indexScheduleItem].time
       .splice(this.indexDeleteTime, 1);
     this.showDeleteItem = false;  
+  }
+
+  backToPrevious() {
+    this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
   }
 
   complete() {

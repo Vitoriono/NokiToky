@@ -1,12 +1,8 @@
 import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators, FormBuilder, FormArray } from '@angular/forms';
 import { Store } from '@ngrx/store';
-import {
-  DIVIDER,
-  QUANTITY_FIRST_CHARS,
-  QUANTITY_NEXT_CHARS,
-} from 'src/app/constants/tutor-registration.constants';
-import { LeadToFourthStep } from 'src/app/reducers/change-template/change.actions';
+import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
+import { LeadToFourthStep, LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
@@ -28,6 +24,7 @@ export class UploadCertificateComponent {
 
   showBlock: boolean = false;
   forms!: FormGroup
+  dateMask = `00${DIVIDER}00${DIVIDER}0000`;
   
   form = this.formBuilder.group({
     certificates: this.formBuilder.array([])
@@ -60,16 +57,6 @@ export class UploadCertificateComponent {
     this.showBlock = !this.showBlock;
   }
 
-  addSpaces(event: Event) {
-    let inputLenth = (event.target as HTMLInputElement).value.length;
-    if (
-      inputLenth === QUANTITY_FIRST_CHARS ||
-      inputLenth === QUANTITY_NEXT_CHARS
-    ) {
-      (event.target as HTMLInputElement).value += DIVIDER;
-    }
-  }
-
   handlingPick(index: any): void {
     const element: HTMLElement | null = document.getElementById(`file_${index}`);
       element?.click()
@@ -95,7 +82,12 @@ export class UploadCertificateComponent {
       .certificateFile.base64Content = null;
   }
 
+  backToPrevious() {
+    this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
+  }
+
   onSubmit(form: FormGroup): void {
+
 
     form.value.certificates.find((elem: any) => {
       elem.start = this.teacherRegistrationService.formateDate(elem.start)

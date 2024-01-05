@@ -44,7 +44,9 @@ $messageColor: white;
 }
 
 .error-message{
-  font-size: 27px;
+  display: block;
+  margin: 2px 0;
+  font-size: 22px;
 }
 
 .danger {

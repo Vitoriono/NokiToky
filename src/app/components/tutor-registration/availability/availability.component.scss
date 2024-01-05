@@ -16,7 +16,7 @@ h4 {
 }
 
 .selector-group {
-  padding: 20px 30px 30px 30px;
+  padding: 20px 30px 20px 30px;
 
   @media (max-width: 425px) {
     padding: 20px 20px 30px 20px;
@@ -271,4 +271,17 @@ img {
   br {
     display: none;
   }
+}
+
+.form-link {
+  text-align: center;
+}
+
+.submit-button {
+  margin-bottom: 20px;
+}
+
+.submit-block {
+  display: flex;
+  flex-direction: column;
 }

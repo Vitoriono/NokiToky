@@ -24,6 +24,7 @@
         type="text"
         class="form-control form-item form-email"
       />
+      <app-validate-notice [formValid]="form" [controlValid]="'firstName'"></app-validate-notice>
     </div>
     <div class="input-block">
       <label for="name">Last name</label>
@@ -33,6 +34,7 @@
         type="text"
         class="form-control form-item form-email"
       />
+      <app-validate-notice [formValid]="form" [controlValid]="'lastName'"></app-validate-notice>
     </div>
     <div class="input-block">
       <label for="email">E-mail</label>
@@ -42,6 +44,7 @@
         type="email"
         class="form-control form-item"
       />
+      <app-validate-notice [formValid]="form" [controlValid]="'email'"></app-validate-notice>
     </div>
     <div class="input-block input-password">
       <label for="password">Password</label>
@@ -51,10 +54,11 @@
         [type]="!swap ? password : text"
         class="form-control form-item"
       />
-      <div (click)="swap = !swap" class="input-block__show-password">
+      <div *ngIf="form.controls['password'].invalid" (click)="swap = !swap" class="input-block__show-password">
         <img *ngIf="!swap" src="assets/images/iconamoon_eye-off-fill.svg" />
         <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
       </div>
+      <app-validate-notice [formValid]="form" [controlValid]="'password'"></app-validate-notice>
     </div>
     <div (click)="checkBox()" class="check-block">
       <input
