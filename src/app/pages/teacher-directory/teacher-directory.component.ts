@@ -103,6 +103,26 @@ export class TeacherDirectoryComponent {
     private router: Router
   ) {}
 
+  ngOnInit(): void {
+    this.teacherServ.getDataTeachers().subscribe(
+      (teachers) => {
+        this.teachers = teachers;
+
+        for (let i = 0; i < 10; i++) {
+          for (let j = 0; j < 12; j++) {
+            this.teachers.push({ ...this.teachers[j] });
+          }
+          //УДАЛИТЬ ЦИКЛ. Установлен временно для проверки работы пагинации
+        }
+        this.setPages();
+      },
+      (error) => {
+        console.error('Error fetching teachers', error);
+      }
+    );
+    this.resizePage();
+  }
+
   resizePage() {
     if (window.screen.width <= 377) {
       this.pageSize = 5;
@@ -223,26 +243,6 @@ export class TeacherDirectoryComponent {
       teacher.fullName.toLowerCase().includes(searchValueLowerCase)
     );
   }
-  }
-
-  ngOnInit(): void {
-    this.teacherServ.getDataTeachers().subscribe(
-      (teachers) => {
-        this.teachers = teachers;
-
-        for (let i = 0; i < 10; i++) {
-          for (let j = 0; j < 12; j++) {
-            this.teachers.push({ ...this.teachers[j] });
-          }
-          //УДАЛИТЬ ЦИКЛ. Установлен временно для проверки работы пагинации
-        }
-        this.setPages();
-      },
-      (error) => {
-        console.error('Error fetching teachers', error);
-      }
-    );
-    this.resizePage();
   }
 
   setPages(): void {

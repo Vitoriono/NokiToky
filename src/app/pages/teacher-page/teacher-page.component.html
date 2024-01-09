@@ -3,11 +3,11 @@
     <div class="teacher-data__preview">
       <div
         class="teacher-data_photo"
-        [style.background-image]="'url(' + teacherDataArr.photo + ')'">
+        [style.background-image]="'url(' + currentTeacher.photo + ')'">
       </div>
       <ul class="teacher-data__preview-list">
         <li class="teacher-data__block-list">
-          <span class="teacher-data__name">{{ teacherDataArr.fullName }}</span
+          <span class="teacher-data__name">{{ currentTeacher.fullName }}</span
           ><img
             src="/assets/images/Frame 90.svg"
             alt="Check mark"
@@ -17,7 +17,7 @@
         <div class="teacher-data__block-list-mobile">
         <li class="teacher-data__block-list">
           Преподаёт:
-          <span *ngFor="let teach of teacherDataArr.languages; let last = last;">
+          <span *ngFor="let teach of currentTeacher.languages; let last = last;">
             <ng-container *ngIf="teach.usage === 'Teaches'">
               <span class="teacher-data__language-name">{{ teach.name }}</span>
               <span class="teachers-item__lang-level" [ngClass]="getClass(teach.level)">{{ teach.level }}</span>
@@ -29,11 +29,11 @@
         </li>
         <li class="teacher-data__block-list">
           Разговаривает:
-          <span *ngFor="let talk of teacherDataArr.languages; let last = last">
+          <span *ngFor="let talk of currentTeacher.languages; let last = last">
             <ng-container *ngIf="talk.usage === 'Talks'">
               <span class="teacher-data__language-name">{{ talk.name }}</span>
               <span class="teachers-item__lang-level" [ngClass]="getClass(talk.level)">{{ talk.level }}</span>
-              <ng-container *ngIf="teacherDataArr.languages.length > 1">
+              <ng-container *ngIf="currentTeacher.languages.length > 1">
                 <ng-container *ngIf="talksCount > 1">
                   <div *ngIf="!last" class="teacher-data_dot"></div>
                 </ng-container>
@@ -43,7 +43,7 @@
         </li>
         <li class="teacher-data__block-list">
           Проведено уроков:<span class="teacher-data__language-name">{{
-            teacherDataArr.completedLessons
+            currentTeacher.completedLessons
           }}</span>
         </li>
       </div>
@@ -53,7 +53,7 @@
       <li class="connection-info_list">
         <span class="connection-info_title">Start from</span
         ><span class="connection-info_value"
-          >{{ teacherDataArr.minPrice | number : "1.2-2" }} USD</span
+          >{{ currentTeacher.minPrice | number : "1.2-2" }} USD</span
         >
       </li>
       <li class="connection-info_list">
@@ -65,7 +65,7 @@
             class="connection-info_icon-start"
           />
           <span>4.8</span>
-          <!-- <span>{{ teacherDataArr.teacherRait }}</span> -->
+          <!-- <span>{{ currentTeacher.teacherRait }}</span> -->
           /5</span
         >
       </li>
@@ -120,7 +120,7 @@
     <div class="teacher-data__greating-video  teachers-item">
       <span
         class="teachers-item__photo"
-        [style.background-image]="'url(' + teacherDataArr.video + ')'"
+        [style.background-image]="'url(' + currentTeacher.video + ')'"
       ></span>
     </div>
   </div>
@@ -134,7 +134,7 @@
           <h2 class="teacher-page_title">Про учителя</h2>
           <p class="about-teacher_content">
             Lorem ipsum dolor sit amet consectetur. Auctor sed lacus mauris neceget. Ac mi pharetra sit malesuada magnis rhoncus nec. Justoscelerisque lobortis mattis tempus montes sagittis. Eu sed mauriscum risus rhoncus. Tortor lectus vitae massa viverra. Dignisscelerisque nec sed malesuada. Convallis laoreet ullamcorperpellentesque nisi ut. Dui quam ultricies mauris non sit lectus.Viverra libero vestibulum id egestas blandit lobortis ultrices. Ametsed aliquam arcu faucibus
-            {{ teacherDataArr.description }}
+            {{ currentTeacher.description }}
           </p>
         </div>
       </section>
@@ -162,7 +162,7 @@
               <span class="lesson-price-name">Годовой абонемент</span>
               <span class="lesson-price-unit">$ 130</span>
             </li>
-            <!-- <li *ngFor="let lesson of teacherDataArr.lessonsPrices" class="lesson-price-unit">
+            <!-- <li *ngFor="let lesson of currentTeachercurrentTeacher.lessonsPrices" class="lesson-price-unit">
               <span class="lesson-price-name">{{lesson.lessonName}}</span>
               <span class="lesson-price-unit">${{lesson.price}}</span>
             </li> -->
@@ -204,7 +204,7 @@
           <li class="connection-info_list">
             <span class="connection-info_title">Start from</span
             ><span class="connection-info_value"
-              >{{ teacherDataArr.minPrice | number : "1.2-2" }} USD</span
+              >{{ currentTeacher.minPrice | number : "1.2-2" }} USD</span
             >
           </li>
           <li class="connection-info_list">
@@ -216,7 +216,7 @@
                 class="connection-info_icon-start"
               />
               <span>4.8</span>
-              <!-- <span>{{ teacherDataArr.teacherRait }}</span> -->
+              <!-- <span>{{ currentTeacher.teacherRait }}</span> -->
               /5</span
             >
           </li>

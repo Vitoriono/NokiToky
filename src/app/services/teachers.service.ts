@@ -7,7 +7,7 @@ import {
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
-import { Observable, Subject } from 'rxjs';
+import { Observable } from 'rxjs';
 import { baseURL  } from 'src/environments/environment';
 import { BehaviorSubject } from 'rxjs';
 
@@ -20,18 +20,25 @@ export class TeachersService {
   currentTeacherId: number | undefined;
 
 
-  private info = new BehaviorSubject<any>(null);
+  private info = new BehaviorSubject<LessonDetails[]>([{
+    teacherId: 0,
+    languageId: 0,
+    scheduled: '',
+    duration: '',
+  }]);
   lessonDetails = this.info.asObservable();
 
-  constructor(private http: HttpClient) { }
 
-  setlessonDetails(data: any) {
+  constructor(private http: HttpClient) {}
+
+  setlessonDetails(data: LessonDetails []) {
     this.info.next(data);
   }
 
   getTeacherDataInfo(teacherData: Teacher){
     this.teacherDataArr = teacherData;
     this.currentTeacherId = teacherData.id
+
   }
 
   languageLevelsStyles: { [key: string]: string } = {

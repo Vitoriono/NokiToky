@@ -21,10 +21,10 @@
       </div>
 
       <div class="teacher-schedule-lang">
-        <ng-container *ngIf="teacherDataArr">
+        <ng-container *ngIf="currentTeacher">
           <span class="teacher-schedule-lang_select">{{selectedLanguage}}</span>
 
-          <ul class="lang-list" *ngFor="let teach of teacherDataArr.languages;">
+          <ul class="lang-list" *ngFor="let teach of currentTeacher.languages;">
             <ng-container *ngIf="teach.usage === 'Teaches'">
             <li (click)="selectLanguage(teach)" class="lang-list-item">{{ teach.name}}</li>
             </ng-container>
@@ -126,13 +126,13 @@
           <td class="teacher-table_day-numb">Вс</td>
         </tr>
         <tr>
-          <td *ngFor="let day of this.scheduleDates " class="teacher-table_day-numb">{{day | date: 'd'}}</td>
+          <td *ngFor="let day of this.schedule " class="teacher-table_day-numb">{{day | date: 'd'}}</td>
         </tr>
           <tr *ngFor="let row of formattedData">
             <ng-container *ngFor="let timeSlot of row; let i = index">
               <td
                 class="teacher-table_time"
-                (click)="bookLesson($event, timeSlot, scheduleDates[i])"
+                (click)="bookLesson($event, timeSlot, schedule[i])"
               >
                 {{ timeSlot.start | slice: 0:5 }} - {{ timeSlot.finish | slice: 0:5 }}
               </td>

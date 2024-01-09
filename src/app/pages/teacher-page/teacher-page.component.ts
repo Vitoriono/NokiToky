@@ -15,13 +15,13 @@ export class TeacherPageComponent implements OnInit {
   reservedLessons: any;
   constructor(
     private teachersService: TeachersService,
-    private router: Router,
+    private router: Router
   ) {
-    this.teachersService.lessonDetails.subscribe(data => {
+    this.teachersService.lessonDetails.subscribe((data) => {
       this.reservedLessons = data;
     });
   }
-  teacherDataArr: Teacher = {
+  currentTeacher: Teacher = {
     id: 0,
     slug: '',
     photo: '',
@@ -37,14 +37,22 @@ export class TeacherPageComponent implements OnInit {
 
   languageLevelsStyles: { [key: string]: string } =
     this.teachersService.languageLevelsStyles;
-  
-  bookLesson(){
-    this.reservedLessons.forEach((element: LessonDetails) => {
-      this.teachersService.bookLesson(element).subscribe((data) => {
-      });
-    });
 
-  } 
+  ngOnInit(): void {
+    this.currentTeacher = this.teachersService.teacherDataArr;
+    this.talksCount = this.currentTeacher.languages.filter(
+      (talk) => talk.usage === 'Talks'
+    ).length;
+    this.teachCount = this.currentTeacher.languages.filter(
+      (teach) => teach.usage === 'Teach'
+    ).length;
+  }
+
+  bookLesson() {
+    this.reservedLessons.forEach((element: LessonDetails) => {
+      this.teachersService.bookLesson(element).subscribe((data) => {});
+    });
+  }
 
   getClass(prop: any) {
     return this.languageLevelsStyles[prop] || 'level-a-1';
@@ -53,12 +61,4 @@ export class TeacherPageComponent implements OnInit {
   showAllTeachers() {
     this.router.navigate(['/teacher-directory']);
   }
-
-  ngOnInit(): void {
-    this.teacherDataArr = this.teachersService.teacherDataArr;
-    this.talksCount = this.teacherDataArr.languages.filter(talk => talk.usage === 'Talks').length;
-    this.teachCount = this.teacherDataArr.languages.filter(teach => teach.usage === 'Teach').length;
-  }
-
-
 }

@@ -53,7 +53,7 @@ export class TeacherScheduleComponent implements OnInit {
       ],
     },
     {
-      date: '2024-10-01',
+      date: '2024-13-01',
       timeSlots: [
         { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
         { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
@@ -64,11 +64,11 @@ export class TeacherScheduleComponent implements OnInit {
   ];
   
   reservedLessons: LessonDetails [] = []
-  scheduleDates: Date [] = [];
+  schedule: Date [] = [];
   languageId: number = 0;
   formattedData: any;
   currentUserId: number | undefined;
-  teacherDataArr: Teacher = {
+  currentTeacher: Teacher = {
     id: 0,
     slug: '',
     photo: '',
@@ -89,6 +89,25 @@ export class TeacherScheduleComponent implements OnInit {
     private currentUserService: CurrentUserService
   ) {}
 
+  ngOnInit(): void {
+    // this.teachersService.getDataTeachers().subscribe((teacher: any)=> {
+
+    // })
+    this.teachersService.getSchedule().subscribe((data: any) => {
+      // this.currentScheduleArray = data;
+    this.processScheduleDates()
+    this.prepareData(this.currentScheduleArray);
+    });
+
+    this.currentUserService.getCurrentUser().subscribe((user: any) => {
+      this.currentUserId = user.id;
+    });
+
+    this.currentTeacher  = this.teachersService.teacherDataArr;
+    this.languageId = this.currentTeacher .languages[0].id;
+    this.selectedLanguage = this.currentTeacher .languages[0].name;
+  }
+
   processScheduleDates() {
     const today = new Date();
   
@@ -98,15 +117,15 @@ export class TeacherScheduleComponent implements OnInit {
       return objDate >= today;
     });
   
-    const scheduleDates = [];
+    const schedule  = [];
     for (let i = 0; i <= 6; i++) {
       const nextDay = new Date();
       nextDay.setDate(today.getDate() + i);
-      scheduleDates.push(nextDay);
-      this.scheduleDates.push(nextDay)
+      schedule .push(nextDay);
+      this.schedule .push(nextDay)
     }
   
-    scheduleDates.forEach(date => {
+    schedule .forEach(date => {
       const dateStr = this.getFormattedDateString(date);
 
       if (!this.currentScheduleArray.find(obj => obj.date === dateStr) ) {
@@ -207,19 +226,5 @@ export class TeacherScheduleComponent implements OnInit {
     this.selectedLanguage = teach.name;
   }
 
-  ngOnInit(): void {
-    this.teachersService.getSchedule().subscribe((data: any) => {
-      // this.currentScheduleArray = data;
-    this.processScheduleDates()
-    this.prepareData(this.currentScheduleArray);
-    });
-
-    this.currentUserService.getCurrentUser().subscribe((user: any) => {
-      this.currentUserId = user.id;
-    });
-
-    this.teacherDataArr = this.teachersService.teacherDataArr;
-    this.languageId = this.teacherDataArr.languages[0].id;
-    this.selectedLanguage = this.teacherDataArr.languages[0].name;
-  }
+  
 }
