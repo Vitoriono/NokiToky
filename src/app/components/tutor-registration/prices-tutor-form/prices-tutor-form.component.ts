@@ -9,6 +9,8 @@ import { ITeacherRegistartion } from 'src/app/interfaces/teacher-registration.in
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { MoreThanZero } from 'src/app/shared/validators/more-than-zero.validator';
 
 @Component({
@@ -19,7 +21,8 @@ import { MoreThanZero } from 'src/app/shared/validators/more-than-zero.validator
 export class PricesTutorFormComponent {
   constructor(
     private teacherRegistrationService: TeacherRegistrationService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private formSwichService: FormSwichService,
   ) {}
 
   @Output() newItemEvent = new EventEmitter();
@@ -51,6 +54,10 @@ export class PricesTutorFormComponent {
 
   parseStorage(key: string) {
     return JSON.parse(localStorage.getItem(key) || 'null');
+  }
+
+  backToPrevious() {
+    this.formSwichService.setFormTutor(TutorFormList.availability);
   }
 
   onSubmit(form: FormGroup) {

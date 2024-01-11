@@ -1,5 +1,4 @@
 @import "variables";
-
 @mixin arrow-bottom {
   content: "";
   position: absolute;
@@ -11,6 +10,10 @@
   background-size: contain;
   cursor: pointer;
 }
+
+.begin-correct {
+  top: 59px;
+} 
 
 .form-group {
   padding: 20px 30px 30px 30px;

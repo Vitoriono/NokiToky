@@ -14,6 +14,8 @@ export interface IRegistration {
   interestIds: Array<number>;
 }
 
+export type RegisterValidate = Omit<IRegistration, 'rememberMe' & 'language' & 'interestIds'> 
+
 export interface ILanguage {
   languageId: number;
   level: Levels;
@@ -29,3 +31,5 @@ export enum Levels {
   Proficient = 'C2',
   Native = 'Native',
 }
+
+

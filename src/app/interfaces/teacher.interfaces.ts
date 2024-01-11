@@ -1,3 +1,5 @@
+import { ICertificates, IEducation } from './teacher-registration.interface';
+
 export interface TeacherApiResponse {
   pageCount: number;
   pageNumber: number;
@@ -34,16 +36,18 @@ export interface LessonPriceInfo {
 
 export interface Teacher {
   id: number;
+  fullName: string;
+  description: string;
   slug: string;
   photo: string;
   video: string;
-  fullName: string;
-  languages: LanguageInfo[];
   completedLessons: string;
-  description: string;
+  languages: LanguageInfo[];
   minPrice?: number;
   teacherRait: string;
   lessonsPrices: LessonPriceInfo [];
+  certificates?: Array<ICertificates>;
+  educations?: Array<IEducation>;
 }
 
 export interface LessonDetails {

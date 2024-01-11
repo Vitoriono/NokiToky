@@ -7,6 +7,9 @@
 			<input  (keyup)="addSpaces($event)" required formControlName="price" id="email" type="text" class="form-item" />
 			<span [ngStyle]="{ 'margin-left': modalX + 'px' }" id="UAH" class="currency">UAH/hour</span>
 		</div>
-		<button [disabled]="disabled || form.invalid" id="upload" type="submit" class="submit-button btn">Complete</button>
+		<div class="submit-block">
+			<button [disabled]="disabled || form.invalid" id="upload" type="submit" class="submit-button btn">Complete</button>
+			<span (click)="backToPrevious()" class="form-link">Back</span>
+		</div>
 	</form>
 </div>

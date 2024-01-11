@@ -1,28 +1,13 @@
-<div class="forms-container modal-content">
+<div  class="forms-container modal-content">
   <app-header-tutor-forms></app-header-tutor-forms>
-  <form
-	class="form-group"
-	novalidate
-	[formGroup]="form"
-	(ngSubmit)="onSubmit(form)"
-  >
+  <form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
   <h4>Education</h4>
     <ng-container formArrayName="educations">
-      <ng-container
-        *ngFor="let certificateForm of educations.controls; let i = index"
-      >
+      <ng-container *ngFor="let certificateForm of educations.controls; let i = index">
         <div [formGroupName]="i">
           <div *ngIf="i == 0" class="check-block">
-            <input
-              (click)="checkBox()"
-              class="form-check-input check-block__input"
-              type="checkbox"
-              id="radio-check"
-            />
-            <label
-              class="form-check-label check-block__label"
-              for="radio-check"
-            >
+            <input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
+            <label class="form-check-label check-block__label" for="radio-check">
               I don't have a higher education
             </label>
           </div>
@@ -31,60 +16,92 @@
             [ngStyle]="{ display: showBlock == true ? 'flex' : 'none' }"
             class="form-group__input-block"
           >
-            <div class="form-group__input-item">
+            <div class="form-group__input-item input-block">
               <label for="university">University</label>
-              <input
-                required
-                formControlName="university"
-                id="university"
-                type="text"
-                class="form-control form-item"
-              />
+              <input required formControlName="university" id="university" type="text" class="form-control form-item"/>
+            <span class="input-correct" *ngIf="form.controls['educations'].controls[i].get('university')?.valid"></span>
+            <div class="error-block" 
+                 *ngIf="form.controls['educations'].controls[i].get('university')?.invalid && 
+                 form.controls['educations'].controls[i].get('university')?.touched"
+            >
+              <span class="form-link error-education">Error</span>
             </div>
-            <div class="form-group__input-item">
+            </div>
+            <div class="form-group__input-item input-block">
               <label for="degree">Degree</label>
-              <input
-                required
-                formControlName="degree"
-                id="degree"
-                type="text"
-                class="form-control form-item"
-              />
+              <input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
+              <span class="input-correct" *ngIf="form.controls['educations'].controls[i].get('degree')?.valid"></span>
+              <div class="error-block" 
+                   *ngIf="form.controls['educations'].controls[i].get('degree')?.invalid && 
+                   form.controls['educations'].controls[i].get('degree')?.touched"
+              >
+                <span class="form-link error-education">Error</span>
+              </div>
             </div>
-            <div class="form-group__input-item">
+            <div class="form-group__input-item input-block">
               <label for="specialization">Speciality</label>
-              <input
-                required
-                formControlName="specialty"
-                id="specialization"
-                type="text"
-                class="form-control form-item"
-              />
+              <input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
+              <span class="input-correct" *ngIf="form.controls['educations'].controls[i].get('specialty')?.valid"></span>
+              <div class="error-block" 
+                   *ngIf="form.controls['educations'].controls[i].get('specialty')?.invalid && 
+                   form.controls['educations'].controls[i].get('specialty')?.touched"
+              >
+                <span class="form-link error-education">Error</span>
+              </div>
             </div>
             <div class="form-group__input-item">
               <label id="period-study" for="period">Period of study</label>
               <div class="input-item__date">
-                <div class="input-item__date-start">
+                <div class="input-item__date-start input-block">
                   <label id="period-from">Study period from</label>
                   <input
                     required
+                    [style.border]="form.controls['educations'].controls[i].get('start')?.invalid && 
+                                    form.controls['educations'].controls[i].get('start')?.touched ||
+                                    form.controls['educations'].controls[i].hasError('rangeValidate') ? 
+                                    '2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+                                    form.controls['educations'].controls[i].get('start')?.valid ?
+                                    '2.5px solid rgba(10, 102, 24, 0.4)' :
+                                    ''
+                                    "
                     formControlName="start"
-                    (keyup)="addSpaces($event)"
-                    id="periodFrom"
-                    type="text"
-                    class="form-control form-item input-item__date-item"
+                    [mask]="dateMask"
+                    class="form-control form-item input-item__date-item period-froms"
                   />
+                  <div *ngIf="form.controls['educations'].controls[i].get('start')?.hasError('dateValidator') && 
+                                    	form.controls['educations'].controls[i].get('start')?.touched">
+                    <span class="form-link error-education">
+                      {{ form.controls['educations'].controls[i].get('start')?.errors!['dateValidator'].value }}
+                    </span>
+                  </div>
                 </div>
-                <div class="input-item__date-completion">
+                <div class="input-item__date-completion input-block">
                   <label id="period-to">Study period to</label>
                   <input
                     required
+                    [style.border]="form.controls['educations'].controls[i].get('finish')?.invalid && 
+                                    form.controls['educations'].controls[i].get('finish')?.touched ||
+                                    form.controls['educations'].controls[i].hasError('rangeValidate') ? 
+                                    '2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+                                    form.controls['educations'].controls[i].get('finish')?.valid ?
+                                    '2.5px solid rgba(10, 102, 24, 0.4)' :
+                                    ''
+                                    "
                     formControlName="finish"
-                    (keyup)="addSpaces($event)"
-                    id="periodTo"
-                    type="text"
+                    [mask]="dateMask"
                     class="form-control form-item input-item__date-item"
                   />
+                  <div *ngIf="form.controls['educations'].controls[i].get('finish')?.hasError('dateValidator') && 
+                  	form.controls['educations'].controls[i].get('finish')?.touched">
+                    <span class="form-link error-education">
+                      {{ form.controls['educations'].controls[i].get('finish')?.errors!['dateValidator'].value }}
+                    </span>
+                  </div>
+                  <div *ngIf="form.controls['educations'].controls[i].hasError('rangeValidate')">
+                    <span class="form-link error-education">
+                      {{ form.controls['educations'].controls[i].errors!['rangeValidate'].value }}
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -92,16 +109,21 @@
         </div>
       </ng-container>
     </ng-container>
-    <span *ngIf="showBlock" (click)="addEducation()" class="form-link"
-      >Add education</span
-    >
-    <button
-      [disabled]="showBlock ? form.invalid : false"
-      [ngStyle]="{ 'margin-top': showBlock == true ? '' : '0px' }"
-      type="submit"
-      class="submit-button btn"
-    >
-      Next
-    </button>
+    <span *ngIf="showBlock" (click)="addEducation()" class="form-link edu-link">
+      Add education
+    </span>
+    <div class="submit-block">
+      <button
+        [disabled]="showBlock ? form.invalid : false"
+        [ngStyle]="{ 'margin-top': showBlock == true ? '' : '0px' }"
+        type="submit"
+        class="submit-button btn"
+      >
+        Next
+      </button>
+      <span (click)="backToPrevious()" class="form-link">Back</span>
+    </div>
   </form>
 </div>
+
+

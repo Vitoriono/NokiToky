@@ -2,19 +2,15 @@
 <div class="forms-container modal-content">
   <h3>I want to study ...</h3>
   <div
-    (click)="setLanguage(i)"
-    [class.highlight]="index == i"
-    *ngFor="let lng of languageList; index as i"
+    (click)="setLanguage(lng.id)"
+    [class.highlight]="index == lng.id"
+    *ngFor="let lng of languageList;"
     class="language-list"
   >
-    <img src="assets/images/{{ lng }}.svg" alt="" />
-    <span class="language-list__items">{{ lng }}</span>
+    <span class="language-list__flags" [style.background-image]="'url(' + lng.icon + ')'"></span>
+    <span class="language-list__items">{{ lng.name }}</span>
   </div>
-
-
-  
   <div class="form-block">
-
     <div class="language-block">
       <input #languageVar readonly required id="text" type="text" placeholder="Another language"
         class="form-control form-item" />
@@ -25,7 +21,6 @@
         </li>
       </ul>
     </div>
-    
     <div class="submit-block">
       <button
         [disabled]="disabled"
@@ -38,6 +33,5 @@
       <span class="form-link" (click)="invokeParent()">Skip</span>
     </div>
   </div>
- 
 </div>
 
