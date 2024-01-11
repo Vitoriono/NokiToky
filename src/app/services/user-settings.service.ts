@@ -22,8 +22,17 @@ export class UserSettingsService {
     ]
   }
 
-  getUserLanguages(): Observable<LanguagesAccountSettings[]>{
-    return this.http.get<LanguagesAccountSettings[]>(`${baseURL}languages/all`)
+  // getUserLanguages(): Observable<LanguagesAccountSettings[]>{
+  //   return this.http.get<LanguagesAccountSettings[]>(`${baseURL}languages/all`)
+  // }
+
+  getUserLanguages() {
+    return [
+      { languageId: 3, level: 'C2', purpose: 'Французька' },
+      { languageId: 4, level: 'B2', purpose: 'Іспанська'},
+      { languageId: 2, level: 'C2', purpose: 'Німецька'},
+      { languageId: 1, level: 'B2', purpose: 'Англійська' }
+    ]
   }
 
   getUserPhoneCodes() {
