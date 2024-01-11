@@ -1,8 +1,9 @@
-import { Component, ElementRef, Renderer2, OnInit } from '@angular/core';
+import { Component, ElementRef, Renderer2, OnInit, EventEmitter, Output, Input} from '@angular/core';
 import { CurrentUserService } from 'src/app/services/current-user.service';
 import { TeachersService } from 'src/app/services/teachers.service';
-import { LessonDetails } from '../../interfaces/teacher.interfaces';
+import { LessonDetails, ScheduleItem, TimeSlot} from '../../interfaces/teacher.interfaces';
 import { Teacher } from '../../interfaces/teacher.interfaces';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-teacher-schedule',
@@ -10,60 +11,11 @@ import { Teacher } from '../../interfaces/teacher.interfaces';
   styleUrls: ['./teacher-schedule.component.scss'],
 })
 export class TeacherScheduleComponent implements OnInit {
+  @Output() reservedLessonsChanged = new EventEmitter<any[]>();
+  @Input() reservedLessons: LessonDetails [] = [];
   currentTeacherID: number | undefined;
   selectedLanguage: string = '';
-
-  // МАССИВ currentScheduleArray ВРЕМЕННО ДЛЯ ДЕМОНСТРАЦИИ РАБОТЫ ПОСЛЕ.
-  // ПОЗЖЕ МАССИВ УБРАТЬ И РАСКОМЕНТИРОВАТЬ СТРОКУ 'this.currentScheduleArray = data;' В ngOnInit
-  currentScheduleArray = [
-    {
-      date: '2023-29-12',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
-        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
-        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
-        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-03-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
-        { start: '14:00:00.0000000', finish: '15:00:00.0000000' },
-        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
-        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
-        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-04-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-13-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-      ],
-    },
-  ];
-  
-  reservedLessons: LessonDetails [] = []
+  currentScheduleArray: ScheduleItem [] = [];
   schedule: Date [] = [];
   languageId: number = 0;
   formattedData: any;
@@ -83,6 +35,7 @@ export class TeacherScheduleComponent implements OnInit {
   };
 
   constructor(
+    private route: ActivatedRoute,
     private elRef: ElementRef,
     private renderer: Renderer2,
     private teachersService: TeachersService,
@@ -90,11 +43,19 @@ export class TeacherScheduleComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // this.teachersService.getDataTeachers().subscribe((teacher: any)=> {
+    this.route.paramMap.subscribe(params => {
+      const teacherData = params.get('teacher');
+      if (teacherData) {
+        this.currentTeacher = JSON.parse(teacherData) as Teacher;
+      }
+    });
+    this.teachersService.getDataTeachers().subscribe((teacher: any)=> {
 
-    // })
-    this.teachersService.getSchedule().subscribe((data: any) => {
+    })
+    this.teachersService.getSchedule(this.currentTeacher.id).subscribe((data: any) => {
       // this.currentScheduleArray = data;
+      this.currentScheduleArray = this.teachersService.currentScheduleArray
+
     this.processScheduleDates()
     this.prepareData(this.currentScheduleArray);
     });
@@ -102,15 +63,16 @@ export class TeacherScheduleComponent implements OnInit {
     this.currentUserService.getCurrentUser().subscribe((user: any) => {
       this.currentUserId = user.id;
     });
-
-    this.currentTeacher  = this.teachersService.teacherDataArr;
-    this.languageId = this.currentTeacher .languages[0].id;
-    this.selectedLanguage = this.currentTeacher .languages[0].name;
+    
+    const languagesTaught = this.currentTeacher.languages.filter(lang =>lang.usage == 'Teaches' ) 
+    if (languagesTaught.length !== 0){
+    this.languageId = languagesTaught[0].id;
+    this.selectedLanguage = languagesTaught[0].name;
+  }
   }
 
   processScheduleDates() {
     const today = new Date();
-  
     this.currentScheduleArray = this.currentScheduleArray.filter(obj => {
       const dateParts = obj.date.split('-');
       const objDate = new Date(`${dateParts[0]}-${dateParts[2]}-${dateParts[1]}`);
@@ -151,8 +113,6 @@ export class TeacherScheduleComponent implements OnInit {
     return `${year}-${day}-${month}`;
   }
 
-
-
   onScroll(event: Event) {
     let scrollContainer = event.target as HTMLElement;
     let scrollWidth = scrollContainer.scrollWidth;
@@ -164,20 +124,16 @@ export class TeacherScheduleComponent implements OnInit {
     this.renderer.setStyle(scrollIndicator, 'left', `${scrollProgress}%`);
   }
 
-  bookLesson(event: Event, timeSlot: any, selectedDate: any) {
-    const formateTime = timeSlot.start.slice(0,11);
-    const date = new Date(selectedDate);
-    const year = date.getFullYear();
-    const month = ('0' + (date.getMonth() + 1)).slice(-2);
-    const day = ('0' + date.getDate()).slice(-2);
-    const formattedDate = `${year}-${month}-${day}`;
+  bookLesson(event: Event, timeSlot: TimeSlot, selectedDate: Date) {
+    const lessonStart = timeSlot.start.slice(0,11);
+    const date = new Date(selectedDate).toISOString().slice(0, 10);
     const lessonDetails: LessonDetails = {
-      teacherId: this.teachersService.teacherDataArr.id,
+      teacherId: this.currentTeacher.id,
       languageId: this.languageId,
-      scheduled: `${formattedDate}T${formateTime}Z`,
+      scheduled: `${date}T${lessonStart}Z`,
       duration: 'Hour',
     };
-  
+    this.reservedLessons = this.reservedLessons || [];
     this.reservedLessons.push(lessonDetails)
     if (this.currentUserId) {
       const clickedElement = event.target as HTMLElement;
@@ -186,7 +142,7 @@ export class TeacherScheduleComponent implements OnInit {
       } else {
         clickedElement.classList.toggle('select-by-current-user');
       }
-      this.teachersService.setlessonDetails(this.reservedLessons);
+      this.reservedLessonsChanged.emit([...this.reservedLessons]);;
     }
   }
 
@@ -225,6 +181,4 @@ export class TeacherScheduleComponent implements OnInit {
     this.languageId = teach.id;
     this.selectedLanguage = teach.name;
   }
-
-  
 }

@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher, LessonDetails } from '../../interfaces/teacher.interfaces';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-teacher-page',
@@ -12,15 +12,12 @@ export class TeacherPageComponent implements OnInit {
   teach: any;
   talksCount: number = 0;
   teachCount: number = 0;
-  reservedLessons: any;
+  reservedLessons: LessonDetails [] = [];
   constructor(
+    private route: ActivatedRoute,
     private teachersService: TeachersService,
     private router: Router
-  ) {
-    this.teachersService.lessonDetails.subscribe((data) => {
-      this.reservedLessons = data;
-    });
-  }
+  ) { }
   currentTeacher: Teacher = {
     id: 0,
     slug: '',
@@ -39,13 +36,22 @@ export class TeacherPageComponent implements OnInit {
     this.teachersService.languageLevelsStyles;
 
   ngOnInit(): void {
-    this.currentTeacher = this.teachersService.teacherDataArr;
+    this.route.paramMap.subscribe(params => {
+      const teacherData = params.get('teacher');
+      if (teacherData) {
+        this.currentTeacher = JSON.parse(teacherData) as Teacher;
+      }
+    });
     this.talksCount = this.currentTeacher.languages.filter(
       (talk) => talk.usage === 'Talks'
     ).length;
     this.teachCount = this.currentTeacher.languages.filter(
       (teach) => teach.usage === 'Teach'
     ).length;
+  }
+
+  updateReservedLessons(newReservedLessons: any[]) {
+    this.reservedLessons = newReservedLessons;
   }
 
   bookLesson() {

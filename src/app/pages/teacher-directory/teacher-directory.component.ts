@@ -307,7 +307,6 @@ export class TeacherDirectoryComponent {
   }
 
   getTeacherInfo(teacher: Teacher) {
-    this.teacherServ.getTeacherDataInfo(teacher);
-    this.router.navigate(['/teacher-page']);
+    this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
   }
 }

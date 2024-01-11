@@ -16,30 +16,7 @@ import { BehaviorSubject } from 'rxjs';
   providedIn: 'root',
 })
 export class TeachersService {
-  teacherDataArr!: Teacher;
-  currentTeacherId: number | undefined;
-
-
-  private info = new BehaviorSubject<LessonDetails[]>([{
-    teacherId: 0,
-    languageId: 0,
-    scheduled: '',
-    duration: '',
-  }]);
-  lessonDetails = this.info.asObservable();
-
-
   constructor(private http: HttpClient) {}
-
-  setlessonDetails(data: LessonDetails []) {
-    this.info.next(data);
-  }
-
-  getTeacherDataInfo(teacherData: Teacher){
-    this.teacherDataArr = teacherData;
-    this.currentTeacherId = teacherData.id
-
-  }
 
   languageLevelsStyles: { [key: string]: string } = {
     [LanguageLevels.A1]: 'level-a1',
@@ -55,8 +32,8 @@ export class TeachersService {
     return this.http.post(`${baseURL}lessons/book`, lesson, {});
   }
 
-  getSchedule(){
-    return this.http.get(`${baseURL}teachers/schedule?id=${this.currentTeacherId}`);
+  getSchedule(teacherId: number){
+    return this.http.get(`${baseURL}teachers/schedule?id=${teacherId}`);
   }
 
   getDataTeachers(): Observable<Teacher[]> {
@@ -72,4 +49,76 @@ export class TeachersService {
       })
     );
   }
+
+
+    // МАССИВ currentScheduleArray ВРЕМЕННО ДЛЯ ДЕМОНСТРАЦИИ РАБОТЫ.
+  // ПОЗЖЕ МАССИВ УБРАТЬ И РАСКОМЕНТИРОВАТЬ СТРОКУ 'this.currentScheduleArray = data;' В ngOnInit
+  // в teacher-schedule.component.ts
+  currentScheduleArray = [
+    {
+      date: '2024-13-01',
+      timeSlots: [
+        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
+        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
+        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+      ],
+    },
+    {
+      date: '2024-12-01',
+      timeSlots: [
+        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
+        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
+        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
+        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
+        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
+        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
+      ],
+    },
+    {
+      date: '2024-15-01',
+      timeSlots: [
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
+        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
+        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
+        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
+      ],
+    },
+    {
+      date: '2024-14-01',
+      timeSlots: [
+        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
+        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
+        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
+        { start: '14:00:00.0000000', finish: '15:00:00.0000000' },
+        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
+        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
+        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
+      ],
+    },
+    {
+      date: '2024-17-01',
+      timeSlots: [
+        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
+        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
+        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+      ],
+    },
+    {
+      date: '2024-21-01',
+      timeSlots: [
+        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
+        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
+        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
+        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
+      ],
+    },
+  ];
+  
 }

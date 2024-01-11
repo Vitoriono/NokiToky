@@ -53,5 +53,14 @@ export interface LessonDetails {
   duration: string;
 }
 
+export interface TimeSlot {
+  start: string;
+  finish: string;
+}
+
+export interface ScheduleItem {
+  date: string;
+  timeSlots: TimeSlot[];
+}
 
 

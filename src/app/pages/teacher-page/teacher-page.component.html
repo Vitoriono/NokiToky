@@ -125,7 +125,6 @@
     </div>
   </div>
 </section>
-
 <div class="teacher-page-content">
   <div class="main-teacher-container">
     <div class="section-group">
@@ -138,13 +137,14 @@
           </p>
         </div>
       </section>
-      <app-teacher-schedule></app-teacher-schedule>
+      <app-teacher-schedule
+          [reservedLessons]="reservedLessons"
+          (reservedLessonsChanged)="updateReservedLessons($event)"></app-teacher-schedule>
       <app-teacher-reviews></app-teacher-reviews>
 
       <section class="lesson-price" id="lesson-price">
         <div class="lesson-price-block">
           <h2 class="teacher-page_title">Цены</h2>
-
           <ul class="lesson-price_list">
             <li class="lesson-price-unit">
               <span class="lesson-price-name">Пробный урок</span>
