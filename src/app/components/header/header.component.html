@@ -42,7 +42,7 @@
           <li class="header-menu__item">
             <a (click)="showTeacherDectory()">Find teacher</a>
           </li>
-          <li class="header-menu__item">
+          <li id="become-teacher" class="header-menu__item" [ngStyle]="{'display':!isTeacher ? '' : 'none'}">
             <a (click)="becomeTeacher()">Become Teacher</a>
           </li>            
         </ul>
@@ -63,7 +63,12 @@
           <div class="header-account__data">
             <div class="header-account__messages"></div>
             <div class="header-account__likes"></div>
-            <div class="header-account__avatar" (click)="toggleAccountMenu()"></div>
+            <div [style.background-image]="'url(' + avatar + ')'" 
+                 class="header-account__avatar" 
+                 (click)="toggleAccountMenu()"
+            >
+            <!-- [style.background-image]="'url(' + currentUser?.avatar + ')'"  -->
+            </div>
           </div>
           <ul class="header-submenu__list header-submenu__list-account" [class.show]="accountMenuVisible">
             <li class="header-submenu__item">

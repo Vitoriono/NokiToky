@@ -7,6 +7,7 @@ export const environment = {
 };
 
 export const baseURL = 'https://nokitoki.azurewebsites.net/api/';
+export const segmentImgsUrl = 'https://nokitokistorage.blob.core.windows.net/dev/languages/';
 
 /*
  * For easier debugging in development mode, you can import the following file

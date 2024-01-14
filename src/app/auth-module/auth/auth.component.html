@@ -24,10 +24,7 @@
         type="email"
         class="form-control form-item"
       />
-      <span class="input-correct" *ngIf="form.controls['email'].valid"></span>
-      <div class="error-block" *ngIf="form.controls['email'].invalid && form.controls['email'].touched">
-        <span class="form-link error-block__notice">Error</span>
-      </div>
+      <app-auth-validate [formValid]="form" [controlValid]="'email'"></app-auth-validate>
     </div>
     <div class="input-block input-password">
       <label for="password">Password</label>
@@ -42,10 +39,7 @@
         <img *ngIf="!swap" src="assets/images/iconamoon_eye-off-fill.svg" />
         <img *ngIf="swap" src="assets/images/uiw_eye.svg" />
       </div>
-      <span class="input-correct" *ngIf="form.controls['password'].valid"></span>
-      <div class="error-block" *ngIf="form.controls['password'].invalid && form.controls['password'].touched">
-        <span class="form-link error-block__notice">Error</span>
-      </div>
+      <app-auth-validate [formValid]="form" [controlValid]="'password'"></app-auth-validate>
     </div>
     <span class="form-link" (click)="leadToPassRecovery()"
       >Forgot your password?</span

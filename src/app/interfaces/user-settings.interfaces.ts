@@ -12,6 +12,7 @@ export interface UserAccountSettings {
     logins: Array<string>;
     interestIds: Array<number>;
     languages: Array<ILanguage>;
+    isTeacher: boolean;
 }
 export interface UserTimezone {
     id: number;

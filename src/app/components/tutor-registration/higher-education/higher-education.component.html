@@ -19,35 +19,32 @@
             <div class="form-group__input-item input-block">
               <label for="university">University</label>
               <input required formControlName="university" id="university" type="text" class="form-control form-item"/>
-            <span class="input-correct" *ngIf="form.controls['educations'].controls[i].get('university')?.valid"></span>
-            <div class="error-block" 
-                 *ngIf="form.controls['educations'].controls[i].get('university')?.invalid && 
-                 form.controls['educations'].controls[i].get('university')?.touched"
-            >
-              <span class="form-link error-education">Error</span>
-            </div>
+              <app-education-validate [formArrayValid]="form" 
+                                      [arrayControlValid]="'educations'"
+                                      [formId]="i"
+                                      [controlValid]="'university'"
+              >
+              </app-education-validate>
             </div>
             <div class="form-group__input-item input-block">
               <label for="degree">Degree</label>
               <input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
-              <span class="input-correct" *ngIf="form.controls['educations'].controls[i].get('degree')?.valid"></span>
-              <div class="error-block" 
-                   *ngIf="form.controls['educations'].controls[i].get('degree')?.invalid && 
-                   form.controls['educations'].controls[i].get('degree')?.touched"
+              <app-education-validate [formArrayValid]="form" 
+                                      [arrayControlValid]="'educations'"
+                                      [formId]="i"
+                                      [controlValid]="'degree'"
               >
-                <span class="form-link error-education">Error</span>
-              </div>
+              </app-education-validate>
             </div>
             <div class="form-group__input-item input-block">
               <label for="specialization">Speciality</label>
               <input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
-              <span class="input-correct" *ngIf="form.controls['educations'].controls[i].get('specialty')?.valid"></span>
-              <div class="error-block" 
-                   *ngIf="form.controls['educations'].controls[i].get('specialty')?.invalid && 
-                   form.controls['educations'].controls[i].get('specialty')?.touched"
+              <app-education-validate [formArrayValid]="form" 
+                                      [arrayControlValid]="'educations'"
+                                      [formId]="i"
+                                      [controlValid]="'specialty'"
               >
-                <span class="form-link error-education">Error</span>
-              </div>
+              </app-education-validate>
             </div>
             <div class="form-group__input-item">
               <label id="period-study" for="period">Period of study</label>

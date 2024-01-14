@@ -43,6 +43,16 @@ import {
   SettingsPaymentComponent,
   SettingsBalanceComponent,
 } from './index';
+import { TeacherSettingsComponent } from './teacher-settings/teacher-settings.component';
+import { ProfileImageComponent } from './teacher-settings/profile-image/profile-image.component';
+import { LanguagesTaughtComponent } from './teacher-settings/languages-taught/languages-taught.component';
+import { CertificatesComponent } from './teacher-settings/certificates/certificates.component';
+import { EducationComponent } from './teacher-settings/education/education.component';
+import { AboutMeComponent } from './teacher-settings/about-me/about-me.component';
+import { ClassScheduleComponent } from './teacher-settings/class-schedule/class-schedule.component';
+import { PricesComponent } from './teacher-settings/prices/prices.component';
+import { CertificateValidateComponent } from './tutor-registration/upload-certificate/certificate-validate/certificate-validate.component';
+import { EducationValidateComponent } from './tutor-registration/higher-education/education-validate/education-validate.component';
 
 
 @NgModule({
@@ -104,6 +114,16 @@ import {
     SettingPasswordComponent,
     SettingsPaymentComponent,
     SettingsBalanceComponent,
+    TeacherSettingsComponent,
+    ProfileImageComponent,
+    LanguagesTaughtComponent,
+    CertificatesComponent,
+    EducationComponent,
+    AboutMeComponent,
+    ClassScheduleComponent,
+    PricesComponent,
+    CertificateValidateComponent,
+    EducationValidateComponent,
   ],
   imports: [
     CommonModule,

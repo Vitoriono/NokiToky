@@ -2,19 +2,20 @@
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<div [ngStyle]="{'display':imageChangedEvent ? 'none' : 'block'}" class="common-block">
 		<h4>Upload a photo</h4>
-		<div *ngIf="urlPhoto" class="thumbnail">
-			<img  class="thumbnail__photo" [src]="urlPhoto" alt="">
-			<div class="thumbnail__edit-box"></div>
-			<span (click)="editPhoto()" class="thumbnail__edit">Edit</span>
+		<div *ngIf="urlPhoto || existPhoto" class="thumbnail">
+			<img class="thumbnail__photo" [src]="urlPhoto" alt="">
+			<div *ngIf="showEdit" class="thumbnail__edit-box"></div>
+			<span *ngIf="showEdit" (click)="editPhoto()" class="thumbnail__edit">Edit</span>
 		</div>
-		<div [ngClass]="!!savedEvent == true ? 'during-upload' : 'before-upload'" >
+
+		<div [ngClass]="savedEvent || urlPhoto ? 'during-upload' : 'before-upload'" >
 			<button (click)="handlingPick()" class="upload-btn">Upload a photo</button>
 			<input class="hidden" id="file" type="file" accept=".jpg, .png" #file>
-			<span *ngIf="urlPhoto" (click)="deleteFile()" class="form-link">Delete photo</span>
+			<span *ngIf="urlPhoto" (click)="deleteFile()" class="form-link delet-link">Delete photo</span>
 			<span *ngIf="!urlPhoto" class="size-limit">Maximum size - 2MB. JPG or PNG format.</span>
 		</div>
 		<div class="submit-block">
-			<button [disabled]="disabled" id="upload"  (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
+			<button [disabled]="!urlPhoto" id="upload"  (click)="leadToUploadCertificate()" type="submit" class="submit-button btn">Next</button>
 			<span (click)="backToPrevious()" class="form-link">Back</span>
 		</div>
 	</div>
