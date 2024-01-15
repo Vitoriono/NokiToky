@@ -92,6 +92,10 @@ export class SettingsAccountComponent implements OnInit {
     }
   }
 
+  isSubmitSettingAccount(): boolean {
+    return this.settingAccountForm.valid;
+  }
+
   onFocus(controlName: string) {
     this.isError[controlName] = false; 
   }

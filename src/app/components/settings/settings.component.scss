@@ -95,6 +95,10 @@
             color: $white-color;
         }
     }
+    .form-group input[type="submit"][disabled] {
+        pointer-events: none;
+        opacity: 0.5;
+    }
     .form-group input:not([type="file"]).invalid, .form-group select.invalid {
         border: 1px solid $rose-color;
     }
