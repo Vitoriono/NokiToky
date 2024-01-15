@@ -77,7 +77,7 @@
             <label for="userLanguage">Languages</label>
             <select type="text" id="userLanguage" formControlName="userLanguage">
               <ng-container *ngFor="let userLanguage of userLanguages">
-                <option [value]="userLanguage.languageId">{{ userLanguage.purpose }}</option>
+                <option [value]="userLanguage.id">{{ userLanguage.name }}</option>
               </ng-container>
             </select>
         </div>

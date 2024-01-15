@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
-import { LanguagesAccountSettings } from '../interfaces/user-settings.interfaces';
+import { LanguageData } from '../interfaces/user-settings.interfaces';
 import { NewPassword }from 'src/app/interfaces/user-settings.interfaces';
 @Injectable({
   providedIn: 'root'
@@ -11,7 +11,7 @@ export class UserSettingsService {
   headers = new HttpHeaders();
   constructor(
     private http: HttpClient
-    ) { }
+  ) { }
   
 
   getUserTimezones() {
@@ -22,17 +22,8 @@ export class UserSettingsService {
     ]
   }
 
-  // getUserLanguages(): Observable<LanguagesAccountSettings[]>{
-  //   return this.http.get<LanguagesAccountSettings[]>(`${baseURL}languages/all`)
-  // }
-
-  getUserLanguages() {
-    return [
-      { languageId: 3, level: 'C2', purpose: 'Французька' },
-      { languageId: 4, level: 'B2', purpose: 'Іспанська'},
-      { languageId: 2, level: 'C2', purpose: 'Німецька'},
-      { languageId: 1, level: 'B2', purpose: 'Англійська' }
-    ]
+  getUserLanguages(): Observable<LanguageData[]>{
+    return this.http.get<LanguageData[]>(`${baseURL}languages/all`)
   }
 
   getUserPhoneCodes() {

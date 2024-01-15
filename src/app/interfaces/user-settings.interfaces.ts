@@ -54,12 +54,12 @@ export interface UserCurrentChangeAvatar {
         base64Content: string;
     }
 }
-// export interface LanguagesAccountSettings {
-//     id: number;
-//     name: string;
-//     slug: string;
-//     icon: string;
-// }
+export interface LanguageData {
+    id: number;
+    name: string;
+    slug: string;
+    icon: string;
+}
 export interface LanguagesAccountSettings {
     languageId: number;
     level: string;

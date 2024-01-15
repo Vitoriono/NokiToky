@@ -1,6 +1,6 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
+import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData } from 'src/app/interfaces/user-settings.interfaces';; 
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
@@ -22,14 +22,13 @@ export class SettingsAccountComponent implements OnInit {
   userAccountSettings!: UserAccountSettings;
   settingAccountForm: FormGroup = new FormGroup({});
   userTimezones: UserTimezone[] = [];
-  userLanguages: LanguagesAccountSettings[] = [];
+  userLanguages: LanguageData[] = [];
   userPhoneCodes: UserPhoneCode[] = [];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
   base64StringWithoutPrefix: string = '';
   isNewAvatarLoaded: boolean = false;
   isError: { [key: string]: boolean } = {};
-
   imageChangedEvent: any = '';
   croppedImage: any = '';
   isCroppedImage = false;
@@ -43,7 +42,7 @@ export class SettingsAccountComponent implements OnInit {
     private formBuilder: FormBuilder, 
     private userSettingsService: UserSettingsService, 
     private settingsModalServie: SettingsModalService,
-    private currentUserService: CurrentUserService
+    private currentUserService: CurrentUserService,
   ) { }
 
   ngOnInit() {
@@ -87,12 +86,11 @@ export class SettingsAccountComponent implements OnInit {
         userPhoneNumber: this.userAccountSettings.phoneNumber || '',
         userPhoneCode: null,
         userTimezone: this.userAccountSettings.timeZoneId || '',
-        userLanguage: this.userAccountSettings.languages || '',
+        userLanguage: this.userAccountSettings.languages.length > 0 ? this.userAccountSettings.languages[0].languageId : null,
         userPhoto: this.userAccountSettings.avatar || '',
       });
     }
   }
-
 
   onFocus(controlName: string) {
     this.isError[controlName] = false; 
@@ -113,7 +111,6 @@ export class SettingsAccountComponent implements OnInit {
   }
 
   // validations for phone number
-
   getErrorMessages(fieldName: string): string[] {
     const control = this.settingAccountForm.get(fieldName);
     const errors: string[] = [];
@@ -140,23 +137,19 @@ export class SettingsAccountComponent implements OnInit {
     this.userTimezones = this.userSettingsService.getUserTimezones();
   }
 
-  // loadUserLanguages() {
-  //   this.userSettingsService.getUserLanguages().subscribe(
-  //     (langData) => {
-  //       this.userLanguages = langData;
-        
-  //     },
-  //     (error) => {
-  //       console.error('Failed to load user data from API', error);
-  //     }
-  //   );
-  // }
-  loadUserLanguages() {
-    this.userLanguages = this.userSettingsService.getUserLanguages();
-  }
-
   loadUserPhoneCodes() {
     this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
+  }
+
+  loadUserLanguages() {
+    this.userSettingsService.getUserLanguages().subscribe(
+      (langData) => {
+        this.userLanguages = langData;
+      },
+      (error) => {
+        console.error('Failed to load user languages:', error);
+      }
+    );
   }
 
   // saving all account settings
@@ -165,6 +158,13 @@ export class SettingsAccountComponent implements OnInit {
       const formData = this.settingAccountForm.value;
 
       const avatarChanged = this.isNewAvatarLoaded || this.isCroppedImage;
+
+      const currentLanguage = this.userAccountSettings.languages.length > 0
+      ? this.userAccountSettings.languages[0]
+      : { languageId: '', level: '', purpose: '' };
+
+      const currentLogins = this.userAccountSettings.logins;
+      const currentInterestIds = this.userAccountSettings.interestIds;
 
       const updateData: UserCurrentUpdateAccount = {
         firstName: formData.userFirstName,
@@ -182,14 +182,13 @@ export class SettingsAccountComponent implements OnInit {
           : {}),
         timeZoneId: formData.userTimezone,
         preferredLanguage: 'uk',
-        logins: [],
-        interestIds: [],
+        logins: currentLogins,
+        interestIds: currentInterestIds,
         languages: [{
-          languageId: 3,
-          level: 'C2',
-          purpose: 'Французька',
+          languageId: formData.userLanguage,
+          level: currentLanguage.level,
+          purpose: currentLanguage.purpose,
         }],
-        // languages: formData.userLanguage,
       };
 
       this.currentUserService
