@@ -58,4 +58,15 @@ export class CurrentTeacherService {
   deleteEducationItem(educationId: number): Observable<unknown> {
     return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-education?educationId=${educationId}`);
   }
+
+   // REST for Schedule
+
+   createScheduleItem(scheduleItem: UpdateTeacherLanguage): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-shedule-item`, scheduleItem);
+  }
+
+
+  deleteScheduleItem(scheduleId: number): Observable<unknown> {
+    return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-schedule-item?itemId=${scheduleId}`);
+  }
 }

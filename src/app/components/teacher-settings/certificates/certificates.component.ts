@@ -59,7 +59,7 @@ export class CertificatesComponent {
       this.CurrentTeacher.map( (x: any) => {
         let incomingImgs = x.certificateFile;
         x.certificateFile = this.sanitaizer.bypassSecurityTrustResourceUrl(incomingImgs);
-      } )
+      })
       console.log(this.CurrentTeacher);
     })
 

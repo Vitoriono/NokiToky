@@ -1,1 +1,72 @@
-<p>class-schedule works!</p>
+<div class="settings-languages__wrap">
+	<div class="settings-languages__inner">
+		<div class="settings-item__container">
+				<div class="settings-item__inner">
+					<h3 class="title">Class schedule</h3>
+					
+						<span class="suggestion-text">
+							Select the days of the week and time you want to teach
+						</span>
+						<div class="button-block">
+							<div *ngFor="let item of schedule; let scheduleItemIndex = index" class="button-block__list-days">
+								<div class="btn button">
+									{{ resizeWindow <= 480 ? (item.dayOfWeek | slice:0:3) : item.dayOfWeek}}
+								</div>
+								<div class="button-block__list-times">
+									<div class="button-block__item-time" *ngFor="let elem of item.time; let timeItemIndex = index">
+										<span (click)="getDeleteSign(timeItemIndex, scheduleItemIndex)" id="time_{{timeItemIndex}}" class="form-link">
+											{{elem.start}}-{{elem.finish}}
+										</span>
+									</div>
+									<div id="{{scheduleItemIndex}}" (click)="invokeSelector(scheduleItemIndex)">
+										<img src="assets/images/plus_in_circle.svg" alt="">
+									</div>
+								</div>
+							</div>
+							<div class="button-block__vertical-border"></div>
+							<div *ngIf="showSelector" [ngStyle]="{ 'margin-top': selectorY + 'px' }" class="time-selector">
+								<div (click)="showStartList = !showStartList" class="time-selector__select-block ">
+									<span class="time-selector__select-item">{{startTime | slice:0:2}}</span>
+				
+									<ul class="time-selector__dropdown-time" 
+											[ngClass]="showStartList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+										<li (click)="getStartTime(time, indexStartItem); !showStartList = showStartList" 
+												*ngFor="let time of timeList; let indexStartItem = index" class="common-block__item"
+										>
+											<span>
+												{{time}}
+											</span>
+										</li>
+									</ul>
+								</div>
+								<div (click)=" showFinishList = !showFinishList" class="time-selector__select-block">
+									<span class="time-selector__select-item">{{finishTime | slice:0:2}}</span>
+									<ul class="time-selector__dropdown-time"
+										[ngClass]="showFinishList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+										<li (click)="getFinishTime(time); !showFinishList = showFinishList"
+											*ngFor="let time of timeList | slice:indexStartTime" class="common-block__item">
+											<span>
+												{{time}}
+											</span>
+										</li>
+									</ul>
+								</div>
+								<div (click)="addTime()" class="time-selector__adding"></div>
+							</div>
+							<div *ngIf="showDeleteItem" (click)="deleteTime()" class="delete-item"
+								[ngStyle]="{ 'margin-left': deleteItemX + 'px', 'margin-top': deleteItemY + 'px' }">
+								<span>
+									Delete
+								</span>
+							</div>
+						</div>
+					
+				</div>
+		</div>
+	</div>
+</div>
+
+
+
+
+			
