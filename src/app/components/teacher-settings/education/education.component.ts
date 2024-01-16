@@ -1,13 +1,11 @@
 import { Component, TemplateRef } from '@angular/core';
-import { LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces'; 
-import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
-import { SelectedLanguage, TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
-import { segmentImgsUrl } from 'src/environments/environment';
+import { TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { dateValidator } from 'src/app/shared/validators/date-validator';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 
 @Component({
   selector: 'app-education',
@@ -18,23 +16,29 @@ export class EducationComponent {
   constructor (
     private formBuilder: FormBuilder, 
     private currentTeacherService: CurrentTeacherService,
-    private settingsModalService: SettingsModalService
+    private settingsModalService: SettingsModalService,
+    private teacherRegistrationService: TeacherRegistrationService
   ) { }
-
 
   form: FormGroup = new FormGroup({});
   dateMask = `00${DIVIDER}00${DIVIDER}0000`;
+  educationList: Array<TeacherAccountEducation> = [];
+  selectedUniversity: string = '';
+  showUniversityList: boolean = false;
+  selectedEducation!: TeacherAccountEducation | undefined;
+  create: boolean = false;
 
   ngOnInit(): void {
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
       this.educationList = value.educations;
-      
-      console.log(this.educationList);
     })
-
     this.initForm(); 
   }
 
+  closeSettingsModals() {
+    this.settingsModalService.closeSettingsModal();
+    this.form.reset({start: '', finish: ''});
+  }
 
   initForm() {
     this.form = this.formBuilder.group({
@@ -46,183 +50,63 @@ export class EducationComponent {
     });
   }
 
-
-
-  educationList: Array<TeacherAccountEducation> = [];
-  educationId!: number;
-  selectedEducation: string = '';
-
-  getEducation(i: number, university: string) {
-     this.educationId = i;
-     this.selectedEducation = university;
-    
-    this.showLanguageList = false;
+  getEducation(i: number, university: string, modalEducationTemplate: TemplateRef<any>) {
+    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.selectedUniversity = university;
+    this.showUniversityList = false;
+    this.selectedEducation = this.educationList[i];
+    this.setFormData();
   }
 
-  openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
-    this.settingsModalService.openSettingsModal(deleteAccountModal);
-  }
-
-
-  closeSettingsModals() {
-    this.settingsModalService.closeSettingsModal();
-  }
-
-  onSubmit(form: any){
-
-  }
-
-
-
-
-
-
-  // My code End
-
-
-
-  // segmentUrl: string = `${segmentImgsUrl}`;
-  // selectedLogo: string = '';
-  levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-  usageList = ['Teaches', 'Talks'];
-
-  selectedLanguageList: Array<SelectedLanguage> = [];
-
-  languageLevelText!: string;
-
-  showCountryList!: boolean;
-  showLanguageList!: boolean;
-  showLevelList!: boolean;
-  showTeachingList!: boolean;
-  showUsageList!: boolean;
-  showPriceList!: boolean;
-
-  selectedCountry: string = '';
-  selectedTeaching: string = '';
-
-  // languageId!: number;
-  
-  selectLevels!: number;
-  selectUsage!: number;
-  selectPrice!: number;
-
-  index: number = 0;
-
-
-
-
-
- 
-  // getLanguageValue() {
-  //   const index = this.selectedLanguageList.findIndex(
-  //     (elem) => elem.languageName == this.selectedLanguage
-  //   );
-  //   if (index == -1) {
-  //     this.selectedLanguageList.push({
-  //       languageName: this.selectedLanguage,
-  //       languageId: this.languageId,
-  //       level: 'A1',
-  //       usage: 'Talks',
-  //       icon: this.selectedLogo,
-  //       price: 0,
-  //       touched: false,
-  //       create: true
-  //     });
-
-  //     console.log(this.selectedLanguageList);
-  //   }
-  // }
-
-  getLevelValue(language: string, level: string) {
-    this.selectedLanguageList.find((elem) => {
-      if (elem.languageName === language) {
-        elem.level = level;
-        elem.touched = true;
-      }
-    });
-  }
-
-  getUsageValue(language: string, usage: string) {
-    this.selectedLanguageList.find((elem) => {
-      if (elem.languageName === language) {
-        elem.usage = usage;
-        elem.touched = true;
-      }
-    });
-  }
-
-  getPriceValue(language: string, event: any) {
-    this.selectedLanguageList.find((elem) => {
-      if (elem.languageName === language) {
-        elem.price = event.target.value;
-        elem.touched = true;
-      }
-    });
-  }
-
-  
-  showLevels(id: any) {
-    this.showLevelList = !this.showLevelList;
-    this.selectLevels = id;
-  }
-
-  showUsage(id: any) {
-    this.showUsageList = !this.showUsageList;
-    this.selectUsage = id;
-  }
-
-  showPrice(id: any) {
-    this.showPriceList = !this.showPriceList;
-    this.selectPrice = id;
-  }
-
-  
-  formatForRequest(languageItem: SelectedLanguage){
-    delete languageItem.create;
-    delete languageItem.icon;
-    delete languageItem.languageName;
-    delete languageItem.touched;
-    
-    return languageItem;
+  setFormData() {
+    if (this.selectedEducation) {
+      this.form.setValue({
+        university: this.selectedEducation.university || '',
+        degree: this.selectedEducation.degree || '',
+        specialty: this.selectedEducation.specialty || '',
+        start: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.start) || '',
+        finish: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.finish) || '',
+      });
+    }
   }
   
-  deleteItem(i: number, lngId: number) {
-    this.selectedLanguageList.splice(i, 1);
-    this.currentTeacherService.deleteLanguageItem(lngId).subscribe(x => {
-      console.log(x);
-    })
+  createEducation(modalEducationTemplate: TemplateRef<any>) {
+    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.selectedEducation = undefined;
+    this.form.reset({start: '', finish: ''});
   }
 
-  createItem(i: number, lngId: number) {
-    this.currentTeacherService.createLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
-      .subscribe(x => {
-        console.log(x);
+  updateEducation() {
+    this.form.value.start = this.teacherRegistrationService.formateDate(this.form.value.start);
+    this.form.value.finish = this.teacherRegistrationService.formateDate(this.form.value.finish);
 
-        this.selectedLanguageList.find((elem) => {
-          if (elem.languageId === lngId) {
-            elem.touched = true;
-            elem.create = false;
-            console.log(this.currentTeacherService);
-          }
-        });
-    })
+    let updateForm = {
+      id: this.selectedEducation?.id,
+      ...this.form.value
+    }
+
+    this.currentTeacherService.updateEducationItem(updateForm)
+      .subscribe(() => {
+        this.closeSettingsModals();
+      })
   }
 
-  updateItem(i: number) {
-    this.currentTeacherService.updateLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
-      .subscribe((x: any) => {
-        console.log(x);
-    })
-  }
+//Submit for Create/Update
 
+  onSubmit(form: FormGroup){
+    if (this.selectedEducation) {
+      this.currentTeacherService.deleteEducationItem(+this.selectedEducation.id)
+        .subscribe(() => {
+          this.closeSettingsModals();
+        });       
+    } else {
+      form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
+      form.value.finish = this.teacherRegistrationService.formateDate(form.value.finish);
 
-
-  teacherSubmit(): void {
-    // this.selectedLanguageList.map((elem) => {
-    //   delete elem.languageName;
-    //   if (elem.languageId == this.languageId) {
-    //     elem.usage = LanguageUsage.Teaches;
-    //   }
-    // });
+      this.currentTeacherService.createEducationItem(form.value)
+        .subscribe(() => {
+          this.closeSettingsModals();
+      }); 
+    }
   }
 }

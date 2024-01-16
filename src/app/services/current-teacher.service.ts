@@ -31,6 +31,8 @@ export class CurrentTeacherService {
       .pipe(catchError(this.handleError))
   }
 
+  // REST for Language 
+
   createLanguageItem(languageItem: UpdateTeacherLanguage): Observable<unknown> {
     return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-language`, languageItem);
   }
@@ -41,5 +43,19 @@ export class CurrentTeacherService {
 
   deleteLanguageItem(languageId: number): Observable<unknown> {
     return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-language?languageId=${languageId}`);
+  }
+
+  // REST for Education
+
+  createEducationItem(languageItem: UpdateTeacherLanguage): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-education`, languageItem);
+  }
+
+  updateEducationItem(languageItem: UpdateTeacherLanguage): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/update-education`, languageItem);
+  }
+
+  deleteEducationItem(educationId: number): Observable<unknown> {
+    return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-education?educationId=${educationId}`);
   }
 }

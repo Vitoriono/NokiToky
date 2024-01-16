@@ -238,6 +238,22 @@
 // Forma styles
 
 
+    .create-button {
+    	background-color: $green-color !important;
+  
+			&:hover {
+				background-color: #39bd79 !important;
+			}
+		}
+
+		.edit-button {
+			&:hover {
+				background-color: $light-orange-color !important;
+			}
+		}
+  
+
+
 
 @mixin input-slash {
   content: "";
@@ -418,13 +434,10 @@ label {
   flex-direction: column;
 }
 
-.submit-block>span {
-  text-align: center;
-}
 
-.submit-button {
-  margin-bottom: 20px;
-}
+
+
+
 
 
 
