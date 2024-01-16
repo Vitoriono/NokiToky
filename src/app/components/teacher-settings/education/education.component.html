@@ -1,1 +1,186 @@
-<p>education works!</p>
+<div class="settings-languages__wrap">
+	<div class="settings-languages__inner">
+		<div class="settings-item__container">
+				<div class="settings-item__inner">
+					<h3 class="title">Education</h3>
+					<div class="form-group language-block">
+						<input (click)="showLanguageList = !showLanguageList" [value]="selectedEducation" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
+						<div class="arrow-bottom"></div>
+							<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+								<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
+										<span (click)="getEducation(i, item.university)">{{ item.university }}</span>
+								</li>
+							</ul>
+					</div>
+					<button class="button secondary-btn" (click)="openDeleteAccountModal(deleteAccountTemplate)">Add new</button>
+				</div>
+		</div>
+	</div>
+</div>
+
+<ng-template #deleteAccountTemplate>
+	<div class="settings-modal delete-acount__modal">
+		<h3 class="title">Education edit</h3>
+			<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+
+					<div class="form-group__input-item input-block">
+						<label for="university">University</label>
+						<input required formControlName="university" id="university" type="text" class="form-control form-item"/>
+					</div>
+
+					<div class="form-group__input-item input-block">
+						<label for="degree">Degree</label>
+						<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
+					</div>
+
+					<div class="form-group__input-item input-block">
+						<label for="specialization">Speciality</label>
+						<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
+					</div>
+
+					<div class="form-group__input-item">
+						<label id="period-study" for="period">Period of study</label>
+						<div class="input-item__date">
+							<div class="input-item__date-start input-block">
+								<label id="period-from">Study period from</label>
+								<input
+									required
+									[style.border]="form.controls['start'].invalid && 
+																	form.controls['start'].touched ||
+																	form.controls['start'].hasError('rangeValidate') ? 
+																	'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+																	form.controls['start'].valid ?
+																	'2.5px solid rgba(10, 102, 24, 0.4)' :
+																	''
+																	"
+									formControlName="start"
+									[mask]="dateMask"
+									class="form-control form-item input-item__date-item period-froms"
+								/>
+								<div *ngIf="form.controls['start'].hasError('dateValidator') && 
+																		form.controls['start'].touched">
+									<span class="form-link error-education">
+										{{ form.controls['start'].errors!['dateValidator'].value }}
+									</span>
+								</div>
+							</div>
+							<div class="input-item__date-completion input-block">
+								<label id="period-to">Study period to</label>
+								<input
+									required
+									[style.border]="form.controls['finish'].invalid && 
+																	form.controls['finish'].touched ||
+																	form.controls['finish'].hasError('rangeValidate') ? 
+																	'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+																	form.controls['finish'].valid ?
+																	'2.5px solid rgba(10, 102, 24, 0.4)' :
+																	''
+																	"
+									formControlName="finish"
+									[mask]="dateMask"
+									class="form-control form-item input-item__date-item"
+								/>
+								<div *ngIf="form.controls['finish'].hasError('dateValidator') && 
+									form.controls['finish'].touched">
+									<span class="form-link error-education">
+										{{ form.controls['finish'].errors!['dateValidator'].value }}
+									</span>
+								</div>
+								<div *ngIf="form.controls['finish'].hasError('rangeValidate')">
+									<span class="form-link error-education">
+										{{ form.controls['finish'].errors!['rangeValidate'].value }}
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				
+				<div class="settings-modal__btns">
+					<input type="submit" value="Delete"  class="button settings-action-btn">
+					<button class="button settings-cancel-btn" (click)="closeSettingsModals()">Edit</button>
+				</div>
+			</form>
+	</div>
+</ng-template>
+
+
+
+
+
+<!-- <span (click)="getLanguageValue()" 
+								[ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" 
+											class="form-link add-language-link"
+					>
+						Add language
+					</span> -->
+						<!-- <table class="languages-table">
+							<tbody>
+									<tr class="languages-titles">
+											<th></th>
+											<th></th>
+											<th>Edit level</th>
+											<th>Edit usage</th>
+											<th>Edit price</th>
+											<th>Delete</th>
+											<th>Create/Update</th>
+									</tr>
+									<tr *ngFor="let lng of selectedLanguageList; index as i"  class="transactions-item">
+											<td><span  class="language-list__flags" [style.background-image]="'url(' + segmentUrl + lng.icon + ')'"></span></td>
+											<td> {{lng.languageName}}</td>
+											<td>
+												<div (click)="showLevels(lng.languageId);" class="selected-language__level">
+													<img src="assets/images/{{lng.level}}.svg" alt="">
+													<ul [ngClass]="showLevelList && lng.languageId == selectLevels ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+															<li (click)="getLevelValue(lng.languageName!, level);" 
+																			*ngFor="let level of levelList" class="common-block__item common-block__levels"
+															>
+																	<span>
+																			<img src="assets/images/{{ level }}.svg" alt="">
+																	</span>
+															</li>
+													</ul>
+												</div>
+											</td>
+											<td>
+												<div class="usage-language" (click)="showUsage(lng.languageId);" >
+													<span>{{lng.usage}}</span>
+													<ul [ngClass]="showUsageList && lng.languageId == selectUsage ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+															<li (click)="getUsageValue(lng.languageName!, usage);" 
+																			*ngFor="let usage of usageList" class="common-block__item common-block__usage"
+															>
+																<span>{{ usage }}</span>
+															</li>
+													</ul>
+												</div>
+											</td>
+											<td>
+												<div class="price-language">
+													<span (click)="showPrice(lng.languageId);">${{lng.price}}</span>
+													<input  (change)="getPriceValue(lng.languageName!, $event)" *ngIf="showPriceList && lng.languageId == selectPrice" type="number" >
+												</div>
+											</td>
+											<td>
+												<div (click)="deleteItem(i, lng.languageId)" class="selected-language__cross">
+													<button class="edit-buttons delete-button">delete</button>
+												</div>
+											</td>
+											<td>
+												<div (click)="createItem(i, lng.languageId)" *ngIf="lng.create else anotherOption">
+													<button class="edit-buttons create-button">create</button>
+												</div>
+												<ng-template  #anotherOption>
+													<div (click)="updateItem(i)" *ngIf="lng.touched">
+														<button class="edit-buttons update-button">update</button>
+													</div>
+												</ng-template>
+											</td>
+									</tr>
+							</tbody>
+						</table> -->
+
+
+
+
+
+
