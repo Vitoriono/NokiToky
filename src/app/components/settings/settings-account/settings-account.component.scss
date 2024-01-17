@@ -78,9 +78,12 @@
         position: relative;
     }
     .select-phone select {
-        width: 67px;
+        width: 64px;
         position: absolute;
-        left: 0;
+        left: 2px;
+        height: 46px;
+        top: 2px;
+        padding: 14px 14px;
         background-position: calc(100% - 7px) center;
     }
     .select-phone span {

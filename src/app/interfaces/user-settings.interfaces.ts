@@ -1,17 +1,16 @@
-import { ILanguage } from './auth.interfaces';
-
 export interface UserAccountSettings {
     id: number;
 	userName: string;
     firstName: string;
     lastName: string;
     email: string;
+    phoneNumber: string;
     timeZoneId: string;
-    avatar : null | string;
+    avatar: null | string;
     preferredLanguage: string;
     logins: Array<string>;
     interestIds: Array<number>;
-    languages: Array<ILanguage>;
+    languages: Array<LanguagesAccountSettings>;
 }
 export interface UserTimezone {
     id: number;
@@ -47,7 +46,7 @@ export interface UserCurrentUpdateAccount {
     preferredLanguage: string;
     logins: Array<string>;
     interestIds: Array<number>;
-    languages: Array<ILanguage>;
+    languages: Array<LanguagesAccountSettings>;
 }
 export interface UserCurrentChangeAvatar {
     newAvatar: {
@@ -55,13 +54,17 @@ export interface UserCurrentChangeAvatar {
         base64Content: string;
     }
 }
-export interface LanguagesAccountSettings {
+export interface LanguageData {
     id: number;
     name: string;
     slug: string;
     icon: string;
 }
-
+export interface LanguagesAccountSettings {
+    languageId: number;
+    level: string;
+    purpose: string;
+}
 export interface NewPassword {
     currentPassword: string;
     newPassword: string;
