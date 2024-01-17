@@ -1,6 +1,6 @@
 
 import { Component, HostListener, OnInit, TemplateRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
@@ -10,8 +10,11 @@ import 'hammerjs';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
-import { TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.interfaces';
+import { TeacherAccountCertificates, TeacherAccountEducation, TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.interfaces';
 import { DomSanitizer } from '@angular/platform-browser';
+import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { dateValidator } from 'src/app/shared/validators/date-validator';
 
 @Component({
   selector: 'app-certificates',
@@ -38,7 +41,7 @@ export class CertificatesComponent {
     height: 240
   };
 
-  CurrentTeacher!: any;  
+  CurrentTeacher!: Array<TeacherAccountCertificates>;  
   trustedUrl!: any; 
 
   constructor (
@@ -47,50 +50,123 @@ export class CertificatesComponent {
     private settingsModalServie: SettingsModalService,
     private currentUserService: CurrentUserService,
     private currentTeacherService: CurrentTeacherService,
-    private sanitaizer: DomSanitizer
+    private sanitaizer: DomSanitizer,
+    
+    private settingsModalService: SettingsModalService,
+    private teacherRegistrationService: TeacherRegistrationService
   ) { }
 
   // My Code
+    loading: boolean = false;
 
   ngOnInit() {
+   
+
+   
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
       this.CurrentTeacher = value.certificates;
 
       this.CurrentTeacher.map( (x: any) => {
-        let incomingImgs = x.certificateFile;
+        let incomingImgs = `https://docs.google.com/gview?url=${x.certificateFile}&embedded=true`;
         x.certificateFile = this.sanitaizer.bypassSecurityTrustResourceUrl(incomingImgs);
+        this.loading = true;
       })
       console.log(value);
     })
 
-    
+    this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+      this.educationList = value.educations;
+    })
+  
 
-    this.initForm();  
-
-    this.loadCurrentUserData();
-    this.loadUserTimezones();
-    this.loadUserLanguages();
-    this.loadUserPhoneCodes();
-    
+    this.initForm(); 
   }
   
 
-  // ngAfterContentInit(){
+ 
 
-  //   this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-  //     this.CurrentTeacher = value.certificates;
-  //     this.CurrentTeacher.map( (x: any) => {
-  //       let incomingImgs = `https://docs.google.com/gview?url=${x.certificateFile}&embedded=true`;
-  //       x.certificateFile = this.sanitaizer.bypassSecurityTrustResourceUrl(incomingImgs);
-  //     } )
-  //     console.log(this.CurrentTeacher);
-  //   })
-  //   console.log("after view init")
-  // }
+  form: FormGroup = new FormGroup({});
+  dateMask = `00${DIVIDER}00${DIVIDER}0000`;
+  educationList: Array<TeacherAccountEducation> = [];
+  selectedUniversity: string = '';
+  showUniversityList: boolean = false;
+  selectedEducation!: TeacherAccountEducation | undefined;
+  create: boolean = false;
 
-  @HostListener('document:DOMContentLoaded', ['$event'])
-  onDomContentLoaded(event: Event) {
-    console.log('DOMContentLoaded TODO: your logic');
+
+  closeSettingsModals() {
+    this.settingsModalService.closeSettingsModal();
+    this.form.reset({start: '', finish: ''});
+  }
+
+  initForm() {
+    this.form = this.formBuilder.group({
+      university: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      degree: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      specialty: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      start: new FormControl('', [Validators.required, dateValidator.dateValid ]),
+      finish: new FormControl('', [Validators.required, dateValidator.dateValid ]),
+    });
+  }
+
+  getEducation(i: number, university: string, modalEducationTemplate: TemplateRef<any>) {
+    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.selectedUniversity = university;
+    this.showUniversityList = false;
+    this.selectedEducation = this.educationList[i];
+    this.setFormData();
+  }
+
+  setFormData() {
+    if (this.selectedEducation) {
+      this.form.setValue({
+        university: this.selectedEducation.university || '',
+        degree: this.selectedEducation.degree || '',
+        specialty: this.selectedEducation.specialty || '',
+        start: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.start) || '',
+        finish: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.finish) || '',
+      });
+    }
+  }
+  
+  createEducation(modalEducationTemplate: TemplateRef<any>) {
+    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.selectedEducation = undefined;
+    this.form.reset({start: '', finish: ''});
+  }
+
+  updateEducation() {
+    this.form.value.start = this.teacherRegistrationService.formateDate(this.form.value.start);
+    this.form.value.finish = this.teacherRegistrationService.formateDate(this.form.value.finish);
+
+    let updateForm = {
+      id: this.selectedEducation?.id,
+      ...this.form.value
+    }
+
+    this.currentTeacherService.updateEducationItem(updateForm)
+      .subscribe(() => {
+        this.closeSettingsModals();
+      })
+  }
+
+//Submit for Create/Update
+
+  onSubmit(form: FormGroup){
+    if (this.selectedEducation) {
+      this.currentTeacherService.deleteEducationItem(+this.selectedEducation.id)
+        .subscribe(() => {
+          this.closeSettingsModals();
+        });       
+    } else {
+      form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
+      form.value.finish = this.teacherRegistrationService.formateDate(form.value.finish);
+
+      this.currentTeacherService.createEducationItem(form.value)
+        .subscribe(() => {
+          this.closeSettingsModals();
+      }); 
+    }
   }
 
   //My Code
@@ -98,212 +174,5 @@ export class CertificatesComponent {
 
 
 
-  initForm() {
-    this.settingAccountForm = this.formBuilder.group({
-      userFirstName: ['', Validators.required],
-      userLastName: ['', Validators.required],
-      userPhoneNumber: [null, Validators.pattern(/^\+[0-9]{2,4}[0-9]{9,12}$/)],
-      userPhoneCode: [null],
-      userTimezone: ['', Validators.required],
-      userLanguage: ['', Validators.required],
-      userPhoto: ['', Validators.required],
-    });
-  }
-
-  loadCurrentUserData() {
-    this.currentUserService.getCurrentUserSettings().subscribe(
-      (userData) => {
-        this.userAccountSettings = userData;
-        this.setFormData();
-      },
-      (error) => {
-        console.error('Failed to load user data from API', error);
-      }
-    );
-  }
-
-  setFormData() {
-    if (this.userAccountSettings) {
-      this.settingAccountForm.setValue({
-        userFirstName: this.userAccountSettings.firstName || '',
-        userLastName: this.userAccountSettings.lastName || '',
-        userPhoneNumber: null,
-        userPhoneCode: null,
-        userTimezone: this.userAccountSettings.timeZoneId || '',
-        userLanguage: this.userAccountSettings.preferredLanguage || '',
-        userPhoto: this.userAccountSettings.avatar || '',
-      });
-    }
-  }
-
-  loadUserTimezones() {
-    this.userTimezones = this.userSettingsService.getUserTimezones();
-  }
-
-  loadUserLanguages() {
-    this.userSettingsService.getUserLanguages().subscribe(
-      (langData) => {
-        this.userLanguages = langData;
-        
-      },
-      (error) => {
-        console.error('Failed to load user data from API', error);
-      }
-    );
-  }
-
-  loadUserPhoneCodes() {
-    this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
-  }
-
-  // saving all account settings
-  onSaveAccountChanges() {
-    if (this.settingAccountForm.valid) {
-      const formData = this.settingAccountForm.value;
-
-      const avatarChanged = this.isNewAvatarLoaded || this.isCroppedImage;
-
-      const updateData: UserCurrentUpdateAccount = {
-        firstName: formData.userFirstName,
-        lastName: formData.userLastName,
-        phoneNumber: formData.userPhoneNumber,
-        deleteAvatar: this.isPhotoDeleted,
-
-        ...(avatarChanged
-          ? {
-              newAvatar: {
-                fileName: this.newAvatarFileName,
-                base64Content: this.base64StringWithoutPrefix,
-              },
-            }
-          : {}),
-        timeZoneId: formData.userTimezone,
-        preferredLanguage: formData.userLanguage,
-        logins: [],
-        interestIds: [],
-        languages: [],
-      };
-
-      this.currentUserService
-        .updateCurrentUserAccount(updateData)
-        .pipe(
-          catchError((error) => {
-            console.error('Error updating account:', error);
-            return of(null);
-          })
-        )
-        .subscribe(
-          (response: any) => {
-            if (response) {
-              console.log('Account updated successfully:', response);
-            }
-          }
-        );
-    } else {
-      console.log('There are errors in form validation');
-    }
-  }
-
-  
-  openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(deleteAccountModal);
-  }
-
-  closeSettingsModals() {
-    this.settingsModalServie.closeSettingsModal();
-  }
-
-  onDeleteAccount() {
-    console.log('Account was deleted');
-  }
-
-  // uploading and editing user photo
-  onFileSelected(event: any): void {
-    const inputElement = event.target as HTMLInputElement;
-    
-    if (inputElement.files && inputElement.files.length > 0) {
-
-      const selectedFile = inputElement.files[0];
-      const fileName = selectedFile.name;
-
-      const blob = new Blob([selectedFile]);
-      const blobUrl = URL.createObjectURL(blob);
-
-      const reader = new FileReader();
-
-      reader.onload = (e: any) => {
-        this.imageChangedEvent = { target: { files: [selectedFile] } };
-        this.userAccountSettings.avatar = blobUrl;
-        this.isCroppedImage = false;
-
-        this.newAvatarFileName = fileName;
-        this.isNewAvatarLoaded = true;
-      };
-      reader.readAsDataURL(selectedFile);
-    }
-  }
-
-  openEditPhotoModal(editPhotoModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(editPhotoModal);
-    this.clearCroppedImage();
-  }
-
-  imageCropped(event: ImageCroppedEvent) {
-    if (event.blob) {
-      this.convertBlobToBase64(event.blob, (base64String) => {
-        this.croppedImage = base64String;
-        this.isCroppedImage = true;
-      });
-    }
-  }
-  
-  convertBlobToBase64(blob: Blob, callback: (base64String: string) => void) {
-    const reader = new FileReader();
-    reader.onload = () => {
-      const base64String = reader.result as string;
-      callback(base64String);
-    };
-    reader.readAsDataURL(blob);
-  }
-  
-  clearCroppedImage() {
-    this.croppedImage = '';
-    this.isCroppedImage = false;
-  }
-
-  saveCroppedImage() {
-    console.log('Cropped Image Base64:', this.croppedImage);
-
-    this.base64StringWithoutPrefix = this.croppedImage.split(',')[1];
-    this.userAccountSettings.avatar = this.croppedImage;
-
-  // changing avatar
-    const changeAvatarData: UserCurrentChangeAvatar = {
-    newAvatar: {
-      fileName: this.newAvatarFileName, 
-      base64Content: this.base64StringWithoutPrefix
-    }
-
-  };
-
-  this.currentUserService.changeAvatarCurrentUser(changeAvatarData)
-    .subscribe(
-      (response) => {
-        console.log('Avatar changed successfully:', response);
-        this.closeSettingsModals();
-        this.isNewAvatarLoaded = false;
-      },
-      (error) => {
-        console.error('Error changing avatar:', error);
-        this.closeSettingsModals();
-      }
-    );
-
-  }
-
-  deleteUploadedPhoto() {
-    this.userAccountSettings.avatar = 'assets/images/user-avatar.png';
-    this.isPhotoDeleted = true;
-    this.clearCroppedImage();
-  }
+ 
 }

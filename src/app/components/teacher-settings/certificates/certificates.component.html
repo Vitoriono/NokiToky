@@ -1,127 +1,139 @@
-<div style="height: 700px;" class="settings-item__container">
+<div class="settings-item__container">
     <h3 class="title">Certificates</h3>
     <div class="frames-box">
-        <div class="embed" *ngFor="let item of CurrentTeacher">
-            
-            <!-- <iframe class="iframe" width="191" height="191" [src]="item.certificateFile" frameborder="0"></iframe> -->
-            <embed class="i-frame" [src]="item.certificateFile"  height="191" width="191" >
-            <div class="patch"></div>
+				<div class="patch-box"></div>
+        <div *ngIf="loading" class="embed" >
+          <iframe *ngFor="let item of CurrentTeacher" class="i-frame" [src]="item.certificateFile"  height="191" width="191" ></iframe>
         </div>
+				<!-- <div class="embed" *ngFor="let item of CurrentTeacher">
+          <iframe class="i-frame" [src]="item.certificateFile"  height="191" width="191" loading="lazy" ></iframe>
+          <div class="patch"></div>
+        </div> -->
     </div>
-    <button type="button" class="upload">Upload a certificate</button>
-
-
-    <!-- <form [formGroup]="settingAccountForm" (ngSubmit)="onSaveAccountChanges()">
-        <div class="form-group form-group__file">
-            <span class="form-group__label">Profile image</span> -->
-            <!-- <div class="form-group__file-inner">
-                <div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + (userAccountSettings.avatar || userDefaultAvatar) + ')'" *ngIf="userAccountSettings || isCroppedImage || isPhotoDeleted">
-                    <span class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)" *ngIf="isNewAvatarLoaded">Edit</span>
-                </div>
-                <div class="form-group__file-input">
-                    <label for="userPhoto">Upload sertificates<img src="assets/images/icon-upload-file.svg" alt=""></label>
-                    <input type="file" id="userPhoto" (change)="onFileSelected($event)" accept=".jpg, .png">
-                    <span class="form-group__file-descr">Maximum size - 2MB.</span>
-                    <span class="form-group__file-descr">JPG or PNG format.</span>
-                    <button class="link-btn" (click)="deleteUploadedPhoto()">Delete Photo</button>
-                </div>
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="firstName">First name</label>
-            <input type="text" id="firstName" formControlName="userFirstName">
-        </div>
-        <div class="form-group">
-            <label for="userLastName">Last name</label>
-            <input type="text" id="userLastName" formControlName="userLastName">
-        </div>
-        <div class="form-group">
-            <label for="phoneNumber">Phone number</label>
-            <div class="select-phone">
-                <select type="text" id="userPhoneCode" formControlName="userPhoneCode">
-                    <ng-container *ngFor="let userPhoneCode of userPhoneCodes">
-                        <option [value]="userPhoneCode">{{ userPhoneCode.countryFlag }}</option>
-                    </ng-container>
-                </select>
-                <input type="text" id="phoneNumber" formControlName="userPhoneNumber">
-            </div>
-        </div>
-        <div class="form-group">
-            <label for="userTimezone">Timezone</label>
-            <select type="text" id="userTimezone" formControlName="userTimezone">
-              <ng-container *ngFor="let userTimezone of userTimezones">
-                <option [value]="userTimezone">{{ userTimezone.name }}</option>
-              </ng-container>
-            </select>
-        </div>
-        <div class="form-group">
-            <label for="userLanguage">Languages</label>
-            <select type="text" id="userLanguage" formControlName="userLanguage">
-              <ng-container *ngFor="let userLanguage of userLanguages">
-                <option [value]="userLanguage.id">{{ userLanguage.name }}</option>
-              </ng-container>
-            </select>
-        </div>
-        <div class="form-group form-group__networks">
-            <span class="form-group__label">Social networks</span>
-            <div class="form-group__networks-inner">
-                <ul class="form-group__networks-list">
-                    <li class="form-group__networks-item">
-                        <span><img src="assets/images/icon-google.svg" alt="">Connected as </span>
-                        <button class="link-btn">Disconnect</button>
-                    </li>
-                </ul>
-                <button class="button secondary-btn">Add new</button>
-            </div>
-        </div>
-        <div class="form-group form-group__btns">
-            <input type="submit" value="Save changes" class="button save-btn">
-            <input type="submit" value="Delete account" (click)="openDeleteAccountModal(deleteAccountTemplate)" class="button delete-btn">
-        </div>
-    </form> -->
+    <button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
 </div>
 
-<ng-template #editPhotoTemplate>
-    <div class="settings-modal edit-photo__modal">
-        <h3 class="title">Edit thumbnail</h3>
-        <div class="edit-photo">
-            <div class="edit-photo__editor">
+<!-- New Element -->
+<!--     
+<div class="settings-languages__wrap">
+	<div class="settings-languages__inner">
+		<div class="settings-item__container">
+				<div class="settings-item__inner">
+					<h3 class="title">Education</h3>
+					<div class="form-group language-block">
+						<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
+						<div class="arrow-bottom"></div>
+							<ul [ngClass]="showUniversityList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+								<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
+										<span (click)="getEducation(i, item.university, modalEducationTemplate)">{{ item.university }}</span>
+								</li>
+							</ul>
+					</div>
+					<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
+				</div>
+		</div>
+	</div>
+</div> -->
 
-                <image-cropper
-                    [imageChangedEvent]="imageChangedEvent"
-                    [maintainAspectRatio]="true"
-                    [aspectRatio]="cropperFrameSize.width / cropperFrameSize.height"
-                    [resizeToWidth]="cropperFrameSize.width"
-                    [style.width.px]="cropperFrameSize.width"
-                    [style.height.px]="cropperFrameSize.height"
-                    format="png"
-                    (imageCropped)="imageCropped($event)"
-                ></image-cropper>
+<ng-template #modalEducationTemplate>
+	<div class="settings-modal delete-acount__modal">
+		<h3 class="title">Education edit</h3>
+			<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 
-            </div>
-            <p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
-        </div>
-        <div class="settings-modal__btns">
-            <button class="button settings-action-btn" (click)="saveCroppedImage(); closeSettingsModals()">Save</button>
-            <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
-        </div>
-    </div>
+					<div class="form-group__input-item input-block">
+						<label for="university">University</label>
+						<input required formControlName="university" id="university" type="text" class="form-control form-item"/>
+					</div>
+
+					<div class="form-group__input-item input-block">
+						<label for="degree">Degree</label>
+						<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
+					</div>
+
+					<div class="form-group__input-item input-block">
+						<label for="specialization">Speciality</label>
+						<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
+					</div>
+
+					<div class="form-group__input-item">
+						<label id="period-study" for="period">Period of study</label>
+						<div class="input-item__date">
+							<div class="input-item__date-start input-block">
+								<label id="period-from">Study period from</label>
+								<input
+									required
+									[style.border]="form.controls['start'].invalid && 
+																	form.controls['start'].touched ||
+																	form.controls['start'].hasError('rangeValidate') ? 
+																	'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+																	form.controls['start'].valid ?
+																	'2.5px solid rgba(10, 102, 24, 0.4)' :
+																	''
+																	"
+									formControlName="start"
+									[mask]="dateMask"
+									class="form-control form-item input-item__date-item period-froms"
+								/>
+								<div *ngIf="form.controls['start'].hasError('dateValidator') && 
+																		form.controls['start'].touched">
+									<span class="form-link error-education">
+										{{ form.controls['start'].errors!['dateValidator'].value }}
+									</span>
+								</div>
+							</div>
+							<div class="input-item__date-completion input-block">
+								<label id="period-to">Study period to</label>
+								<input
+									required
+									[style.border]="form.controls['finish'].invalid && 
+																	form.controls['finish'].touched ||
+																	form.controls['finish'].hasError('rangeValidate') ? 
+																	'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+																	form.controls['finish'].valid ?
+																	'2.5px solid rgba(10, 102, 24, 0.4)' :
+																	''
+																	"
+									formControlName="finish"
+									[mask]="dateMask"
+									class="form-control form-item input-item__date-item"
+								/>
+								<div *ngIf="form.controls['finish'].hasError('dateValidator') && 
+									form.controls['finish'].touched">
+									<span class="form-link error-education">
+										{{ form.controls['finish'].errors!['dateValidator'].value }}
+									</span>
+								</div>
+								<div *ngIf="form.controls['finish'].hasError('rangeValidate')">
+									<span class="form-link error-education">
+										{{ form.controls['finish'].errors!['rangeValidate'].value }}
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div *ngIf="!selectedEducation else anotherOption" class="settings-modal__btns">
+						<input type="submit" value="Create"  class="button settings-action-btn create-button">
+						<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+					</div>
+
+					<ng-template  #anotherOption>
+						<div class="settings-modal__btns">
+							<input type="submit" value="Delete"  class="button settings-action-btn ">
+							<button type="button" class="button settings-cancel-btn edit-button" (click)="updateEducation()">Edit</button>
+						</div>
+					</ng-template>
+				
+			</form>
+		</div>
 </ng-template>
 
-<ng-template #deleteAccountTemplate>
-    <div class="settings-modal delete-acount__modal">
-        <h3 class="title">Delete account</h3>
-        <p class="delete-acount__modal-descr">Warning! Deleting your account is not reversible once the process is complete. If you are certain you wish to delete your account, type your email address in the field below.</p>
-        <form (ngSubmit)="onDeleteAccount()" #deleteAccountForm="ngForm">
-            <div class="form-froup">
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" ngModel required>
-              </div>
-            <div class="settings-modal__btns">
-                <input type="submit" value="Delete" [disabled]="deleteAccountForm.invalid" class="button settings-action-btn">
-                <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
-            </div>
-        </form>
-    </div>
-</ng-template>
+
+
+
+
+
+
+
+
 
