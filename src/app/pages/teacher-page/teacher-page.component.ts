@@ -1,7 +1,7 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
-import { Teacher } from '../../interfaces/teacher.interfaces';
-import { Router } from '@angular/router';
+import { Teacher, LessonDetails } from '../../interfaces/teacher.interfaces';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-teacher-page',
@@ -10,11 +10,15 @@ import { Router } from '@angular/router';
 })
 export class TeacherPageComponent implements OnInit {
   teach: any;
+  talksCount: number = 0;
+  teachCount: number = 0;
+  reservedLessons: LessonDetails [] = [];
   constructor(
-    private teacherServ: TeachersService,
-    private router: Router,
-  ) {}
-  teacherDataArr: Teacher = {
+    private route: ActivatedRoute,
+    private teachersService: TeachersService,
+    private router: Router
+  ) { }
+  currentTeacher: Teacher = {
     id: 0,
     slug: '',
     photo: '',
@@ -29,7 +33,32 @@ export class TeacherPageComponent implements OnInit {
   };
 
   languageLevelsStyles: { [key: string]: string } =
-    this.teacherServ.languageLevelsStyles;
+    this.teachersService.languageLevelsStyles;
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params => {
+      const teacherData = params.get('teacher');
+      if (teacherData) {
+        this.currentTeacher = JSON.parse(teacherData) as Teacher;
+      }
+    });
+    this.talksCount = this.currentTeacher.languages.filter(
+      (talk) => talk.usage === 'Talks'
+    ).length;
+    this.teachCount = this.currentTeacher.languages.filter(
+      (teach) => teach.usage === 'Teach'
+    ).length;
+  }
+
+  updateReservedLessons(newReservedLessons: any[]) {
+    this.reservedLessons = newReservedLessons;
+  }
+
+  bookLesson() {
+    this.reservedLessons.forEach((element: LessonDetails) => {
+      this.teachersService.bookLesson(element).subscribe((data) => {});
+    });
+  }
 
   getClass(prop: any) {
     return this.languageLevelsStyles[prop] || 'level-a-1';
@@ -37,9 +66,5 @@ export class TeacherPageComponent implements OnInit {
 
   showAllTeachers() {
     this.router.navigate(['/teacher-directory']);
-  }
-
-  ngOnInit(): void {
-    this.teacherDataArr = this.teacherServ.teacherDataArr;
   }
 }

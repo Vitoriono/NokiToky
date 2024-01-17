@@ -26,16 +26,7 @@ export class TeacherDirectoryComponent {
 
   completedRequest: boolean = false;
 
-  getTeacherInfo(teacher: Teacher) {
-    this.teacherServ.getTeacherDataInfo(teacher);
-    this.router.navigate(['/teacher-page']);
-  }
 
-  resizePage() {
-    if (window.screen.width <= 377) {
-      this.pageSize = 5;
-    }
-  }
 
 
   /* UNCOMMENT THIS CODE WHEN THE QUANTITY OF TEACHERS  IS MORE THAN 15!
@@ -52,6 +43,12 @@ export class TeacherDirectoryComponent {
 
       this.resizePage();
     }
+
+      resizePage() {
+    if (window.screen.width <= 377) {
+      this.pageSize = 5;
+    }
+  }
 
     setPages(): void {
       this.totalPages = this.pageCount;
@@ -119,6 +116,10 @@ export class TeacherDirectoryComponent {
       this.setPages();
     }
 
+    getTeacherInfo(teacher: Teacher) {
+     this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
+   }
+
 */    
 
 
@@ -144,6 +145,12 @@ export class TeacherDirectoryComponent {
     );
     this.resizePage();
     console.log(this.visibleTeachers);
+  }
+
+  resizePage() {
+    if (window.screen.width <= 377) {
+      this.pageSize = 5;
+    }
   }
 
   setPages(): void {
@@ -205,5 +212,9 @@ export class TeacherDirectoryComponent {
     if (isNaN(page)) return;
     this.currentPage = page;
     this.setPages();
+  }
+
+  getTeacherInfo(teacher: Teacher) {
+    this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
   }
 }
