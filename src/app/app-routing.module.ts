@@ -10,7 +10,7 @@ const routes: Routes = [
   { path: '', component: MainPageComponent },
   { path: 'teacher-page', component: TeacherPageComponent },
   { path: 'teacher-directory', component: TeacherDirectoryComponent},
-  { path: 'reset-password', component: ResetPasswordComponent}
+  { path: 'uk/auth/password-restore', component: ResetPasswordComponent}
 ];
 
 @NgModule({

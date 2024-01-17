@@ -19,6 +19,26 @@
         </div>
         <p class="teacher-schedule_date">Август 15 – 21, 2023</p>
       </div>
+
+      <div class="teacher-schedule-lang">
+        <ng-container *ngIf="currentTeacher">
+          <span class="teacher-schedule-lang_select">{{selectedLanguage}}</span>
+
+          <ul class="lang-list" *ngFor="let teach of currentTeacher.languages;">
+            <ng-container *ngIf="teach.usage === 'Teaches'">
+            <li (click)="selectLanguage(teach)" class="lang-list-item">{{ teach.name}}</li>
+            </ng-container>
+          </ul>
+          <div class="teacher-schedule__img-container">
+            <img
+              src="/assets/images/arrow-right-btn-icon.svg"
+              alt="arrow"
+              class="teacher-schedule-timezone_img"
+            />
+          </div>
+        </ng-container>
+      </div>
+
       <div class="teacher-schedule-timezone">
         <span class="teacher-schedule-timezone_select"
           >США/Нью-Йорк GMT +10:00</span
@@ -46,7 +66,7 @@
         <div class="scroll"></div>
       </div>
       <div class="table-container" (scroll)="onScroll($event)">
-        <table class="teacher-schedule-table">
+        <table  class="teacher-schedule-table">
         <th>
           <img
             src="/assets/images/table-line-gray.svg"
@@ -106,59 +126,18 @@
           <td class="teacher-table_day-numb">Вс</td>
         </tr>
         <tr>
-          <td class="teacher-table_day-numb">19</td>
-          <td class="teacher-table_day-numb">20</td>
-          <td class="teacher-table_day-numb">21</td>
-          <td class="teacher-table_day-numb">22</td>
-          <td class="teacher-table_day-numb">23</td>
-          <td class="teacher-table_day-numb">24</td>
-          <td class="teacher-table_day-numb">25</td>
+          <td *ngFor="let day of this.schedule " class="teacher-table_day-numb">{{day | date: 'd'}}</td>
         </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time">16:00</td>
-          <td class="teacher-table_time">14:00</td>
-          <td class="teacher-table_time">10:00</td>
-          <td class="teacher-table_time">9:00</td>
-          <td class="teacher-table_time">12:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time">16:00</td>
-          <td class="teacher-table_time">14:00</td>
-          <td class="teacher-table_time">10:00</td>
-          <td class="teacher-table_time">9:00</td>
-          <td class="teacher-table_time">12:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time">14:00</td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">16:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">20:00</td>
-          <td class="teacher-table_time">16:00</td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-        </tr>
-        <tr>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time">18:00</td>
-          <td class="teacher-table_time"></td>
-          <td class="teacher-table_time"></td>
-        </tr>
+          <tr *ngFor="let row of formattedData">
+            <ng-container *ngFor="let timeSlot of row; let i = index">
+              <td
+                class="teacher-table_time"
+                (click)="bookLesson($event, timeSlot, schedule[i])"
+              >
+                {{ timeSlot.start | slice: 0:5 }} - {{ timeSlot.finish | slice: 0:5 }}
+              </td>
+            </ng-container>
+          </tr>
       </table>
       </div>
     </div>

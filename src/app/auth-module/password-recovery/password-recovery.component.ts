@@ -39,6 +39,7 @@ export class PasswordRecoveryComponent implements OnInit{
     if (form.valid) {
       this.authService.passwordRecovery(passwordRecovery).subscribe(
         (data) => {
+          this.changeFormStatus()
         },
         (error) => {
           this.alertService.setAlert({

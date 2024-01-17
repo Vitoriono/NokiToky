@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
@@ -22,11 +22,11 @@ export class TeachersComponent {
   }
 
   getTeacherInfo(teacher: Teacher){
-    this.teachersService.getTeacherDataInfo(teacher)
-    this.router.navigate(['/teacher-page']);
+    this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
   }
 
   ngOnInit(): void {
+
     this.teachersService.getDataTeachers().subscribe(
       (teachers) => {
         this.teachers = teachers;
