@@ -1,3 +1,5 @@
+import { IFileUpload } from "./teacher-registration.interface"
+
 export interface TeacherAccountSettings {
 	id: number,
 	firstName: string,
@@ -63,4 +65,13 @@ export interface SelectedLanguage {
     icon?: string;
     touched?: boolean;
     create?: boolean;
+}
+
+export interface UpdateTeacherVideo {
+	newVideo: IFileUpload
+}
+
+export interface UpdateTeacherDecription {
+	description: string,
+  countryId: number
 }

@@ -5,6 +5,7 @@ import { fromEvent } from 'rxjs';
 import { SUCCESS_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
 import { LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -21,6 +22,7 @@ export class AboutMeComponent {
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
     private teacherRegistrationService: TeacherRegistrationService,
+    private currentTeacherService: CurrentTeacherService,
     private alertService: AlertService
   ) {}
 
@@ -32,19 +34,64 @@ export class AboutMeComponent {
   disabled: boolean = true;
   addCount: number = 0;
 
+  //  My code
+  
+  countryList: Array<{id: number, name: string}> = [];
+  selectedCountry: string = '';
+  showCountryList: boolean = false;
+  descrText: string = '';
+  takenText: string = '';
+  countryId!: number;
+  // descrVideo: string = ''
+
+
+
+  // My code 
+
+
   ngOnInit(): void {
+    this.currentTeacherService.getCurrentTeacherSettings()
+      .subscribe(value => {
+        this.savedFile = value.video;
+        this.descrText = value.description;
+        this.countryId = value.countryId;
+        this.setFormData();
+        
+        this.currentTeacherService.getCoutriesAll()
+          .subscribe(elem => {
+          this.countryList = elem;
+          this.selectedCountry = elem.filter((elem) => elem.id == value.countryId)[0].name 
+        })
+      })
+
     this.setDescription();
     this.getForm();
   }
 
-  getForm(): void {
-    this.form = new FormGroup({
-      description: new FormControl(null, [
-        Validators.required,
-        Validators.minLength(2),
-      ]),
+  getTextArea() {
+    this.takenText = this.descrText;
+    this.setFormData(); 
+  }
+
+  setFormData() {
+    this.form.setValue({
+      description: this.descrText || '',
     });
   }
+
+  getCountry(countryId: number, countryName: string) {
+    this.selectedCountry = countryName;
+    this.showCountryList = false;
+    this.countryId = countryId;
+  }
+
+  getForm(): void {
+    this.form = new FormGroup({
+      description: new FormControl('', [ Validators.required, Validators.minLength(20) ]),
+    });
+  }
+
+
 
   private get fileInput(): HTMLInputElement {
     return this.inputUpload.nativeElement;
@@ -77,23 +124,26 @@ export class AboutMeComponent {
     });
   }
 
-  backToPrevious(){
-    this.formSwichService.setFormTutor(TutorFormList.higherEducation);
+  onSubmit(form: FormGroup) {
+    this.currentTeacherService.updateDescriptionItem({...form.value, countryId: this.countryId })
+      .subscribe(() => {
+        console.log('Description updated');
+    })
   }
 
-  onSubmit(form: FormGroup) {
-    localStorage.setItem(
-      'details',
-      JSON.stringify({
-        ...form.value,
-        video: {
-          fileName: this.fileName,
-          base64Content: this.savedFile.split(',').slice(1).join(','),
-        },
-      })
-    );
+  //Update Video
 
-    this.store$.dispatch(new LeadToSixStep());
-    this.formSwichService.setFormTutor(TutorFormList.availability);
+  submitVideo() {
+    let newVideo = {
+      newVideo: {
+        fileName: this.fileName,
+        base64Content: this.savedFile.split(',').slice(1).join(','),
+      }
+    }
+            
+    this.currentTeacherService.updateVideoItem(newVideo)
+      .subscribe(() => {
+        console.log('Video updated')
+    })
   }
 }

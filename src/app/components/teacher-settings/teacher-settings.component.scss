@@ -100,7 +100,7 @@
         line-height: $subtitle-line-height;
         color: $grey-color;
     }
-    .form-group input:not([type="file"]), .form-group select {
+    .form-group input:not([type="file"]), .form-group select,  .text-arear{
         //width: calc(100% - 170px);
         font-family: $main-font-family;
         font-weight: $body-weight-text;

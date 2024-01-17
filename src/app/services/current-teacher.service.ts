@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
-import { TeacherAccountSettings, UpdateTeacherLanguage } from '../interfaces/teacher-settings.interfaces';
+import { TeacherAccountSettings, UpdateTeacherDecription, UpdateTeacherLanguage, UpdateTeacherVideo } from '../interfaces/teacher-settings.interfaces';
 import { LanguagesAccountSettings } from '../interfaces/user-settings.interfaces';
 
 @Injectable({
@@ -28,6 +28,12 @@ export class CurrentTeacherService {
   getLanguagesAll(): Observable<Array<LanguagesAccountSettings>>{
     return this.http
       .get<Array<LanguagesAccountSettings>>(`${baseURL}languages/all`)
+      .pipe(catchError(this.handleError))
+  }
+
+  getCoutriesAll(): Observable<Array<{id: number, name: string}>>{
+    return this.http
+      .get<Array<{id: number, name: string}>>(`${baseURL}countries/all`)
       .pipe(catchError(this.handleError))
   }
 
@@ -59,7 +65,7 @@ export class CurrentTeacherService {
     return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-education?educationId=${educationId}`);
   }
 
-   // REST for Schedule
+  // REST for Schedule
 
    createScheduleItem(scheduleItem: UpdateTeacherLanguage): Observable<unknown> {
     return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-shedule-item`, scheduleItem);
@@ -69,4 +75,15 @@ export class CurrentTeacherService {
   deleteScheduleItem(scheduleId: number): Observable<unknown> {
     return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-schedule-item?itemId=${scheduleId}`);
   }
+
+  // REST for Description
+
+  updateVideoItem(videoItem: UpdateTeacherVideo): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/change-video`, videoItem);
+  }
+
+  updateDescriptionItem(descriptionItem: UpdateTeacherDecription): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/update`, descriptionItem);
+  }
+
 }
