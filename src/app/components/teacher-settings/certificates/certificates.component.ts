@@ -60,7 +60,7 @@ export class CertificatesComponent {
         let incomingImgs = x.certificateFile;
         x.certificateFile = this.sanitaizer.bypassSecurityTrustResourceUrl(incomingImgs);
       })
-      console.log(this.CurrentTeacher);
+      console.log(value);
     })
 
     

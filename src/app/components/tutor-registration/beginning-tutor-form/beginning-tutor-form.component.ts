@@ -23,7 +23,7 @@ export class BeginningTutorFormComponent {
     private alertService: AlertService,
   ) {}
 
-  countryList = ['Ukraine', 'England', 'Poland'];
+  countryList = ['Japan', 'England', 'Poland', 'Ukraine'];
 
   languageList = ['English', 'German', 'French', 'Spanish'];
 
