@@ -144,7 +144,6 @@ export class TeacherDirectoryComponent {
       }
     );
     this.resizePage();
-    console.log(this.visibleTeachers);
   }
 
   resizePage() {

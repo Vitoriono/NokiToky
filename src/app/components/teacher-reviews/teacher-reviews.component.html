@@ -6,7 +6,7 @@
         <span class="review_reiting-number">{{currentRaiting }}</span>
 
         <div class="reviews_stars-block">
-          <div *ngFor="let star of stars; let i = index"
+          <div *ngFor="let star of coloredStars; let i = index"
                class="reviews_star"
                [ngClass]="{'orange-star': i < currentRaiting, 'white-star': i >= currentRaiting}">
           </div>
@@ -18,37 +18,37 @@
         <div class="review__chart-block">
           <span class="review__numberof-stars">5 звёзд</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReviewArr[0] / allStarSum) * 100     + '%'"></div>
+            [style.width]="(starsQuantity[5] / allStarSum) * 100     + '%'"></div>
           </div>
-          <p class="review__quantity">({{starReviewArr[0]}})</p>
+          <p class="review__quantity">({{ starsQuantity[5] }})</p>
         </div>
         <div class="review__chart-block">
           <span class="review__numberof-stars">4 звезды</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReviewArr[1] / allStarSum) * 100 + '%'"></div>
+            [style.width]="(starsQuantity[4] / allStarSum) * 100 + '%'"></div>
           </div>
-          <p class="review__quantity">({{starReviewArr[1]}})</p>
+          <p class="review__quantity">({{starsQuantity[4] || 0}})</p>
         </div>
         <div class="review__chart-block">
           <span class="review__numberof-stars">3 звезды</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReviewArr[2] / allStarSum) * 100 + '%'"></div>
+            [style.width]="(starsQuantity[3] / allStarSum) * 100 + '%'"></div>
           </div>
-          <p class="review__quantity">({{starReviewArr[2]}})</p>
+          <p class="review__quantity">({{starsQuantity[3] || 0}})</p>
         </div>
         <div class="review__chart-block">
           <span class="review__numberof-stars">2 звезды</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReviewArr[3] / allStarSum) * 100 + '%'"></div>
+            [style.width]="(starsQuantity[2] / allStarSum) * 100 + '%'"></div>
           </div>
-          <p class="review__quantity">({{starReviewArr[3]}})</p>
+          <p class="review__quantity">({{starsQuantity[2] || 0}})</p>
         </div>
         <div class="review__chart-block">
           <span class="review__numberof-stars">1 звезда</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
-            [style.width]="(starReviewArr[4] / allStarSum) * 100 + '%'"></div>
+            [style.width]="(starsQuantity[1] / allStarSum) * 100 + '%'"></div>
           </div>
-          <p class="review__quantity">({{starReviewArr[4]}})</p>
+          <p class="review__quantity">({{starsQuantity[1] || 0}})</p>
         </div>
       </div>
     </div>
@@ -57,27 +57,27 @@
 
       <div  class="review_one-person-block">
         <div class="review_one-person-block-mobile">
-        <div class="review_one-person-img" [style.background-image]="'url('+ reviewItem.imageUrl +')'"></div>
+        <div class="review_one-person-img" [style.background-image]="'url('+ reviewItem.userAvatar +')'"></div>
         <div class="reviw_one-person-detail">
           <div class="one-person-block">
-            <h3 class="one-person-name">{{reviewItem.name}}</h3>
+            <h3 class="one-person-name">{{reviewItem.userName}}</h3>
             <div class="grade-block">
               <img
                 src="/assets/images/star-red.svg"
                 alt="star"
                 class="one-person-img"
               />
-              <span class="one-person-grade">{{reviewItem.raiting}}/5</span>
+              <span class="one-person-grade">{{reviewItem.grade}}/5</span>
             </div>
           </div>
-          <span class="one-person-date">{{reviewItem.date}}</span>
+          <span class="one-person-date">{{reviewItem.created | date:'d MMMM, y':'UTC'}}</span>
           <p class="one-person-comment">
-            {{reviewItem.commentText}} 
+            {{reviewItem.text}} 
           </p>
         </div>
       </div>
         <p class="one-person-comment-mobile">
-          {{reviewItem.commentText}} 
+          {{reviewItem.text}} 
         </p>
         
       </div>
@@ -91,3 +91,5 @@
     </div>
   </div>
 </section>
+
+
