@@ -1,3 +1,5 @@
+import { ILanguage } from "./auth.interfaces";
+
 export interface UserAccountSettings {
     id: number;
 	userName: string;
@@ -11,6 +13,7 @@ export interface UserAccountSettings {
     logins: Array<string>;
     interestIds: Array<number>;
     languages: Array<LanguagesAccountSettings>;
+    isTeacher: boolean;
 }
 export interface UserTimezone {
     id: number;

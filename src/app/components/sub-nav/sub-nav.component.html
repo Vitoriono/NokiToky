@@ -1,6 +1,6 @@
 <nav *ngIf="!messageItem; else anotherOption" [ngClass]="{'resize': showList}" class="sub-nav">
   <div class="container">
-    <ul #subnav class="sub-nav__refs">
+    <ul #subnav class="sub-nav__refs" [ngStyle]="{'max-width':isTeacher ? '752px' : '536px'}">
       <li class="sub-nav__refs-home">
         <a [routerLink]="['/']" class="sub-nav__link" routerLinkActive="active home"
           [routerLinkActiveOptions]="{ exact: true }">Home</a>
@@ -15,6 +15,10 @@
       <li class="sub-nav__refs-settings">
         <a [routerLink]="['/personal', 'settings']" class="sub-nav__link"
           routerLinkActive="active settings">Settings</a>
+      </li>
+      <li class="teacher-settings" [ngStyle]="{'display':isTeacher ? '' : 'none'}">
+        <a [routerLink]="['/personal', 'teacher-settings']" class="sub-nav__link teacher-settings__link"
+          routerLinkActive="teacher-settings__active">Trainer settings</a>
       </li>
     </ul>
     <a (click)="getList()" class="arrow-toggle" [ngClass]="{'rotate': showList}"></a>

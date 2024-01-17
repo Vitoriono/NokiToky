@@ -5,6 +5,7 @@ import { fromEvent } from 'rxjs';
 import { WARNING_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
 import { LeadToInitialStep, LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { CurrentUserService } from 'src/app/services/current-user.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -21,7 +22,8 @@ export class UploadPhotoComponent {
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
     private teacherRegistrationService: TeacherRegistrationService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private currentUserService: CurrentUserService
   ) {}
 
   @ViewChild('file', { static: true }) input!: ElementRef | undefined;
@@ -34,15 +36,23 @@ export class UploadPhotoComponent {
   savedEvent!: Event | undefined;
   savedFile!: Blob | undefined | null;
 
-  urlPhoto!: string | undefined;
+  urlPhoto: string | null | undefined;
   fileName!: string;
   alertTypes = AlertType;
 
   disabled: boolean = true;
   addCount: number = 0;
-  deleteCount: number = 0; 
+  deleteCount: number = 0;
+  existPhoto: string | null = ''; 
+  showEdit: boolean = true;
 
   ngOnInit() {
+    this.currentUserService.getCurrentUserSettings().subscribe((data) => {
+      this.urlPhoto = data.avatar
+      if(data.avatar)
+        this.showEdit = false;
+  })
+
     this.setPreview();
   }
 
@@ -56,8 +66,11 @@ export class UploadPhotoComponent {
 
   setPreview() {
     fromEvent(this.fileInput, 'change').subscribe((event) => {
+      this.showEdit = true;
+
       let target = event?.target as HTMLInputElement;
       let file = (target.files as FileList)[0];
+      console.log('FILE', file);
 
       let fileSize = +(file.size * Math.pow(10, -6)).toFixed(1);
 
@@ -115,14 +128,17 @@ export class UploadPhotoComponent {
   }
 
   leadToUploadCertificate() {
-    localStorage.setItem(
-      'photo',
-      JSON.stringify({
-        fileName: this.fileName,
-        base64Content: this.urlPhoto!.split(",").slice(1).join(","),
-      })
-    );
-    
+    if(!this.showEdit){
+      localStorage.setItem('photo', 'null');
+    } else {
+      localStorage.setItem(
+        'photo',
+        JSON.stringify({
+          fileName: this.fileName,
+          base64Content: this.urlPhoto!.split(",").slice(1).join(","),
+        })
+      );
+    }
     this.store$.dispatch(new LeadToThirdStep());
     this.formSwichService.setFormTutor(TutorFormList.uploadCertificate);
   }

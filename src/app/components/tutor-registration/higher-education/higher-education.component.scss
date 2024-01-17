@@ -47,7 +47,7 @@ label {
   &__input-block {
     flex-direction: column;
     justify-content: space-between;
-    height: 380px;
+    min-height: 380px;
   }
 
   &__sertificate {

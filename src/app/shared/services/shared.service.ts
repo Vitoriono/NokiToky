@@ -9,7 +9,9 @@ import { baseURL } from 'src/environments/environment';
 })
 export class SharedService {
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {}
+
+  contentModal!: any;
 
   invokeModal(id: string) {
     return new window.bootstrap.Modal(

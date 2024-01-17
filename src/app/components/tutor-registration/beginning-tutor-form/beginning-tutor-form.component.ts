@@ -5,7 +5,10 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 import { LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
+import { LanguageUsage, ValiadateTeacher } from 'src/app/interfaces/teacher-registration.interface';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 @Component({
   selector: 'app-beginning-tutor-form',
@@ -15,7 +18,9 @@ import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface
 export class BeginningTutorFormComponent {
   constructor(
     private formSwichService: FormSwichService,
-    private store$: Store<ChangeState>
+    private store$: Store<ChangeState>,
+    private teacherRegistrationService: TeacherRegistrationService,
+    private alertService: AlertService,
   ) {}
 
   countryList = ['Ukraine', 'England', 'Poland'];
@@ -24,6 +29,7 @@ export class BeginningTutorFormComponent {
 
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
+  alertTypes = AlertType;
   selectedLanguageList: Array<{
     languageName?: string;
     languageId: number;
@@ -34,7 +40,6 @@ export class BeginningTutorFormComponent {
   resizeWindow!: number;
   languageLevelText!: string;
 
-  form!: FormGroup;
   showCountryList!: boolean;
   showLanguageList!: boolean;
   showLevelList!: boolean;
@@ -59,7 +64,6 @@ export class BeginningTutorFormComponent {
   }
 
   ngOnInit(): void {
-    this.getForm();
     let resizeWindow = window.screen.width;
     this.changeLevelText(resizeWindow);
   }
@@ -74,8 +78,6 @@ export class BeginningTutorFormComponent {
     localStorage.setItem(
       'tutorBeginningDatas',
       JSON.stringify({
-        firstName: this.form.value.firstName,
-        lastName: this.form.value.lastName,
         countryId: this.countryId,
         isAdult: this.adult,
       })
@@ -88,13 +90,6 @@ export class BeginningTutorFormComponent {
 
   checkBox() {
     this.adult = !this.adult;
-  }
-
-  getForm(): void {
-    this.form = new FormGroup({
-      firstName: new FormControl('', [ Validators.required, Validators.minLength(2)]),
-      lastName: new FormControl('', [ Validators.required, Validators.minLength(2)]),
-    });
   }
 
   getLanguageValue() {
@@ -155,17 +150,36 @@ export class BeginningTutorFormComponent {
       : (this.disabled = false);
   }
 
-  onSubmit(form: FormGroup): void {
-    this.selectedLanguageList.map((elem) => {
-      delete elem.languageName;
-      if (elem.languageId == this.languageId) {
-        elem.usage = LanguageUsage.Teaches;
-      }
-    });
-
-    this.saveDataInStorage();
-
-    this.store$.dispatch(new LeadToSecondStep());
-    this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
+  validateTeacherData() {
+    return {
+      countryId: this.countryId,
+      isAdult: this.adult,
+      languages: this.selectedLanguageList
+    }
   }
+
+  teacherSubmit(): void {
+    this.teacherRegistrationService.validateTeacherRegister(this.validateTeacherData() as ValiadateTeacher).subscribe(
+      (response) => {
+        this.selectedLanguageList.map((elem) => {
+          delete elem.languageName;
+          if (elem.languageId == this.languageId) {
+            elem.usage = LanguageUsage.Teaches;
+          }
+        });
+        this.saveDataInStorage();
+        this.store$.dispatch(new LeadToSecondStep());
+        this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
+      },
+      (error) => {
+        console.log(error.message)
+
+        this.alertService.setAlert({
+          type: this.alertTypes.danger,
+          text: error.message,
+        });
+      },
+      () => {}
+    )
+   }
 }

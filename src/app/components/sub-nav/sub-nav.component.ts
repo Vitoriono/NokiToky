@@ -1,5 +1,8 @@
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Store } from '@ngrx/store';
 import { IContact } from 'src/app/interfaces/message.interfaces';
+import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
 import { MessagesService } from 'src/app/services/messages.service';
 
 @Component({
@@ -8,11 +11,22 @@ import { MessagesService } from 'src/app/services/messages.service';
   styleUrls: ['./sub-nav.component.scss'],
 })
 export class SubNavComponent {
-  constructor( private messagesService: MessagesService){}
+  constructor( 
+    private messagesService: MessagesService,
+    private store$: Store<ChangeState>,
+    ){
+    this.store$
+        .select(selectCurrentUser)
+        .subscribe((value) => {
+          this.isTeacher = value?.isTeacher;
+         
+        });
+  }
 
   showList!: boolean;
   changeNavForMessageItem!: boolean;
   messageItem!: IContact;
+  isTeacher: boolean | undefined = false;
 
   @ViewChild('subnav', { static: false }) subnav!: ElementRef | undefined;
   

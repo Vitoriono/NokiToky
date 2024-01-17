@@ -47,7 +47,7 @@ label {
   &__input-block {
     flex-direction: column;
     justify-content: space-between;
-    height: 480px;
+    min-height: 480px;
   }
 
   &__sertificate {
@@ -254,6 +254,10 @@ label {
 }
 
 .submit-button {
+  margin-bottom: 20px;
+}
+
+.upload-block{
   margin-bottom: 20px;
 }
 

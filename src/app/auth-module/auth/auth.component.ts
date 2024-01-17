@@ -62,6 +62,7 @@ export class AuthComponent implements OnInit {
           });
           this.store$.dispatch(new ChangeTurnOnAction());
           this.newItemEvent.emit();
+          form.reset();
         },
         (error) => {
           this.alertService.setAlert({

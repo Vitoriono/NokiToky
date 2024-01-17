@@ -54,8 +54,8 @@
     font-size: $subtitle-size-text;
     font-weight: $subtitle-weight-text;
     line-height: $body-line-height;
-    color: $light-grey-color;
     opacity: 0.5;
+    color: $light-grey-color;
 
     @media (max-width: 377px) {
       font-size: $body-size-text;
@@ -63,11 +63,10 @@
     }
   }
 
-
   &__refs {
     display: flex;
     justify-content: space-between;
-    max-width: 536px;
+    //max-width: 600px;
     height: 33px;
     margin: 3px 0 0 10px;
 
@@ -80,6 +79,21 @@
     }
   }
 }
+
+.teacher-settings{
+
+  &__link{
+    color: $rose-color !important;
+    opacity: 0.5;
+  }
+  
+
+  &__active{
+    opacity: 1;
+  }
+}
+
+
 
 @media (max-width: 377px) {
   .resize {

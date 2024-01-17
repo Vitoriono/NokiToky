@@ -9,7 +9,7 @@ export class FormSwichService {
   [x: string]: any;
   constructor() {}
 
-  private formsUser$ = new BehaviorSubject<UserFormList>( UserFormList.registration );
+  private formsUser$ = new BehaviorSubject<UserFormList>( UserFormList.authentication );
   public userValue$ = this.formsUser$.asObservable();
 
   setFormUser(forms: UserFormList): void {
