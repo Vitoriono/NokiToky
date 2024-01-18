@@ -61,25 +61,22 @@ export class CertificatesComponent {
 
   ngOnInit() {
    
-
-   
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
       this.CurrentTeacher = value.certificates;
 
       this.CurrentTeacher.map( (x: any) => {
         let incomingImgs = `https://docs.google.com/gview?url=${x.certificateFile}&embedded=true`;
         x.certificateFile = this.sanitaizer.bypassSecurityTrustResourceUrl(incomingImgs);
-        this.loading = true;
+        
       })
-      console.log(value);
+      console.log(this.CurrentTeacher);
     })
-
-    this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-      this.educationList = value.educations;
-    })
-  
 
     this.initForm(); 
+
+    
+
+    
   }
   
 

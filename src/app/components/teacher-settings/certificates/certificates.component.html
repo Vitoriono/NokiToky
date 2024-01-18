@@ -1,15 +1,22 @@
 <div class="settings-item__container">
     <h3 class="title">Certificates</h3>
-    <div class="frames-box">
-				<div class="patch-box"></div>
-        <div *ngIf="loading" class="embed" >
-          <iframe *ngFor="let item of CurrentTeacher" class="i-frame" [src]="item.certificateFile"  height="191" width="191" ></iframe>
-        </div>
-				<!-- <div class="embed" *ngFor="let item of CurrentTeacher">
-          <iframe class="i-frame" [src]="item.certificateFile"  height="191" width="191" loading="lazy" ></iframe>
-          <div class="patch"></div>
-        </div> -->
-    </div>
+    <div class="certificate-box">
+			<div class="certificate-box__item">
+				<img  src="assets/images/certificate.jpg" alt="" >
+			</div>
+			<div class="certificate-box__item">
+				<img  src="assets/images/certificate.jpg" alt="" >
+			</div>
+			<div class="certificate-box__item">
+				<img  src="assets/images/certificate.jpg" alt="" >
+			</div>
+			<div class="certificate-box__item">
+				<img  src="assets/images/certificate.jpg" alt="" >
+			</div>
+			<div class="certificate-box__item">
+				<img  src="assets/images/certificate.jpg" alt="" >
+			</div>
+		</div>
     <button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
 </div>
 
