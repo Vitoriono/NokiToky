@@ -53,8 +53,7 @@ export class TeacherScheduleComponent implements OnInit {
 
     })
     this.teachersService.getSchedule(this.currentTeacher.id).subscribe((data: any) => {
-      // this.currentScheduleArray = data;
-      this.currentScheduleArray = this.teachersService.currentScheduleArray
+      this.currentScheduleArray = data;
 
     this.processScheduleDates()
     this.prepareData(this.currentScheduleArray);
