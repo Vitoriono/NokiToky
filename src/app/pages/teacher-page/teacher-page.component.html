@@ -29,12 +29,12 @@
         </li>
         <li class="teacher-data__block-list">
           Разговаривает:
-          <span *ngFor="let talk of currentTeacher.languages; let last = last">
+          <span *ngFor="let talk of currentTeacher.languages; let i = index; let last = last">
             <ng-container *ngIf="talk.usage === 'Talks'">
               <span class="teacher-data__language-name">{{ talk.name }}</span>
               <span class="teachers-item__lang-level" [ngClass]="getClass(talk.level)">{{ talk.level }}</span>
               <ng-container *ngIf="currentTeacher.languages.length > 1">
-                <ng-container *ngIf="talksCount > 1">
+                <ng-container *ngIf="talksCount > 1;">
                   <div *ngIf="!last" class="teacher-data_dot"></div>
                 </ng-container>
             </ng-container>

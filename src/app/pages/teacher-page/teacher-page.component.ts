@@ -40,14 +40,16 @@ export class TeacherPageComponent implements OnInit {
       const teacherData = params.get('teacher');
       if (teacherData) {
         this.currentTeacher = JSON.parse(teacherData) as Teacher;
+        console.log(this.currentTeacher)
       }
     });
     this.talksCount = this.currentTeacher.languages.filter(
       (talk) => talk.usage === 'Talks'
     ).length;
     this.teachCount = this.currentTeacher.languages.filter(
-      (teach) => teach.usage === 'Teach'
+      (teach) => teach.usage === 'Teaches'
     ).length;
+    console.log(this.talksCount)
   }
 
   updateReservedLessons(newReservedLessons: any[]) {
