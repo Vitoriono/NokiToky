@@ -12,10 +12,6 @@ export interface UserAccountSettings {
     interestIds: Array<number>;
     languages: Array<LanguagesAccountSettings>;
 }
-export interface UserTimezone {
-    id: number;
-    name: string;
-}
 export interface UserPhoneCode {
     id: number;
     phonePrefix: string;
@@ -64,6 +60,10 @@ export interface LanguagesAccountSettings {
     languageId: number;
     level: string;
     purpose: string;
+}
+export interface TimezoneData {
+    id: string;
+    displayName: string;
 }
 export interface NewPassword {
     currentPassword: string;

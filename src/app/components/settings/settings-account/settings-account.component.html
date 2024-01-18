@@ -69,7 +69,7 @@
             <label for="userTimezone">Timezone</label>
             <select type="text" id="userTimezone" formControlName="userTimezone">
               <ng-container *ngFor="let userTimezone of userTimezones">
-                <option [value]="userTimezone">{{ userTimezone.name }}</option>
+                <option [value]="userTimezone.id">{{ userTimezone.displayName }}</option>
               </ng-container>
             </select>
         </div>
