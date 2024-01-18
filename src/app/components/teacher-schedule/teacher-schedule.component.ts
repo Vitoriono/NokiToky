@@ -59,7 +59,7 @@ export class TeacherScheduleComponent implements OnInit {
     this.prepareData(this.currentScheduleArray);
     });
 
-    this.currentUserService.getCurrentUser().subscribe((user: any) => {
+    this.currentUserService.getCurrentUserSettings().subscribe((user: any) => {
       this.currentUserId = user.id;
     });
     

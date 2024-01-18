@@ -7,7 +7,12 @@
 			<input class="form-control form-item" required formControlName="description" />
 			<span class="input-correct upload-correct" *ngIf="form.controls['description'].valid"></span>
 			<div class="error-block" *ngIf="form.controls['description'].invalid && form.controls['description'].touched">
-				<span class="form-link error-block__notice">Error</span>
+				<span *ngIf="form.controls['description'].errors?.['required']" class="form-link error-block__notice">
+					Value is required
+				</span>
+				<span *ngIf="form.controls['description'].errors?.['minlength']" class="form-link error-block__notice">
+					Length not less than {{form.controls['description'].errors?.['minlength'].requiredLength}} characters 
+				</span>
 			</div>
 		</div>
 		<h4>Upload a video</h4>

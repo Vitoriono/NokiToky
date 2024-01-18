@@ -44,6 +44,13 @@
   }
 }
 
+.teaching-block > input::placeholder {
+  color: red;
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.5;
+}
+
 .country-block:active,
 .language-block:active,
 .teaching-block:active {

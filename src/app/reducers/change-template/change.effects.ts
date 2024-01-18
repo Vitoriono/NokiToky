@@ -17,7 +17,7 @@ export class ChangeEffects{
 			this.actions$.pipe(
 				ofType(changeActionsType.turnOn),
 				exhaustMap(() => {
-					return this.currentUserService.getCurrentUser().pipe(
+					return this.currentUserService.getCurrentUserSettings().pipe(
 						map((data) => {
 							this.router.navigate(['/personal']);
 							this.currentUserService.saveUser(data);

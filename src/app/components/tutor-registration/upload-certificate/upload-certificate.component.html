@@ -23,29 +23,32 @@
 						<div class="form-group__input-item input-block">
 							<label for="name">Certificate name</label>
 							<input required formControlName="name" id="name" type="text" class="form-control form-item" />
-							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('name')?.valid"></span>
-							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('name')?.invalid && 
-							                 form.controls['certificates'].controls[i].get('name')?.touched">
-								<span class="form-link error-education">Error</span>
-							</div>
+							<app-certificate-validate [formArrayValid]="form" 
+													  						[arrayControlValid]="'certificates'"
+													  						[formId]="i"
+													  						[controlValid]="'name'"
+							>
+							</app-certificate-validate>
 						</div>
 						<div class="form-group__input-item input-block">
 							<label for="description">Description</label>
 							<input required formControlName="description" type="text" class="form-control form-item" />
-							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('description')?.valid"></span>
-							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('description')?.invalid && 
-														                 form.controls['certificates'].controls[i].get('description')?.touched">
-								<span class="form-link error-education">Error</span>
-							</div>
+							<app-certificate-validate [formArrayValid]="form" 
+													  						[arrayControlValid]="'certificates'"
+													  						[formId]="i"
+													  						[controlValid]="'description'"
+							>
+							</app-certificate-validate>
 						</div>
 						<div class="form-group__input-item input-block">
 							<label for="issued">Certificate issued</label>
 							<input required formControlName="authority" type="text" class="form-control form-item" />
-							<span class="input-correct" *ngIf="form.controls['certificates'].controls[i].get('authority')?.valid"></span>
-							<div class="error-block" *ngIf="form.controls['certificates'].controls[i].get('authority')?.invalid && 
-																					                 form.controls['certificates'].controls[i].get('authority')?.touched">
-								<span class="form-link error-education">Error</span>
-							</div>
+							<app-certificate-validate [formArrayValid]="form" 
+													  						[arrayControlValid]="'certificates'"
+													  						[formId]="i"
+													  						[controlValid]="'authority'"
+							>
+							</app-certificate-validate>
 						</div>
 						<div class="form-group__input-item ">
 							<label id="period-study" for="period">Period of study</label>
@@ -63,8 +66,8 @@
                                     ''
                                     "
                     formControlName="start"
-					[mask]="dateMask"				
-            		class="period-froms form-control form-item input-item__date-item some"
+										[mask]="dateMask"				
+            				class="period-froms form-control form-item input-item__date-item some"
 									/>
 									<div *ngIf="form.controls['certificates'].controls[i].get('start')?.hasError('dateValidator') && 
 									                                    	form.controls['certificates'].controls[i].get('start')?.touched">

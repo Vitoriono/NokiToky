@@ -21,24 +21,31 @@ h4 {
 
 .currency {
   position: absolute;
-  color: $grey-color;
-  font-size: $body-size-text;
-  font-weight: $body-weight-text;
-  line-height: $subtitle-line-height;
-  bottom: 10px;
-  left: 49px;
+  color: #323F51;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  bottom: 7%;
+  left: 66%;
 }
 
 .form-item {
   margin-top: 20px;
   width: 249px;
-  padding-top: 10px;
+  padding-top: 7px;
   padding-left: 0px;
   font-size: 58px;
   font-weight: $body-weight-text;
   line-height: 81px;
   background-color: $white-color;
   outline: none;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button
+  {
+    -webkit-appearance: none;
+    margin: 0;
+  }
 }
 
 .border-input {

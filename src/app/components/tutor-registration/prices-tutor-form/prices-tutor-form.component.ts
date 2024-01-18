@@ -28,7 +28,6 @@ export class PricesTutorFormComponent {
   @Output() newItemEvent = new EventEmitter();
 
   form!: FormGroup;
-  modalX!: number;
   disabled: boolean = false;
   alertTypes = AlertType;
 
@@ -40,16 +39,6 @@ export class PricesTutorFormComponent {
     this.form = new FormGroup({
       price: new FormControl(0, [Validators.required, MoreThanZero.priceValid]),
     });
-  }
-
-  addSpaces(event: KeyboardEvent) {
-    const element: HTMLElement | null = document.getElementById('UAH');
-
-    if (event.key === 'Backspace') {
-      this.modalX = element?.offsetLeft! - SHIFT_PRICE_REMOVE;
-    } else {
-      this.modalX = element?.offsetLeft! - SHIFT_PRICE_INPUT;
-    }
   }
 
   parseStorage(key: string) {

@@ -1,0 +1,16 @@
+<span class="input-correct" *ngIf="formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.valid"></span>
+<div class="error-block" 
+    	*ngIf="formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.invalid && 
+           	 formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.touched"
+>
+  <span *ngIf="formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['required']" 
+				 class="form-link error-block__notice"
+	>
+		Value is required
+	</span>
+	<span *ngIf="formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['minlength']" 
+				class="form-link error-block__notice"
+	>
+		Length not less than {{formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['minlength'].requiredLength}} characters 
+	</span>
+</div>

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, throwError } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
-import { ITeacherRegistartion } from '../interfaces/teacher-registration.interface';
+import { ITeacherRegistartion, ValiadateTeacher } from '../interfaces/teacher-registration.interface';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +12,10 @@ export class TeacherRegistrationService {
 
   headers = new HttpHeaders();
   form = new FormData();
+
+  private validateError(error: HttpErrorResponse) {
+    return throwError(() => new Error(`${error.error.errors.isAdult[0]}`))
+  }
 
   fromBlobToBase64(blob: Blob): Observable<string> {
      let reader = new FileReader();
@@ -25,8 +29,10 @@ export class TeacherRegistrationService {
   }
 
   formateDate(date: string) {
-    let formatedDate = `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`
-    return new Date(formatedDate);
+    //let formatedDate = `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`
+    // return new Date(formatedDate);
+
+    return `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`;
   };
 
   validExistItem(addCount: number, deleteCount: number){
@@ -43,6 +49,11 @@ export class TeacherRegistrationService {
     this.headers.append('Content-Type', 'application/json');
     return this.http.post<ITeacherRegistartion>(`${baseURL}teacher-application/register`, registrate, {headers: this.headers})
       .pipe(catchError(this.handleError));
+  }
+
+  validateTeacherRegister(register: ValiadateTeacher): Observable<unknown>{
+    return this.http.post<unknown>(`${baseURL}teacher-application/validate-register`, register, {headers: this.headers})
+    .pipe(catchError(this.validateError));
   }
 }
 

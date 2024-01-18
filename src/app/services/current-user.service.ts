@@ -3,9 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, map } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 import { Router } from '@angular/router';
-import { ICurrentUser } from '../interfaces/current-user.interface';
 import { UserAccountSettings, UserCurrentUpdateEmail, UserCurrentUpdateAccount, UserCurrentChangeAvatar } from '../interfaces/user-settings.interfaces';
-
 
 const USER_KEY = 'auth-user';
 
@@ -19,11 +17,6 @@ export class CurrentUserService {
     private router: Router,
     ) { }
 
-  getCurrentUser(): Observable<ICurrentUser>{
-    return this.http
-      .get<ICurrentUser>(`${baseURL}user/current`)
-  }
-  
   clearUser(): void {
     window.sessionStorage.removeItem(USER_KEY);
   }
@@ -59,5 +52,4 @@ export class CurrentUserService {
   changeAvatarCurrentUser(changeAvatarData: UserCurrentChangeAvatar): Observable<UserCurrentChangeAvatar> {
     return this.http.put<UserCurrentChangeAvatar>(`${baseURL}user/change-avatar`, changeAvatarData);
   }
-
 }
