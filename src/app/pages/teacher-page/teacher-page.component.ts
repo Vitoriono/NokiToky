@@ -16,7 +16,7 @@ export class TeacherPageComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private teachersService: TeachersService,
-    private router: Routerz
+    private router: Router
   ) { }
   currentTeacher: Teacher = {
     id: 0,
