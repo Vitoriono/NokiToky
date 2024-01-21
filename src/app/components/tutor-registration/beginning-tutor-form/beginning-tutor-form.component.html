@@ -1,24 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+	<form class="form-group" novalidate>
 		<h4>Fill the data</h4>
-		<div class="form-group__input-block input-block">
-			<label class="label" for="name">Name</label>
-			<input #name required formControlName="firstName" id="name" type="text" class="form-control form-item" />
-			<span class="input-correct begin-correct" *ngIf="form.controls['firstName'].valid"></span>
-			<div class="error-block" *ngIf="form.controls['firstName'].invalid && form.controls['firstName'].touched">
-				<span class="form-link error-block__notice">Error</span>
-			</div>
-		</div>
-		<div class="form-group__input-block input-block">
-			<label class="label" for="surname">Surname</label>
-			<input required formControlName="lastName" id="text" type="text"
-				class="form-control form-item" />
-			<span class="input-correct begin-correct" *ngIf="form.controls['lastName'].valid"></span>
-			<div class="error-block" *ngIf="form.controls['lastName'].invalid && form.controls['lastName'].touched">
-				<span class="form-link error-block__notice">Error</span>
-			</div>
-		</div>
 		<div class="country-block">
 			<label class="label" for="country">Country</label>
 			<input [value]="selectedCountry" readonly required 
@@ -84,7 +67,7 @@
 				Language for teaching
 			</label>
 			<input [value]="selectedTeaching" readonly required  id="text" type="text"
-				class="form-control form-item" />
+				class="form-control form-item" placeholder="Add language before selecting"/>
 			<div (click)="showTeachingList = !showTeachingList" class="arrow-bottom"></div>
 			<ul [ngClass]="showTeachingList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 				<li *ngFor="let teach of selectedLanguageList; index as i" class="common-block__item">
@@ -98,7 +81,7 @@
 				I'm 18 years old 
 			</label>
 		</div>
-		<button [disabled]="disabled || form.invalid"  type="submit" class="submit-button btn">
+		<button [disabled]="disabled" (click)="teacherSubmit()"  type="submit" class="submit-button btn">
 			Next
 		</button>
 	</form>

@@ -1,9 +1,11 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
+import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData } from 'src/app/interfaces/user-settings.interfaces';; 
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
+import { phoneValidator } from 'src/app/shared/validators/phone.validator';
+import { inputEmptyValidator } from 'src/app/shared/validators/input-empty.validators';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
 import { catchError } from 'rxjs/operators';
@@ -20,13 +22,13 @@ export class SettingsAccountComponent implements OnInit {
   userAccountSettings!: UserAccountSettings;
   settingAccountForm: FormGroup = new FormGroup({});
   userTimezones: UserTimezone[] = [];
-  userLanguages: LanguagesAccountSettings[] = [];
+  userLanguages: LanguageData[] = [];
   userPhoneCodes: UserPhoneCode[] = [];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
   base64StringWithoutPrefix: string = '';
   isNewAvatarLoaded: boolean = false;
-
+  isError: { [key: string]: boolean } = {};
   imageChangedEvent: any = '';
   croppedImage: any = '';
   isCroppedImage = false;
@@ -40,7 +42,7 @@ export class SettingsAccountComponent implements OnInit {
     private formBuilder: FormBuilder, 
     private userSettingsService: UserSettingsService, 
     private settingsModalServie: SettingsModalService,
-    private currentUserService: CurrentUserService
+    private currentUserService: CurrentUserService,
   ) { }
 
   ngOnInit() {
@@ -54,13 +56,13 @@ export class SettingsAccountComponent implements OnInit {
 
   initForm() {
     this.settingAccountForm = this.formBuilder.group({
-      userFirstName: ['', Validators.required],
-      userLastName: ['', Validators.required],
-      userPhoneNumber: [null, Validators.pattern(/^\+[0-9]{2,4}[0-9]{9,12}$/)],
+      userFirstName: ['', [Validators.required, inputEmptyValidator()]],
+      userLastName: ['', [Validators.required, inputEmptyValidator()]],
+      userPhoneNumber: ['', [Validators.required, phoneValidator()]],
       userPhoneCode: [null],
-      userTimezone: ['', Validators.required],
-      userLanguage: ['', Validators.required],
-      userPhoto: ['', Validators.required],
+      userTimezone: [''],
+      userLanguage: [''],
+      userPhoto: [''],
     });
   }
 
@@ -81,33 +83,77 @@ export class SettingsAccountComponent implements OnInit {
       this.settingAccountForm.setValue({
         userFirstName: this.userAccountSettings.firstName || '',
         userLastName: this.userAccountSettings.lastName || '',
-        userPhoneNumber: null,
+        userPhoneNumber: this.userAccountSettings.phoneNumber || '',
         userPhoneCode: null,
         userTimezone: this.userAccountSettings.timeZoneId || '',
-        userLanguage: this.userAccountSettings.preferredLanguage || '',
+        userLanguage: this.userAccountSettings.languages.length > 0 ? this.userAccountSettings.languages[0].languageId : null,
         userPhoto: this.userAccountSettings.avatar || '',
       });
     }
+  }
+
+  isSubmitSettingAccount(): boolean {
+    return this.settingAccountForm.valid;
+  }
+
+  onFocus(controlName: string) {
+    this.isError[controlName] = false; 
+  }
+
+  onBlur(controlName: string) {
+    const control = this.settingAccountForm.get(controlName);
+  
+    if (control) {
+      const controlErrors = control.errors as { [key: string]: boolean };
+  
+      if (!control.value) {
+        this.isError[controlName] = control.touched && !!controlErrors;
+      } else if (controlErrors) {
+        this.isError[controlName] = control.touched; 
+      }
+    }
+  }
+
+  // validations for phone number
+  getErrorMessages(fieldName: string): string[] {
+    const control = this.settingAccountForm.get(fieldName);
+    const errors: string[] = [];
+
+    if (control) {
+      const controlErrors = control.errors as { [key: string]: boolean };
+
+      if (controlErrors) {
+        Object.keys(controlErrors).forEach((key: string) => {
+          const errorKey = key as keyof typeof controlErrors;
+
+          const errorValue = controlErrors[errorKey];
+          if (typeof errorValue === 'string') {
+            errors.push(errorValue);
+          }
+        });
+      }
+    }
+
+    return errors;
   }
 
   loadUserTimezones() {
     this.userTimezones = this.userSettingsService.getUserTimezones();
   }
 
+  loadUserPhoneCodes() {
+    this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
+  }
+
   loadUserLanguages() {
     this.userSettingsService.getUserLanguages().subscribe(
       (langData) => {
         this.userLanguages = langData;
-        
       },
       (error) => {
-        console.error('Failed to load user data from API', error);
+        console.error('Failed to load user languages:', error);
       }
     );
-  }
-
-  loadUserPhoneCodes() {
-    this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
   }
 
   // saving all account settings
@@ -116,6 +162,13 @@ export class SettingsAccountComponent implements OnInit {
       const formData = this.settingAccountForm.value;
 
       const avatarChanged = this.isNewAvatarLoaded || this.isCroppedImage;
+
+      const currentLanguage = this.userAccountSettings.languages.length > 0
+      ? this.userAccountSettings.languages[0]
+      : { languageId: '', level: '', purpose: '' };
+
+      const currentLogins = this.userAccountSettings.logins;
+      const currentInterestIds = this.userAccountSettings.interestIds;
 
       const updateData: UserCurrentUpdateAccount = {
         firstName: formData.userFirstName,
@@ -132,10 +185,14 @@ export class SettingsAccountComponent implements OnInit {
             }
           : {}),
         timeZoneId: formData.userTimezone,
-        preferredLanguage: formData.userLanguage,
-        logins: [],
-        interestIds: [],
-        languages: [],
+        preferredLanguage: 'uk',
+        logins: currentLogins,
+        interestIds: currentInterestIds,
+        languages: [{
+          languageId: formData.userLanguage,
+          level: currentLanguage.level,
+          purpose: currentLanguage.purpose,
+        }],
       };
 
       this.currentUserService
@@ -157,7 +214,6 @@ export class SettingsAccountComponent implements OnInit {
       console.log('There are errors in form validation');
     }
   }
-
   
   openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
     this.settingsModalServie.openSettingsModal(deleteAccountModal);

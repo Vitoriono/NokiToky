@@ -1,5 +1,11 @@
 import { Levels } from './auth.interfaces';
 
+export interface ValiadateTeacher {
+  countryId: number;
+  languages: Array<ITeacherLanguage> | undefined;
+  isAdult: boolean;
+}
+
 export interface ITeacherRegistartion {
   firstName: string;
   lastName: string;

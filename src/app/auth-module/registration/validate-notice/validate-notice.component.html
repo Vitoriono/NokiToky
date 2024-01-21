@@ -1,12 +1,14 @@
 <span class="input-correct" *ngIf="formValid.controls[controlValid].valid"></span>
 <div class="error-block" *ngIf="formValid.controls[controlValid].invalid && formValid.controls[controlValid].touched">
-    <span *ngIf="formValid.controls[controlValid].errors?.['required']" class="form-link error-block__notice">
-        Value is required
-    </span>
-    <span *ngIf="formValid.controls[controlValid].hasError('emailIncorrect')" class="form-link error-block__notice">
-        {{ formValid.controls[controlValid].errors!['emailIncorrect'].value }}
-    </span>
-    <span *ngIf="formValid.controls[controlValid].errors?.['minlength']" class="form-link error-block__notice">
-        Length not less than {{formValid.controls[controlValid].errors?.['minlength'].requiredLength}} characters 
-    </span>
+	<span *ngIf="formValid.controls[controlValid].errors?.['required'] else anotherOption" class="form-link error-block__notice">
+			Value is required
+	</span>
+	<ng-template  #anotherOption>
+		<span *ngIf="formValid.controls[controlValid].hasError('emailIncorrect')" class="form-link error-block__notice">
+				{{ formValid.controls[controlValid].errors!['emailIncorrect'].value }}
+		</span>
+	</ng-template>
+	<span *ngIf="formValid.controls[controlValid].errors?.['minlength']" class="form-link error-block__notice">
+			Length not less than {{formValid.controls[controlValid].errors?.['minlength'].requiredLength}} characters 
+	</span>
 </div>

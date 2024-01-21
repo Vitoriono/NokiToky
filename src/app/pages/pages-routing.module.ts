@@ -6,6 +6,7 @@ import { LessonsComponent } from '../components/lessons/lessons.component';
 import { MessageItemComponent } from '../components/message-components/message-item/message-item.component';
 import { SettingsComponent } from '../components/settings/settings.component';
 import { authGuard } from '../shared/services/auth.guard';
+import { TeacherSettingsComponent } from '../components/teacher-settings/teacher-settings.component';
 
 const routes: Routes = [
   {
@@ -26,6 +27,7 @@ const routes: Routes = [
       { path: 'lessons', component: LessonsComponent },
       { path: 'settings', component: SettingsComponent },
       { path: '', redirectTo: 'settings', pathMatch: 'full' },
+      { path: 'teacher-settings', component: TeacherSettingsComponent}
     ],
   },
 ];

@@ -16,7 +16,7 @@ export class ChangeEffects{
 			this.actions$.pipe(
 				ofType(changeActionsType.turnOn),
 				exhaustMap(() => {
-					return this.currentUserService.getCurrentUser().pipe(
+					return this.currentUserService.getCurrentUserSettings().pipe(
 						map((data) => {
 							this.currentUserService.saveUser(data);
 							return new RequestCurrentUser({currentUser:data});

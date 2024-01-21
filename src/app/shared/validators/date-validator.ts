@@ -27,7 +27,7 @@ export function groupValidator(
   const startDate = group.get('start');
   const finishDate = group.get('finish');
 
-  return validFormatDate(startDate!.value) > validFormatDate(finishDate!.value)
+  return validFormatDate(startDate!.value) >= validFormatDate(finishDate!.value)
     ? { "rangeValidate": { value: 'Unexpected date range!' }}
     : null;
 }

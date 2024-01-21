@@ -1,5 +1,6 @@
-import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
+//import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
 import { ChangeActions, changeActionsType } from './change.actions';
+import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
 
 const progressAxis = [
   'first_filled',
@@ -16,7 +17,7 @@ export const changeNode = 'change';
 export interface ChangeState {
   change: boolean;
   progressAxis: Array<string>;
-  currentUser: ICurrentUser | undefined;
+  currentUser: UserAccountSettings | undefined;
 }
 
 const initialState: ChangeState = {

@@ -9,7 +9,6 @@ import { ChangeSwitchOffAction, ChangeTurnOnAction } from 'src/app/reducers/chan
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { Store } from '@ngrx/store';
 
-
 const USER_KEY = 'auth-user';
 
 @Injectable({
@@ -24,7 +23,7 @@ export class CurrentUserService {
     ) { }
 
   checkCurentUser(){
-      const storedData = sessionStorage.getItem('auth-user');
+      const storedData = sessionStorage.getItem(USER_KEY);
   
       if (storedData) {
         this.store$.dispatch(new ChangeTurnOnAction());
@@ -71,5 +70,4 @@ export class CurrentUserService {
   changeAvatarCurrentUser(changeAvatarData: UserCurrentChangeAvatar): Observable<UserCurrentChangeAvatar> {
     return this.http.put<UserCurrentChangeAvatar>(`${baseURL}user/change-avatar`, changeAvatarData);
   }
-
 }

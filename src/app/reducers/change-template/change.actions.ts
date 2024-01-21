@@ -1,5 +1,6 @@
 import { Action } from '@ngrx/store';
-import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
+//import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
+import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
 
 export enum changeActionsType {
   switchOff = '[CHANGE] switchOff',
@@ -56,7 +57,7 @@ export class RequestCurrentUser implements Action {
   readonly type = changeActionsType.requestCurrentUser;
   
   constructor(public payload: {
-    currentUser: ICurrentUser
+    currentUser: UserAccountSettings
   }){}
 }
 
