@@ -1,14 +1,14 @@
 import { Component, HostListener } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { LanguageUsage, ValiadateTeacher } from 'src/app/interfaces/teacher-registration.interface';
+import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 
 @Component({
   selector: 'app-beginning-tutor-form',
@@ -21,12 +21,11 @@ export class BeginningTutorFormComponent {
     private store$: Store<ChangeState>,
     private teacherRegistrationService: TeacherRegistrationService,
     private alertService: AlertService,
+    private currentTeacher: CurrentTeacherService
   ) {}
 
-  countryList = ['Ukraine', 'England', 'Poland'];
-
-  languageList = ['English', 'German', 'French', 'Spanish'];
-
+  countryList: Array<{id: number, name: string}> = [];
+  languageList: Array<{id: number, name: string, slug: string, icon: string}> = []
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
 
   alertTypes = AlertType;
@@ -35,7 +34,8 @@ export class BeginningTutorFormComponent {
     languageId: number;
     level: string;
     usage: LanguageUsage;
-  }> = [];
+    icon?: string;
+  }> = []; 
 
   resizeWindow!: number;
   languageLevelText!: string;
@@ -44,37 +44,34 @@ export class BeginningTutorFormComponent {
   showLanguageList!: boolean;
   showLevelList!: boolean;
   showTeachingList!: boolean;
-
   selectedCountry: string = '';
-  selectedLanguage: string = '';
-  selectedTeaching: string = '';
 
-  countryId!: number;
+  selectedLanguage: string = ''; 
+  selectedTeaching: string = '';
+  selectedIcon: string = '';
+  checkLevelList: Array<string> = [];
+
+  countryId!: number; 
   languageId!: number;
   teachingId!: number;
 
   index: number = 0;
   adult: boolean = false;
   disabled: boolean = true;
-
+  
   @HostListener('window:resize', ['$event'])
   onResize(event: any) {
     let resizeWindow = event.target.innerWidth;
     this.changeLevelText(resizeWindow);
   }
 
-  ngOnInit(): void {
-    let resizeWindow = window.screen.width;
-    this.changeLevelText(resizeWindow);
-  }
-
-  changeLevelText(resizeWindow: number) {
-    resizeWindow <= 425
-      ? (this.languageLevelText = 'lang. lev.')
-      : (this.languageLevelText = 'language level');
-  }
-
   saveDataInStorage() {
+    localStorage.setItem('checkLevel', JSON.stringify(this.checkLevelList));
+    localStorage.setItem('savedDatas', JSON.stringify({
+      selectLanguage: this.selectedLanguage,
+      teachLanguage: this.selectedTeaching
+    }))
+
     localStorage.setItem(
       'tutorBeginningDatas',
       JSON.stringify({
@@ -86,6 +83,48 @@ export class BeginningTutorFormComponent {
       'languages',
       JSON.stringify(this.selectedLanguageList)
     );
+  }
+
+  parseStorage(key: string) {
+    return JSON.parse(localStorage.getItem(key) || 'null');
+  }
+
+  setTecherData(countries: Array<{id: number, name: string}>) {
+      let savedDatas = this.parseStorage('tutorBeginningDatas')
+
+      if(savedDatas !== null) {
+        this.countryId = savedDatas.countryId;
+        this.selectedCountry = countries.filter(elem => {
+          return elem.id == savedDatas.countryId
+        })[0].name;
+        this.selectedLanguageList = this.parseStorage('languages');  
+        this.checkLevelList = this.parseStorage('checkLevel');  
+        this.selectedLanguage = this.parseStorage('savedDatas').selectLanguage;   
+        this.selectedTeaching = this.parseStorage('savedDatas').teachLanguage;  
+        this.disabled = this.teacherRegistrationService.validLanguageList(this.selectedLanguageList, this.checkLevelList);
+      }
+  }
+
+  ngOnInit(): void {
+    this.currentTeacher.getCoutriesAll()
+      .subscribe(countries => {
+        this.countryList = countries
+        this.setTecherData(countries);
+      })
+
+      this.currentTeacher.getLanguagesAll()
+      .subscribe(languages => {
+          this.languageList = languages
+      })
+
+    let resizeWindow = window.screen.width;
+    this.changeLevelText(resizeWindow);
+  }
+
+  changeLevelText(resizeWindow: number) {
+    resizeWindow <= 425
+      ? (this.languageLevelText = 'lang. lev.')
+      : (this.languageLevelText = 'language level');
   }
 
   checkBox() {
@@ -102,78 +141,77 @@ export class BeginningTutorFormComponent {
         languageId: this.languageId,
         level: '',
         usage: LanguageUsage.Talks,
+        icon: this.selectedIcon
       });
     }
     this.showLevelList = false;
+    this.disabled = this.teacherRegistrationService.validLanguageList(this.selectedLanguageList, this.checkLevelList);
   }
 
   getLevelValue(language: string, level: string) {
     this.selectedLanguageList.find((elem) => {
       if (elem.languageName === language) {
         elem.level = level;
+        this.checkLevelList.push(level);
       }
     });
-    this.showLevelList = true;
+    this.disabled = this.teacherRegistrationService.validLanguageList(this.selectedLanguageList, this.checkLevelList);
   }
 
-  showLevels() {
-    this.showLevelList = !this.showLevelList;
+  itemId!: number;
+
+  showLevels(id: number) {
+    this.itemId = id;
   }
 
-  deleteItem(i: number) {
+  deleteItem(i: number, languageName: any) {
     this.selectedLanguageList.splice(i, 1);
+    this.checkLevelList.splice(i, 1);
 
-    this.selectedLanguageList.length == 0
-      ? (this.disabled = true)
-      : (this.disabled = false);
+    languageName == this.selectedTeaching 
+      ? this.selectedTeaching = ''
+      : '';
+    this.disabled = this.teacherRegistrationService.validLanguageList(this.selectedLanguageList, this.checkLevelList);
   }
 
-  setCountry(country: string, i: number) {
-    this.countryId = ++i;
-    this.selectedCountry = country;
+  setCountry(countryName: string, contryId: number) {
+    this.countryId = contryId;
+    this.selectedCountry = countryName;
     this.showCountryList = false;
   }
 
-  setLanguage(language: string, i: number) {
-    this.languageId = ++i;
+  setLanguage(language: string, id: number, icon: string) {
+    this.languageId = id;
     this.selectedLanguage = language;
+    this.selectedIcon = icon;
     this.showLanguageList = false;
   }
 
-  setTeaching(teaching: string, i: number) {
-    this.teachingId = ++i;
+  setTeaching(teaching: string, id: number) {
+    this.teachingId = id;
     this.selectedTeaching = teaching;
     this.showTeachingList = false;
-
-    this.selectedLanguageList.length == 0
-      ? (this.disabled = true)
-      : (this.disabled = false);
-  }
-
-  validateTeacherData() {
-    return {
-      countryId: this.countryId,
-      isAdult: this.adult,
-      languages: this.selectedLanguageList
-    }
+    this.disabled = this.teacherRegistrationService.validLanguageList(this.selectedLanguageList, this.checkLevelList);
   }
 
   teacherSubmit(): void {
-    this.teacherRegistrationService.validateTeacherRegister(this.validateTeacherData() as ValiadateTeacher).subscribe(
+    this.teacherRegistrationService.validateTeacherRegister(this.selectedLanguageList, this.countryId, this.adult).subscribe(
       (response) => {
-        this.selectedLanguageList.map((elem) => {
-          delete elem.languageName;
-          if (elem.languageId == this.languageId) {
+          this.selectedLanguageList.map((elem) => {
+          
+          if (elem.languageId == this.teachingId) {
             elem.usage = LanguageUsage.Teaches;
+          } else {
+            elem.usage = LanguageUsage.Talks;
           }
         });
+
         this.saveDataInStorage();
         this.store$.dispatch(new LeadToSecondStep());
         this.formSwichService.setFormTutor(TutorFormList.uploadPhoto);
       },
       (error) => {
         console.log(error.message)
-
         this.alertService.setAlert({
           type: this.alertTypes.danger,
           text: error.message,

@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { NgxIndexedDBService } from 'ngx-indexed-db';
 import { SUCCESS_REGIST_ALERT } from 'src/app/constants/ids-modal-constants';
 import {
   SHIFT_PRICE_INPUT,
@@ -23,6 +24,7 @@ export class PricesTutorFormComponent {
     private teacherRegistrationService: TeacherRegistrationService,
     private alertService: AlertService,
     private formSwichService: FormSwichService,
+    private dbService: NgxIndexedDBService
   ) {}
 
   @Output() newItemEvent = new EventEmitter();
@@ -50,45 +52,63 @@ export class PricesTutorFormComponent {
   }
 
   onSubmit(form: FormGroup) {
-    let tutorRegistration: ITeacherRegistartion = {
-      ...this.parseStorage('tutorBeginningDatas'),
-      languages: this.parseStorage('languages'),
-      photo: this.parseStorage('photo'),
-      ...this.parseStorage('certificates'),
-      ...this.parseStorage('educations'),
-      details: this.parseStorage('details'),
-      scheduleList: this.parseStorage('scheduleList'),
-      price: +form.value.price,
-    };
+    this.dbService.getByKey('Videos', 1).subscribe((item) => {
+      let savedVideo = {
+        description: (item as any).description,
+        video: this.teacherRegistrationService.formatFilesForRequest((item as any).video)
+      }; 
 
-    for (let [key, value] of Object.entries(tutorRegistration)) {
-      if (value == null) {
-        delete (tutorRegistration as any)[key];
+      let savedCertificates = this.parseStorage('certificates');
+      
+      if(savedCertificates !== null) {
+        savedCertificates = this.teacherRegistrationService.formatFilesForRequest(this.parseStorage('certificates').certificates)
+      } 
+    
+      let tutorRegistration: ITeacherRegistartion = {
+        ...this.parseStorage('tutorBeginningDatas'),
+        languages: this.teacherRegistrationService.formatDatasForRequest(this.parseStorage('languages')),
+        photo: this.teacherRegistrationService.formatFilesForRequest(this.parseStorage('photo')),
+        certificates: savedCertificates, 
+        ...this.parseStorage('educations'),
+        details: savedVideo,
+        ...this.teacherRegistrationService.formatScheduleForRequest(this.parseStorage('scheduleList')),
+        price: +form.value.price,
+      };
+
+      for (let [key, value] of Object.entries(tutorRegistration)) {
+        if (value == null) {
+          delete (tutorRegistration as any)[key];
+        }
       }
-    }
 
-    if (form.valid) {
-      this.teacherRegistrationService
-        .teacherRegistrate(tutorRegistration)
-        .subscribe(
-          () => {
-            this.alertService.setAlert({
-              type: this.alertTypes.success,
-              text: SUCCESS_REGIST_ALERT,
-            });
-            localStorage.clear();
-            this.newItemEvent.emit();
-          },
-          (error) => {
-            this.alertService.setAlert({
-              type: this.alertTypes.danger,
-              text: error.message,
-            });
-          },
-          () => {}
-        );
-    } else {
-      this.disabled = true;
-    }
+      console.log(tutorRegistration);
+
+      if (form.valid) {
+        this.teacherRegistrationService
+          .teacherRegistrate(tutorRegistration)
+            .subscribe(
+            () => {
+              this.alertService.setAlert({
+                type: this.alertTypes.success,
+                text: SUCCESS_REGIST_ALERT,
+              });
+              localStorage.clear();
+              this.newItemEvent.emit();
+              this.dbService.deleteDatabase().subscribe((deleted) => {
+                console.log('Database deleted successfuly: ', deleted)
+              })
+            },
+            (error) => {
+              this.alertService.setAlert({
+                type: this.alertTypes.danger,
+                text: error.message,
+              });
+            },
+            () => {}
+          );
+      } else {
+        this.disabled = true;
+      }
+    });
   }
 }

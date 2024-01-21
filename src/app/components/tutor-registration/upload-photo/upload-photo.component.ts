@@ -1,9 +1,9 @@
-import { Component, ElementRef, EventEmitter, Output, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { fromEvent } from 'rxjs';
 import { WARNING_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
-import { LeadToInitialStep, LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { CurrentUserService } from 'src/app/services/current-user.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
@@ -47,12 +47,16 @@ export class UploadPhotoComponent {
   showEdit: boolean = true;
 
   ngOnInit() {
-    this.currentUserService.getCurrentUserSettings().subscribe((data) => {
-      this.urlPhoto = data.avatar
-      if(data.avatar)
-        this.showEdit = false;
-  })
-
+    let photoInStorage = JSON.parse(localStorage.getItem('photo') || 'null' );
+    if(photoInStorage !== null) {
+      this.urlPhoto = photoInStorage.base64Content;
+    } else {
+      this.currentUserService.getCurrentUserSettings().subscribe((data) => {
+        this.urlPhoto = data.avatar
+        if(data.avatar)
+          this.showEdit = false;
+      })
+    }
     this.setPreview();
   }
 
@@ -70,8 +74,6 @@ export class UploadPhotoComponent {
 
       let target = event?.target as HTMLInputElement;
       let file = (target.files as FileList)[0];
-      console.log('FILE', file);
-
       let fileSize = +(file.size * Math.pow(10, -6)).toFixed(1);
 
       if (fileSize > 2) {
@@ -135,7 +137,7 @@ export class UploadPhotoComponent {
         'photo',
         JSON.stringify({
           fileName: this.fileName,
-          base64Content: this.urlPhoto!.split(",").slice(1).join(","),
+          base64Content: this.urlPhoto
         })
       );
     }

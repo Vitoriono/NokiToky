@@ -1,7 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
-import { LeadToFifthStep, LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
@@ -79,7 +79,20 @@ export class AvailabilityComponent {
    this.resizeWindow =  event.target.innerWidth;
   }
 
+  setSheduleValue() {
+    let scheduleInStorage = JSON.parse(localStorage.getItem('scheduleList') || 'null');
+    let scheduleCounter = JSON.parse(localStorage.getItem('scheduleCounter') || 'null');
+    
+    if(scheduleInStorage !== null){
+      this.schedule = scheduleInStorage.schedule;
+      this.addCount = scheduleCounter.add;
+      this.deleteCount = scheduleCounter.delete;
+      this.disabled = false;
+    } 
+  }
+
   ngOnInit(): void {
+    this.setSheduleValue(); 
     this.resizeWindow = window.screen.width;
   }
 
@@ -150,15 +163,14 @@ export class AvailabilityComponent {
       time: Array<{start: string, finish: string}> 
     }>  = [];
 
-     this.schedule.find((elem: any) => {
-        if(elem.time.length !== 0){
-          schedule.push(elem);
-      }
-    });
+    this.schedule.map((elem) => {
+      schedule.push(elem)
+    })
 
-    localStorage.setItem('scheduleList', JSON.stringify({
-      schedule
-    }))
+    localStorage.setItem('scheduleList', JSON.stringify({schedule}));
+    localStorage.setItem('scheduleCounter', JSON.stringify({
+      add: this.addCount, delete: this.deleteCount
+    }));
 
     this.store$.dispatch(new LeadToSeventhStep());
     this.formSwichService.setFormTutor(TutorFormList.pricesForm);
