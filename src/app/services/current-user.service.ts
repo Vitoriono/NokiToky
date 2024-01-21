@@ -5,6 +5,9 @@ import { baseURL } from 'src/environments/environment';
 import { Router } from '@angular/router';
 import { ICurrentUser } from '../interfaces/current-user.interface';
 import { UserAccountSettings, UserCurrentUpdateEmail, UserCurrentUpdateAccount, UserCurrentChangeAvatar } from '../interfaces/user-settings.interfaces';
+import { ChangeSwitchOffAction, ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
+import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { Store } from '@ngrx/store';
 
 
 const USER_KEY = 'auth-user';
@@ -17,7 +20,16 @@ export class CurrentUserService {
   constructor(
     private http: HttpClient,
     private router: Router,
+    private store$: Store<ChangeState>,
     ) { }
+
+  checkCurentUser(){
+      const storedData = sessionStorage.getItem('auth-user');
+  
+      if (storedData) {
+        this.store$.dispatch(new ChangeTurnOnAction());
+      }
+    }
 
   getCurrentUser(): Observable<ICurrentUser>{
     return this.http
