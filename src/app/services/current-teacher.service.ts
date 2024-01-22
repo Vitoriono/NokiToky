@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
-import { TeacherAccountSettings, UpdateTeacherDecription, UpdateTeacherLanguage, UpdateTeacherSchedule, UpdateTeacherVideo } from '../interfaces/teacher-settings.interfaces';
+import { TeacherAccountCertificates, TeacherAccountSettings, UpdateTeacherDecription, UpdateTeacherLanguage, UpdateTeacherSchedule, UpdateTeacherVideo } from '../interfaces/teacher-settings.interfaces';
 import { LanguagesAccountSettings } from '../interfaces/user-settings.interfaces';
 
 @Injectable({
@@ -84,6 +84,20 @@ export class CurrentTeacherService {
 
   updateDescriptionItem(descriptionItem: UpdateTeacherDecription): Observable<unknown> {
     return this.http.put<unknown>(`${baseURL}teacher-cabinet/update`, descriptionItem);
+  }
+
+  // REST for Certificates
+
+  createCertificatesItem(certificateItem: UpdateTeacherLanguage): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-certificate`, certificateItem);
+  }
+
+  updateCertificatesItem(certificateItem: TeacherAccountCertificates): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/update-certificate`, certificateItem);
+  }
+
+  deleteCertificatesItem(certificateId: number): Observable<unknown> {
+    return this.http.delete<unknown>(`${baseURL}teacher-cabinet/delete-certificate?certificateId=${certificateId}`);
   }
 
 }

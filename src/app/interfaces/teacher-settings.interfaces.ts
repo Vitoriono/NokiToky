@@ -25,13 +25,13 @@ export interface TeacherAccountLanguages {
 }
 
 export interface TeacherAccountCertificates {
-	id: number,
+	id?: number,
 	name: string,
 	description: string,
 	authority: string,
 	start: string,
 	finish: string,
-	certificateFile: string
+	certificateFile?: {fileName: string, base64Content: string}
 }
 
 export interface TeacherAccountEducation {

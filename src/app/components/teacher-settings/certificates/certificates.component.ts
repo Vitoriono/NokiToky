@@ -14,7 +14,7 @@ import { TeacherAccountCertificates, TeacherAccountEducation, TeacherAccountSett
 import { DomSanitizer } from '@angular/platform-browser';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
-import { dateValidator } from 'src/app/shared/validators/date-validator';
+import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 
 @Component({
   selector: 'app-certificates',
@@ -42,7 +42,7 @@ export class CertificatesComponent {
   };
 
   CurrentTeacher!: Array<TeacherAccountCertificates>;  
-  trustedUrl!: any; 
+  trustedUrl!: any;
 
   constructor (
     private formBuilder: FormBuilder, 
@@ -59,24 +59,17 @@ export class CertificatesComponent {
   // My Code
     loading: boolean = false;
 
-  ngOnInit() {
-   
-    this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-      this.CurrentTeacher = value.certificates;
-
-      this.CurrentTeacher.map( (x: any) => {
-        let incomingImgs = `https://docs.google.com/gview?url=${x.certificateFile}&embedded=true`;
-        x.certificateFile = this.sanitaizer.bypassSecurityTrustResourceUrl(incomingImgs);
+    getCurrentTeacher() {
+      this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+        this.CurrentTeacher = value.certificates;
+  
         
       })
-      console.log(this.CurrentTeacher);
-    })
+    }
 
+  ngOnInit() {
+    this.getCurrentTeacher();
     this.initForm(); 
-
-    
-
-    
   }
   
 
@@ -85,11 +78,24 @@ export class CertificatesComponent {
   form: FormGroup = new FormGroup({});
   dateMask = `00${DIVIDER}00${DIVIDER}0000`;
   educationList: Array<TeacherAccountEducation> = [];
-  selectedUniversity: string = '';
+  selectedCertificate: any;
   showUniversityList: boolean = false;
   selectedEducation!: TeacherAccountEducation | undefined;
   create: boolean = false;
 
+
+  deleteCertificate(item: any){
+    this.currentTeacherService.deleteCertificatesItem(item.id)
+        .subscribe(() => {
+          this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+            this.CurrentTeacher = value.certificates;
+          })
+        }); 
+  }
+
+  fullScreen(item: any) {
+    window.open(item.certificateFile, "_blank");
+  }
 
   closeSettingsModals() {
     this.settingsModalService.closeSettingsModal();
@@ -98,69 +104,105 @@ export class CertificatesComponent {
 
   initForm() {
     this.form = this.formBuilder.group({
-      university: new FormControl('', [Validators.required, Validators.minLength(2)]),
-      degree: new FormControl('', [Validators.required, Validators.minLength(2)]),
-      specialty: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      name: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      description: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      authority: new FormControl('', [Validators.required, Validators.minLength(2)]),
       start: new FormControl('', [Validators.required, dateValidator.dateValid ]),
       finish: new FormControl('', [Validators.required, dateValidator.dateValid ]),
-    });
+      certificateFile: new FormGroup({
+        fileName: new FormControl (null,Validators.required),
+        base64Content: new FormControl (null,Validators.required),
+      })
+    }, {validators: groupValidator});
   }
 
-  getEducation(i: number, university: string, modalEducationTemplate: TemplateRef<any>) {
-    this.settingsModalService.openEducationModal(modalEducationTemplate);
-    this.selectedUniversity = university;
-    this.showUniversityList = false;
-    this.selectedEducation = this.educationList[i];
-    this.setFormData();
+  getCertificate(certificate: any, modalCertificateTemplate: TemplateRef<any>) {
+
+    console.log(certificate);
+    
+      this.settingsModalService.openEducationModal(modalCertificateTemplate);
+      this.selectedCertificate = certificate;
+      this.setFormData();
+    
   }
 
   setFormData() {
-    if (this.selectedEducation) {
+    if (this.selectedCertificate) {
       this.form.setValue({
-        university: this.selectedEducation.university || '',
-        degree: this.selectedEducation.degree || '',
-        specialty: this.selectedEducation.specialty || '',
-        start: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.start) || '',
-        finish: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.finish) || '',
+        name: this.selectedCertificate.name || '',
+        description: this.selectedCertificate.description || '',
+        authority: this.selectedCertificate.authority || '',
+        start: this.teacherRegistrationService.formateDateForShow(this.selectedCertificate.start) || '',
+        finish: this.teacherRegistrationService.formateDateForShow(this.selectedCertificate.finish) || '',
+        certificateFile: {
+          fileName:  '',
+          base64Content: ''
+        }
       });
     }
   }
-  
-  createEducation(modalEducationTemplate: TemplateRef<any>) {
+
+  handlingPick(): void {
+    const element: HTMLElement | null = document.getElementById(`file_pick`);
+      element?.click()
+  }
+
+
+  onFilePicked(event: Event){
+    let target = event?.target as HTMLInputElement;
+    let file = (target.files! as FileList)[0];
+
+    this.teacherRegistrationService.fromBlobToBase64(file)
+        .subscribe(converted => {
+          this.form.controls['certificateFile'].setValue({
+            fileName:  file.name,
+            base64Content: converted.split(",").slice(1).join(","),
+          })
+        });
+  }
+
+  createCertificate(modalEducationTemplate: TemplateRef<any>) {
     this.settingsModalService.openEducationModal(modalEducationTemplate);
-    this.selectedEducation = undefined;
+    this.selectedCertificate = undefined;
     this.form.reset({start: '', finish: ''});
   }
 
-  updateEducation() {
+  updateCertificate() {
     this.form.value.start = this.teacherRegistrationService.formateDate(this.form.value.start);
     this.form.value.finish = this.teacherRegistrationService.formateDate(this.form.value.finish);
+  
+  if(!this.form.value.certificateFile.fileName) {
+      let updatedCertificate = {...this.form.value}
+        delete updatedCertificate.certificateFile;
 
-    let updateForm = {
-      id: this.selectedEducation?.id,
-      ...this.form.value
+      this.currentTeacherService.updateCertificatesItem ({id: this.selectedCertificate.id, ...updatedCertificate})
+        .subscribe(() => {
+          this.closeSettingsModals();
+        })    
+    } else {
+      this.currentTeacherService.updateCertificatesItem ({id: this.selectedCertificate.id, ...this.form.value})
+        .subscribe(() => {
+          this.closeSettingsModals();
+        }) 
     }
-
-    this.currentTeacherService.updateEducationItem(updateForm)
-      .subscribe(() => {
-        this.closeSettingsModals();
-      })
   }
 
 //Submit for Create/Update
 
   onSubmit(form: FormGroup){
-    if (this.selectedEducation) {
-      this.currentTeacherService.deleteEducationItem(+this.selectedEducation.id)
+    if (this.selectedCertificate) {
+      this.currentTeacherService.deleteCertificatesItem(+this.selectedCertificate.id)
         .subscribe(() => {
+          this.getCurrentTeacher();
           this.closeSettingsModals();
         });       
     } else {
       form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
       form.value.finish = this.teacherRegistrationService.formateDate(form.value.finish);
 
-      this.currentTeacherService.createEducationItem(form.value)
+      this.currentTeacherService.createCertificatesItem(form.value)
         .subscribe(() => {
+          this.getCurrentTeacher();
           this.closeSettingsModals();
       }); 
     }
