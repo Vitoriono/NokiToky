@@ -1,5 +1,7 @@
 @import "variables";
 
+
+//Move to global
 .form-item{
     width: 100%;
 }
@@ -38,26 +40,16 @@
   cursor: pointer;
 }
 
-.begin-correct {
-  top: 59px;
-} 
-
-.arrow-bottom {
-  position: relative;
-}
-
 .language-block{
   position: relative;
+
+  &__arrow-bottom{
+    position: relative;
+  }
+
   div:after {
     @include arrow-bottom;
   }
-}
-
-.teaching-block > input::placeholder {
-  color: red;
-  font-size: 13px;
-  font-style: italic;
-  opacity: 0.5;
 }
 
 .language-block:active {
@@ -106,17 +98,13 @@
   &__usage > span, &__levels > span {
     padding: 5px 13px;
   }
-
-  //  {
-  //   padding: 5px 13px;
-  // }
 }
 
 .invisible-block {
   display: none;
 }
 
-.add-language-link {
+.form-link {
   margin-top: 6px;
 }
 
@@ -215,44 +203,34 @@
   padding: 5px 6px; 
   border-radius: 4px; 
   color: #FFF; 
-  // background-color: #FF345A; 
   font-weight: 500;
-}
 
-.delete-button{
-  background-color: $rose-color;
-
-  &:hover {
-    background-color: #fc5271;
+  &.delete-button{
+    background-color: $rose-color;
+  
+    &:hover {
+      background-color: #fc5271;
+    }
   }
-}
 
-.update-button {
-  background-color: $light-orange-color;
 
-  &:hover {
-    background-color: #fa9c4a;
+  &.update-button {
+    background-color: $light-orange-color;
+  
+    &:hover {
+      background-color: #fa9c4a;
+    }
   }
-}
 
-.create-button {
-  background-color: $green-color;
-
-  &:hover {
-    background-color: #39bd79;
+  &.create-button {
+    background-color: $green-color;
+  
+    &:hover {
+      background-color: #39bd79;
+    }
   }
-}
 
-.btnAnimationFade{
-  animation: btnAnimationFade .5s linear forwards;
 }
-
-@keyframes btnAnimationFade{
-  100%{
-      opacity: 0;
-  }
-}
-
 
 @media (max-width: 768px) {
   .settings-languages__wrap {

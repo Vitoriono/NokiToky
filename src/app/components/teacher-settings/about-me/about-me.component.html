@@ -12,8 +12,8 @@
       </div>
 	</div>
 </div>
+
 <div class="settings-item__container">
-	
 	<h3 class="title">Choose you country</h3>
 	<div class="form-group language-block">
 		<input (click)="showCountryList = !showCountryList" [value]="selectedCountry" placeholder="Choose for edit" readonly required  type="text" class="form-control form-item" />
@@ -24,7 +24,6 @@
 			</li>
 		</ul>
 	</div>
-
 	<form [formGroup]="form" (ngSubmit)="onSubmit(form)" novalidate action="">
 		<h3 class="title">About me (text)</h3>
 		<div *ngIf="!takenText else anotherOption">

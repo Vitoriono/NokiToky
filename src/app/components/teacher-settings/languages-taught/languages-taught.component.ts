@@ -36,26 +36,17 @@ export class LanguagesTaughtComponent {
 
   selectedLanguageList: Array<SelectedLanguage> = [];
 
-  languageLevelText!: string;
-
-  showCountryList!: boolean;
   showLanguageList!: boolean;
   showLevelList!: boolean;
-  showTeachingList!: boolean;
   showUsageList!: boolean;
   showPriceList!: boolean;
-
-  selectedCountry: string = '';
-  selectedLanguage: string = '';
-  selectedTeaching: string = '';
-
-  languageId!: number;
   
+  selectedLanguage: string = '';
   selectLevels!: number;
   selectUsage!: number;
   selectPrice!: number;
-
-  index: number = 0;
+  
+  languageId!: number;
  
   getLanguageValue() {
     const index = this.selectedLanguageList.findIndex(
@@ -72,8 +63,6 @@ export class LanguagesTaughtComponent {
         touched: false,
         create: true
       });
-
-      console.log(this.selectedLanguageList);
     }
   }
 
@@ -132,21 +121,18 @@ export class LanguagesTaughtComponent {
   
   deleteItem(i: number, lngId: number) {
     this.selectedLanguageList.splice(i, 1);
-    this.currentTeacherService.deleteLanguageItem(lngId).subscribe(x => {
-      console.log(x);
+    this.currentTeacherService.deleteLanguageItem(lngId).subscribe(item => {
+      console.log('Language deleted: ', item);
     })
   }
 
   createItem(i: number, lngId: number) {
     this.currentTeacherService.createLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
-      .subscribe(x => {
-        console.log(x);
-
+      .subscribe(() => {
         this.selectedLanguageList.find((elem) => {
           if (elem.languageId === lngId) {
             elem.touched = true;
             elem.create = false;
-            console.log(this.currentTeacherService);
           }
         });
     })
@@ -154,8 +140,8 @@ export class LanguagesTaughtComponent {
 
   updateItem(i: number) {
     this.currentTeacherService.updateLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
-      .subscribe(x => {
-        console.log(x);
+      .subscribe(item => {
+        console.log('Language updated', item);
     })
   }
 

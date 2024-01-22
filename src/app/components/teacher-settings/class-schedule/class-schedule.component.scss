@@ -17,14 +17,6 @@ h3 {
   }
 }
 
-// .selector-group {
-//   padding: 20px 30px 20px 30px;
-
-//   @media (max-width: 425px) {
-//     padding: 20px 20px 30px 20px;
-//   }
-// }
-
 .suggestion-text {
   display: block;
   margin-bottom: 20px;
@@ -80,7 +72,7 @@ img {
   position: absolute;
   display: flex;
   align-items: center;
-  right: 10px;
+  left: 162px;
   width: 208px;
   height: 54px;
   padding-right: 4px;
@@ -203,9 +195,7 @@ img {
   color: $grey-color;
   border: 1px solid $grey-color;
   background-color: #FFF;
-  //outline: 1px solid rgba($color: $grey-color, $alpha: 0.5);
-  //border-radius: 9px;
-
+  
   @media (max-width: 480px) {
     margin-right: 20px;
     padding: 0.56em 1.32em;
@@ -229,15 +219,15 @@ img {
   &__list {
     position: absolute;
     visibility: visible;
-    max-width: 320px;
+    max-width: 100%;
     padding: 0;
     margin: 0;
     opacity: 1;
-    right: 0;
-    left: 6%;
+    top: 31px;
+    left: 0%;
     z-index: 2;
     transition: all 0.5s;
-    background-color: $white-color;
+    background-color: #FFFFFF;
     box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
   }
 
@@ -293,21 +283,8 @@ img {
   line-height: $body-line-height;
 }
 
-@media (max-width: 480px) {
-  br {
-    display: none;
-  }
-}
-
 .form-link {
   text-align: center;
 }
 
-.submit-button {
-  margin-bottom: 20px;
-}
 
-.submit-block {
-  display: flex;
-  flex-direction: column;
-}

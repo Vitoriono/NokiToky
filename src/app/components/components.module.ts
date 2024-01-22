@@ -50,7 +50,6 @@ import { CertificatesComponent } from './teacher-settings/certificates/certifica
 import { EducationComponent } from './teacher-settings/education/education.component';
 import { AboutMeComponent } from './teacher-settings/about-me/about-me.component';
 import { ClassScheduleComponent } from './teacher-settings/class-schedule/class-schedule.component';
-import { PricesComponent } from './teacher-settings/prices/prices.component';
 import { CertificateValidateComponent } from './tutor-registration/upload-certificate/certificate-validate/certificate-validate.component';
 import { EducationValidateComponent } from './tutor-registration/higher-education/education-validate/education-validate.component';
 
@@ -121,7 +120,6 @@ import { EducationValidateComponent } from './tutor-registration/higher-educatio
     EducationComponent,
     AboutMeComponent,
     ClassScheduleComponent,
-    PricesComponent,
     CertificateValidateComponent,
     EducationValidateComponent,
   ],

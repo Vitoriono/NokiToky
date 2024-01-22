@@ -1,7 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
-import { LeadToFifthStep, LeadToSeventhStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
@@ -43,7 +42,7 @@ export class ClassScheduleComponent {
 
   schedule: Array<{ 
     dayOfWeek: string; 
-    time: Array<{start: string, finish: string}> 
+    time: Array<{id: number, start: string, finish: string}> 
   }> =
     [
       { dayOfWeek: 'Monday', time: [],    },
@@ -75,39 +74,36 @@ export class ClassScheduleComponent {
 
   addCount: number = 0;
   deleteCount: number = 0; 
-  newShedule!: any;
+  newSchedule!: any;
 
   @HostListener('window:resize', ['$event'])
   onResize(event: any){
    this.resizeWindow =  event.target.innerWidth;
   }
 
-  ngOnInit(): void {
+  formatTime(){
+    this.newSchedule.map((elem: any) => {
+      elem.time.finish = elem.time.finish.slice(0, 5);
+      elem.time.start = elem.time.start.slice(0, 5);
+    });
+  }
+
+  getSheduleList() {
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-      this.newShedule = value.schedule;
-
-      this.newShedule.map((elem: any) => {
-        elem.time.finish = elem.time.finish.slice(0, 5);
-        elem.time.start = elem.time.start.slice(0, 5);
-      });
-
-       console.log(this.newShedule);
-
-      // for(let i=0; i < this.newShedule.length; i++) {
-      //     console.log(this.newShedule[i]);
-      // }
-
-      this.newShedule.map((x: any) => {
+      this.newSchedule = value.schedule;
+      this.formatTime();
+      this.newSchedule.map((item: any) => {
           this.schedule.map((elem: any) => {
-            if(x.dayOfWeek === elem.dayOfWeek) {
-              elem.time.push(x.time)
+            if(item.dayOfWeek === elem.dayOfWeek) {
+              elem.time.push({id: item.id, ...item.time})
             }
           })
       })
     })
+  }
 
-    console.log('SCHEDULE', this.schedule);
-
+  ngOnInit(): void {
+    this.getSheduleList();
     this.resizeWindow = window.screen.width;
   }
 
@@ -135,8 +131,26 @@ export class ClassScheduleComponent {
     this.disabled = this.teacherRegistrationService
               .validExistItem(this.addCount, this.deleteCount);
 
-    this.schedule[this.indexScheduleItem].time
-      .push({start: this.startTime, finish: this.finishTime})
+    let dayOfWeek = this.schedule[this.indexScheduleItem].dayOfWeek;
+    let time = {start: this.startTime, finish: this.finishTime};
+
+    this.currentTeacherService.createScheduleItem({dayOfWeek, time})
+      .subscribe(() => {
+        this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+            this.newSchedule = value.schedule;
+            this.formatTime()
+      
+            let sortedSchedules = [...this.newSchedule].sort((a,b) => a.id - b.id);
+            let lastAdded = sortedSchedules[sortedSchedules.length - 1];
+
+            this.schedule.map((elem: any) => {
+              if(elem.dayOfWeek === lastAdded.dayOfWeek) {
+                elem.time.push({id: lastAdded.id, ...lastAdded.time})
+              }
+            })
+          })
+      })
+
     this.showSelector = false;
     this.startTime = '';
     this.finishTime = '';
@@ -163,32 +177,11 @@ export class ClassScheduleComponent {
     this.disabled = this.teacherRegistrationService
               .validExistItem(this.addCount, this.deleteCount);
 
-    this.schedule[this.indexScheduleItem].time
-      .splice(this.indexDeleteTime, 1);
+    let itemSchedule =  this.schedule[this.indexScheduleItem].time;
+    this.currentTeacherService.deleteScheduleItem(itemSchedule[this.indexDeleteTime].id) 
+      .subscribe(() => {
+        itemSchedule.splice(this.indexDeleteTime, 1);
+      })
     this.showDeleteItem = false;  
-  }
-
-  backToPrevious() {
-    this.formSwichService.setFormTutor(TutorFormList.uploadVideo);
-  }
-
-  complete() {
-    let schedule: Array<{ 
-      dayOfWeek: string; 
-      time: Array<{start: string, finish: string}> 
-    }>  = [];
-
-     this.schedule.find((elem: any) => {
-        if(elem.time.length !== 0){
-          schedule.push(elem);
-      }
-    });
-
-    localStorage.setItem('scheduleList', JSON.stringify({
-      schedule
-    }))
-
-    this.store$.dispatch(new LeadToSeventhStep());
-    this.formSwichService.setFormTutor(TutorFormList.pricesForm);
   }
 }

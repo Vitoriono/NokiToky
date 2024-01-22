@@ -73,5 +73,10 @@ export interface UpdateTeacherVideo {
 
 export interface UpdateTeacherDecription {
 	description: string,
-  countryId: number
+  	countryId: number
+}
+
+export interface UpdateTeacherSchedule {
+	dayOfWeek: string,
+	time: {start: string, finish: string}
 }

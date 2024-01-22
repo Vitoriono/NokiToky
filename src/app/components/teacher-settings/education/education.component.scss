@@ -1,6 +1,6 @@
 @import "variables";
 
-//My Style
+// Selector styles
 
 .secondary-btn {
     height: 45px;
@@ -9,39 +9,19 @@
 }
 .secondary-btn::after {
     width: 18px;
-    background-image: url('../../../../assets/images/icon-plus.svg');
+    background-image: url('/assets/images/icon-plus.svg');
 }
 .secondary-btn:hover::after, .secondary-btn:active::after {
-    background-image: url('../../../../assets/images/icon-plus-white.svg');
+    background-image: url('/assets/images/icon-plus-white.svg');
 }
 
-//My Style
 
+
+
+// Move to common Scss file
 
 .form-item{
     width: 100%;
-}
-
-.language-list{
-  flex-direction:column;
-  align-items: start;
-  &__items {
-    font-size: $body-size-text;
-    font-weight: $body-weight-text;
-    line-height: $subtitle-line-height;
-    color: $grey-color;
-  }
-
-  &__flags{
-    display: block;
-    height: 20px;
-    width: 20px;
-    margin: 0 12px 0 30px;
-    background-repeat: no-repeat no-repeat;
-    background-position: center center;
-    background-size: cover;
-    border-radius: 5px;
-  }
 }
 
 @mixin arrow-bottom {
@@ -56,18 +36,21 @@
   cursor: pointer;
 }
 
-.begin-correct {
-  top: 59px;
-} 
-
-.arrow-bottom {
-  position: relative;
-}
-
 .language-block{
   position: relative;
+
+  &__arrow-bottom{
+    position: relative;
+  }
+
   div:after {
     @include arrow-bottom;
+  }
+}
+
+.language-block:active {
+  div:after {
+    background-image: $rose-arrow-bottom;
   }
 }
 
@@ -124,85 +107,10 @@
   &__usage > span, &__levels > span {
     padding: 5px 13px;
   }
-
-  //  {
-  //   padding: 5px 13px;
-  // }
 }
 
 .invisible-block {
   display: none;
-}
-
-.add-language-link {
-  margin-top: 6px;
-}
-
-.selected-language {
-  display: flex;
-  width: 70%;
-  display: flex;
-  margin: 19px 0 28px 0;
-  justify-content: space-between;
-  flex-direction: row;
-  margin: 20px 0 28px 0;
-
-  &__level {
-    position: relative;
-    max-width: 52px;
-  }
-
-  &__cross {
-    margin: 0 13px 0 auto;
-    cursor: pointer;
-  }
-}
-
-#flag,
-#language-name {
-  margin-right: 12px;
-}
-
-.edit-buttons {
-  padding: 5px 6px; 
-  border-radius: 4px; 
-  color: #FFF; 
-  // background-color: #FF345A; 
-  font-weight: 500;
-}
-
-.delete-button{
-  background-color: $rose-color;
-
-  &:hover {
-    background-color: #fc5271;
-  }
-}
-
-.update-button {
-  background-color: $light-orange-color;
-
-  &:hover {
-    background-color: #fa9c4a;
-  }
-}
-
-.create-button {
-  background-color: $green-color;
-
-  &:hover {
-    background-color: #39bd79;
-  }
-}
-
-.btnAnimationFade{
-  animation: btnAnimationFade .5s linear forwards;
-}
-
-@keyframes btnAnimationFade{
-  100%{
-      opacity: 0;
-  }
 }
 
 
@@ -233,27 +141,27 @@
   }
 }
 
+// Move to common Scss file
 
 
 // Forma styles
 
+.button{
 
-    .create-button {
-    	background-color: $green-color !important;
-  
-			&:hover {
-				background-color: #39bd79 !important;
-			}
-		}
+  &.create-button {
+    background-color: $green-color !important;
 
-		.edit-button {
-			&:hover {
-				background-color: $light-orange-color !important;
-			}
-		}
-  
+    &:hover {
+      background-color: #39bd79 !important;
+    }
+  }
 
-
+  &.edit-button {
+    &:hover {
+      background-color: $light-orange-color !important;
+    }
+  }
+}
 
 @mixin input-slash {
   content: "";
@@ -272,10 +180,6 @@
   display: block;
   margin: 5px 0 0 18px;
   text-decoration: none;
-}
-
-h4 {
-  margin: 0px 0px 15px 0px;
 }
 
 label {
@@ -343,39 +247,6 @@ label {
   display: none;
 }
 
-.check-block {
-  display: flex;
-  align-items: center;
-  margin-bottom: 16px;
-
-  &__input {
-    width: 18px;
-    height: 18px;
-    background-color: $white-color;
-    color: $white-color;
-    border: 2px solid $grey-color;
-    cursor: pointer;
-    margin: 2px 9px 0px 0px;
-  }
-
-  &__label {
-    margin-top: 8px;
-  }
-
-  &__input:checked {
-    background-color: $grey-color;
-  }
-}
-
-.edu-link {
-  margin-top: 20px;
-  display: block;
-}
-
-.submit-button {
-  margin-top: 20px;
-}
-
 @media (max-width: 480px) {
   .form-group__input-item {
     margin-bottom: 20px;
@@ -429,10 +300,7 @@ label {
   }
 }
 
-.submit-block {
-  display: flex;
-  flex-direction: column;
-}
+
 
 
 

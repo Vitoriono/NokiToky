@@ -2,7 +2,7 @@ import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, catchError, throwError } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
-import { TeacherAccountSettings, UpdateTeacherDecription, UpdateTeacherLanguage, UpdateTeacherVideo } from '../interfaces/teacher-settings.interfaces';
+import { TeacherAccountSettings, UpdateTeacherDecription, UpdateTeacherLanguage, UpdateTeacherSchedule, UpdateTeacherVideo } from '../interfaces/teacher-settings.interfaces';
 import { LanguagesAccountSettings } from '../interfaces/user-settings.interfaces';
 
 @Injectable({
@@ -67,8 +67,8 @@ export class CurrentTeacherService {
 
   // REST for Schedule
 
-   createScheduleItem(scheduleItem: UpdateTeacherLanguage): Observable<unknown> {
-    return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-shedule-item`, scheduleItem);
+   createScheduleItem(scheduleItem: UpdateTeacherSchedule): Observable<unknown> {
+    return this.http.put<unknown>(`${baseURL}teacher-cabinet/create-schedule-item`, scheduleItem);
   }
 
 

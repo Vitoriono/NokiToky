@@ -19,35 +19,41 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 })
 export class AboutMeComponent {
   constructor(
-    private formSwichService: FormSwichService,
-    private store$: Store<ChangeState>,
     private teacherRegistrationService: TeacherRegistrationService,
     private currentTeacherService: CurrentTeacherService,
     private alertService: AlertService
   ) {}
 
   @ViewChild('file', { static: true }) inputUpload!: ElementRef;
+  form!: FormGroup;
+  countryList: Array<{id: number, name: string}> = [];
   savedFile!: string;
   fileName!: string;
-  form!: FormGroup;
   alertTypes = AlertType;
   disabled: boolean = true;
-  addCount: number = 0;
 
-  //  My code
-  
-  countryList: Array<{id: number, name: string}> = [];
   selectedCountry: string = '';
   showCountryList: boolean = false;
   descrText: string = '';
   takenText: string = '';
   countryId!: number;
-  // descrVideo: string = ''
+  
+  getForm(): void {
+    this.form = new FormGroup({
+      description: new FormControl('', [ Validators.required, Validators.minLength(20) ]),
+    });
+  }
 
+  setFormData() {
+    this.form.setValue({
+      description: this.descrText || '',
+    });
+  }
 
-
-  // My code 
-
+  getTextArea() {
+    this.takenText = this.descrText;
+    this.setFormData(); 
+  }
 
   ngOnInit(): void {
     this.currentTeacherService.getCurrentTeacherSettings()
@@ -68,30 +74,11 @@ export class AboutMeComponent {
     this.getForm();
   }
 
-  getTextArea() {
-    this.takenText = this.descrText;
-    this.setFormData(); 
-  }
-
-  setFormData() {
-    this.form.setValue({
-      description: this.descrText || '',
-    });
-  }
-
   getCountry(countryId: number, countryName: string) {
     this.selectedCountry = countryName;
     this.showCountryList = false;
     this.countryId = countryId;
   }
-
-  getForm(): void {
-    this.form = new FormGroup({
-      description: new FormControl('', [ Validators.required, Validators.minLength(20) ]),
-    });
-  }
-
-
 
   private get fileInput(): HTMLInputElement {
     return this.inputUpload.nativeElement;
@@ -130,8 +117,6 @@ export class AboutMeComponent {
         console.log('Description updated');
     })
   }
-
-  //Update Video
 
   submitVideo() {
     let newVideo = {

@@ -2,7 +2,7 @@
     <nav class="settings-nav">
         <ul>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">Profile images</a>
+                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">Profile image</a>
             </li>
             <li class="settings-nav__item">
                 <a (click)="changeSettings('languagesTaught')" [ngClass]="{'active': selectedSettings === 'languagesTaught'}">Languages taught</a>
@@ -18,9 +18,6 @@
             </li>
             <li class="settings-nav__item">
                 <a (click)="changeSettings('classSchedule')" [ngClass]="{'active': selectedSettings === 'classSchedule'}">Class schedule</a>
-            </li>
-            <li class="settings-nav__item">
-                <a (click)="changeSettings('prices')" [ngClass]="{'active': selectedSettings === 'prices'}">Prices</a>
             </li>
         </ul>
     </nav>
@@ -42,9 +39,6 @@
         </ng-container>
         <ng-container *ngIf="selectedSettings === 'classSchedule'">
             <app-class-schedule></app-class-schedule>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'prices'">
-            <app-prices></app-prices>
         </ng-container>
     </div>
 

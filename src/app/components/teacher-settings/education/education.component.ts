@@ -91,7 +91,7 @@ export class EducationComponent {
       })
   }
 
-//Submit for Create/Update
+//Submit for Create/Delete;
 
   onSubmit(form: FormGroup){
     if (this.selectedEducation) {
