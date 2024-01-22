@@ -32,6 +32,7 @@ export class PricesTutorFormComponent {
   form!: FormGroup;
   disabled: boolean = false;
   alertTypes = AlertType;
+  loading: boolean = false;
 
   ngOnInit(): void {
     this.getForm();
@@ -52,18 +53,26 @@ export class PricesTutorFormComponent {
   }
 
   onSubmit(form: FormGroup) {
-    this.dbService.getByKey('Videos', 1).subscribe((item) => {
-      let savedVideo = {
-        description: (item as any).description,
-        video: this.teacherRegistrationService.formatFilesForRequest((item as any).video)
-      }; 
+   
+    if (form.valid) {
+      this.loading = true;
+      form.reset();
 
+      // Get Video from indexeddb 
+      this.dbService.getByKey('Videos', 1).subscribe((item) => {
+        let savedVideo = {
+          description: (item as any).description,
+          video: this.teacherRegistrationService.formatFilesForRequest((item as any).video)
+        }; 
+
+
+      // Check "certificates" if null-value
       let savedCertificates = this.parseStorage('certificates');
-      
       if(savedCertificates !== null) {
         savedCertificates = this.teacherRegistrationService.formatFilesForRequest(this.parseStorage('certificates').certificates)
-      } 
-    
+      }
+      
+      // Object for request
       let tutorRegistration: ITeacherRegistartion = {
         ...this.parseStorage('tutorBeginningDatas'),
         languages: this.teacherRegistrationService.formatDatasForRequest(this.parseStorage('languages')),
@@ -75,40 +84,42 @@ export class PricesTutorFormComponent {
         price: +form.value.price,
       };
 
+      // Deleting null-values
       for (let [key, value] of Object.entries(tutorRegistration)) {
         if (value == null) {
           delete (tutorRegistration as any)[key];
         }
       }
 
-      console.log(tutorRegistration);
-
-      if (form.valid) {
-        this.teacherRegistrationService
-          .teacherRegistrate(tutorRegistration)
-            .subscribe(
-            () => {
-              this.alertService.setAlert({
-                type: this.alertTypes.success,
-                text: SUCCESS_REGIST_ALERT,
-              });
-              localStorage.clear();
-              this.newItemEvent.emit();
-              this.dbService.deleteDatabase().subscribe((deleted) => {
-                console.log('Database deleted successfuly: ', deleted)
-              })
-            },
-            (error) => {
-              this.alertService.setAlert({
-                type: this.alertTypes.danger,
-                text: error.message,
-              });
-            },
-            () => {}
-          );
-      } else {
-        this.disabled = true;
-      }
-    });
+      // Request and after it - clean of storages
+      this.teacherRegistrationService
+        .teacherRegistrate(tutorRegistration)
+          .subscribe(
+          () => {
+            this.alertService.setAlert({
+              type: this.alertTypes.success,
+              text: SUCCESS_REGIST_ALERT,
+            });
+            this.loading = false;
+            localStorage.clear();
+            this.newItemEvent.emit();
+            this.dbService.deleteDatabase().subscribe((deleted) => {
+              console.log('Database deleted successfuly: ', deleted)
+            })
+          },
+          (error) => {
+            this.loading = false;
+            this.alertService.setAlert({
+              type: this.alertTypes.danger,
+              text: error.message,
+            });
+          },
+          () => {}
+        );
+      });
+        
+    } else {
+      this.disabled = true;
+    }
   }
 }
