@@ -5,7 +5,7 @@
 						<h3 class="title">Language taught</h3>
 						<div class="form-group language-block">
 							<input (click)="showLanguageList = !showLanguageList" [value]="selectedLanguage" placeholder="Choose language" readonly required  id="text" type="text" class="form-control form-item" />
-							<div class="language-block__arrow-bottom"></div>
+							<div class="language-block__arrow-bottom edu-arrow"></div>
 									<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
 											<li *ngFor="let item of languageList;" class="common-block__item common-block__main">
 													<span (click)="setLanguage(item.name, item.id, item.icon)">{{ item.name }}</span>

@@ -4,6 +4,8 @@ import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { SelectedLanguage } from 'src/app/interfaces/teacher-settings.interfaces';
 import { segmentImgsUrl } from 'src/environments/environment';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 @Component({
   selector: 'app-languages-taught',
@@ -14,6 +16,7 @@ export class LanguagesTaughtComponent {
   
   constructor (
     private currentTeacherService: CurrentTeacherService,
+    private alertService: AlertService
   ) { }
 
   ngOnInit(): void {
@@ -45,8 +48,8 @@ export class LanguagesTaughtComponent {
   selectLevels!: number;
   selectUsage!: number;
   selectPrice!: number;
-  
   languageId!: number;
+  alertTypes = AlertType;
  
   getLanguageValue() {
     const index = this.selectedLanguageList.findIndex(
@@ -134,6 +137,10 @@ export class LanguagesTaughtComponent {
             elem.touched = true;
             elem.create = false;
           }
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: 'Language saved' ,
+          });
         });
     })
   }
@@ -141,6 +148,10 @@ export class LanguagesTaughtComponent {
   updateItem(i: number) {
     this.currentTeacherService.updateLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
       .subscribe(item => {
+        this.alertService.setAlert({
+          type: this.alertTypes.success,
+          text: 'Language updated' ,
+        });
         console.log('Language updated', item);
     })
   }

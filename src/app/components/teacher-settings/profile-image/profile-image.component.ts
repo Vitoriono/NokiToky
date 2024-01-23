@@ -1,13 +1,11 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
-import { UserSettingsService } from 'src/app/services/user-settings.service';
+import { Component, TemplateRef } from '@angular/core';
+import { UserAccountSettings, UserCurrentChangeAvatar } from 'src/app/interfaces/user-settings.interfaces';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 @Component({
   selector: 'app-profile-image',
@@ -16,14 +14,11 @@ import { of } from 'rxjs';
 })
 export class ProfileImageComponent {
   userAccountSettings!: UserAccountSettings;
-  settingAccountForm: FormGroup = new FormGroup({});
-  userTimezones: UserTimezone[] = [];
-  userLanguages: LanguagesAccountSettings[] = [];
-  userPhoneCodes: UserPhoneCode[] = [];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
   base64StringWithoutPrefix: string = '';
   isNewAvatarLoaded: boolean = false;
+  alertTypes = AlertType;
 
   imageChangedEvent: any = '';
   croppedImage: any = '';
@@ -34,70 +29,20 @@ export class ProfileImageComponent {
     height: 240
   };
 
-  //API IS UNDER DEVELOPMENT, NEEDS TO BE EDITED!
-
-  constructor (
-    private formBuilder: FormBuilder, 
-    private userSettingsService: UserSettingsService, 
+  constructor ( 
     private settingsModalServie: SettingsModalService,
-    private currentUserService: CurrentUserService
+    private currentUserService: CurrentUserService,
+    private alertService: AlertService
   ) { }
 
-  ngOnInit() {
-    this.initForm();  
-
+  ngOnInit() { 
     this.loadCurrentUserData();
-    this.loadUserTimezones();
-    this.loadUserLanguages();
-    this.loadUserPhoneCodes();
-  }
-
-  initForm() {
-    this.settingAccountForm = this.formBuilder.group({
-      userFirstName: ['', Validators.required],
-      userLastName: ['', Validators.required],
-      userPhoneNumber: [null, Validators.pattern(/^\+[0-9]{2,4}[0-9]{9,12}$/)],
-      userPhoneCode: [null],
-      userTimezone: ['', Validators.required],
-      userLanguage: ['', Validators.required],
-      userPhoto: ['', Validators.required],
-    });
   }
 
   loadCurrentUserData() {
     this.currentUserService.getCurrentUserSettings().subscribe(
       (userData) => {
         this.userAccountSettings = userData;
-        this.setFormData();
-      },
-      (error) => {
-        console.error('Failed to load user data from API', error);
-      }
-    );
-  }
-
-  setFormData() {
-    if (this.userAccountSettings) {
-      this.settingAccountForm.setValue({
-        userFirstName: this.userAccountSettings.firstName || '',
-        userLastName: this.userAccountSettings.lastName || '',
-        userPhoneNumber: null,
-        userPhoneCode: null,
-        userTimezone: this.userAccountSettings.timeZoneId || '',
-        userLanguage: this.userAccountSettings.preferredLanguage || '',
-        userPhoto: this.userAccountSettings.avatar || '',
-      });
-    }
-  }
-
-  loadUserTimezones() {
-    this.userTimezones = this.userSettingsService.getUserTimezones();
-  }
-
-  loadUserLanguages() {
-    this.userSettingsService.getUserLanguages().subscribe(
-      (langData) => {
-        this.userLanguages = langData;
         
       },
       (error) => {
@@ -106,72 +51,10 @@ export class ProfileImageComponent {
     );
   }
 
-  loadUserPhoneCodes() {
-    this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
-  }
-
-  // saving all account settings
-  onSaveAccountChanges() {
-    if (this.settingAccountForm.valid) {
-      const formData = this.settingAccountForm.value;
-
-      const avatarChanged = this.isNewAvatarLoaded || this.isCroppedImage;
-
-      const updateData: UserCurrentUpdateAccount = {
-        firstName: formData.userFirstName,
-        lastName: formData.userLastName,
-        phoneNumber: formData.userPhoneNumber,
-        deleteAvatar: this.isPhotoDeleted,
-
-        ...(avatarChanged
-          ? {
-              newAvatar: {
-                fileName: this.newAvatarFileName,
-                base64Content: this.base64StringWithoutPrefix,
-              },
-            }
-          : {}),
-        timeZoneId: formData.userTimezone,
-        preferredLanguage: formData.userLanguage,
-        logins: [],
-        interestIds: [],
-        languages: [],
-      };
-
-      this.currentUserService
-        .updateCurrentUserAccount(updateData)
-        .pipe(
-          catchError((error) => {
-            console.error('Error updating account:', error);
-            return of(null);
-          })
-        )
-        .subscribe(
-          (response: any) => {
-            if (response) {
-              console.log('Account updated successfully:', response);
-            }
-          }
-        );
-    } else {
-      console.log('There are errors in form validation');
-    }
-  }
-
-  
-  openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(deleteAccountModal);
-  }
-
   closeSettingsModals() {
     this.settingsModalServie.closeSettingsModal();
   }
 
-  onDeleteAccount() {
-    console.log('Account was deleted');
-  }
-
-  // uploading and editing user photo
   onFileSelected(event: any): void {
     const inputElement = event.target as HTMLInputElement;
     
@@ -226,18 +109,14 @@ export class ProfileImageComponent {
   }
 
   saveCroppedImage() {
-    console.log('Cropped Image Base64:', this.croppedImage);
-
     this.base64StringWithoutPrefix = this.croppedImage.split(',')[1];
     this.userAccountSettings.avatar = this.croppedImage;
 
-  // changing avatar
     const changeAvatarData: UserCurrentChangeAvatar = {
     newAvatar: {
       fileName: this.newAvatarFileName, 
       base64Content: this.base64StringWithoutPrefix
     }
-
   };
 
   this.currentUserService.changeAvatarCurrentUser(changeAvatarData)
@@ -246,6 +125,10 @@ export class ProfileImageComponent {
         console.log('Avatar changed successfully:', response);
         this.closeSettingsModals();
         this.isNewAvatarLoaded = false;
+        this.alertService.setAlert({
+          type: this.alertTypes.success,
+          text: 'Avatar saved successfully' ,
+        });
       },
       (error) => {
         console.error('Error changing avatar:', error);

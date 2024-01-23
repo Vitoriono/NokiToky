@@ -102,12 +102,12 @@
 				<button (click)="handlingPick()" type="button" class="upload">Upload a certificate</button>
 				<input (change)="onFilePicked($event)"  required class="hidden" id="file_pick" type="file"
 						accept=".odt, .pdf, .doc, .docx, .jpg, .png">
-				<div *ngIf="!selectedCertificate else anotherOption" class="settings-modal__btns">
+				<div *ngIf="!selectedCertificate else anotherOption" class="settings-modal__btns teacher-settings-btn">
 					<input type="submit" value="Create" [disabled]="form.invalid"  class="button settings-action-btn create-button">
 					<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
 				</div>
 				<ng-template  #anotherOption>
-					<div class="settings-modal__btns">
+					<div class="settings-modal__btns teacher-settings-btn">
 						<input type="submit" value="Delete"  class="button settings-action-btn ">
 						<button type="button" [disabled]="form.invalid" class="button  settings-cancel-btn edit-button" (click)="updateCertificate()">Edit</button>
 					</div>

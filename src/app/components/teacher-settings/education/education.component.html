@@ -1,20 +1,16 @@
-<div class="settings-languages__wrap">
-	<div class="settings-languages__inner">
-		<div class="settings-item__container">
-				<div class="settings-item__inner">
-					<h3 class="title">Education</h3>
-					<div class="form-group language-block">
-						<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
-						<div class="language-block__arrow-bottom"></div>
-							<ul [ngClass]="showUniversityList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-								<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
-										<span (click)="getEducation(i, item.university, modalEducationTemplate)">{{ item.university }}</span>
-								</li>
-							</ul>
-					</div>
-					<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
-				</div>
+<div class="settings-item__container">
+	<div class="settings-item__inner">
+		<h3 class="title">Education</h3>
+		<div class="form-group language-block">
+			<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
+			<div class="language-block__arrow-bottom edu-arrow"></div>
+				<ul [ngClass]="showUniversityList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+					<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
+							<span (click)="getEducation(i, item.university, modalEducationTemplate)">{{ item.university }}</span>
+					</li>
+				</ul>
 		</div>
+		<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
 	</div>
 </div>
 
@@ -97,12 +93,12 @@
 					</div>
 				</div>
 			</div>
-			<div *ngIf="!selectedEducation else anotherOption" class="settings-modal__btns">
+			<div *ngIf="!selectedEducation else anotherOption" class="settings-modal__btns teacher-settings-btn">
 				<input type="submit" [disabled]="form.invalid" value="Create"  class="button settings-action-btn create-button">
 				<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
 			</div>
 			<ng-template  #anotherOption>
-				<div class="settings-modal__btns">
+				<div class="settings-modal__btns teacher-settings-btn">
 					<input type="submit" value="Delete"  class="button settings-action-btn ">
 					<button type="button" [disabled]="form.invalid"  class="button settings-cancel-btn edit-button" (click)="updateEducation()">Edit</button>
 				</div>
