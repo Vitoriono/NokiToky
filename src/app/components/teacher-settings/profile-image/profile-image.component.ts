@@ -1,3 +1,4 @@
+
 import { Component, TemplateRef } from '@angular/core';
 import { UserAccountSettings, UserCurrentChangeAvatar } from 'src/app/interfaces/user-settings.interfaces';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
@@ -7,12 +8,14 @@ import 'hammerjs';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
+
 @Component({
   selector: 'app-profile-image',
   templateUrl: './profile-image.component.html',
   styleUrls: ['./profile-image.component.scss']
 })
 export class ProfileImageComponent {
+
   userAccountSettings!: UserAccountSettings;
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
@@ -143,4 +146,5 @@ export class ProfileImageComponent {
     this.isPhotoDeleted = true;
     this.clearCroppedImage();
   }
+
 }

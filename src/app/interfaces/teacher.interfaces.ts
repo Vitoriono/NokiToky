@@ -50,3 +50,21 @@ export interface Teacher {
   educations?: Array<IEducation>;
 }
 
+export interface LessonDetails {
+  teacherId: number;
+  languageId: number;
+  scheduled: string;
+  duration: string;
+}
+
+export interface TimeSlot {
+  start: string;
+  finish: string;
+}
+
+export interface ScheduleItem {
+  date: string;
+  timeSlots: TimeSlot[];
+}
+
+

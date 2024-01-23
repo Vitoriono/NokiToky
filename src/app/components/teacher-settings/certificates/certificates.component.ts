@@ -1,13 +1,9 @@
 
 import { Component, TemplateRef } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { UserTimezone, UserAccountSettings, UserPhoneCode, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
-import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
-import { CurrentUserService } from 'src/app/services/current-user.service';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherAccountCertificates, TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
-import { DomSanitizer } from '@angular/platform-browser';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
@@ -39,7 +35,6 @@ export class CertificatesComponent {
       this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
         this.currentTeacher = value.certificates;
   
-        
       })
     }
 

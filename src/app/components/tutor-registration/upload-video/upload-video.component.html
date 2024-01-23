@@ -19,8 +19,10 @@
 		<button (click)="handlingPick()" type="button" class="upload">Upload a video</button>
 		<input class="hidden" id="file" type="file" accept=".mp4" #file>
 		<div class="submit-block">
-			<button [disabled]="disabled || form.invalid" type="submit" class="submit-button btn">Next</button>
+			<button [disabled]="disabled || form.invalid"  type="submit" class="submit-button btn">Next</button>
 			<span (click)="backToPrevious()" class="form-link">Back</span>
 		</div>
 	</form>
 </div>
+
+<!-- [disabled]="disabled || form.invalid" -->

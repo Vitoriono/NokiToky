@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Store } from '@ngrx/store';
+import { NgxIndexedDBService } from 'ngx-indexed-db';
 import { fromEvent } from 'rxjs';
 import { SUCCESS_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
 import { LeadToFourthStep, LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
@@ -21,7 +22,8 @@ export class UploadVideoComponent {
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
     private teacherRegistrationService: TeacherRegistrationService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private dbService: NgxIndexedDBService
   ) {}
 
   @ViewChild('file', { static: true }) inputUpload!: ElementRef;
@@ -32,9 +34,25 @@ export class UploadVideoComponent {
   disabled: boolean = true;
   addCount: number = 0;
 
+  setFromStorage() {
+    this.dbService.getByKey('Videos', 1).subscribe((video) => {
+      if(video){
+        this.form.setValue({
+          description: (video as any).description
+        })
+
+        this.fileName = (video as any).video.fileName;
+        this.savedFile = (video as any).video.base64Content;
+        this.disabled = false;
+      } 
+    });
+  }
+  
   ngOnInit(): void {
+    
     this.setDescription();
     this.getForm();
+    this.setFromStorage();
   }
 
   getForm(): void {
@@ -82,18 +100,22 @@ export class UploadVideoComponent {
   }
 
   onSubmit(form: FormGroup) {
-    localStorage.setItem(
-      'details',
-      JSON.stringify({
-        ...form.value,
-        video: {
-          fileName: this.fileName,
-          base64Content: this.savedFile.split(',').slice(1).join(','),
-        },
+
+    this.dbService
+      .update('Videos', { 
+        id: 1, ...form.value, video: {fileName: this.fileName, base64Content: this.savedFile} 
       })
-    );
+      .subscribe((key) => {
+        console.log('key: ', key);
+      });
 
     this.store$.dispatch(new LeadToSixStep());
     this.formSwichService.setFormTutor(TutorFormList.availability);
   }
 }
+
+
+
+
+
+

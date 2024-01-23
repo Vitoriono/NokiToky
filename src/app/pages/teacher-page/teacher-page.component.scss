@@ -33,6 +33,7 @@
   flex-wrap: wrap;
   color: $grey-color;
   line-height: 140%;
+  margin-bottom: 8px;
 }
 
 .teacher-data__name {
@@ -222,7 +223,6 @@
 
 .about-teacher-block {
   padding: 30px;
-  width: 710px;
 }
 
 .teacher-page_title {
@@ -363,6 +363,7 @@
     flex-wrap: wrap;
     color: $grey-color;
     line-height: 140%;
+    margin-bottom: 0;
   }
   .teacher-data__block-list-mobile {
     display: flex;

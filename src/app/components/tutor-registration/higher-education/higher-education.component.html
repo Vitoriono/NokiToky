@@ -106,9 +106,10 @@
         </div>
       </ng-container>
     </ng-container>
-    <span *ngIf="showBlock" (click)="addEducation()" class="form-link edu-link">
-      Add education
-    </span>
+    <div class="adding-block">
+			<span *ngIf="showBlock" (click)="addEducation()" class="form-link adding-block__add">Add education</span>
+			<span *ngIf="this.educations.length > 1" (click)="hideForm()" class="form-link adding-block__hide">Hide form</span>
+		</div>
     <div class="submit-block">
       <button
         [disabled]="showBlock ? form.invalid : false"

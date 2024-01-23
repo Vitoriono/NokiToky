@@ -10,7 +10,6 @@
 
 .teacher-schedule-block {
   min-height: 386px;
-  width: 710px;
   padding: 30px;
 }
 
@@ -130,7 +129,77 @@
   border: none;
 }
 
+.gmt-list-item:only-child {
+  border-radius: 10px;
+}
+
 .gmt-list-item:hover {
+  cursor: pointer;
+  background-color: $rose-color;
+}
+
+.teacher-schedule-lang {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 40px;
+  padding: 4px 4px 4px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(91, 101, 116, 0.5);
+  cursor: pointer;
+  position: relative;
+}
+
+.teacher-schedule-lang_select {
+  margin-right: auto;
+  color: $grey-color;
+  font-size: $body-size-text;
+  font-style: normal;
+  font-weight: $body-weight-text;
+}
+
+.lang-list {
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  background-color: #fff;
+  visibility: hidden;
+  position: absolute;
+  transition: all 0.2s;
+  border-radius: 13px;
+  border: 2px solid $extra-light-grey-color;
+  width: 120px;
+  opacity: 0.3;
+  top: 110%;
+}
+
+.teacher-schedule-lang:hover .lang-list {
+  visibility: visible;
+  opacity: 1;
+}
+
+.lang-list-item {
+  z-index: 1;
+  width: 100%;
+  padding: 5px;
+  text-align: center;
+  border-bottom: 2px solid $extra-light-grey-color;
+}
+
+.lang-list-item:nth-child(1) {
+  border-radius: 10px 10px 0 0;
+}
+
+.lang-list-item:last-child {
+  border-radius: 0 0 10px 10px;
+  border: none;
+}
+
+ .lang-list-item:only-child {
+  border-radius: 10px;
+}
+
+.lang-list-item:hover {
   cursor: pointer;
   background-color: $rose-color;
 }
@@ -179,7 +248,15 @@ th {
   text-align: center;
   font-weight: $subtitle-weight-text;
   line-height: 140%;
-  padding-top: 10px;
+  min-width: 97px;
+  padding: 2px 3px;
+  cursor: pointer;
+  border-radius: 15px;
+  user-select: none;
+}
+
+.select-by-current-user {
+  color: rgb(58, 137, 58);
 }
 
 .full-schedule-btn {
@@ -216,6 +293,7 @@ th {
     background-color: rgba(91, 101, 116, 0.2);
     margin: 20px auto;
     position: relative;
+    top: 42px;
   }
 
   .scroll {
@@ -254,10 +332,6 @@ th {
     font-weight: $body-weight-text;
   }
 
-  .gmt-list {
-    top: 850px;
-  }
-
   .teacher-schedule-timezone:hover .gmt-list {
     visibility: visible;
     opacity: 1;
@@ -274,5 +348,24 @@ th {
   .teacher-schedule-table {
     width: 434px;
     overflow-x: scroll;
+    margin-top: 40px;
+  }
+
+  .teacher-schedule-lang {
+    display: flex;
+    justify-content: flex-end;
+    gap: 74px;
+    align-items: center;
+    width: 295px;
+    height: 40px;
+    padding: 4px 4px 4px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(91, 101, 116, 0.5);
+    cursor: pointer;
+    margin: 10px auto;
+  }
+
+  .lang-list {
+    width: 300px;
   }
 }

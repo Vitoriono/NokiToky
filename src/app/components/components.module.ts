@@ -7,6 +7,19 @@ import { SharedModule } from '../shared/shared.module';
 import { SwiperModule } from 'swiper/angular';
 import { ImageCropperModule } from 'ngx-image-cropper';
 import { NgxMaskModule } from 'ngx-mask';
+import { DBConfig, NgxIndexedDBModule } from 'ngx-indexed-db';
+
+const dbConfig: DBConfig = {
+  name: 'VideoDB',
+  version: 1,
+  objectStoresMeta: [{
+    store: 'Videos',
+    storeConfig: { keyPath: 'id', autoIncrement: true },
+    storeSchema: [
+      { name: 'description', keypath: 'description', options: { unique: false } },
+    ]
+  }]
+};
 
 import {
   FaqComponent,
@@ -136,7 +149,8 @@ import { EduSettingsValidComponent } from './teacher-settings/education/edu-sett
     ReactiveFormsModule,
     ImageCropperModule,
     SwiperModule,
-    NgxMaskModule.forRoot()
+    NgxMaskModule.forRoot(),
+    NgxIndexedDBModule.forRoot(dbConfig)
   ],
 
 })

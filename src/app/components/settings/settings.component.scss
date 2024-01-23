@@ -53,6 +53,8 @@
         display: flex;
         align-items: center;
         margin-bottom: 20px;
+        position: relative;
+
         &:last-child {
             margin-bottom: 0;
         }
@@ -78,9 +80,9 @@
         color: $grey-color;
         text-align: left;
         background-color: $white-color;
-        border: none;
+        border: 1px solid $white-color;
         border-radius: 10px;
-        padding: 15px 20px;
+        padding: 14px 20px;
         height: 50px;
     
         &:focus {
@@ -92,6 +94,13 @@
             height: 48px;
             color: $white-color;
         }
+    }
+    .form-group input[type="submit"][disabled] {
+        pointer-events: none;
+        opacity: 0.5;
+    }
+    .form-group input:not([type="file"]).invalid, .form-group select.invalid {
+        border: 1px solid $rose-color;
     }
     .form-group select {
         appearance: none;
@@ -130,6 +139,21 @@
         &:active {
             background-color: $grey-color;
         }
+    }
+    .error-tooltip {
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.4;
+        color: $rose-color;
+        display: block;
+        position: absolute;
+        left: 170px;
+        top: 50px;
+        text-align: right;
+        padding: 0 20px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
 }

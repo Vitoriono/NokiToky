@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+
 import { LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
 import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
@@ -7,12 +8,14 @@ import { segmentImgsUrl } from 'src/environments/environment';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
+
 @Component({
   selector: 'app-languages-taught',
   templateUrl: './languages-taught.component.html',
   styleUrls: ['./languages-taught.component.scss']
 })
 export class LanguagesTaughtComponent {
+
   
   constructor (
     private currentTeacherService: CurrentTeacherService,
@@ -33,7 +36,7 @@ export class LanguagesTaughtComponent {
 
   segmentUrl: string = `${segmentImgsUrl}`;
   selectedLogo: string = '';
-  languageList: Array<LanguagesAccountSettings> = [];
+  languageList: Array<{ id: number; name: string; slug: string; icon: string; }> = [];
   levelList = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
   usageList = ['Teaches', 'Talks'];
 
@@ -171,5 +174,6 @@ export class LanguagesTaughtComponent {
       }
     });
   }
+
 }
 

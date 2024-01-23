@@ -23,8 +23,9 @@ export class UploadCertificateComponent {
   ) {}
 
   showBlock: boolean = false;
-  forms!: FormGroup
+  forms!: FormGroup;
   dateMask = `00${DIVIDER}00${DIVIDER}0000`;
+  lastFormId!: number;
   
   form = this.formBuilder.group({
     certificates: this.formBuilder.array([])
@@ -47,10 +48,39 @@ export class UploadCertificateComponent {
         }),
     }, {validators: groupValidator});
     this.certificates.push(this.forms);
+
+    this.lastFormId = this.certificates.length - 1;
+  }
+
+  setFormValue() {
+    let formLocalStorage = JSON.parse(localStorage.getItem('certificates') || 'null');
+
+    if(formLocalStorage !== null) {
+      for(let i = 0; i < formLocalStorage.certificates.length; i++) {
+        this.addCertificates();
+      }
+
+      formLocalStorage.certificates?.find((elem: any) => {
+        elem.start = this.teacherRegistrationService.formateDateForShow(elem.start)
+        elem.finish = this.teacherRegistrationService.formateDateForShow(elem.finish)
+      });
+      
+      this.form.setValue({
+        certificates: formLocalStorage.certificates
+      })
+      
+    } else {
+      this.addCertificates();
+    }
   }
 
   ngOnInit(): void {
-    this.addCertificates();
+    this.setFormValue();
+  }
+
+  hideForm() {
+    this.certificates.removeAt(this.lastFormId);
+    this.lastFormId--;
   }
 
   checkBox() {
@@ -70,7 +100,7 @@ export class UploadCertificateComponent {
         .subscribe(converted => {
           this.forms.controls['certificateFile'].setValue({
             fileName:  file.name,
-            base64Content: converted.split(",").slice(1).join(","),
+            base64Content: converted
           })
         });
   }
