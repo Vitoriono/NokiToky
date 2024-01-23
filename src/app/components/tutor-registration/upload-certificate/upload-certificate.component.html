@@ -109,11 +109,14 @@
 						<button (click)="handlingPick(i)" type="button" class="upload">Upload a certificate</button>
 					</div>
 					<input (change)="onFilePicked($event)" required class="hidden" id="file_{{i}}" type="file"
-						accept=".odt, .pdf, .doc, .docx">
+						accept=".odt, .pdf, .doc, .docx, .jpeg, .png">
 				</div>
 			</ng-container>
 		</ng-container>
-		<span *ngIf="!showBlock" (click)="addCertificates()" class="form-link edu-link">Add certificate</span>
+		<div class="adding-block">
+			<span *ngIf="!showBlock" (click)="addCertificates()" class="form-link adding-block__add">Add certificate</span>
+			<span *ngIf="this.certificates.length > 1" (click)="hideForm()" class="form-link adding-block__hide">Hide form</span>
+		</div>
 		<div class="submit-block">
 			<button [disabled]="!showBlock ? form.invalid : false" [ngStyle]="{'margin-top':showBlock == true ? '-20px' : ''}"
 				type="submit" class="submit-button btn"

@@ -1,12 +1,22 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
-	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-		<h4>Prices</h4>
-		<span class="notice-text">Set the price of a language lesson.</span>
-		<div class="border-input">
-			<input type="number" required formControlName="price" id="email" class="form-item" />
-			<span class="currency">UAH/hour</span>
-		</div>
+	<form  class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<ng-container *ngIf="!loading">
+			<h4>Prices</h4>
+			<span class="notice-text">Set the price of a language lesson.</span>
+			<div class="border-input">
+				<input type="number" required formControlName="price" id="email" class="form-item" />
+				<span class="currency">UAH/hour</span>
+			</div>
+		</ng-container>
+		<ng-container *ngIf="loading">
+			<div class="loading-block">
+				<div  class="spinner-border text-secondary loading-block__spinner" role="status">
+					<span class="visually-hidden"></span>
+				</div>
+				<span class="loading-block__notice">Your request in processing...</span>
+			</div>
+		</ng-container>
 		<div class="submit-block">
 			<button [disabled]="disabled || form.invalid" id="upload" type="submit" class="submit-button btn">Complete</button>
 			<span (click)="backToPrevious()" class="form-link">Back</span>

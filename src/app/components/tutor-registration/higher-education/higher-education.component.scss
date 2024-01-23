@@ -147,13 +147,14 @@ label {
   }
 }
 
-.edu-link {
-  margin-top: 20px;
-  display: block;
-}
-
 .submit-button {
   margin-top: 20px;
+}
+
+.adding-block {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
 }
 
 @media (max-width: 425px) {
