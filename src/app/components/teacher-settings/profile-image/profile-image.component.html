@@ -1,6 +1,6 @@
 <div class="settings-item__container">
 	<h3 class="title">Upload profile image</h3>
-	<form [formGroup]="settingAccountForm" (ngSubmit)="onSaveAccountChanges()">
+	<form >
 			<div class="form-group form-group__file">
 				<div class="form-group__file-inner">
 						<div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + (userAccountSettings.avatar || userDefaultAvatar) + ')'" *ngIf="userAccountSettings || isCroppedImage || isPhotoDeleted">
@@ -16,7 +16,7 @@
 					</div>
 			</div>
 			<div class="form-group form-group__btns">
-				<input type="submit" value="Save changes" class="button save-btn">
+				<input [disabled]="!isNewAvatarLoaded" (click)="openEditPhotoModal(editPhotoTemplate)" type="submit" value="Save or edit" class="button save-btn">
 			</div>
 	</form>
 </div>

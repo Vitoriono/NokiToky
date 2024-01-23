@@ -29,10 +29,15 @@ export class TeacherRegistrationService {
   }
 
   formateDate(date: string) {
-    //let formatedDate = `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`
-    // return new Date(formatedDate);
-
     return `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`;
+  };
+
+  formateDateForShow(date: string) {
+    let year = date.slice(0, 4);
+    let mounth =  date.slice(5, 7);
+    let day = date.slice(-2);
+
+    return `${day}${mounth}${year}`
   };
 
   validExistItem(addCount: number, deleteCount: number){

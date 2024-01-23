@@ -34,5 +34,13 @@ export class SettingsModalService {
       modalRef.hide();
     }
   }
-  
+
+  openEducationModal(template: any)  {
+    const modalRef = this.modalService.show(template);
+    this.modalRefs.push(modalRef);
+  } 
+
+  // closeEducationModal()  {
+  //   this.closeSettingsModal();
+  // } 
 }
