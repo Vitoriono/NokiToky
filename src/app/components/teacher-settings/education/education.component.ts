@@ -33,8 +33,6 @@ export class EducationComponent {
   disabled: boolean = true;
   alertTypes = AlertType;
   
-
-
   initForm() {
     this.form = this.formBuilder.group({
       university: new FormControl('', [Validators.required, Validators.minLength(2)]),
@@ -82,8 +80,6 @@ export class EducationComponent {
     this.settingsModalService.openEducationModal(modalEducationTemplate);
     this.selectedEducation = undefined;
     this.form.reset({start: '', finish: ''});
-
-    
   }
 
   updateEducation() {

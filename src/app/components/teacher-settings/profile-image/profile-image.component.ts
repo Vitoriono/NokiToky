@@ -8,7 +8,6 @@ import 'hammerjs';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
-
 @Component({
   selector: 'app-profile-image',
   templateUrl: './profile-image.component.html',
@@ -146,5 +145,4 @@ export class ProfileImageComponent {
     this.isPhotoDeleted = true;
     this.clearCroppedImage();
   }
-
 }

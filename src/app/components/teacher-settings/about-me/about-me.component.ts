@@ -1,13 +1,10 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-
 import { fromEvent } from 'rxjs';
-
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
-
 
 @Component({
   selector: 'app-about-me',

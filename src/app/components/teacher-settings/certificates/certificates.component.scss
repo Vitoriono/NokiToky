@@ -94,12 +94,6 @@ label {
   color: $grey-color;
 }
 
-.error-education {
-  display: block;
-  margin: 5px 0 0 18px;
-  text-decoration: none;
-}
-
 .forms-container {
   position: absolute;
   top: 12%;
@@ -192,30 +186,6 @@ label {
   display: none;
 }
 
-.check-block {
-  display: flex;
-  align-items: center;
-  margin-bottom: 16px;
-
-  &__input {
-    width: 18px;
-    height: 18px;
-    background-color: $white-color;
-    color: $white-color;
-    border: 2px solid $grey-color;
-    cursor: pointer;
-    margin: 2px 9px 0px 0px;
-  }
-
-  &__label {
-    margin-top: 8px;
-  }
-
-  &__input:checked {
-    background-color: $grey-color;
-  }
-}
-
 .upload {
   max-width: 250px;
   padding: 11px 58px 10px 30px;
@@ -248,19 +218,6 @@ label {
   line-height: 0;
   overflow: hidden;
   opacity: 0;
-}
-
-.upper-gap {
-  margin-top: 40px;
-}
-
-.submit-button {
-  margin-top: 20px;
-}
-
-.edu-link {
-  margin-top: 20px;
-  display: block;
 }
 
 @media (max-width: 480px) {

@@ -1,10 +1,7 @@
 import { Component, HostListener } from '@angular/core';
-import { Store } from '@ngrx/store';
 import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
-import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
-import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
   selector: 'app-class-schedule',
@@ -13,9 +10,7 @@ import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service'
 })
 export class ClassScheduleComponent {
   constructor(
-    private store$: Store<ChangeState>,
     private teacherRegistrationService: TeacherRegistrationService,
-    private formSwichService: FormSwichService,
     private currentTeacherService: CurrentTeacherService
   ) {}
 

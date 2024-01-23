@@ -13,30 +13,25 @@
 		<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
 	</div>
 </div>
-
 <ng-template #modalEducationTemplate>
 	<div class="settings-modal delete-acount__modal">
 		<h3 class="title">Education edit</h3>
 		<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-
 			<div class="form-group__input-item input-block">
 				<label for="university">University</label>
 				<input required formControlName="university" id="university" type="text" class="form-control form-item"/>
 				<app-edu-settings-valid [formValid]="form" [controlValid]="'university'"></app-edu-settings-valid>
 			</div>
-
 			<div class="form-group__input-item input-block">
 				<label for="degree">Degree</label>
 				<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
 				<app-edu-settings-valid [formValid]="form" [controlValid]="'degree'"></app-edu-settings-valid>
 			</div>
-
 			<div class="form-group__input-item input-block">
 				<label for="specialization">Speciality</label>
 				<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
 				<app-edu-settings-valid [formValid]="form" [controlValid]="'specialty'"></app-edu-settings-valid>
 			</div>
-
 			<div class="form-group__input-item">
 				<label id="period-study" for="period">Period of study</label>
 				<div class="input-item__date">

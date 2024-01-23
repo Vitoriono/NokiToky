@@ -45,22 +45,24 @@
     }
 }
 
-
-
 :host ::ng-deep {
 
-
-
-    .form-item{
+	.form-item{
         width: 100%;
     }
 
-    .save-btn{
-        &:disabled{
-          background-color: $rose-color !important;
-          opacity: 0.5 !important;
-        }
-      }
+		.error-education {
+			display: block;
+			margin: 5px 0 0 18px;
+			text-decoration: none;
+		}
+
+	.save-btn{
+			&:disabled{
+				background-color: $rose-color !important;
+				opacity: 0.5 !important;
+			}
+		}
 
     .secondary-btn {
         height: 45px;
@@ -125,33 +127,7 @@
       }
     }
     
-    .language-block:active {
-      div:after {
-        background-image: $rose-arrow-bottom;
-      }
-    }
-    
-    .language-block{
-      position: relative;
-      div:after {
-        @include arrow-bottom;
-      }
-    }
-    
-    .teaching-block > input::placeholder {
-      color: red;
-      font-size: 13px;
-      font-style: italic;
-      opacity: 0.5;
-    }
-    
-    .language-block:active {
-      div:after {
-        background-image: $rose-arrow-bottom;
-      }
-    }
-    
-    .common-block {
+ 		.common-block {
         &__list {
           position: absolute;
           visibility: visible;
@@ -201,9 +177,7 @@
         margin-top: 6px;
       }
 
-
-
-    h3.title {
+		h3.title {
         margin-bottom: 30px;
     }
 

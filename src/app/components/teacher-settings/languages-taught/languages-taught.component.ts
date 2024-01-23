@@ -1,13 +1,10 @@
 import { Component } from '@angular/core';
-
-import { LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
 import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { SelectedLanguage } from 'src/app/interfaces/teacher-settings.interfaces';
 import { segmentImgsUrl } from 'src/environments/environment';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-
 
 @Component({
   selector: 'app-languages-taught',
@@ -16,7 +13,6 @@ import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 })
 export class LanguagesTaughtComponent {
 
-  
   constructor (
     private currentTeacherService: CurrentTeacherService,
     private alertService: AlertService
@@ -99,7 +95,6 @@ export class LanguagesTaughtComponent {
     });
   }
 
-  
   showLevels(id: any) {
     this.showLevelList = !this.showLevelList;
     this.selectLevels = id;
@@ -115,8 +110,7 @@ export class LanguagesTaughtComponent {
     this.selectPrice = id;
   }
 
-  
-  formatForRequest(languageItem: SelectedLanguage){
+formatForRequest(languageItem: SelectedLanguage){
     delete languageItem.create;
     delete languageItem.icon;
     delete languageItem.languageName;
@@ -142,7 +136,7 @@ export class LanguagesTaughtComponent {
           }
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: 'Language saved' ,
+            text: 'Language saved',
           });
         });
     })
@@ -153,7 +147,7 @@ export class LanguagesTaughtComponent {
       .subscribe(item => {
         this.alertService.setAlert({
           type: this.alertTypes.success,
-          text: 'Language updated' ,
+          text: 'Language updated',
         });
         console.log('Language updated', item);
     })
@@ -174,6 +168,5 @@ export class LanguagesTaughtComponent {
       }
     });
   }
-
 }
 

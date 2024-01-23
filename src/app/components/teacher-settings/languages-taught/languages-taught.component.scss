@@ -27,69 +27,69 @@
 }
 
 .languages-table {
-    width: calc(100% + 60px);
-    position: relative;
-    left: -30px;
+  width: calc(100% + 60px);
+  position: relative;
+  left: -30px;
 
-    tr {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        color: $grey-color;
-    }
-    th {
-        font-weight: $title-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        color: $grey-color;
-        padding: 0 10px 24px 10px;
-        vertical-align: middle;
+  tr {
+      font-weight: $body-weight-text;
+      font-size: $body-size-text;
+      line-height: $subtitle-line-height;
+      color: $grey-color;
+  }
+  th {
+      font-weight: $title-weight-text;
+      font-size: $body-size-text;
+      line-height: $subtitle-line-height;
+      color: $grey-color;
+      padding: 0 10px 24px 10px;
+      vertical-align: middle;
 
-        &:first-child {
-            padding-left: 30px;
-        }
-        &:last-child {
-            padding-right: 30px;
-            text-align: left;
-        }
-    }
-    td {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        color: $grey-color;
-        padding: 20px 10px 24px 10px;
-        vertical-align: middle;
+      &:first-child {
+          padding-left: 30px;
+      }
+      &:last-child {
+          padding-right: 30px;
+          text-align: left;
+      }
+  }
+  td {
+      font-weight: $body-weight-text;
+      font-size: $body-size-text;
+      line-height: $subtitle-line-height;
+      color: $grey-color;
+      padding: 20px 10px 24px 10px;
+      vertical-align: middle;
 
-        &:first-child {
-            padding-left: 30px;
-        }
-        &:last-child {
-            padding: 10px 30px 15px 10px;
-            text-align: left;
-        }
+      &:first-child {
+          padding-left: 30px;
+      }
+      &:last-child {
+          padding: 10px 30px 15px 10px;
+          text-align: left;
+      }
 
-        .usage-language, .price-language {
-          position: relative; 
-          margin-right: 20px; 
-          width: 78px; 
-          cursor: pointer;
+      .usage-language, .price-language {
+        position: relative; 
+        margin-right: 20px; 
+        width: 78px; 
+        cursor: pointer;
 
-        }
+      }
 
-        .price-language {
-          display: flex; 
-          flex-direction: column; 
-          
-          input {
-            position: absolute; 
-            top: 13px;
-            width: 88%; 
-            height: 28px; 
-            margin-top: 7px; 
-          }
+      .price-language {
+        display: flex; 
+        flex-direction: column; 
+        
+        input {
+          position: absolute; 
+          top: 13px;
+          width: 88%; 
+          height: 28px; 
+          margin-top: 7px; 
         }
-    }
+      }
+  }
 }
 
 .edit-buttons {
@@ -122,7 +122,6 @@
       background-color: #39bd79;
     }
   }
-
 }
 
 @media (max-width: 768px) {

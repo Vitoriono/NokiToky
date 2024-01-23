@@ -17,43 +17,36 @@ import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 })
 export class CertificatesComponent {
   
-  currentTeacher!: Array<TeacherAccountCertificates>;  
-  
-
   constructor (
     private formBuilder: FormBuilder, 
     private currentTeacherService: CurrentTeacherService,
     private settingsModalService: SettingsModalService,
     private teacherRegistrationService: TeacherRegistrationService,
     private alertService: AlertService
-  ) { }
-
-  // My Code
-    loading: boolean = false;
-
+    ) { }
+    
     getCurrentTeacher() {
       this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
         this.currentTeacher = value.certificates;
-  
+        
       })
     }
-
-  ngOnInit() {
-    this.getCurrentTeacher();
-    this.initForm(); 
-  }
-  
-
- 
-
+    
+    ngOnInit() {
+      this.getCurrentTeacher();
+      this.initForm(); 
+    }
+    
   form: FormGroup = new FormGroup({});
   dateMask = `00${DIVIDER}00${DIVIDER}0000`;
   educationList: Array<TeacherAccountEducation> = [];
+  currentTeacher!: Array<TeacherAccountCertificates>;  
   selectedCertificate: any;
   showUniversityList: boolean = false;
   selectedEducation!: TeacherAccountEducation | undefined;
   create: boolean = false;
   alertTypes = AlertType;
+  loading: boolean = false;
 
 
   deleteCertificate(item: any){
@@ -89,13 +82,9 @@ export class CertificatesComponent {
   }
 
   getCertificate(certificate: any, modalCertificateTemplate: TemplateRef<any>) {
-
-    console.log(certificate);
-    
       this.settingsModalService.openEducationModal(modalCertificateTemplate);
       this.selectedCertificate = certificate;
       this.setFormData();
-    
   }
 
   setFormData() {
