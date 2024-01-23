@@ -2,7 +2,7 @@
     <h3 class="title">Certificates</h3>
     <div class="certificate-box">
 			
-			<div (click)="getCertificate(item, modalCertificateTemplate)" *ngFor="let item of CurrentTeacher; index as i" class="certificate-box__item">
+			<div (click)="getCertificate(item, modalCertificateTemplate)" *ngFor="let item of currentTeacher; index as i" class="certificate-box__item">
 				<div (click)="deleteCertificate(item)" class="trash-bin"></div>
 				<div (click)="fullScreen(item)"  class="full-media"></div>
 				<img  src="assets/images/certificate.jpg" alt="" >
@@ -23,18 +23,26 @@
 						{{form.value.certificateFile.fileName}}
 					</span>
 				</div>
+				<span *ngIf="!form.value.certificateFile.fileName" class="form-link">*Uploading the certificate is required</span>
+
 				<div class="form-group__input-item input-block">
 					<label for="name">Certificate name</label>
 					<input required formControlName="name" id="name" type="text" class="form-control form-item" />
+					<app-certif-settings-valid [formValid]="form" [controlValid]="'name'"></app-certif-settings-valid>
 				</div>
+
 				<div class="form-group__input-item input-block">
 					<label for="description">Description</label>
 					<input required formControlName="description" type="text" class="form-control form-item" />
+					<app-certif-settings-valid [formValid]="form" [controlValid]="'description'"></app-certif-settings-valid>
 				</div>
+
 				<div class="form-group__input-item input-block">
 					<label for="issued">Certificate issued</label>
 					<input required formControlName="authority" type="text" class="form-control form-item" />
+					<app-certif-settings-valid [formValid]="form" [controlValid]="'authority'"></app-certif-settings-valid>
 				</div>
+
 				<div class="form-group__input-item">
 					<label id="period-study" for="period">Period of study</label>
 					<div class="input-item__date">
@@ -43,13 +51,13 @@
 							<input
 								required
 								[style.border]="form.controls['start'].invalid && 
-																form.controls['start'].touched ||
-																form.controls['start'].hasError('rangeValidate') ? 
-																'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
-																form.controls['start'].valid ?
-																'2.5px solid rgba(10, 102, 24, 0.4)' :
-																''
-																"
+												form.controls['start'].touched ||
+												form.hasError('rangeValidate') ? 
+												'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+												form.controls['start'].valid ?
+												'2.5px solid rgba(10, 102, 24, 0.4)' :
+												''
+												"
 								formControlName="start"
 								[mask]="dateMask"
 								class="form-control form-item input-item__date-item period-froms"
@@ -66,13 +74,13 @@
 							<input
 								required
 								[style.border]="form.controls['finish'].invalid && 
-																form.controls['finish'].touched ||
-																form.controls['finish'].hasError('rangeValidate') ? 
-																'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
-																form.controls['finish'].valid ?
-																'2.5px solid rgba(10, 102, 24, 0.4)' :
-																''
-																"
+												form.controls['finish'].touched ||
+												form.hasError('rangeValidate') ? 
+												'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+												form.controls['finish'].valid ?
+												'2.5px solid rgba(10, 102, 24, 0.4)' :
+												''
+												"
 								formControlName="finish"
 								[mask]="dateMask"
 								class="form-control form-item input-item__date-item"
@@ -83,9 +91,9 @@
 									{{ form.controls['finish'].errors!['dateValidator'].value }}
 								</span>
 							</div>
-							<div *ngIf="form.controls['finish'].hasError('rangeValidate')">
+							<div *ngIf="form.hasError('rangeValidate')">
 								<span class="form-link error-education">
-									{{ form.controls['finish'].errors!['rangeValidate'].value }}
+									{{ form.errors!['rangeValidate'].value }}
 								</span>
 							</div>
 						</div>
@@ -95,13 +103,13 @@
 				<input (change)="onFilePicked($event)"  required class="hidden" id="file_pick" type="file"
 						accept=".odt, .pdf, .doc, .docx, .jpg, .png">
 				<div *ngIf="!selectedCertificate else anotherOption" class="settings-modal__btns">
-					<input type="submit" value="Create"  class="button settings-action-btn create-button">
+					<input type="submit" value="Create" [disabled]="form.invalid"  class="button settings-action-btn create-button">
 					<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
 				</div>
 				<ng-template  #anotherOption>
 					<div class="settings-modal__btns">
 						<input type="submit" value="Delete"  class="button settings-action-btn ">
-						<button type="button" class="button settings-cancel-btn edit-button" (click)="updateCertificate()">Edit</button>
+						<button type="button" [disabled]="form.invalid" class="button  settings-cancel-btn edit-button" (click)="updateCertificate()">Edit</button>
 					</div>
 				</ng-template>
 			</form>

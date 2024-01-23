@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-certif-settings-valid',
@@ -6,5 +6,6 @@ import { Component } from '@angular/core';
   styleUrls: ['./certif-settings-valid.component.scss']
 })
 export class CertifSettingsValidComponent {
-
+  @Input() formValid!: any;
+  @Input() controlValid!: any;
 }

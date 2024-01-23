@@ -2,6 +2,16 @@
 
 //My Style
 
+h3{
+  margin-bottom: 20px !important;
+}
+
+.form-link{
+  text-decoration: none;
+  display: block;
+  margin-bottom: 15px !important;
+}
+
 @mixin mini-icons {
   content: "";
   position: absolute;
@@ -229,47 +239,56 @@
   margin-right: 12px;
 }
 
-.edit-buttons {
-  padding: 5px 6px; 
-  border-radius: 4px; 
-  color: #FFF; 
-  // background-color: #FF345A; 
-  font-weight: 500;
-}
+// .edit-buttons {
+//   padding: 5px 6px; 
+//   border-radius: 4px; 
+//   color: #FFF; 
+//   // background-color: #FF345A; 
+//   font-weight: 500;
+// }
 
-.delete-button{
-  background-color: $rose-color;
+// .delete-button{
+//   background-color: $rose-color;
 
-  &:hover {
-    background-color: #fc5271;
+//   &:hover {
+//     background-color: #fc5271;
+//   }
+// }
+
+
+
+// Move styles in common Scss
+
+.button{
+
+  &.create-button {
+    background-color: $green-color !important;
+
+    &:hover {
+      background-color: #39bd79 !important;
+    }
+
+    &:disabled {
+      background-color: #7aeeb2 !important;
+    }
+  }
+
+  &.edit-button {
+    &:hover {
+      background-color: $light-orange-color !important;
+    }
+
+    &:disabled {
+      background-color: #000 !important;
+      opacity: 0.5;
+    }
   }
 }
 
-.update-button {
-  background-color: $light-orange-color;
+// Move styles in common Scss
 
-  &:hover {
-    background-color: #fa9c4a;
-  }
-}
 
-.create-button {
-  background-color: $green-color;
 
-  &:hover {
-    background-color: #39bd79;
-  }
-}
-
-.btnAnimationFade{
-  animation: btnAnimationFade .5s linear forwards;
-}
-
-@keyframes btnAnimationFade{
-  100%{
-      opacity: 0;
-  }
-}
 
 
 @media (max-width: 768px) {

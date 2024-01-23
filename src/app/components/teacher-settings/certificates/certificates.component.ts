@@ -1,16 +1,12 @@
 
-import { Component, HostListener, OnInit, TemplateRef } from '@angular/core';
+import { Component, TemplateRef } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';; 
+import { UserTimezone, UserAccountSettings, UserPhoneCode, LanguagesAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
-import { ImageCroppedEvent } from 'ngx-image-cropper';
-import 'hammerjs';
-import { catchError } from 'rxjs/operators';
-import { of } from 'rxjs';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
-import { TeacherAccountCertificates, TeacherAccountEducation, TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.interfaces';
+import { TeacherAccountCertificates, TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
 import { DomSanitizer } from '@angular/platform-browser';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
@@ -22,36 +18,13 @@ import { dateValidator, groupValidator } from 'src/app/shared/validators/date-va
   styleUrls: ['./certificates.component.scss']
 })
 export class CertificatesComponent {
-  userAccountSettings!: UserAccountSettings;
-  settingAccountForm: FormGroup = new FormGroup({});
-  userTimezones: UserTimezone[] = [];
-  userLanguages: LanguagesAccountSettings[] = [];
-  userPhoneCodes: UserPhoneCode[] = [];
-  userDefaultAvatar: string = 'assets/images/user-avatar.png'
-  newAvatarFileName: string = '';
-  base64StringWithoutPrefix: string = '';
-  isNewAvatarLoaded: boolean = false;
-
-  imageChangedEvent: any = '';
-  croppedImage: any = '';
-  isCroppedImage = false;
-  isPhotoDeleted = false;
-  cropperFrameSize = {
-    width: 240,
-    height: 240
-  };
-
-  CurrentTeacher!: Array<TeacherAccountCertificates>;  
-  trustedUrl!: any;
+  
+  currentTeacher!: Array<TeacherAccountCertificates>;  
+  
 
   constructor (
     private formBuilder: FormBuilder, 
-    private userSettingsService: UserSettingsService, 
-    private settingsModalServie: SettingsModalService,
-    private currentUserService: CurrentUserService,
     private currentTeacherService: CurrentTeacherService,
-    private sanitaizer: DomSanitizer,
-    
     private settingsModalService: SettingsModalService,
     private teacherRegistrationService: TeacherRegistrationService
   ) { }
@@ -61,7 +34,7 @@ export class CertificatesComponent {
 
     getCurrentTeacher() {
       this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-        this.CurrentTeacher = value.certificates;
+        this.currentTeacher = value.certificates;
   
         
       })
@@ -88,7 +61,7 @@ export class CertificatesComponent {
     this.currentTeacherService.deleteCertificatesItem(item.id)
         .subscribe(() => {
           this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-            this.CurrentTeacher = value.certificates;
+            this.currentTeacher = value.certificates;
           })
         }); 
   }
