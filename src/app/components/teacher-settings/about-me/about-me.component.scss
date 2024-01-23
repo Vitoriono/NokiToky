@@ -86,6 +86,14 @@
 }
 
 
+.save-btn{
+  
+  &:disabled{
+    background-color: $rose-color !important;
+    opacity: 0.5 !important;
+  }
+}
+
 //Move to common Scss file
 .form-item{
     width: 100%;

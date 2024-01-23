@@ -11,6 +11,8 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 @Component({
   selector: 'app-certificates',
@@ -26,7 +28,8 @@ export class CertificatesComponent {
     private formBuilder: FormBuilder, 
     private currentTeacherService: CurrentTeacherService,
     private settingsModalService: SettingsModalService,
-    private teacherRegistrationService: TeacherRegistrationService
+    private teacherRegistrationService: TeacherRegistrationService,
+    private alertService: AlertService
   ) { }
 
   // My Code
@@ -55,6 +58,7 @@ export class CertificatesComponent {
   showUniversityList: boolean = false;
   selectedEducation!: TeacherAccountEducation | undefined;
   create: boolean = false;
+  alertTypes = AlertType;
 
 
   deleteCertificate(item: any){
@@ -155,12 +159,16 @@ export class CertificatesComponent {
     } else {
       this.currentTeacherService.updateCertificatesItem ({id: this.selectedCertificate.id, ...this.form.value})
         .subscribe(() => {
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: 'Certificat updated successfully' ,
+          });
           this.closeSettingsModals();
         }) 
     }
   }
 
-//Submit for Create/Update
+//Submit for Create/Delete
 
   onSubmit(form: FormGroup){
     if (this.selectedCertificate) {
@@ -175,6 +183,10 @@ export class CertificatesComponent {
 
       this.currentTeacherService.createCertificatesItem(form.value)
         .subscribe(() => {
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: 'Certificat saved successfully',
+          });
           this.getCurrentTeacher();
           this.closeSettingsModals();
       }); 

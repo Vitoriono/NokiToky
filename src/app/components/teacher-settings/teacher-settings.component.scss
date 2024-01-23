@@ -1,33 +1,33 @@
 @import "variables";
 
-.lessons-empty {
-    padding-top: 202px;
-    max-width: 305px;
-    margin: 0 auto;
-    text-align: center;
+// .lessons-empty {
+//     padding-top: 202px;
+//     max-width: 305px;
+//     margin: 0 auto;
+//     text-align: center;
 
-    &__icon {
-        width: 54px;
-        height: 54px;
-        background-image: url('../../../assets/images/icon-account-empty-lessons.svg');
-        background-size: 54px 54px;
-        margin: 0 auto 16px;
-    }
-    h4.title {
-        text-align: center;
-        margin-bottom: 12px;
-    }
-    &__text {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        margin-bottom: 16px;
-    }
-    .wide-btn {
-        min-width: 220px;
-        margin: 0 auto;
-    }
-}
+//     &__icon {
+//         width: 54px;
+//         height: 54px;
+//         background-image: url('../../../assets/images/icon-account-empty-lessons.svg');
+//         background-size: 54px 54px;
+//         margin: 0 auto 16px;
+//     }
+//     h4.title {
+//         text-align: center;
+//         margin-bottom: 12px;
+//     }
+//     &__text {
+//         font-weight: $body-weight-text;
+//         font-size: $body-size-text;
+//         line-height: $subtitle-line-height;
+//         margin-bottom: 16px;
+//     }
+//     .wide-btn {
+//         min-width: 220px;
+//         margin: 0 auto;
+//     }
+// }
 
 
 .settings-container {
@@ -77,6 +77,58 @@
 
 :host ::ng-deep {
 
+    .common-block {
+        &__list {
+          position: absolute;
+          visibility: visible;
+          width: 100%;
+          padding: 0;
+          margin: 0;
+          opacity: 1;
+          z-index: 2;
+          transition: all 0.5s;
+          background-color: #FFFFFF;
+          box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
+          top: 99%;
+        }
+      
+        &__item > span {
+          display: block;
+          font-weight: $body-weight-text;
+          font-size: $body-size-text;
+          line-height: $body-line-height;
+          color: $grey-color;
+          cursor: pointer;
+        }
+      
+        &__item:hover > span {
+          background-color: $extra-light-grey-color;
+        }
+      
+        &__item:active > span {
+          background-color: $extra-light-grey-color;
+          color: $rose-color;
+        }
+      
+        &__main > span {
+          padding: 8px 20px;
+        }
+      
+        &__usage > span, &__levels > span {
+          padding: 5px 13px;
+        }
+      }
+      
+      .invisible-block {
+        display: none;
+      }
+      
+      .form-link {
+        margin-top: 6px;
+      }
+
+
+
     h3.title {
         margin-bottom: 30px;
     }
@@ -88,7 +140,6 @@
             margin-bottom: 0;
         }
         &__btns {
-            //margin-left: 170px;
             margin-top: 20px;
         }
     }
@@ -101,7 +152,6 @@
         color: $grey-color;
     }
     .form-group input:not([type="file"]), .form-group select,  .text-arear{
-        //width: calc(100% - 170px);
         font-family: $main-font-family;
         font-weight: $body-weight-text;
         font-size: $body-size-text;
@@ -111,7 +161,6 @@
         background-color: $white-color;
         border: none;
         border-radius: 10px;
-        //padding: 15px 20px;
         height: 50px;
     
         &:focus {
@@ -124,15 +173,7 @@
             color: $white-color;
         }
     }
-    // .form-group select {
-    //     appearance: none;
-    //     -webkit-appearance: none;
-    //     -moz-appearance: none;
-    //     background-image: url('../../../assets/images/arrow-select-icon.svg');
-    //     background-size: 18px 18px;
-    //     background-repeat: no-repeat;
-    //     background-position: calc(100% - 20px) center;
-    // }
+   
     .form-group option {
         font-weight: $body-weight-text;
         font-size: $body-size-text;
@@ -204,29 +245,25 @@
             -webkit-overflow-scrolling: touch;
             white-space: nowrap;
         }
-        // ul::-webkit-scrollbar {
-        //     width: 0;
-        //     height: 0;
-        // }
+        ul::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
     }
     .settings-inner {
         padding: 0;
     }
     :host ::ng-deep {
 
-        .form-group {
-            //  flex-direction: column;
+        // .form-group {
+        //      flex-direction: column;
 
-            &__btns {
-                margin-left: 0;
-                flex-direction: row;
-            }
-        }
-        // .form-group label, .form-group__label {
-        //     width: 100%;
-        //     min-width: 100%;
-        //     margin-bottom: 4px;
+        //     &__btns {
+        //         margin-left: 0;
+        //         flex-direction: row;
+        //     }
         // }
+       
         .form-group input:not([type="file"]), .form-group select {
             width: 100%;
         }

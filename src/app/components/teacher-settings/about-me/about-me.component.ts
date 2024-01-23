@@ -1,16 +1,13 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
-import { Store } from '@ngrx/store';
+
 import { fromEvent } from 'rxjs';
-import { SUCCESS_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
-import { LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
-import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
-import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
-import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+
 
 @Component({
   selector: 'app-about-me',
@@ -30,13 +27,16 @@ export class AboutMeComponent {
   savedFile!: string;
   fileName!: string;
   alertTypes = AlertType;
-  disabled: boolean = true;
+
+  videoDisabled: boolean = false;
+  descripDisabled: boolean = false;
 
   selectedCountry: string = '';
   showCountryList: boolean = false;
   descrText: string = '';
   takenText: string = '';
   countryId!: number;
+  selectedVideo: any | null = null;
   
   getForm(): void {
     this.form = new FormGroup({
@@ -100,25 +100,25 @@ export class AboutMeComponent {
         });
 
       this.fileName = file.name;
-      
-      if (this.fileName) {
-        this.alertService.setAlert({
-          type: this.alertTypes.success,
-          text: SUCCESS_UPLOAD_FILE,
-        });
-        this.disabled = false;
-      }
     });
   }
 
   onSubmit(form: FormGroup) {
+    this.descripDisabled = true;
+
     this.currentTeacherService.updateDescriptionItem({...form.value, countryId: this.countryId })
       .subscribe(() => {
+        this.descripDisabled = false;
+        this.alertService.setAlert({
+          type: this.alertTypes.success,
+          text: 'Description saved successfully' ,
+        });
         console.log('Description updated');
     })
   }
 
   submitVideo() {
+    this.videoDisabled = true;
     let newVideo = {
       newVideo: {
         fileName: this.fileName,
@@ -128,6 +128,11 @@ export class AboutMeComponent {
             
     this.currentTeacherService.updateVideoItem(newVideo)
       .subscribe(() => {
+        this.alertService.setAlert({
+          type: this.alertTypes.success,
+          text: 'Video saved successfully' ,
+        });
+        this.videoDisabled = false;
         console.log('Video updated')
     })
   }

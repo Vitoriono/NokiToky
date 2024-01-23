@@ -6,6 +6,8 @@ import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms'
 import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 @Component({
   selector: 'app-education',
@@ -17,7 +19,8 @@ export class EducationComponent {
     private formBuilder: FormBuilder, 
     private currentTeacherService: CurrentTeacherService,
     private settingsModalService: SettingsModalService,
-    private teacherRegistrationService: TeacherRegistrationService
+    private teacherRegistrationService: TeacherRegistrationService,
+    private alertService: AlertService
   ) { }
 
   form: FormGroup = new FormGroup({});
@@ -28,6 +31,7 @@ export class EducationComponent {
   selectedEducation!: TeacherAccountEducation | undefined;
   create: boolean = false;
   disabled: boolean = true;
+  alertTypes = AlertType;
   
 
 
@@ -93,6 +97,10 @@ export class EducationComponent {
 
     this.currentTeacherService.updateEducationItem(updateForm)
       .subscribe(() => {
+        this.alertService.setAlert({
+          type: this.alertTypes.success,
+          text: 'Education updated successfully' ,
+        });
         this.closeSettingsModals();
       })
   }
@@ -111,6 +119,10 @@ export class EducationComponent {
 
       this.currentTeacherService.createEducationItem(form.value)
         .subscribe(() => {
+          this.alertService.setAlert({
+            type: this.alertTypes.success,
+            text: 'Education saved successfully',
+          });
           this.closeSettingsModals();
       }); 
     }

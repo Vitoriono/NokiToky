@@ -8,7 +8,7 @@
 				<span class="descr-video__size-limit">Maximum size - 2MB. MP4 format.</span>
 			</div>
 			<div class="form-group form-group__btns">
-        <input (click)="submitVideo()" type="submit" value="Save video" class="button save-btn">
+        <input (click)="submitVideo()" [disabled]="!fileName || videoDisabled" type="submit" value="Save video" class="button save-btn">
       </div>
 	</div>
 </div>
@@ -34,7 +34,7 @@
 			<textarea formControlName="description"  [value]="takenText" class="text-arear" maxlength="1000"></textarea>
 		</ng-template>
 		<div class="form-group form-group__btns">
-			<input type="submit" value="Save description" class="button save-btn">
+			<input type="submit" [disabled]="descripDisabled" value="Save description" class="button save-btn">
 		</div>
 	</form>
 </div>
