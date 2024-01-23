@@ -24,12 +24,6 @@ export class CurrentTeacherService {
       .pipe(catchError(this.handleError))
   }
 
-  getCoutriesAll(): Observable<Array<{id: number, name: string}>>{
-    return this.http
-      .get<Array<{id: number, name: string}>>(`${baseURL}countries/all`)
-      .pipe(catchError(this.handleError))
-  }
-
   getLanguagesAll(): Observable<Array<{id: number, name: string, slug: string, icon: string}>>{
     return this.http
       .get<Array<{id: number, name: string, slug: string, icon: string}>>(`${baseURL}languages/all`)
