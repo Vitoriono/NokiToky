@@ -52,6 +52,8 @@ import { AboutMeComponent } from './teacher-settings/about-me/about-me.component
 import { ClassScheduleComponent } from './teacher-settings/class-schedule/class-schedule.component';
 import { CertificateValidateComponent } from './tutor-registration/upload-certificate/certificate-validate/certificate-validate.component';
 import { EducationValidateComponent } from './tutor-registration/higher-education/education-validate/education-validate.component';
+import { CertifSettingsValidComponent } from './teacher-settings/certificates/certif-settings-valid/certif-settings-valid.component';
+import { EduSettingsValidComponent } from './teacher-settings/education/edu-settings-valid/edu-settings-valid.component';
 
 
 @NgModule({
@@ -122,6 +124,8 @@ import { EducationValidateComponent } from './tutor-registration/higher-educatio
     ClassScheduleComponent,
     CertificateValidateComponent,
     EducationValidateComponent,
+    CertifSettingsValidComponent,
+    EduSettingsValidComponent,
   ],
   imports: [
     CommonModule,

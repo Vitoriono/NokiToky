@@ -3,7 +3,7 @@ import { CurrentTeacherService } from 'src/app/services/current-teacher.service'
 import { TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { dateValidator } from 'src/app/shared/validators/date-validator';
+import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 
@@ -27,6 +27,20 @@ export class EducationComponent {
   showUniversityList: boolean = false;
   selectedEducation!: TeacherAccountEducation | undefined;
   create: boolean = false;
+  disabled: boolean = true;
+  
+
+
+  initForm() {
+    this.form = this.formBuilder.group({
+      university: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      degree: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      specialty: new FormControl('', [Validators.required, Validators.minLength(2)]),
+      start: new FormControl('', [Validators.required, dateValidator.dateValid ]),
+      finish: new FormControl('', [Validators.required, dateValidator.dateValid ]),
+    }, 
+    { validators: groupValidator });
+  }
 
   ngOnInit(): void {
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
@@ -38,16 +52,6 @@ export class EducationComponent {
   closeSettingsModals() {
     this.settingsModalService.closeSettingsModal();
     this.form.reset({start: '', finish: ''});
-  }
-
-  initForm() {
-    this.form = this.formBuilder.group({
-      university: new FormControl('', [Validators.required, Validators.minLength(2)]),
-      degree: new FormControl('', [Validators.required, Validators.minLength(2)]),
-      specialty: new FormControl('', [Validators.required, Validators.minLength(2)]),
-      start: new FormControl('', [Validators.required, dateValidator.dateValid ]),
-      finish: new FormControl('', [Validators.required, dateValidator.dateValid ]),
-    });
   }
 
   getEducation(i: number, university: string, modalEducationTemplate: TemplateRef<any>) {
@@ -74,6 +78,8 @@ export class EducationComponent {
     this.settingsModalService.openEducationModal(modalEducationTemplate);
     this.selectedEducation = undefined;
     this.form.reset({start: '', finish: ''});
+
+    
   }
 
   updateEducation() {
@@ -94,12 +100,12 @@ export class EducationComponent {
 //Submit for Create/Delete;
 
   onSubmit(form: FormGroup){
-    if (this.selectedEducation) {
+    if (this.selectedEducation && form.valid) {
       this.currentTeacherService.deleteEducationItem(+this.selectedEducation.id)
         .subscribe(() => {
           this.closeSettingsModals();
         });       
-    } else {
+    } else if(!this.selectedEducation && form.valid) {
       form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
       form.value.finish = this.teacherRegistrationService.formateDate(form.value.finish);
 

@@ -154,11 +154,20 @@
     &:hover {
       background-color: #39bd79 !important;
     }
+
+    &:disabled {
+      background-color: #7aeeb2 !important;
+    }
   }
 
   &.edit-button {
     &:hover {
       background-color: $light-orange-color !important;
+    }
+
+    &:disabled {
+      background-color: #000 !important;
+      opacity: 0.5;
     }
   }
 }

@@ -207,11 +207,4 @@ export class CertificatesComponent {
       }); 
     }
   }
-
-  //My Code
-
-
-
-
- 
 }

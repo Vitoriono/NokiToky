@@ -22,18 +22,25 @@
 	<div class="settings-modal delete-acount__modal">
 		<h3 class="title">Education edit</h3>
 		<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+
 			<div class="form-group__input-item input-block">
 				<label for="university">University</label>
 				<input required formControlName="university" id="university" type="text" class="form-control form-item"/>
+				<app-edu-settings-valid [formValid]="form" [controlValid]="'university'"></app-edu-settings-valid>
 			</div>
+
 			<div class="form-group__input-item input-block">
 				<label for="degree">Degree</label>
 				<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
+				<app-edu-settings-valid [formValid]="form" [controlValid]="'degree'"></app-edu-settings-valid>
 			</div>
+
 			<div class="form-group__input-item input-block">
 				<label for="specialization">Speciality</label>
 				<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
+				<app-edu-settings-valid [formValid]="form" [controlValid]="'specialty'"></app-edu-settings-valid>
 			</div>
+
 			<div class="form-group__input-item">
 				<label id="period-study" for="period">Period of study</label>
 				<div class="input-item__date">
@@ -43,7 +50,7 @@
 							required
 							[style.border]="form.controls['start'].invalid && 
 															form.controls['start'].touched ||
-															form.controls['start'].hasError('rangeValidate') ? 
+															form.hasError('rangeValidate') ? 
 															'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
 															form.controls['start'].valid ?
 															'2.5px solid rgba(10, 102, 24, 0.4)' :
@@ -66,7 +73,7 @@
 							required
 							[style.border]="form.controls['finish'].invalid && 
 															form.controls['finish'].touched ||
-															form.controls['finish'].hasError('rangeValidate') ? 
+															form.hasError('rangeValidate') ? 
 															'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
 															form.controls['finish'].valid ?
 															'2.5px solid rgba(10, 102, 24, 0.4)' :
@@ -82,22 +89,22 @@
 								{{ form.controls['finish'].errors!['dateValidator'].value }}
 							</span>
 						</div>
-						<div *ngIf="form.controls['finish'].hasError('rangeValidate')">
+						<div *ngIf="form.hasError('rangeValidate')">
 							<span class="form-link error-education">
-								{{ form.controls['finish'].errors!['rangeValidate'].value }}
+								{{ form.errors!['rangeValidate'].value }}
 							</span>
 						</div>
 					</div>
 				</div>
 			</div>
 			<div *ngIf="!selectedEducation else anotherOption" class="settings-modal__btns">
-				<input type="submit" value="Create"  class="button settings-action-btn create-button">
+				<input type="submit" [disabled]="form.invalid" value="Create"  class="button settings-action-btn create-button">
 				<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
 			</div>
 			<ng-template  #anotherOption>
 				<div class="settings-modal__btns">
 					<input type="submit" value="Delete"  class="button settings-action-btn ">
-					<button type="button" class="button settings-cancel-btn edit-button" (click)="updateEducation()">Edit</button>
+					<button type="button" [disabled]="form.invalid"  class="button settings-cancel-btn edit-button" (click)="updateEducation()">Edit</button>
 				</div>
 			</ng-template>
 		</form>
