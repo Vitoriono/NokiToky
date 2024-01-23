@@ -29,16 +29,82 @@ export class TeacherRegistrationService {
   }
 
   formateDate(date: string) {
-    //let formatedDate = `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`
-    // return new Date(formatedDate);
-
     return `${date.slice(-4)}-${date.slice(2, 4)}-${date.slice(0, 2)}`;
   };
+
+  formateDateForShow(date: string) {
+    let year = date.slice(0, 4);
+      let mounth =  date.slice(5, 7);
+      let day = date.slice(-2);
+
+     return `${day}${mounth}${year}`
+   };
 
   validExistItem(addCount: number, deleteCount: number){
     return addCount === deleteCount ?
       true :
       false;
+  }
+
+  validLanguageList(languageList: any, checkLevelList: Array<string>) {
+    return languageList.length === 0 || 
+       languageList.length !== checkLevelList.length
+      ? true
+      : false;
+  }
+
+  formatDatasForRequest(arrLanguages: Array<Object>): Array<Object>;
+  formatDatasForRequest(arrLanguages: Array<Object>, countryId: number, adult: boolean): Object;
+
+  formatDatasForRequest(arrLanguages: Array<Object>, countryId?: number, adult?: boolean): Object | Array<Object> {
+    if(countryId !== undefined && adult !== undefined){
+      let validLanguage = structuredClone(arrLanguages);
+        validLanguage.map((elem: any) => {
+          delete elem.languageName;
+          delete elem.icon;
+        });
+    
+      return {
+        countryId: countryId,
+        isAdult: adult,
+        languages: validLanguage
+      }
+    } else {
+      arrLanguages.map((elem: any) => {
+          delete elem.languageName;
+          delete elem.icon;
+      });
+      return arrLanguages
+    }
+  }
+
+  formatFilesForRequest(value: any ) {
+    if(value === null) return
+    
+    if(Array.isArray(value)){
+      value.map(elem => {
+        elem.certificateFile.base64Content = elem.certificateFile.base64Content!.split(",").slice(1).join(",");
+      })
+      return value;
+    } else {
+      value.base64Content = value.base64Content!.split(",").slice(1).join(",");
+      return value;
+    }
+  }
+
+  formatScheduleForRequest(savedSchedule: any) {
+    let schedule: Array<{ 
+      dayOfWeek: string; 
+      time: Array<{start: string, finish: string}> 
+    }>  = [];
+
+    savedSchedule.schedule.find((elem: any) => {
+      if(elem.time.length !== 0){
+        schedule.push(elem);
+      }
+    });
+    
+    return {scheduleList: { schedule }};
   }
 
   private handleError(error: HttpErrorResponse) {
@@ -51,8 +117,8 @@ export class TeacherRegistrationService {
       .pipe(catchError(this.handleError));
   }
 
-  validateTeacherRegister(register: ValiadateTeacher): Observable<unknown>{
-    return this.http.post<unknown>(`${baseURL}teacher-application/validate-register`, register, {headers: this.headers})
+  validateTeacherRegister(arrLanguages: any, contryId: number, adult: boolean): Observable<unknown>{
+    return this.http.post<unknown>(`${baseURL}teacher-application/validate-register`, this.formatDatasForRequest(arrLanguages, contryId, adult), {headers: this.headers})
     .pipe(catchError(this.validateError));
   }
 }

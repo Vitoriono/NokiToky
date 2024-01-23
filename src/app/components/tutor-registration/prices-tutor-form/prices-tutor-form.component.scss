@@ -68,3 +68,29 @@ h4 {
   display: flex;
   flex-direction: column;
 }
+
+.loading-block{
+  position: relative;
+  min-height: 200px;
+
+  &__spinner {
+    position: absolute;
+    margin: 0;
+    top: 37%;
+    left: 44%;
+    width: 47px;
+    height: 47px;
+    margin-right: -50%;
+  
+    @media (max-width: 377px) {
+      top: 30%;
+      left: 43%;
+    }
+  }
+
+    &__notice{
+      position: absolute;
+      top: 70%;
+      right: 25%;
+    }
+}

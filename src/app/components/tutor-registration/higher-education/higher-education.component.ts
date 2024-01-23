@@ -35,6 +35,7 @@ export class HigherEducationComponent {
   disabled: boolean = false;
   forms!: FormGroup;
   dateMask = `00${DIVIDER}00${DIVIDER}0000`;
+  lastFormId!: number;
   
   form = this.formBuilder.group({
     educations: this.formBuilder.array([]),
@@ -55,10 +56,39 @@ export class HigherEducationComponent {
       { validators: groupValidator }
     );
     this.educations.push(this.forms);
+
+    this.lastFormId = this.educations.length - 1;
+  }
+
+  setFormValue() {
+    let formLocalStorage = JSON.parse(localStorage.getItem('educations') || 'null');
+
+    if(formLocalStorage !== null) {
+      for(let i = 0; i < formLocalStorage.educations.length; i++) {
+        this.addEducation();
+      }
+
+      formLocalStorage.educations?.find((elem: any) => {
+        elem.start = this.teacherRegistrationService.formateDateForShow(elem.start)
+        elem.finish = this.teacherRegistrationService.formateDateForShow(elem.finish)
+      });
+      
+      this.form.setValue({
+        educations: formLocalStorage.educations
+      })
+      
+    } else {
+      this.addEducation();
+    }
   }
 
   ngOnInit(): void {
-    this.addEducation();
+    this.setFormValue()
+  }
+
+  hideForm() {
+    this.educations.removeAt(this.lastFormId);
+    this.lastFormId--;
   }
 
   checkBox() {
