@@ -1,6 +1,6 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserTimezone, UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData } from 'src/app/interfaces/user-settings.interfaces';; 
+import { UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData, TimezoneData } from 'src/app/interfaces/user-settings.interfaces';; 
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
@@ -21,7 +21,7 @@ export class SettingsAccountComponent implements OnInit {
 
   userAccountSettings!: UserAccountSettings;
   settingAccountForm: FormGroup = new FormGroup({});
-  userTimezones: UserTimezone[] = [];
+  userTimezones: TimezoneData[] = [];
   userLanguages: LanguageData[] = [];
   userPhoneCodes: UserPhoneCode[] = [];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
@@ -47,7 +47,6 @@ export class SettingsAccountComponent implements OnInit {
 
   ngOnInit() {
     this.initForm();  
-
     this.loadCurrentUserData();
     this.loadUserTimezones();
     this.loadUserLanguages();
@@ -138,7 +137,14 @@ export class SettingsAccountComponent implements OnInit {
   }
 
   loadUserTimezones() {
-    this.userTimezones = this.userSettingsService.getUserTimezones();
+    this.userSettingsService.getUserTimezones().subscribe(
+      (timezonesData) => {
+        this.userTimezones = timezonesData;
+      },
+      (error) => {
+        console.error('Failed to load user languages:', error);
+      }
+    );
   }
 
   loadUserPhoneCodes() {
