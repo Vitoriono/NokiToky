@@ -4,8 +4,7 @@ import { TeachersService } from 'src/app/services/teachers.service';
 import { LessonDetails, ScheduleItem, TimeSlot} from '../../interfaces/teacher.interfaces';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute } from '@angular/router';
-import { catchError } from 'rxjs/operators';
-import { EMPTY } from 'rxjs';
+
 
 @Component({
   selector: 'app-teacher-schedule',
@@ -62,11 +61,7 @@ export class TeacherScheduleComponent implements OnInit {
     });
 
     
-    this.currentUserService.getCurrentUser().pipe(
-      catchError(error => {
-        return EMPTY; 
-      })
-    ).subscribe((user: any) => {
+    this.currentUserService.getCurrentUserSettings().subscribe((user: any) => {
       this.currentUserId = user.id;
     });
     

@@ -3,6 +3,8 @@ import { TeacherReviewsService } from './teacher-reviews.service';
 import { StudentReview, StarReviewInfo } from '../../interfaces/teacher-reviews-interface'
 import { Teacher } from 'src/app/interfaces/teacher.interfaces';
 import { ActivatedRoute } from '@angular/router';
+import { catchError } from 'rxjs/operators';
+import { EMPTY } from 'rxjs';
 
 @Component({
   selector: 'app-teacher-reviews',
@@ -40,15 +42,20 @@ export class TeacherReviewsComponent implements OnInit {
         this.currentTeacher = JSON.parse(teacherData) as Teacher;
       }
     });
-    this.reviewsServ.getRewievs(this.currentTeacher.id).subscribe((data: any) => {
+    this.reviewsServ.getRewievs(this.currentTeacher.id).pipe(
+      catchError(error => {
+        return EMPTY; 
+      })
+    ).subscribe((data: any) => {
+      console.log(data)
       this.studentReviewArr = data.reviews
       this.currentRaiting = data.rate
     })
 
-    this.getCountReviews();
+    this.initializeStarsQuantity ();
   }
 
-  getCountReviews(){
+  initializeStarsQuantity (){
     this.studentReviewArr.forEach((elem: any) =>{
         this.starReviewArr.push(elem.grade)   
     } )
