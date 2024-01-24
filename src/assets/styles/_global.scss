@@ -462,6 +462,32 @@ img {
   background-size: contain;
   animation: cursorial 2s ease-in infinite;
 }
+
+.iti__arrow{
+  width: 40px;
+  height: 30px;
+  border: none;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url('/assets/images/arrow-select-icon.svg');
+  background-repeat: no-repeat;
+  background-position: calc(100% - 20px) center;
+}
+
+.iti{
+ width: calc(100%)
+}
+
+.iti__selected{ 
+
+}
+
+.iti__selected-flag{
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
 @keyframes cursorial {
   0% {
     transform: translatex(-100%);

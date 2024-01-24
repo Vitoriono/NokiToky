@@ -22,17 +22,6 @@ export class UserSettingsService {
     return this.http.get<LanguageData[]>(`${baseURL}languages/all`)
   }
 
-  getUserPhoneCodes() {
-    return [
-      { id: 1, phonePrefix: '+38', countryFlag: 'EN' },
-      { id: 2, phonePrefix: '+26', countryFlag: 'FR' },
-      { id: 3, phonePrefix: '+36', countryFlag: 'GR' },
-      { id: 4, phonePrefix: '+46', countryFlag: 'SP' },
-      { id: 5, phonePrefix: '+56', countryFlag: 'CH' },
-      { id: 6, phonePrefix: '+66', countryFlag: 'JP' },
-    ]
-  }
-
   getUserTransactions() {
     return [
       { 

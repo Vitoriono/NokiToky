@@ -1,6 +1,6 @@
-import { Component, OnInit, TemplateRef } from '@angular/core';
+import { Component, OnInit, TemplateRef, ViewChild, ElementRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData, TimezoneData } from 'src/app/interfaces/user-settings.interfaces';; 
+import { UserAccountSettings, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData, TimezoneData } from 'src/app/interfaces/user-settings.interfaces';; 
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
@@ -8,6 +8,8 @@ import { phoneValidator } from 'src/app/shared/validators/phone.validator';
 import { inputEmptyValidator } from 'src/app/shared/validators/input-empty.validators';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
+import intlTelInput from 'intl-tel-input';
+
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 
@@ -18,12 +20,11 @@ import { of } from 'rxjs';
   styleUrls: ['./settings-account.component.scss']
 })
 export class SettingsAccountComponent implements OnInit {
-
+  @ViewChild('phoneInput') phoneInput!: ElementRef;
   userAccountSettings!: UserAccountSettings;
   settingAccountForm: FormGroup = new FormGroup({});
   userTimezones: TimezoneData[] = [];
   userLanguages: LanguageData[] = [];
-  userPhoneCodes: UserPhoneCode[] = [];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
   base64StringWithoutPrefix: string = '';
@@ -31,6 +32,7 @@ export class SettingsAccountComponent implements OnInit {
   isError: { [key: string]: boolean } = {};
   imageChangedEvent: any = '';
   croppedImage: any = '';
+  currentCountryCode: string = '';
   isCroppedImage = false;
   isPhotoDeleted = false;
   cropperFrameSize = {
@@ -50,7 +52,26 @@ export class SettingsAccountComponent implements OnInit {
     this.loadCurrentUserData();
     this.loadUserTimezones();
     this.loadUserLanguages();
-    this.loadUserPhoneCodes();
+
+  }
+
+  onInputChange() {
+    this.phoneInput.nativeElement.value = `+${this.currentCountryCode}`;
+  }
+
+  ngAfterViewInit() {
+    this.initIntlTelInput();
+  }
+
+  initIntlTelInput() {
+    const intlTelInputInstance = intlTelInput(this.phoneInput.nativeElement, {
+      initialCountry: 'us',
+      separateDialCode: true,
+    });
+
+    this.phoneInput.nativeElement.addEventListener('countrychange', () => {
+      this.currentCountryCode = intlTelInputInstance.getSelectedCountryData().dialCode;
+    });
   }
 
   initForm() {
@@ -145,10 +166,6 @@ export class SettingsAccountComponent implements OnInit {
         console.error('Failed to load user languages:', error);
       }
     );
-  }
-
-  loadUserPhoneCodes() {
-    this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
   }
 
   loadUserLanguages() {
