@@ -33,7 +33,7 @@ export interface ConversationItem {
   file: string | null,
   created: string,
   isRead: boolean,
-  incoming?: boolean
+  incoming: boolean
 }
 
 export interface PageConversation {
@@ -48,6 +48,26 @@ export interface ChatSubscribeData {
   chatList: Array<ConversationItem>, 
   conversationId: number
 }
+
+export interface IncomingData {
+  created: string
+  file: null | string
+  id: number
+  isRead: boolean 
+  senderId: number
+  text: string,
+  incoming: boolean
+}
+
+export interface OutcomingData{
+  created?: string
+  text: string,
+  incoming: false
+}
+
+
+
+
 
 
 

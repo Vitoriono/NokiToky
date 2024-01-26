@@ -1,6 +1,6 @@
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ConversationItem, IMessage } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem, IMessage, IncomingData, OutcomingData } from 'src/app/interfaces/message.interfaces';
 import { MessagesService } from 'src/app/services/messages.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { urlChat } from 'src/environments/environment';
@@ -43,8 +43,10 @@ export class ChatBoxComponent {
   }
 
   form!: FormGroup;
-  chatList: Array<ConversationItem | any> = [];
+  chatList: Array<ConversationItem | IncomingData | OutcomingData> = [];
   private connection!: HubConnection;
+  compareArr: Array<number> = [];
+  currentConversation!: number;
   
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
 
@@ -61,43 +63,51 @@ export class ChatBoxComponent {
   }
 
   
-  async subcribeConnect(conversationId: number) {
+  async subcribeToConnect(conversationId: number) {
     await this.connection.invoke('AddToGroup', conversationId);
+    console.log('Subscribe to: ', conversationId)
   }
 
-  async unsubscribeConnect(conversationId: number) {
-    await this.connection.invoke('RemoveFromGroup', conversationId);
+  async unsubscribeFromConnect(conversationId: number) {
+    await this.connection.invoke('RemoveFromGroup', `${conversationId}`);
+    console.log('Unsubscribe from', conversationId)
   }
 
+
+  getCurrentTime() {
+    return `${new Date().getHours()}:${new Date().getMinutes()}`
+  }
 
   async messageInit() {
-    let currentConversation: number; 
-
+     
     this.connection.on('ReceiveMessage', (message) => {
       console.log('createdMessage', message);
+
+      this.chatList.push({...message, incoming: true })
     });
 
-    
     try {
       await this.connection.start();
-      // await this.connection.invoke('AddToGroup', 22);
-      
       console.log('Connected to SignalR hub');
     } catch (error) {
       console.error('Failed to connect to SignalR hub', error);
     }
 
-    this.messagesService.chatValues$.subscribe((chatList) => {
-      this.chatList = chatList.chatList.reverse() 
-      currentConversation = chatList.conversationId
-
-      this.subcribeConnect(currentConversation);
+    this.messagesService.chatValues$.subscribe((chat) => {
+      this.chatList = chat.chatList
+      
+      this.subcribeToConnect(chat.conversationId);
+      this.compareArr.push(chat.conversationId);
+      
+      if(this.compareArr.length == 2){
+        this.unsubscribeFromConnect(this.compareArr[0])
+        this.compareArr.shift();
+      }
     })
   }
 
   ngOnInit(): void { 
-    // console.log(this.chatList);
-
+    
     this.messageInit();
     this.getForm();
     this.movingDOMElement(window.screen.width);
@@ -110,13 +120,13 @@ export class ChatBoxComponent {
   }
   
   async sendMessage(text: string) {
-    await this.connection.invoke('SendMessageToGroup', 22, `${text}`, '');
+    await this.connection.invoke('SendMessageToGroup', this.compareArr[0], `${text}`, '');
     console.log('Sending');
   }
 
   onSubmit(form: FormGroup): void {
     this.sendMessage(form.value.text)
-    this.chatList.push({incoming: false, ...form.value});
+    this.chatList.push({created: this.getCurrentTime(), incoming: false, ...form.value});
     form.reset();
   }
 }
