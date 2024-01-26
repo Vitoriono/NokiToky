@@ -49,8 +49,7 @@
             <div class="select-phone">
                 <input #phoneInput 
                     type="tel" 
-                    [value]="'+' + currentCountryCode"
-                    (countrychange)="onInputChange()"
+                    (input)="onInputChange(phoneInput.value)"
                     id="phoneNumber" 
                     formControlName="userPhoneNumber"
                     (focus)="onFocus('userPhoneNumber')"
