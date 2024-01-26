@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
-import { ConversationItem, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
+import { ChatSubscribeData, ConversationItem, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
@@ -131,10 +131,10 @@ export class MessagesService {
         .post<any>(`${baseURL}messages/create-conversation?secondUserId=${userId}`,  { headers: this.headers })
     }
 
-    private chatList$ = new Subject<Array<ConversationItem>>();
+    private chatList$ = new Subject<ChatSubscribeData>();
     public chatValues$ = this.chatList$.asObservable();
   
-    setChatList(currentChat: Array<ConversationItem>): void {
+    setChatList(currentChat: ChatSubscribeData): void {
       this.chatList$.next(currentChat);
     }
   

@@ -48,10 +48,7 @@ export class MessageItemComponent {
             return {...item, incoming: true}
           }
         });
-
-        this.messagesService.setChatList(this.chatList.reverse());
-
-        console.log(this.chatList);
+        this.messagesService.setChatList({chatList: this.chatList.reverse(), conversationId: item.conversationId});
       })
   }
 

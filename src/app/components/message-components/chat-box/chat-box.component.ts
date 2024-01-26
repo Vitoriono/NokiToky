@@ -32,22 +32,20 @@ import { urlChat } from 'src/environments/environment';
 })
 export class ChatBoxComponent {
   constructor(private messagesService: MessagesService) {
-    this.messagesService.chatValues$.subscribe((chatList) => {
-      this.chatList = chatList })
+    // this.messagesService.chatValues$.subscribe((chatList) => {
+    //   this.chatList = chatList.chatList.reverse() 
+    //   console.log(this.chatList);
+    // })
 
     this.connection = new HubConnectionBuilder()
     .withUrl(`${urlChat}`, {})
     .build()
-    
-    console.log(this.chatList);
   }
-
 
   form!: FormGroup;
   chatList: Array<ConversationItem | any> = [];
   private connection!: HubConnection;
   
-
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
 
   movingDOMElement(resizeWindow: number) {
@@ -62,40 +60,61 @@ export class ChatBoxComponent {
     });
   }
 
+  
+  async subcribeConnect(conversationId: number) {
+    await this.connection.invoke('AddToGroup', conversationId);
+  }
+
+  async unsubscribeConnect(conversationId: number) {
+    await this.connection.invoke('RemoveFromGroup', conversationId);
+  }
+
+
   async messageInit() {
-    // this.connection.on('ReceiveMessage', (message) => {
-    //   console.log('createdMessage', message);
-    // });
+    let currentConversation: number; 
 
-    this.connection.on
+    this.connection.on('ReceiveMessage', (message) => {
+      console.log('createdMessage', message);
+    });
 
+    
     try {
       await this.connection.start();
+      // await this.connection.invoke('AddToGroup', 22);
+      
       console.log('Connected to SignalR hub');
     } catch (error) {
       console.error('Failed to connect to SignalR hub', error);
     }
+
+    this.messagesService.chatValues$.subscribe((chatList) => {
+      this.chatList = chatList.chatList.reverse() 
+      currentConversation = chatList.conversationId
+
+      this.subcribeConnect(currentConversation);
+    })
   }
 
-  async sendMessage(text: string) {
-    await this.connection.invoke('SendMessageToGroup', 26, `${text}`, '');
-    console.log('Sending');
-  }
+  ngOnInit(): void { 
+    // console.log(this.chatList);
 
-  ngOnInit(): void {
     this.messageInit();
     this.getForm();
     this.movingDOMElement(window.screen.width);
   }
-
+  
   getForm(): void {
     this.form = new FormGroup({
       text: new FormControl(null, Validators.required),
     });
   }
+  
+  async sendMessage(text: string) {
+    await this.connection.invoke('SendMessageToGroup', 22, `${text}`, '');
+    console.log('Sending');
+  }
 
   onSubmit(form: FormGroup): void {
-    
     this.sendMessage(form.value.text)
     this.chatList.push({incoming: false, ...form.value});
     form.reset();

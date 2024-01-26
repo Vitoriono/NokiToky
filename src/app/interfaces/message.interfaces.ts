@@ -44,6 +44,11 @@ export interface PageConversation {
   items: Array<ConversationItem>
 }
 
+export interface ChatSubscribeData {
+  chatList: Array<ConversationItem>, 
+  conversationId: number
+}
+
 
 
 
