@@ -2,7 +2,7 @@
 	<p class="chat-area__when">Today</p>
 
 	<div *ngIf="chatList.length > 0; else anotherOption" class="right-align">
-			<div [ngStyle]="{'align-self': !msg.incoming ? 'flex-end' : ''}" class="chat-area__message"
+			<div [ngStyle]="{'align-self': msg.incoming ? 'flex-end' : ''}" class="chat-area__message"
 				*ngFor="let msg of chatList">
 				<div class="chat-area__inner">
 					<div class="chat-area__inner-text">
@@ -32,7 +32,7 @@
 	<form novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<input 	
 			required 
-			formControlName="message" 
+			formControlName="text" 
 			id="email" type="text" 
 			class="form-item" 
 			placeholder="Your message..."

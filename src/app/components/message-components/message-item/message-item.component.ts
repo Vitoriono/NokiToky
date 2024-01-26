@@ -79,7 +79,6 @@ export class MessageItemComponent {
       .subscribe((data) => {
         this.contacts = data.reverse()
         this.activeItem = this.contacts[0]; 
-        console.log(this.contacts); 
       });
     })
   }

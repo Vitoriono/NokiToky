@@ -41,39 +41,33 @@ constructor(
   private messagesService: MessagesService,
   private router: Router,
   ) {
-    this.connection = new HubConnectionBuilder()
-        .withUrl("https://nokitoki.azurewebsites.net/chat",
-         { }
-        )
-        .build()
+    // this.connection = new HubConnectionBuilder()
+    //     .withUrl("https://nokitoki.azurewebsites.net/chat",
+    //      { }
+    //     )
+    //     .build()
   }
 
 
 
   async ngOnInit() {
-    // console.log('MESSAGE')
-    // this.router.navigate(['/personal/messages/all-message' ]);
-
     // this.connection.on('ReceiveMessage', (message) => {
     //   console.log('createdMessage', message);
     // });
 
-    try {
-      await this.connection.start();
-      console.log('Connected to SignalR hub');
-    } catch (error) {
-      console.error('Failed to connect to SignalR hub', error);
-    }
-
-    
-    
+    // try {
+    //   await this.connection.start();
+    //   console.log('Connected to SignalR hub');
+    // } catch (error) {
+    //   console.error('Failed to connect to SignalR hub', error);
+    // }
   }
   
   
-  async sendMessage() {
-    await this.connection.invoke('SendMessageToGroup', 26, 'Lesson is over now!', '');
-    console.log('Sending');
-  }
+  // async sendMessage() {
+  //   await this.connection.invoke('SendMessageToGroup', 26, 'Lesson is over now!', '');
+  //   console.log('Sending');
+  // }
 
 
 
