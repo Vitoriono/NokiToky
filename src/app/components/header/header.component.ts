@@ -29,7 +29,6 @@ export class HeaderComponent {
     private authService: AuthService,
     private router: Router,
     private currentUserService: CurrentUserService,
-    private currentTeacherService: CurrentTeacherService
     ) {
       this.store$
         .select(selectCurrentUser)

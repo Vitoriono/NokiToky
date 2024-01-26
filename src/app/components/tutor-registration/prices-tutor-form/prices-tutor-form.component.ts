@@ -52,6 +52,25 @@ export class PricesTutorFormComponent {
     this.formSwichService.setFormTutor(TutorFormList.availability);
   }
 
+  // removeItems: Array<string> = [
+  //   'checkLevel', 
+  //   'savedDatas', 
+  //   'tutorBeginningDatas',
+  //   'languages',
+  //   'photo',
+  //   'certificates',
+  //   'educations',
+  //   'scheduleList',
+  //   'scheduleCounter'
+  // ]
+
+  // removeFromLocalStorage() {
+  //   for(let i=0; i < this.removeItems.length; i++){
+  //     localStorage.removeItem(this.removeItems[i]);
+  //   }
+  // }
+
+
   onSubmit(form: FormGroup) {
    
     if (form.valid) {
@@ -91,6 +110,8 @@ export class PricesTutorFormComponent {
         }
       }
 
+      
+
       // Request and after it - clean of storages
       this.teacherRegistrationService
         .teacherRegistrate(tutorRegistration)
@@ -101,7 +122,7 @@ export class PricesTutorFormComponent {
               text: SUCCESS_REGIST_ALERT,
             });
             this.loading = false;
-            localStorage.clear();
+            this.teacherRegistrationService.removeFromLocalStorage();
             this.newItemEvent.emit();
             this.dbService.deleteDatabase().subscribe((deleted) => {
               console.log('Database deleted successfuly: ', deleted)

@@ -17,7 +17,7 @@ const routes: Routes = [
       {
         path: 'messages',
         redirectTo: 'messages/all-message',
-        pathMatch: 'prefix',
+        pathMatch: 'full',
       },
       {
         path: 'messages',
@@ -26,7 +26,8 @@ const routes: Routes = [
       },
       { path: 'lessons', component: LessonsComponent },
       { path: 'settings', component: SettingsComponent },
-      { path: '', redirectTo: 'settings', pathMatch: 'full' },
+      // { path: '', redirectTo: (() => { return duringLogging == null ? 'settings' : 'messages/all-message'})() , pathMatch: 'full' },
+      { path: '', redirectTo: 'settings' , pathMatch: 'full' },
       { path: 'teacher-settings', component: TeacherSettingsComponent}
     ],
   },

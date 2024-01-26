@@ -2,6 +2,10 @@ import { Component, OnInit} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher, LessonDetails } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute, Router } from '@angular/router';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { CurrentUserService } from 'src/app/services/current-user.service';
+import { MessagesService } from 'src/app/services/messages.service';
 
 @Component({
   selector: 'app-teacher-page',
@@ -16,7 +20,10 @@ export class TeacherPageComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private teachersService: TeachersService,
-    private router: Router
+    private router: Router,
+    private alertService: AlertService,
+    private currentUserService: CurrentUserService,
+    private messagesService: MessagesService
   ) { }
   currentTeacher: Teacher = {
     id: 0,
@@ -31,6 +38,7 @@ export class TeacherPageComponent implements OnInit {
     lessonsPrices: [],
     languages: [],
   };
+  alertTypes = AlertType;
 
   languageLevelsStyles: { [key: string]: string } =
     this.teachersService.languageLevelsStyles;
@@ -66,5 +74,19 @@ export class TeacherPageComponent implements OnInit {
 
   showAllTeachers() {
     this.router.navigate(['/teacher-directory']);
+  }
+
+  sendMessage() {
+    if(!window.sessionStorage.getItem('auth-user')){
+      this.alertService.setAlert({
+        type: this.alertTypes.info,
+        text: 'You should be logged in!',
+      });
+    } else {
+      this.messagesService.getUserIdAsTeacher(this.currentTeacher.id)
+      .subscribe(userId => {
+        this.router.navigate(['personal/messages/all-message'], { queryParams: { connectId: userId }} );
+      })
+    }
   }
 }

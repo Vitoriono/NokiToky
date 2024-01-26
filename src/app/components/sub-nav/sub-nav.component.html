@@ -6,18 +6,18 @@
           [routerLinkActiveOptions]="{ exact: true }">Home</a>
       </li>
       <li class="sub-nav__refs-message">
-        <a [routerLink]="['/personal', 'messages']" class="sub-nav__link" routerLinkActive="active message"
+        <a [routerLink]="['/personal/messages']" class="sub-nav__link" routerLinkActive="active message"
           [routerLinkActiveOptions]="{ exact: false }">Messages</a>
       </li>
       <li class="sub-nav__refs-lesson">
-        <a [routerLink]="['/personal', 'lessons']" class="sub-nav__link" routerLinkActive="active lesson">My lessons</a>
+        <a [routerLink]="['/personal/lessons']" class="sub-nav__link" routerLinkActive="active lesson">My lessons</a>
       </li>
       <li class="sub-nav__refs-settings">
-        <a [routerLink]="['/personal', 'settings']" class="sub-nav__link"
+        <a [routerLink]="['/personal/settings']" class="sub-nav__link"
           routerLinkActive="active settings">Settings</a>
       </li>
       <li class="teacher-settings" [ngStyle]="{'display':isTeacher ? '' : 'none'}">
-        <a [routerLink]="['/personal', 'teacher-settings']" class="sub-nav__link teacher-settings__link"
+        <a [routerLink]="['/personal/teacher-settings']" class="sub-nav__link teacher-settings__link"
           routerLinkActive="teacher-settings__active">Trainer settings</a>
       </li>
     </ul>

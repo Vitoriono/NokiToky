@@ -4,8 +4,7 @@
       <div class="message-box__navblock">
         <ul class="message-box__refs">
           <li id="all-message">
-            <a [routerLink]="['all-message']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All
-              messages</a>
+            <a [routerLink]="['all-message']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All messages</a>
           </li>
           <li id="unread">
             <a [routerLink]="['unread']" routerLinkActive="active">Unread</a>
@@ -14,7 +13,7 @@
             <a [routerLink]="['archived']" routerLinkActive="active">Archived</a>
           </li>
         </ul>
-        <img class="unread-counter" src="assets/images/message-counter.svg" alt="" />
+        <!-- <img class="unread-counter" src="assets/images/message-counter.svg" alt="" /> -->
       </div>
       <div class="message-box__items">
         <router-outlet></router-outlet>
@@ -24,4 +23,5 @@
       <app-chat-box></app-chat-box>
     </div>
   </div>
+  <!-- <button (click)="sendMessage()" style="width: 300px; height: 50px;">Send Message</button> -->
 </div>

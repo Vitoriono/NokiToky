@@ -107,6 +107,24 @@ export class TeacherRegistrationService {
     return {scheduleList: { schedule }};
   }
 
+  removeItems: Array<string> = [
+    'checkLevel', 
+    'savedDatas', 
+    'tutorBeginningDatas',
+    'languages',
+    'photo',
+    'certificates',
+    'educations',
+    'scheduleList',
+    'scheduleCounter'
+  ]
+
+  removeFromLocalStorage() {
+    for(let i=0; i < this.removeItems.length; i++){
+      localStorage.removeItem(this.removeItems[i]);
+    }
+  }
+
   private handleError(error: HttpErrorResponse) {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }

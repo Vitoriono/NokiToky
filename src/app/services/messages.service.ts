@@ -1,6 +1,9 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject, of } from 'rxjs';
-import { IContact } from '../interfaces/message.interfaces';
+import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
+import { ConversationItem, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { baseURL } from 'src/environments/environment';
+import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 
 const CONTACTS = [
   {
@@ -95,15 +98,60 @@ const CONTACTS = [
   providedIn: 'root',
 })
 export class MessagesService {
-  constructor() {}
+  private connection!: HubConnection;
+  public message: string[] = [];
+  headers = new HttpHeaders();
 
-  getContacts(id: string | null) {
-    return of(CONTACTS.filter((contacts) => contacts.id == id));
+
+  constructor(
+    private http: HttpClient,
+    ) {}
+
+
+    //Work with real API
+    
+    getAllConversations(): Observable<Array<Conversations>>{
+      return this.http
+        .get<Array<Conversations>>(`${baseURL}messages/conversations`)
+    }
+
+    getConversationItems(conversationId: number): Observable<PageConversation>{
+      return this.http
+        .get<PageConversation>(`${baseURL}messages/conversation-page?conversationId=${conversationId}`)
+    }
+
+    getUserIdAsTeacher(teacherId: number) {
+      return this.http
+        .get<number>(`${baseURL}teachers/userid?id=${teacherId}`)
+    }
+
+    createConversaion(userId: number): Observable<any> {
+      this.headers.append('Content-Type', 'application/json');
+      return this.http
+        .post<any>(`${baseURL}messages/create-conversation?secondUserId=${userId}`,  { headers: this.headers })
+    }
+
+    private chatList$ = new Subject<Array<ConversationItem>>();
+    public chatValues$ = this.chatList$.asObservable();
+  
+    setChatList(currentChat: Array<ConversationItem>): void {
+      this.chatList$.next(currentChat);
+    }
+  
+    //Work with real API
+
+      
+  getContacts(myArr: Array<any>, id: string | null) {
+    return of(myArr.filter((contacts) => contacts.id == id));
   }
-
+  
+  // getContacts(id: string | null) {
+  //   return of(CONTACTS.filter((contacts) => contacts.id == id));
+  // }
+  
   private itemChange$ = new Subject<IContact>();
   public messageItemValue$ = this.itemChange$.asObservable();
-
+  
   setItem(item: IContact): void {
     this.itemChange$.next(item);
   }
