@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, Subject, catchError, of, throwError } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, catchError, of, skip, throwError } from 'rxjs';
 import { ChatSubscribeData, ConversationItem, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
@@ -153,6 +153,8 @@ export class MessagesService {
   // getContacts(id: string | null) {
   //   return of(CONTACTS.filter((contacts) => contacts.id == id));
   // }
+
+  
   
   private itemChange$ = new Subject<IContact>();
   public messageItemValue$ = this.itemChange$.asObservable();

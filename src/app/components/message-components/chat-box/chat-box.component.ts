@@ -4,6 +4,7 @@ import { ConversationItem, IMessage, IncomingData, OutcomingData } from 'src/app
 import { MessagesService } from 'src/app/services/messages.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { urlChat } from 'src/environments/environment';
+import { Subscription, last, skip, skipLast } from 'rxjs';
 
 // const SENT = [
 //   {
@@ -92,19 +93,14 @@ export class ChatBoxComponent {
     });
   }
 
-  async messageInit() {
-    this.receiveMessage();
-     
-    try {
-      await this.connection.start();
-      console.log('Connected to SignalR hub');
-    } catch (error) {
-      console.error('Failed to connect to SignalR hub', error);
-    }
+  subs!: Subscription
 
-    this.messagesService.chatValues$.subscribe((chat) => {
+  
+  switchingContacts() {
+    this.subs = this.messagesService.chatValues$.subscribe((chat) => {
+      
       this.chatList = chat.chatList
-      console.log(chat)
+      console.log('ChatList', chat);
       
       this.subcribeToConnect(chat.conversationId);
       this.compareArr.push(chat.conversationId);
@@ -114,6 +110,34 @@ export class ChatBoxComponent {
         this.compareArr.shift();
       }
     })
+  }
+
+
+  messageInit() {
+    this.receiveMessage();
+     
+    try {
+      this.connection.start().then(() => {
+        console.log('Connected to SignalR hub');
+        this.switchingContacts();
+      });
+    } catch (error) {
+      console.error('Failed to connect to SignalR hub', error);
+    }
+
+    // this.messagesService.chatValues$.subscribe((chat) => {
+      
+    //   this.chatList = chat.chatList
+    //   console.log(chat)
+      
+    //   this.subcribeToConnect(chat.conversationId);
+    //   this.compareArr.push(chat.conversationId);
+      
+    //   if(this.compareArr.length == 2){
+    //     this.unsubscribeFromConnect(this.compareArr[0])
+    //     this.compareArr.shift();
+    //   }
+    // })
   }
 
   ngOnInit(): void {
@@ -142,6 +166,7 @@ export class ChatBoxComponent {
   }
 
   ngOnDestroy() {
-    this.unsubscribeFromConnect(this.compareArr[0])
+    this.unsubscribeFromConnect(this.compareArr[0]);
+    this.subs.unsubscribe();
   }
 }
