@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
@@ -11,6 +11,8 @@ import {
 import { ConversationItem, Conversations, IContact, PageConversation } from 'src/app/interfaces/message.interfaces';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 @Component({
   selector: 'app-message-item',
@@ -22,10 +24,12 @@ export class MessageItemComponent {
     // private messageService: MessagesService,
     private sharedService: SharedService,
     private activatedRoute: ActivatedRoute,
-    private messagesService: MessagesService
+    private router: Router,
+    private messagesService: MessagesService,
+    private alertService: AlertService,
   ) {}
 
-  contacts!: Array<Conversations>;
+  contacts: Array<Conversations> | undefined = undefined;
   activeItem!: any;
   modalState!: Modal;
   idModal: string = ID_MODAL_MESSAGE;
@@ -35,6 +39,7 @@ export class MessageItemComponent {
   modalY?: number;
   allConversation: Array<Conversations> = [];
   chatList: Array<ConversationItem> = [];
+  alertTypes = AlertType;
 
   onSelectItem(item: any) {
     let receiver = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null');
@@ -75,7 +80,8 @@ export class MessageItemComponent {
       )
       .subscribe((data) => {
         this.contacts = data.reverse()
-        this.activeItem = this.contacts[0]; 
+        this.onSelectItem(this.contacts[0]);
+        // this.activeItem = this.contacts[0]; 
       });
     })
   }
@@ -88,11 +94,22 @@ export class MessageItemComponent {
 
   
   ngOnInit() {
+    console.log('Message-item')
+
     if(this.createConversation()) {
       this.messagesService.createConversaion(+this.createConversation())
         .subscribe(() => {
           this.getAllContacts();
-        })
+        },
+        (error) => {
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          });
+          this.router.navigate(['personal/messages/all-message']);
+        },
+        () => {}
+        )
     } else {
       this.getAllContacts();
     }
@@ -129,5 +146,9 @@ export class MessageItemComponent {
 
   extractFromArchive() {
     this.modalState.hide();
+  }
+
+  findTeacher() {
+    this.router.navigate(['teacher-directory']);
   }
 }

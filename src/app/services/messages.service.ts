@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, Subject, of } from 'rxjs';
+import { BehaviorSubject, Observable, Subject, catchError, of, throwError } from 'rxjs';
 import { ChatSubscribeData, ConversationItem, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 
@@ -109,6 +109,10 @@ export class MessagesService {
 
 
     //Work with real API
+
+    private validateError(error: HttpErrorResponse) {
+      return throwError(() => new Error(`${error.error.errors.usersIds[0]}`))
+    }
     
     getAllConversations(): Observable<Array<Conversations>>{
       return this.http
@@ -129,6 +133,7 @@ export class MessagesService {
       this.headers.append('Content-Type', 'application/json');
       return this.http
         .post<any>(`${baseURL}messages/create-conversation?secondUserId=${userId}`,  { headers: this.headers })
+        .pipe(catchError(this.validateError));
     }
 
     private chatList$ = new Subject<ChatSubscribeData>();

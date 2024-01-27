@@ -1,42 +1,55 @@
-<div *ngFor="let item of contacts; 
-	index as i" (click)="onSelectItem(item)" [class.active]="item == activeItem" class="item-container">
-  <section class="inner-container">
-    <div class="avatar" [style.background-image]="'url(' + item.icon + ')'" ></div>
-    <!-- <img class="inner-container__img" src="{{ item.icon }}" alt="" /> -->
+<ng-container *ngIf="contacts && contacts.length > 0">
+  <div *ngFor="let item of contacts; 
+    index as i" (click)="onSelectItem(item)" [class.active]="item == activeItem" class="item-container">
+    <section class="inner-container">
+      <div class="avatar" [style.background-image]="'url(' + item.icon + ')'" ></div>
+      <div class="inner-container__text">
+        <div class="inner-container__text-name">
+          <span>{{ item.receiverName }}</span>
+        </div>
+        <div class="inner-container__text-notice">
+          <span>{{ item.lastMessageText | slice:0:39 }}</span>
+        </div>
+      </div>
+      <div class="inner-container__menu">
+        <div class="inner-container__menu-time">
+          <span>{{ item.lastMessageCreated | slice:11:16 }}</span>
+        </div>
+        <div class="inner-container__menu-counter">
+          <img src="assets/images/message-counter.svg" alt="" />
+        </div>
+        <div id="{{ i }}" (click)="invokeArchivation(i)" class="inner-container__menu-dropdown"
+          [class.active__menu-dropdown]="item == activeItem">
+          <img src="assets/images/message-dropdown.svg" alt="" />
+        </div>
+      </div>
+    </section>
+  </div>
+</ng-container>
 
-    <div class="inner-container__text">
-      <div class="inner-container__text-name">
-        <span>{{ item.receiverName }}</span>
-      </div>
-      <div class="inner-container__text-notice">
-        <span>{{ item.lastMessageText | slice:0:39 }}</span>
-      </div>
+<ng-container *ngIf="!contacts">
+  <div class="loading-block">
+    <div  class="spinner-border text-secondary loading-block__spinner" role="status">
+      <span class="visually-hidden"></span>
     </div>
-    <div class="inner-container__menu">
-      <div class="inner-container__menu-time">
-        <span>{{ item.lastMessageCreated | slice:11:16 }}</span>
-      </div>
-      <div class="inner-container__menu-counter">
-        <img src="assets/images/message-counter.svg" alt="" />
-      </div>
-      <div id="{{ i }}" (click)="invokeArchivation(i)" class="inner-container__menu-dropdown"
-        [class.active__menu-dropdown]="item == activeItem">
-        <img src="assets/images/message-dropdown.svg" alt="" />
-      </div>
-    </div>
-  </section>
-</div>
-<div class="message-box__find">
-  <img src="assets/images/message.svg" alt="" />
-  <span class="message-box__find-question">Ready to start learning?</span>
-  <span class="message-box__find-invite" id="find-invite">
-    Find a tutor and book a lesson <br />
-    to start improving your skills
-  </span>
-  <button type="button" class="btn button message-box__find-button">
-    Find your tutor
-  </button>
-</div>
+    <span class="loading-block__notice">Your contacts are loading...</span>
+  </div>
+</ng-container>
+
+<ng-container *ngIf="contacts && contacts.length == 0">
+  <div class="message-box__find">
+    <img src="assets/images/message.svg" alt="" />
+    <span class="message-box__find-question">Ready to start learning?</span>
+    <span class="message-box__find-invite" id="find-invite">
+      Find a tutor and book a lesson <br />
+      to start improving your skills
+    </span>
+    <button (click)="findTeacher()" type="button" class="btn button message-box__find-button">
+      Find your teacher
+    </button>
+  </div>
+</ng-container>
+
 <div class="modal fade" id="{{idModal}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div [ngStyle]="{ 'margin-left': modalX + 'px', 'margin-top': modalY + 'px' }" class="modal-dialog">
     <div [ngStyle]="archived ? { width: '133px' } : { width: '152px' }" class="modal-content">

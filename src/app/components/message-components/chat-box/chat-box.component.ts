@@ -47,6 +47,7 @@ export class ChatBoxComponent {
   private connection!: HubConnection;
   compareArr: Array<number> = [];
   currentConversation!: number;
+  authUserId = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null')
   
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
 
@@ -78,14 +79,22 @@ export class ChatBoxComponent {
     return `${new Date().getHours()}:${new Date().getMinutes()}`
   }
 
-  async messageInit() {
-     
+  receiveMessage() {
     this.connection.on('ReceiveMessage', (message) => {
       console.log('createdMessage', message);
-
-      this.chatList.push({...message, incoming: true })
+      
+      if(this.authUserId.id === message.senderId){
+        this.chatList.push({...message, incoming: false })
+      } else {
+        this.chatList.push({...message, incoming: true })
+      }
+      
     });
+  }
 
+  async messageInit() {
+    this.receiveMessage();
+     
     try {
       await this.connection.start();
       console.log('Connected to SignalR hub');
@@ -95,6 +104,7 @@ export class ChatBoxComponent {
 
     this.messagesService.chatValues$.subscribe((chat) => {
       this.chatList = chat.chatList
+      console.log(chat)
       
       this.subcribeToConnect(chat.conversationId);
       this.compareArr.push(chat.conversationId);
@@ -106,7 +116,9 @@ export class ChatBoxComponent {
     })
   }
 
-  ngOnInit(): void { 
+  ngOnInit(): void {
+    console.log('Chat-box')
+    
     
     this.messageInit();
     this.getForm();
@@ -126,7 +138,10 @@ export class ChatBoxComponent {
 
   onSubmit(form: FormGroup): void {
     this.sendMessage(form.value.text)
-    this.chatList.push({created: this.getCurrentTime(), incoming: false, ...form.value});
     form.reset();
+  }
+
+  ngOnDestroy() {
+    this.unsubscribeFromConnect(this.compareArr[0])
   }
 }
