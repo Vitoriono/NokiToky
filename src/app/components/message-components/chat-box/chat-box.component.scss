@@ -1,10 +1,10 @@
 @import "variables";
 
 .invite-notice {
-  width: 258px;
+  width: 288px;
   height: 90px;
-  margin-top: 295px;
-  display: none;
+  margin: 40% auto;
+  display: block;
 
   &__img {
     margin: 0 auto 20px auto;
@@ -14,6 +14,7 @@
 
   &__text {
     text-align: center;
+    display: block;
   }
 }
 
@@ -55,9 +56,9 @@
     background-color: $extra-light-grey-color;
     border-radius: $submit-btn-radius;
 
-    &:nth-child(4) {
-      background-color: $light-pink;
-    }
+    // &:nth-child(4) {
+    //   background-color: $light-pink;
+    // }
   }
 
   &__inner {
@@ -101,6 +102,10 @@
   @media (max-width: 377px) {
     width: 375px;
     height: 56px;
+  }
+
+  input{
+    width: 400px;
   }
 
   &__footer {

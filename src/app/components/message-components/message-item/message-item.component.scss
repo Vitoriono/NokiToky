@@ -12,6 +12,18 @@
   }
 }
 
+
+.avatar {
+  display: block;
+  width: 60px;
+  height: 60px;
+  background-repeat: no-repeat no-repeat;
+  background-position: center center;
+  background-size: 60px 60px;
+  border-radius: 5.61px;
+  position: relative;
+}
+
 .inner-container {
   display: flex;
   align-items: center;
@@ -25,11 +37,11 @@
     max-width: 335px;
   }
 
-  &__img {
-    width: 60px;
-    height: 60px;
-    border-radius: 5.61px;
-  }
+  // &__img {
+  //   width: 60px;
+  //   height: 60px;
+  //   border-radius: 5.61px;
+  // }
 
   &__text {
     display: flex;
@@ -104,7 +116,7 @@
 
 .message-box {
   &__find {
-    display: none;
+    display: flex;
     flex-direction: column;
     justify-content: space-between;
     text-align: center;
@@ -172,4 +184,32 @@
   &__inner:hover {
     background-color: $extra-light-grey-color;
   }
+}
+
+.loading-block{
+  position: relative;
+  min-height: 200px;
+  top: 22.5%;
+  right: 7%;
+
+  &__spinner {
+    position: absolute;
+    margin: 0;
+    top: 33%;
+    left: 48%;
+    width: 52px;
+    height: 52px;
+    margin-right: -50%;
+  
+    @media (max-width: 377px) {
+      top: 30%;
+      left: 43%;
+    }
+  }
+
+    &__notice{
+      position: absolute;
+      top: 70%;
+      right: 25%;
+    }
 }

@@ -10,6 +10,7 @@ import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
 import { SUCCESS_AUTH_ALERT } from 'src/app/constants/ids-modal-constants';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class AuthComponent implements OnInit {
     private alertService: AlertService,
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
+    private router: Router,
   ) {}
 
   alertTypes = AlertType;
@@ -54,15 +56,17 @@ export class AuthComponent implements OnInit {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
 
     if (form.valid) {
+      localStorage.setItem('duringLogging', 'forRedirect');
       this.authService.authenticate(authentication).subscribe(
         () => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: SUCCESS_AUTH_ALERT ,
+            text: SUCCESS_AUTH_ALERT,
           });
           this.store$.dispatch(new ChangeTurnOnAction());
           this.newItemEvent.emit();
           form.reset();
+          this.router.navigate(['/personal']);
         },
         (error) => {
           this.alertService.setAlert({
