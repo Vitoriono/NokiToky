@@ -98,10 +98,7 @@ const CONTACTS = [
   providedIn: 'root',
 })
 export class MessagesService {
-  private connection!: HubConnection;
-  public message: string[] = [];
   headers = new HttpHeaders();
-
 
   constructor(
     private http: HttpClient,

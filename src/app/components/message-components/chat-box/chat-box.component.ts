@@ -1,30 +1,10 @@
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ConversationItem, IMessage, IncomingData, OutcomingData } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem, IncomingData, OutcomingData } from 'src/app/interfaces/message.interfaces';
 import { MessagesService } from 'src/app/services/messages.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { urlChat } from 'src/environments/environment';
-import { Subscription, last, skip, skipLast } from 'rxjs';
-
-// const SENT = [
-//   {
-//     incoming: false,
-//     message: 'Hello! I want to learn English.',
-//     time: '05:50',
-//   },
-//   { incoming: false, message: 'Can I speak with you?', time: '05:51' },
-//   { incoming: true, message: 'Hello!Yes!', time: '06:15' },
-//   { incoming: false, message: 'How much?', time: '06:21' },
-//   {
-//     incoming: true,
-//     message: `Lorem ipsum dolor sit amet consectetur. 
-//               Tempor sem congue donec eleifend. 
-//               Faucibus porta in tellus est enim. A massa 
-//               molestie non maecenas erat. Facilisis etiam 
-//               id molestie tellus.`,
-//     time: '06:30',
-//   },
-// ];
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-chat-box',
@@ -33,11 +13,6 @@ import { Subscription, last, skip, skipLast } from 'rxjs';
 })
 export class ChatBoxComponent {
   constructor(private messagesService: MessagesService) {
-    // this.messagesService.chatValues$.subscribe((chatList) => {
-    //   this.chatList = chatList.chatList.reverse() 
-    //   console.log(this.chatList);
-    // })
-
     this.connection = new HubConnectionBuilder()
     .withUrl(`${urlChat}`, {})
     .build()
@@ -48,7 +23,8 @@ export class ChatBoxComponent {
   private connection!: HubConnection;
   compareArr: Array<number> = [];
   currentConversation!: number;
-  authUserId = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null')
+  authUserId = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null');
+  switchContact!: Subscription
   
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
 
@@ -64,7 +40,6 @@ export class ChatBoxComponent {
     });
   }
 
-  
   async subcribeToConnect(conversationId: number) {
     await this.connection.invoke('AddToGroup', conversationId);
     console.log('Subscribe to: ', conversationId)
@@ -74,7 +49,6 @@ export class ChatBoxComponent {
     await this.connection.invoke('RemoveFromGroup', `${conversationId}`);
     console.log('Unsubscribe from', conversationId)
   }
-
 
   getCurrentTime() {
     return `${new Date().getHours()}:${new Date().getMinutes()}`
@@ -89,19 +63,12 @@ export class ChatBoxComponent {
       } else {
         this.chatList.push({...message, incoming: true })
       }
-      
     });
   }
 
-  subs!: Subscription
-
-  
   switchingContacts() {
-    this.subs = this.messagesService.chatValues$.subscribe((chat) => {
-      
+    this.switchContact = this.messagesService.chatValues$.subscribe((chat) => {
       this.chatList = chat.chatList
-      console.log('ChatList', chat);
-      
       this.subcribeToConnect(chat.conversationId);
       this.compareArr.push(chat.conversationId);
       
@@ -112,10 +79,8 @@ export class ChatBoxComponent {
     })
   }
 
-
   messageInit() {
     this.receiveMessage();
-     
     try {
       this.connection.start().then(() => {
         console.log('Connected to SignalR hub');
@@ -124,26 +89,9 @@ export class ChatBoxComponent {
     } catch (error) {
       console.error('Failed to connect to SignalR hub', error);
     }
-
-    // this.messagesService.chatValues$.subscribe((chat) => {
-      
-    //   this.chatList = chat.chatList
-    //   console.log(chat)
-      
-    //   this.subcribeToConnect(chat.conversationId);
-    //   this.compareArr.push(chat.conversationId);
-      
-    //   if(this.compareArr.length == 2){
-    //     this.unsubscribeFromConnect(this.compareArr[0])
-    //     this.compareArr.shift();
-    //   }
-    // })
   }
 
   ngOnInit(): void {
-    console.log('Chat-box')
-    
-    
     this.messageInit();
     this.getForm();
     this.movingDOMElement(window.screen.width);
@@ -167,6 +115,6 @@ export class ChatBoxComponent {
 
   ngOnDestroy() {
     this.unsubscribeFromConnect(this.compareArr[0]);
-    this.subs.unsubscribe();
+    this.switchContact.unsubscribe();
   }
 }
