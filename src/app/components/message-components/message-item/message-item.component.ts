@@ -57,7 +57,6 @@ export class MessageItemComponent {
       })
   }
 
-
   getAllContacts() {
     this.messagesService.getAllConversations()
       .subscribe(conversations => {
@@ -85,38 +84,34 @@ export class MessageItemComponent {
     })
   }
 
-
-
   createConversation(){
     return <string | any>this.activatedRoute.snapshot.queryParamMap.get('connectId');
   }
 
-  
-  ngOnInit() {
-    console.log('Message-item')
+  showContactsAndRedirect() {
+    this.getAllContacts();
+    this.router.navigate(['personal/messages/all-message']);
+  }
 
+  ngOnInit() {
     if(this.createConversation()) {
       this.messagesService.createConversaion(+this.createConversation())
         .subscribe(() => {
-          this.getAllContacts();
+          this.showContactsAndRedirect();
         },
         (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,
             text: error.message,
           });
-          this.router.navigate(['personal/messages/all-message']);
+          this.showContactsAndRedirect();
         },
         () => {}
         )
     } else {
-      this.getAllContacts();
+      this.showContactsAndRedirect();
     }
   }
-
-
-
-
 
   positionModal(index: number) {
     const element: HTMLElement | null = document.getElementById(

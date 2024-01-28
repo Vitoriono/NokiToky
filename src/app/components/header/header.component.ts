@@ -112,6 +112,8 @@ export class HeaderComponent {
       this.Content_Modal.typeComponent = types;
     });
     this.Content_Modal.typeTutorComponent = undefined;
+
+    this.accountMenuVisible = false;
   }
 
   logOut(){
@@ -121,5 +123,7 @@ export class HeaderComponent {
       this.currentUserService.clearUser();
     });
     this.isTeacher = false;
+
+    this.accountMenuVisible = false;
   }
 }

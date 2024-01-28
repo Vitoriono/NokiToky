@@ -67,7 +67,6 @@
                  class="header-account__avatar" 
                  (click)="toggleAccountMenu()"
             >
-            <!-- [style.background-image]="'url(' + currentUser?.avatar + ')'"  -->
             </div>
           </div>
           <ul class="header-submenu__list header-submenu__list-account" [class.show]="accountMenuVisible">
@@ -85,6 +84,9 @@
             </li>
             <li class="header-submenu__item">
               <a [routerLink]="['/personal/settings']">Settings</a>
+            </li>
+            <li class="header-submenu__item">
+              <a [routerLink]="['/personal/teacher-settings']">Trainer settings</a>
             </li>
             <li class="header-submenu__item">
               <a (click)="logOut()">Log out</a>

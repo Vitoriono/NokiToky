@@ -1,6 +1,5 @@
 <div class="chat-area">
-	<p class="chat-area__when">Today</p>
-
+	<p *ngIf="chatList.length > 0" class="chat-area__when">Today</p>
 	<div *ngIf="chatList.length > 0; else anotherOption" class="right-align">
 			<div [ngStyle]="{'align-self': msg.incoming ? 'flex-end' : ''}" class="chat-area__message"
 				*ngFor="let msg of chatList">
@@ -13,21 +12,12 @@
 			</div>
 	</div>
 	<ng-template  #anotherOption>
-		<!-- <span>Start the conversation</span> -->
 		<div class="invite-notice">
 			<img class="invite-notice__img" src="assets/images/message.svg" alt="">
-			<!-- <span class="invite-notice__text" >Select a teacher to start a conversation</span> -->
 			<span class="invite-notice__text" >Start a conversation with the teacher</span>
 		</div>
-
 	</ng-template>
-
 </div>
-<!-- <div class="invite-notice">
-	<img class="invite-notice__img" src="assets/images/message.svg" alt="">
-	<span class="invite-notice__text" >Select a tutor to start a conversation</span>
-</div> -->
-
 <div class="chat-input">
 	<form novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 		<input 	

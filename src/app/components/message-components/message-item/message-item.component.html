@@ -26,7 +26,6 @@
     </section>
   </div>
 </ng-container>
-
 <ng-container *ngIf="!contacts">
   <div class="loading-block">
     <div  class="spinner-border text-secondary loading-block__spinner" role="status">
@@ -35,7 +34,6 @@
     <span class="loading-block__notice">Your contacts are loading...</span>
   </div>
 </ng-container>
-
 <ng-container *ngIf="contacts && contacts.length == 0">
   <div class="message-box__find">
     <img src="assets/images/message.svg" alt="" />
@@ -49,7 +47,6 @@
     </button>
   </div>
 </ng-container>
-
 <div class="modal fade" id="{{idModal}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div [ngStyle]="{ 'margin-left': modalX + 'px', 'margin-top': modalY + 'px' }" class="modal-dialog">
     <div [ngStyle]="archived ? { width: '133px' } : { width: '152px' }" class="modal-content">
