@@ -3,6 +3,7 @@ import { Store } from '@ngrx/store';
 import { ChangeSwitchOffAction, ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 
+
 @Component({
   selector: 'app-personal-page',
   templateUrl: './personal-page.component.html',
@@ -12,7 +13,6 @@ export class PersonalPageComponent {
   
   constructor(
     private store$: Store<ChangeState>,
-   
     ){}
 
   ngOnInit(){

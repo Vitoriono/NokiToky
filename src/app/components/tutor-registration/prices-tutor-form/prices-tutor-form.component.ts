@@ -52,25 +52,6 @@ export class PricesTutorFormComponent {
     this.formSwichService.setFormTutor(TutorFormList.availability);
   }
 
-  // removeItems: Array<string> = [
-  //   'checkLevel', 
-  //   'savedDatas', 
-  //   'tutorBeginningDatas',
-  //   'languages',
-  //   'photo',
-  //   'certificates',
-  //   'educations',
-  //   'scheduleList',
-  //   'scheduleCounter'
-  // ]
-
-  // removeFromLocalStorage() {
-  //   for(let i=0; i < this.removeItems.length; i++){
-  //     localStorage.removeItem(this.removeItems[i]);
-  //   }
-  // }
-
-
   onSubmit(form: FormGroup) {
    
     if (form.valid) {
@@ -109,8 +90,6 @@ export class PricesTutorFormComponent {
           delete (tutorRegistration as any)[key];
         }
       }
-
-      
 
       // Request and after it - clean of storages
       this.teacherRegistrationService

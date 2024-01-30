@@ -12,7 +12,6 @@ import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.acti
 import { SUCCESS_AUTH_ALERT } from 'src/app/constants/ids-modal-constants';
 import { Router } from '@angular/router';
 
-
 @Component({
   selector: 'app-auth',
   templateUrl: './auth.component.html',

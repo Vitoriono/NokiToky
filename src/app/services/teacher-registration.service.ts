@@ -34,11 +34,12 @@ export class TeacherRegistrationService {
 
   formateDateForShow(date: string) {
     let year = date.slice(0, 4);
-      let mounth =  date.slice(5, 7);
-      let day = date.slice(-2);
+    let mounth =  date.slice(5, 7);
+    let day = date.slice(-2);
 
-     return `${day}${mounth}${year}`
-   };
+    return `${day}${mounth}${year}`
+  };
+
 
   validExistItem(addCount: number, deleteCount: number){
     return addCount === deleteCount ?

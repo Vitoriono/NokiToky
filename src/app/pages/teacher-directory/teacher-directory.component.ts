@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
+import { CurrentUserService } from 'src/app/services/current-user.service';
 
 @Component({
   selector: 'app-teacher-directory',
@@ -9,7 +10,10 @@ import { Router } from '@angular/router';
   styleUrls: ['./teacher-directory.component.scss'],
 })
 export class TeacherDirectoryComponent {
-  constructor(private teacherServ: TeachersService, private router: Router) {}
+  constructor(private teacherServ: TeachersService, 
+    private router: Router, 
+    private currentUserService: CurrentUserService
+    ) {}
 
   hideCatalogue!: boolean;
   showDropDownList!: boolean;
@@ -126,6 +130,8 @@ export class TeacherDirectoryComponent {
 // REMOVE THIS CODE WHEN THE QUANTITY OF TEACHERS  IS MORE THAN 15! IT'S FOR DEMONSTRATE.
 
     ngOnInit(): void {
+      this.currentUserService.checkCurentUser()
+      
     this.teacherServ.getDataTeachers().subscribe(
       (teachers) => {
         this.completedRequest = true;
@@ -144,7 +150,6 @@ export class TeacherDirectoryComponent {
       }
     );
     this.resizePage();
-    console.log(this.visibleTeachers);
   }
 
   resizePage() {

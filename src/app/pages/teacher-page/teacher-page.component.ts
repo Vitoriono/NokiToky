@@ -24,6 +24,7 @@ export class TeacherPageComponent implements OnInit {
     private alertService: AlertService,
     private currentUserService: CurrentUserService,
     private messagesService: MessagesService
+
   ) { }
   currentTeacher: Teacher = {
     id: 0,
@@ -44,6 +45,8 @@ export class TeacherPageComponent implements OnInit {
     this.teachersService.languageLevelsStyles;
 
   ngOnInit(): void {
+    this.currentUserService.checkCurentUser()
+
     this.route.paramMap.subscribe(params => {
       const teacherData = params.get('teacher');
       if (teacherData) {
@@ -54,7 +57,7 @@ export class TeacherPageComponent implements OnInit {
       (talk) => talk.usage === 'Talks'
     ).length;
     this.teachCount = this.currentTeacher.languages.filter(
-      (teach) => teach.usage === 'Teach'
+      (teach) => teach.usage === 'Teaches'
     ).length;
   }
 

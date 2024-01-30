@@ -8,13 +8,13 @@ export function phoneValidator(): ValidatorFn {
       return { required: 'Field is required' };
     }
 
-    const numericRegex = /^\+?\d+$/;
+    const numericRegex = /^\s*\d[\s\-\d]*\s*$/
 
     if (!numericRegex.test(phoneNumber)) {
       return { formatError: 'Only numbers are allowed' };
     }
 
-    const formatRegex = /^\+[0-9]{2,4}[0-9]{9,12}$/;
+    const formatRegex = /^[\d -]{9,13}$/;
 
     if (!formatRegex.test(phoneNumber)) {
       return { formatError: 'Incorrect format, format should be like this +380670000000' };

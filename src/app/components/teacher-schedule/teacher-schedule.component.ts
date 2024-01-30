@@ -5,6 +5,7 @@ import { LessonDetails, ScheduleItem, TimeSlot} from '../../interfaces/teacher.i
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute } from '@angular/router';
 
+
 @Component({
   selector: 'app-teacher-schedule',
   templateUrl: './teacher-schedule.component.html',
@@ -53,13 +54,13 @@ export class TeacherScheduleComponent implements OnInit {
 
     })
     this.teachersService.getSchedule(this.currentTeacher.id).subscribe((data: any) => {
-      // this.currentScheduleArray = data;
-      this.currentScheduleArray = this.teachersService.currentScheduleArray
+      this.currentScheduleArray = data;
 
     this.processScheduleDates()
     this.prepareData(this.currentScheduleArray);
     });
 
+    
     this.currentUserService.getCurrentUserSettings().subscribe((user: any) => {
       this.currentUserId = user.id;
     });

@@ -1,17 +1,17 @@
 export interface StudentReview {
-    imageUrl: string;
-    name: string;
-    raiting: number;
-    date: Date | string;
-    commentText: string;
+    userAvatar: string;
+    userName: string;
+    grade: number;
+    created: Date | string;
+    text: string;
+    status: string;
+    teacherId: number;
   } 
-
 
   export interface StarReviewInfo {
     [index: number]: number;
   }
 
-  
   export interface IReview {
 	  text: string;
     grade: number;

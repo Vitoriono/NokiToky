@@ -47,19 +47,14 @@
         <div class="form-group">
             <label for="phoneNumber">Phone number</label>
             <div class="select-phone">
-                <select type="text" id="userPhoneCode" formControlName="userPhoneCode">
-                    <ng-container *ngFor="let userPhoneCode of userPhoneCodes">
-                        <option [value]="userPhoneCode">{{ userPhoneCode.countryFlag }}</option>
-                    </ng-container>
-                </select>
-                <input 
-                type="text" 
-                id="phoneNumber" 
-                formControlName="userPhoneNumber"
-                (focus)="onFocus('userPhoneNumber')"
-                (blur)="onBlur('userPhoneNumber')"
-                [ngClass]="{ 'invalid': isError['userPhoneNumber'] }"
-                >
+                <input #phoneInput 
+                    type="tel" 
+                    (input)="onInputChange(phoneInput.value)"
+                    id="phoneNumber" 
+                    formControlName="userPhoneNumber"
+                    (focus)="onFocus('userPhoneNumber')"
+                    (blur)="onBlur('userPhoneNumber')"
+                    [ngClass]="{ 'invalid': isError['userPhoneNumber'] }">
             </div>
             <span class="error-tooltip" *ngIf="isError['userPhoneNumber']">
                 {{ getErrorMessages('userPhoneNumber').join(', ') }}

@@ -80,21 +80,6 @@
   }
 }
 
-.teacher-settings{
-
-  &__link{
-    color: $rose-color !important;
-    opacity: 0.5;
-  }
-  
-
-  &__active{
-    opacity: 1;
-  }
-}
-
-
-
 @media (max-width: 377px) {
   .resize {
     height: 152px;
@@ -172,6 +157,17 @@
 .settings {
   &::after {
     left: 10%;
+    @include underline;
+
+    @media (max-width: 377px) {
+      display: none;
+    }
+  }
+}
+
+.teacher-settings {
+  &::after {
+    left: 25%;
     @include underline;
 
     @media (max-width: 377px) {

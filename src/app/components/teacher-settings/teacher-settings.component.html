@@ -2,7 +2,7 @@
     <nav class="settings-nav">
         <ul>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">Profile images</a>
+                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">Profile image</a>
             </li>
             <li class="settings-nav__item">
                 <a (click)="changeSettings('languagesTaught')" [ngClass]="{'active': selectedSettings === 'languagesTaught'}">Languages taught</a>
@@ -18,9 +18,6 @@
             </li>
             <li class="settings-nav__item">
                 <a (click)="changeSettings('classSchedule')" [ngClass]="{'active': selectedSettings === 'classSchedule'}">Class schedule</a>
-            </li>
-            <li class="settings-nav__item">
-                <a (click)="changeSettings('prices')" [ngClass]="{'active': selectedSettings === 'prices'}">Prices</a>
             </li>
         </ul>
     </nav>
@@ -43,21 +40,6 @@
         <ng-container *ngIf="selectedSettings === 'classSchedule'">
             <app-class-schedule></app-class-schedule>
         </ng-container>
-        <ng-container *ngIf="selectedSettings === 'prices'">
-            <app-prices></app-prices>
-        </ng-container>
     </div>
-
-
-    <!-- This block, when teacher no exist!!  -->
-
-    <!-- <div class="lessons-empty">
-        <div class="lessons-empty__icon"></div>
-        <h4 class="title">Teacher profile does not exist</h4>
-        <p class="lessons-empty__text">You can edit your teacher profile after you register as a teacher</p>
-        <a (click)="becomeTeacher()" class="button wide-btn">Become teacher</a>
-    </div> -->
-
-
 </section>
 

@@ -156,9 +156,43 @@
         white-space: nowrap;
     }
 
+    .iti__arrow{
+        width: 20px;
+        height: 30px;
+        border: none;
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-image: url('/assets/images/arrow-select-icon.svg');
+        background-repeat: no-repeat;
+        background-position: calc(100%) center;
+      }
+      
+      .iti--show-selected-dial-code.iti--show-flags .iti__selected-dial-code {
+        margin-left: 15px;  
+        z-index: 0;
+      }
+      
+      .iti--show-selected-dial-code .iti__selected-flag {
+        border-radius: 10px 0 0 10px;
+      }
+      
+      .iti__flag-container {
+        padding: 0;
+      }
+      
+      .iti{
+       width: 100%; 
+       z-index: 1;
+      }
+      
+      .iti__selected-flag{
+        padding-left: 20px;
+        z-index: 2;
+      }
 }
 
-@media (max-width: 992px) {
+@media only screen and  (max-width: 992px) {
     .settings-container {
         flex-direction: column;
         padding-top: 0;
