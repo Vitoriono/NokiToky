@@ -2,6 +2,7 @@ import { Component, OnInit} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher, LessonDetails } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CurrentUserService } from 'src/app/services/current-user.service';
 
 @Component({
   selector: 'app-teacher-page',
@@ -16,7 +17,8 @@ export class TeacherPageComponent implements OnInit {
   constructor(
     private route: ActivatedRoute,
     private teachersService: TeachersService,
-    private router: Router
+    private router: Router,
+    private currentUserService: CurrentUserService
   ) { }
   currentTeacher: Teacher = {
     id: 0,
@@ -36,6 +38,8 @@ export class TeacherPageComponent implements OnInit {
     this.teachersService.languageLevelsStyles;
 
   ngOnInit(): void {
+    this.currentUserService.checkCurentUser()
+
     this.route.paramMap.subscribe(params => {
       const teacherData = params.get('teacher');
       if (teacherData) {
@@ -46,7 +50,7 @@ export class TeacherPageComponent implements OnInit {
       (talk) => talk.usage === 'Talks'
     ).length;
     this.teachCount = this.currentTeacher.languages.filter(
-      (teach) => teach.usage === 'Teach'
+      (teach) => teach.usage === 'Teaches'
     ).length;
   }
 

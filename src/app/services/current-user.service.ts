@@ -4,6 +4,11 @@ import { Observable, map } from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 import { Router } from '@angular/router';
 import { UserAccountSettings, UserCurrentUpdateEmail, UserCurrentUpdateAccount, UserCurrentChangeAvatar } from '../interfaces/user-settings.interfaces';
+import { ChangeSwitchOffAction, ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
+import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { Store } from '@ngrx/store';
+import { catchError } from 'rxjs/operators';
+import { EMPTY } from 'rxjs';
 
 const USER_KEY = 'auth-user';
 
@@ -15,8 +20,17 @@ export class CurrentUserService {
   constructor(
     private http: HttpClient,
     private router: Router,
+    private store$: Store<ChangeState>,
     ) { }
 
+  checkCurentUser(){
+      const storedData = sessionStorage.getItem(USER_KEY);
+  
+      if (storedData) {
+        this.store$.dispatch(new ChangeTurnOnAction());
+      }
+    }
+  
   clearUser(): void {
     window.sessionStorage.removeItem(USER_KEY);
   }
@@ -37,7 +51,11 @@ export class CurrentUserService {
 
   getCurrentUserSettings(): Observable<UserAccountSettings>{
     return this.http
-      .get<UserAccountSettings>(`${baseURL}user/current`)
+      .get<UserAccountSettings>(`${baseURL}user/current`).pipe(
+        catchError(error => {
+          return EMPTY; 
+        })
+      )
   }
 
   updateCurrentUserEmail(newEmail: string): Observable<UserCurrentUpdateEmail> {

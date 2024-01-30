@@ -103,9 +103,14 @@
     }
     .select-phone input {
         width: 100%;
-        padding-left: 67px;
+        padding-left: 72px;
     }
 }
+
+input {
+    padding-left: 80px;
+}
+
 .form-group__networks {
     margin-top: 35px;
     margin-bottom: 30px;
@@ -285,4 +290,5 @@
             margin: 0 auto 20px;
         }
     }
+
 }

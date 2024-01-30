@@ -1,4 +1,6 @@
 import { Component } from '@angular/core';
+import { CurrentUserService } from 'src/app/services/current-user.service';
+
 
 @Component({
   selector: 'app-main-page',
@@ -7,7 +9,13 @@ import { Component } from '@angular/core';
 })
 export class MainPageComponent {
   scrollingLanguages = false;
-  constructor() {}
+  constructor(
+    private currentUserService: CurrentUserService) {
+  }
+
+  ngOnInit(){
+    this.currentUserService.checkCurentUser()
+  }
 
   onScroll() {
     this.scrollingLanguages = true;

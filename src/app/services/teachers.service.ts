@@ -8,9 +8,7 @@ import {
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
 import { Observable } from 'rxjs';
-import { baseURL  } from 'src/environments/environment';
-import { BehaviorSubject } from 'rxjs';
-
+import { baseURL  } from 'src/environments/environment';  
 
 @Injectable({
   providedIn: 'root',
@@ -49,76 +47,6 @@ export class TeachersService {
       })
     );
   }
-
-    // МАССИВ currentScheduleArray ВРЕМЕННО ДЛЯ ДЕМОНСТРАЦИИ РАБОТЫ.
-  // ПОЗЖЕ МАССИВ УБРАТЬ И РАСКОМЕНТИРОВАТЬ СТРОКУ 'this.currentScheduleArray = data;' В ngOnInit
-  // в teacher-schedule.component.ts
-  currentScheduleArray = [
-    {
-      date: '2024-13-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-12-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
-        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
-        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
-        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-15-01',
-      timeSlots: [
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
-        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
-        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
-        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-14-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-        { start: '13:00:00.0000000', finish: '14:00:00.0000000' },
-        { start: '14:00:00.0000000', finish: '15:00:00.0000000' },
-        { start: '15:00:00.0000000', finish: '16:00:00.0000000' },
-        { start: '16:00:00.0000000', finish: '17:00:00.0000000' },
-        { start: '17:00:00.0000000', finish: '18:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-17-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-      ],
-    },
-    {
-      date: '2024-21-01',
-      timeSlots: [
-        { start: '09:00:00.0000000', finish: '10:00:00.0000000' },
-        { start: '10:00:00.0000000', finish: '11:00:00.0000000' },
-        { start: '11:00:00.0000000', finish: '12:00:00.0000000' },
-        { start: '12:00:00.0000000', finish: '13:00:00.0000000' },
-      ],
-    },
-  ];
   
   // Method for filtration
   

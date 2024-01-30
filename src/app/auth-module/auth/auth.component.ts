@@ -10,7 +10,7 @@ import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
 import { SUCCESS_AUTH_ALERT } from 'src/app/constants/ids-modal-constants';
-
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-auth',
@@ -23,6 +23,7 @@ export class AuthComponent implements OnInit {
     private alertService: AlertService,
     private formSwichService: FormSwichService,
     private store$: Store<ChangeState>,
+    private router: Router,
   ) {}
 
   alertTypes = AlertType;
@@ -62,7 +63,7 @@ export class AuthComponent implements OnInit {
           });
           this.store$.dispatch(new ChangeTurnOnAction());
           this.newItemEvent.emit();
-          form.reset();
+          this.router.navigate(['/personal']);
         },
         (error) => {
           this.alertService.setAlert({
