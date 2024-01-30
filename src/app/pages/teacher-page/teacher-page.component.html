@@ -175,7 +175,7 @@
                 class="img-light"
               />Забронировать урок
             </button>
-            <button class="lesson-price_btn">
+            <button (click)="sendMessage()" class="lesson-price_btn">
               <img src="/assets/images/message.svg" alt="chat" />Отправить
               сообщение
             </button>
@@ -228,7 +228,7 @@
             alt="light"
           />Забронировать урок
         </button>
-        <button class="connection-info-btn">
+        <button (click)="sendMessage()" class="connection-info-btn">
           <img src="/assets/images/message.svg" alt="chat" />Отправить сообщение
         </button>
         <button class="connection-info-btn">

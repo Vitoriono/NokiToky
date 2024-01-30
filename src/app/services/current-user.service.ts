@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, map } from 'rxjs';
+import { Observable} from 'rxjs';
 import { baseURL } from 'src/environments/environment';
 import { Router } from '@angular/router';
 import { UserAccountSettings, UserCurrentUpdateEmail, UserCurrentUpdateAccount, UserCurrentChangeAvatar } from '../interfaces/user-settings.interfaces';

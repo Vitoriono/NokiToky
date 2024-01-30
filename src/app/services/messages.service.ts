@@ -1,109 +1,57 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject, of } from 'rxjs';
-import { IContact } from '../interfaces/message.interfaces';
-
-const CONTACTS = [
-  {
-    id: 'all-message',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:17',
-  },
-  {
-    id: 'all-message',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '15:18',
-  },
-  {
-    id: 'all-message',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:17',
-  },
-  {
-    id: 'all-message',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '15:18',
-  },
-  {
-    id: 'all-message',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '15:18',
-  },
-
-  {
-    id: 'all-message',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:17',
-  },
-  {
-    id: 'all-message',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '15:18',
-  },
-  {
-    id: 'all-message',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:17',
-  },
-  {
-    id: 'unread',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:15',
-  },
-  {
-    id: 'unread',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '05:15',
-  },
-  {
-    id: 'unread',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:15',
-  },
-  {
-    id: 'unread',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '05:15',
-  },
-
-  {
-    id: 'archived',
-    img: 'assets/images/header-avatar.png',
-    name: 'Alisia Hernandes',
-    time: '12:17',
-  },
-  {
-    id: 'archived',
-    img: 'assets/images/message-icon.png',
-    name: 'Angela Camindo',
-    time: '15:18',
-  },
-];
+import { Observable, Subject, catchError, of, throwError } from 'rxjs';
+import { ChatSubscribeData, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { baseURL } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class MessagesService {
-  constructor() {}
+  headers = new HttpHeaders();
 
-  getContacts(id: string | null) {
-    return of(CONTACTS.filter((contacts) => contacts.id == id));
+  constructor( private http: HttpClient ) {}
+
+  private validateError(error: HttpErrorResponse) {
+    return throwError(() => new Error(`${error.error.errors.usersIds[0]}`))
+  }
+  
+  getAllConversations(): Observable<Array<Conversations>>{
+    return this.http
+      .get<Array<Conversations>>(`${baseURL}messages/conversations`)
   }
 
+  getConversationItems(conversationId: number): Observable<PageConversation>{
+    return this.http
+      .get<PageConversation>(`${baseURL}messages/conversation-page?conversationId=${conversationId}`)
+  }
+
+  getUserIdAsTeacher(teacherId: number) {
+    return this.http
+      .get<number>(`${baseURL}teachers/userid?id=${teacherId}`)
+  }
+
+  createConversaion(userId: number): Observable<any> {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<any>(`${baseURL}messages/create-conversation?secondUserId=${userId}`,  { headers: this.headers })
+      .pipe(catchError(this.validateError));
+  }
+
+  private chatList$ = new Subject<ChatSubscribeData>();
+  public chatValues$ = this.chatList$.asObservable();
+
+  setChatList(currentChat: ChatSubscribeData): void {
+    this.chatList$.next(currentChat);
+  }
+  
+  getContacts(arrContacts: Array<any>, id: string | null) {
+    return of(arrContacts.filter((contacts) => contacts.id == id));
+  }
+  
   private itemChange$ = new Subject<IContact>();
   public messageItemValue$ = this.itemChange$.asObservable();
-
+  
   setItem(item: IContact): void {
     this.itemChange$.next(item);
   }

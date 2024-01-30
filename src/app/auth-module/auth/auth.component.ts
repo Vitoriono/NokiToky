@@ -55,14 +55,16 @@ export class AuthComponent implements OnInit {
     const authentication = { ...form.value, rememberMe: this.rememberMe };
 
     if (form.valid) {
+      localStorage.setItem('duringLogging', 'forRedirect');
       this.authService.authenticate(authentication).subscribe(
         () => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: SUCCESS_AUTH_ALERT ,
+            text: SUCCESS_AUTH_ALERT,
           });
           this.store$.dispatch(new ChangeTurnOnAction());
           this.newItemEvent.emit();
+          form.reset();
           this.router.navigate(['/personal']);
         },
         (error) => {

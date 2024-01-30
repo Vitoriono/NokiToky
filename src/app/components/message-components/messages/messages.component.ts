@@ -1,5 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { MessagesService } from 'src/app/services/messages.service';
+import { HubConnection } from '@microsoft/signalr';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-messages',
@@ -7,8 +9,6 @@ import { MessagesService } from 'src/app/services/messages.service';
   styleUrls: ['./messages.component.scss'],
 })
 export class MessagesComponent {
-  constructor(private messagesService: MessagesService) {}
-
   selectedChat: boolean = true;
   selectedMessages: boolean = true;
 
@@ -29,7 +29,9 @@ export class MessagesComponent {
     this.movingDOMElement(event.target.innerWidth);
   }
 
-  ngOnInit() {
-    this.movingDOMElement(window.screen.width);
-  }
+ constructor(
+  private messagesService: MessagesService,
+  ) { }
+
+  ngOnInit() {}
 }
