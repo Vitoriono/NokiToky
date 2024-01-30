@@ -440,6 +440,33 @@ img {
     color: rgba($rose-color, 0.7);
   }
 }
+
+.teacher-settings-btn{
+
+  .create-button {
+    background-color: $green-color !important;
+
+    &:hover {
+      background-color: #39bd79 !important;
+    }
+
+    &:disabled {
+      background-color: #7aeeb2 !important;
+    }
+  }
+
+  .edit-button {
+    &:hover {
+      background-color: $light-orange-color !important;
+    }
+
+    &:disabled {
+      background-color: #000 !important;
+      opacity: 0.5;
+    }
+  }
+}
+
 .animated-el-1 {
   position: absolute;
   display: block;
@@ -534,3 +561,5 @@ image-cropper {
     overflow-x: hidden;
   }
 }
+
+

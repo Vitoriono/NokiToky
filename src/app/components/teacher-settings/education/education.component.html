@@ -1,1 +1,110 @@
-<p>education works!</p>
+<div class="settings-item__container">
+	<div class="settings-item__inner">
+		<h3 class="title">Education</h3>
+		<div class="form-group language-block">
+			<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
+			<div class="language-block__arrow-bottom edu-arrow"></div>
+				<ul [ngClass]="showUniversityList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+					<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
+							<span (click)="getEducation(i, item.university, modalEducationTemplate)">{{ item.university }}</span>
+					</li>
+				</ul>
+		</div>
+		<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
+	</div>
+</div>
+<ng-template #modalEducationTemplate>
+	<div class="settings-modal delete-acount__modal">
+		<h3 class="title">Education edit</h3>
+		<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+			<div class="form-group__input-item input-block">
+				<label for="university">University</label>
+				<input required formControlName="university" id="university" type="text" class="form-control form-item"/>
+				<app-edu-settings-valid [formValid]="form" [controlValid]="'university'"></app-edu-settings-valid>
+			</div>
+			<div class="form-group__input-item input-block">
+				<label for="degree">Degree</label>
+				<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
+				<app-edu-settings-valid [formValid]="form" [controlValid]="'degree'"></app-edu-settings-valid>
+			</div>
+			<div class="form-group__input-item input-block">
+				<label for="specialization">Speciality</label>
+				<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
+				<app-edu-settings-valid [formValid]="form" [controlValid]="'specialty'"></app-edu-settings-valid>
+			</div>
+			<div class="form-group__input-item">
+				<label id="period-study" for="period">Period of study</label>
+				<div class="input-item__date">
+					<div class="input-item__date-start input-block">
+						<label id="period-from">Study period from</label>
+						<input
+							required
+							[style.border]="form.controls['start'].invalid && 
+															form.controls['start'].touched ||
+															form.hasError('rangeValidate') ? 
+															'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+															form.controls['start'].valid ?
+															'2.5px solid rgba(10, 102, 24, 0.4)' :
+															''
+															"
+							formControlName="start"
+							[mask]="dateMask"
+							class="form-control form-item input-item__date-item period-froms"
+						/>
+						<div *ngIf="form.controls['start'].hasError('dateValidator') && 
+																form.controls['start'].touched">
+							<span class="form-link error-education">
+								{{ form.controls['start'].errors!['dateValidator'].value }}
+							</span>
+						</div>
+					</div>
+					<div class="input-item__date-completion input-block">
+						<label id="period-to">Study period to</label>
+						<input
+							required
+							[style.border]="form.controls['finish'].invalid && 
+															form.controls['finish'].touched ||
+															form.hasError('rangeValidate') ? 
+															'2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+															form.controls['finish'].valid ?
+															'2.5px solid rgba(10, 102, 24, 0.4)' :
+															''
+															"
+							formControlName="finish"
+							[mask]="dateMask"
+							class="form-control form-item input-item__date-item"
+						/>
+						<div *ngIf="form.controls['finish'].hasError('dateValidator') && 
+							form.controls['finish'].touched">
+							<span class="form-link error-education">
+								{{ form.controls['finish'].errors!['dateValidator'].value }}
+							</span>
+						</div>
+						<div *ngIf="form.hasError('rangeValidate')">
+							<span class="form-link error-education">
+								{{ form.errors!['rangeValidate'].value }}
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div *ngIf="!selectedEducation else anotherOption" class="settings-modal__btns teacher-settings-btn">
+				<input type="submit" [disabled]="form.invalid" value="Create"  class="button settings-action-btn create-button">
+				<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+			</div>
+			<ng-template  #anotherOption>
+				<div class="settings-modal__btns teacher-settings-btn">
+					<input type="submit" value="Delete"  class="button settings-action-btn ">
+					<button type="button" [disabled]="form.invalid"  class="button settings-cancel-btn edit-button" (click)="updateEducation()">Edit</button>
+				</div>
+			</ng-template>
+		</form>
+	</div>
+</ng-template>
+
+
+
+
+
+
+

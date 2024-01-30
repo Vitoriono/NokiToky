@@ -1,0 +1,156 @@
+
+@import "variables";
+
+.selected-language {
+  display: flex;
+  width: 70%;
+  display: flex;
+  margin: 19px 0 28px 0;
+  justify-content: space-between;
+  flex-direction: row;
+  margin: 20px 0 28px 0;
+
+  &__level {
+    position: relative;
+    max-width: 52px;
+  }
+
+  &__cross {
+    margin: 0 13px 0 auto;
+    cursor: pointer;
+  }
+}
+
+#flag,
+#language-name {
+  margin-right: 12px;
+}
+
+.languages-table {
+  width: calc(100% + 60px);
+  position: relative;
+  left: -30px;
+
+  tr {
+      font-weight: $body-weight-text;
+      font-size: $body-size-text;
+      line-height: $subtitle-line-height;
+      color: $grey-color;
+  }
+  th {
+      font-weight: $title-weight-text;
+      font-size: $body-size-text;
+      line-height: $subtitle-line-height;
+      color: $grey-color;
+      padding: 0 10px 24px 10px;
+      vertical-align: middle;
+
+      &:first-child {
+          padding-left: 30px;
+      }
+      &:last-child {
+          padding-right: 30px;
+          text-align: left;
+      }
+  }
+  td {
+      font-weight: $body-weight-text;
+      font-size: $body-size-text;
+      line-height: $subtitle-line-height;
+      color: $grey-color;
+      padding: 20px 10px 24px 10px;
+      vertical-align: middle;
+
+      &:first-child {
+          padding-left: 30px;
+      }
+      &:last-child {
+          padding: 10px 30px 15px 10px;
+          text-align: left;
+      }
+
+      .usage-language, .price-language {
+        position: relative; 
+        margin-right: 20px; 
+        width: 78px; 
+        cursor: pointer;
+
+      }
+
+      .price-language {
+        display: flex; 
+        flex-direction: column; 
+        
+        input {
+          position: absolute; 
+          top: 13px;
+          width: 88%; 
+          height: 28px; 
+          margin-top: 7px; 
+        }
+      }
+  }
+}
+
+.edit-buttons {
+  padding: 5px 6px; 
+  border-radius: 4px; 
+  color: #FFF; 
+  font-weight: 500;
+
+  &.delete-button{
+    background-color: $rose-color;
+  
+    &:hover {
+      background-color: #fc5271;
+    }
+  }
+
+
+  &.update-button {
+    background-color: $light-orange-color;
+  
+    &:hover {
+      background-color: #fa9c4a;
+    }
+  }
+
+  &.create-button {
+    background-color: $green-color;
+  
+    &:hover {
+      background-color: #39bd79;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .settings-languages__wrap {
+      overflow-x: hidden;
+      margin-right: -20px;
+  
+      &::-webkit-scrollbar-thumb {
+          background-color: transparent;
+      }
+      .settings-item__container {
+          border-radius: 20px 0 0 20px;
+          padding: 0;
+      }
+
+      .settings-item__inner {
+          overflow-x: auto;
+          width: 100%;
+          -webkit-overflow-scrolling: touch;
+          white-space: nowrap;
+          padding: 20px 10px;
+      }
+      .settings-item__inner::-webkit-scrollbar {
+          width: 0;
+          height: 0;
+      }
+  }
+}
+
+
+
+

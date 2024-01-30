@@ -23,15 +23,5 @@ export class TeacherSettingsComponent {
   showModal(){
     this.sharedService.contentModal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
     this.sharedService.contentModal.modal.show();
-
-    console.log(this.sharedService.contentModal);
   }
-
-  // becomeTeacher(){
-  //   this.showModal();
-  //   this.formSwichService.tutorValue$.subscribe((types) => {
-  //     this.sharedService.contentModal.typeTutorComponent = types
-  //   })
-  //   this.sharedService.contentModal.typeComponent = undefined;
-  // }
 }
