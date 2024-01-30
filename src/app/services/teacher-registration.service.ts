@@ -34,11 +34,12 @@ export class TeacherRegistrationService {
 
   formateDateForShow(date: string) {
     let year = date.slice(0, 4);
-      let mounth =  date.slice(5, 7);
-      let day = date.slice(-2);
+    let mounth =  date.slice(5, 7);
+    let day = date.slice(-2);
 
-     return `${day}${mounth}${year}`
-   };
+    return `${day}${mounth}${year}`
+  };
+
 
   validExistItem(addCount: number, deleteCount: number){
     return addCount === deleteCount ?
@@ -105,6 +106,24 @@ export class TeacherRegistrationService {
     });
     
     return {scheduleList: { schedule }};
+  }
+
+  removeItems: Array<string> = [
+    'checkLevel', 
+    'savedDatas', 
+    'tutorBeginningDatas',
+    'languages',
+    'photo',
+    'certificates',
+    'educations',
+    'scheduleList',
+    'scheduleCounter'
+  ]
+
+  removeFromLocalStorage() {
+    for(let i=0; i < this.removeItems.length; i++){
+      localStorage.removeItem(this.removeItems[i]);
+    }
   }
 
   private handleError(error: HttpErrorResponse) {

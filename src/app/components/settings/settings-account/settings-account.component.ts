@@ -1,6 +1,6 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserAccountSettings, UserPhoneCode, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData, TimezoneData } from 'src/app/interfaces/user-settings.interfaces';; 
+import { UserAccountSettings, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData, TimezoneData } from 'src/app/interfaces/user-settings.interfaces';; 
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CurrentUserService } from 'src/app/services/current-user.service';
@@ -8,6 +8,7 @@ import { phoneValidator } from 'src/app/shared/validators/phone.validator';
 import { inputEmptyValidator } from 'src/app/shared/validators/input-empty.validators';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
+import * as intlTelInput from 'intl-tel-input';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 
@@ -18,14 +19,14 @@ import { of } from 'rxjs';
   styleUrls: ['./settings-account.component.scss']
 })
 export class SettingsAccountComponent implements OnInit {
-
   userAccountSettings!: UserAccountSettings;
   settingAccountForm: FormGroup = new FormGroup({});
   userTimezones: TimezoneData[] = [];
   userLanguages: LanguageData[] = [];
-  userPhoneCodes: UserPhoneCode[] = [];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
+  countryCode: string | undefined | null;
+  userPhone: string = '';
   base64StringWithoutPrefix: string = '';
   isNewAvatarLoaded: boolean = false;
   isError: { [key: string]: boolean } = {};
@@ -50,8 +51,26 @@ export class SettingsAccountComponent implements OnInit {
     this.loadCurrentUserData();
     this.loadUserTimezones();
     this.loadUserLanguages();
-    this.loadUserPhoneCodes();
+    this.initIntlTelInput();
   }
+
+  onInputChange(value: string) {
+    this.countryCode = document.querySelector('.iti__selected-dial-code')?.textContent
+    this.userPhone = this.countryCode + value.replace(/[ -]/g, '');
+  }
+
+  initIntlTelInput() {
+    this.countryCode = '+1'
+    const phoneInput = document.querySelector('#phoneNumber')
+    if(phoneInput ){
+      intlTelInput(phoneInput, {
+        initialCountry: 'us',
+        // @ts-ignore
+        showSelectedDialCode: true,
+        utilsScript: '/node_modules/intl-tel-input/build/js/utils.js'
+      })
+  }
+}
 
   initForm() {
     this.settingAccountForm = this.formBuilder.group({
@@ -147,10 +166,6 @@ export class SettingsAccountComponent implements OnInit {
     );
   }
 
-  loadUserPhoneCodes() {
-    this.userPhoneCodes = this.userSettingsService.getUserPhoneCodes();
-  }
-
   loadUserLanguages() {
     this.userSettingsService.getUserLanguages().subscribe(
       (langData) => {
@@ -179,7 +194,7 @@ export class SettingsAccountComponent implements OnInit {
       const updateData: UserCurrentUpdateAccount = {
         firstName: formData.userFirstName,
         lastName: formData.userLastName,
-        phoneNumber: formData.userPhoneNumber,
+        phoneNumber: this.userPhone,
         deleteAvatar: this.isPhotoDeleted,
 
         ...(avatarChanged

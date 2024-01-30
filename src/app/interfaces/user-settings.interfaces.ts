@@ -15,11 +15,7 @@ export interface UserAccountSettings {
     languages: Array<LanguagesAccountSettings>;
     isTeacher: boolean;
 }
-export interface UserPhoneCode {
-    id: number;
-    phonePrefix: string;
-    countryFlag: string;
-}
+
 export interface UserTransaction {
     transactionID: string;
     time: Date;

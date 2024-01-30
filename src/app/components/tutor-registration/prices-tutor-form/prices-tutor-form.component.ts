@@ -101,7 +101,7 @@ export class PricesTutorFormComponent {
               text: SUCCESS_REGIST_ALERT,
             });
             this.loading = false;
-            localStorage.clear();
+            this.teacherRegistrationService.removeFromLocalStorage();
             this.newItemEvent.emit();
             this.dbService.deleteDatabase().subscribe((deleted) => {
               console.log('Database deleted successfuly: ', deleted)

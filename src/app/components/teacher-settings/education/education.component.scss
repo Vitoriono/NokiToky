@@ -1,0 +1,143 @@
+@import "variables";
+
+@mixin input-slash {
+  content: "";
+  position: absolute;
+  top: 12px;
+  height: 30px;
+  width: 7px;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg width='7' height='14' viewBox='0 0 7 14' fill='none' xmlns='http://www.w3.org/2000/svg'%3e%3cpath opacity='0.5' d='M5.228 0.211999H6.446L1.826 13.4H0.608L5.228 0.211999Z' fill='%235B6574'/%3e%3c/svg%3e");
+  background-size: contain;
+  background-repeat: no-repeat no-repeat;
+  background-position: center center;
+  cursor: pointer;
+}
+
+label {
+  font-size: $body-size-text;
+  font-weight: $body-weight-text;
+  line-height: 1.4;
+  margin-bottom: 5px;
+  color: $grey-color;
+}
+
+.input-item {
+  &__date {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    max-width: 410px;
+
+    @media (max-width: 480px) {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      max-width: 410px;
+    }
+  }
+
+  &__date-start {
+    position: relative;
+
+    @media (max-width: 425px) {
+      margin-bottom: 20px;
+    }
+
+    &:before {
+      @include input-slash;
+      left: 50px;
+    }
+
+    &:after {
+      @include input-slash;
+      left: 105px;
+    }
+  }
+
+  &__date-completion {
+    position: relative;
+
+    &:before {
+      @include input-slash;
+      left: 50px;
+    }
+
+    &:after {
+      @include input-slash;
+      left: 105px;
+    }
+  }
+
+  &__date-item {
+    width: 195px;
+  }
+}
+
+#period-from,
+#period-to {
+  display: none;
+}
+
+@media (max-width: 480px) {
+  .form-group__input-item {
+    margin-bottom: 20px;
+  }
+
+  #period-study {
+    display: none;
+  }
+
+  .input-item__date-item {
+    width: 100%;
+    padding-left: 30px;
+  }
+
+  #period-from,
+  #period-to {
+    display: block;
+  }
+
+  .edu-link {
+    margin-top: 100px;
+    display: block;
+  }
+
+  .input-item__date-start {
+    &:before {
+      @include input-slash;
+      top: 35px;
+      left: 60px;
+    }
+
+    &:after {
+      @include input-slash;
+      top: 35px;
+      left: 125px;
+    }
+  }
+
+  .input-item__date-completion {
+    &:before {
+      @include input-slash;
+      top: 35px;
+      left: 60px;
+    }
+
+    &:after {
+      @include input-slash;
+      top: 35px;
+      left: 125px;
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+

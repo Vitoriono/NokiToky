@@ -1,35 +1,5 @@
 @import "variables";
 
-.lessons-empty {
-    padding-top: 202px;
-    max-width: 305px;
-    margin: 0 auto;
-    text-align: center;
-
-    &__icon {
-        width: 54px;
-        height: 54px;
-        background-image: url('../../../assets/images/icon-account-empty-lessons.svg');
-        background-size: 54px 54px;
-        margin: 0 auto 16px;
-    }
-    h4.title {
-        text-align: center;
-        margin-bottom: 12px;
-    }
-    &__text {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        margin-bottom: 16px;
-    }
-    .wide-btn {
-        min-width: 220px;
-        margin: 0 auto;
-    }
-}
-
-
 .settings-container {
     display: flex;
     padding-top: 30px;
@@ -77,9 +47,140 @@
 
 :host ::ng-deep {
 
-    h3.title {
+	.form-item{
+        width: 100%;
+    }
+
+		.error-education {
+			display: block;
+			margin: 5px 0 0 18px;
+			text-decoration: none;
+		}
+
+	.save-btn{
+			&:disabled{
+				background-color: $rose-color !important;
+				opacity: 0.5 !important;
+			}
+		}
+
+    .secondary-btn {
+        height: 45px;
+        min-width: 161px;
+        font-weight: $body-weight-text;
+    }
+    .secondary-btn::after {
+        width: 18px;
+        background-image: url('/assets/images/icon-plus.svg')  !important;
+    }
+    .secondary-btn:hover::after, .secondary-btn:active::after {
+        background-image: url('/assets/images/icon-plus-white.svg') !important;
+    }
+    
+    .language-list{
+      flex-direction:column;
+      align-items: start;
+      &__items {
+        font-size: $body-size-text;
+        font-weight: $body-weight-text;
+        line-height: $subtitle-line-height;
+        color: $grey-color;
+      }
+    
+      &__flags{
+        display: block;
+        height: 20px;
+        width: 20px;
+        margin: 0 12px 0 30px;
+        background-repeat: no-repeat no-repeat;
+        background-position: center center;
+        background-size: cover;
+        border-radius: 5px;
+      }
+    }
+    
+    @mixin arrow-bottom {
+      content: "";
+      position: absolute;
+      bottom: 15px;
+      right: 24px;
+      height: 18px;
+      width: 18px;
+      background-image: url("data:image/svg+xml,%3Csvg width='19' height='19' viewBox='0 0 19 19' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.93431 13.0657C9.24673 13.3781 9.75327 13.3781 10.0657 13.0657L15.1569 7.97452C15.4693 7.6621 15.4693 7.15557 15.1569 6.84315C14.8444 6.53073 14.3379 6.53073 14.0255 6.84315L9.5 11.3686L4.97452 6.84315C4.6621 6.53073 4.15557 6.53073 3.84315 6.84315C3.53073 7.15557 3.53073 7.6621 3.84315 7.97452L8.93431 13.0657ZM8.7 11.5L8.7 12.5L10.3 12.5L10.3 11.5L8.7 11.5Z' fill='%23323F51'/%3E%3C/svg%3E%0A");
+      background-size: cover;
+      cursor: pointer;
+    }
+    
+    .language-block{
+      position: relative;
+    
+      &__arrow-bottom{
+        position: relative;
+      }
+    
+      div:after {
+        @include arrow-bottom;
+      }
+
+      .edu-arrow:after{
+        bottom: -7px !important;
+      }
+    }
+    
+ 		.common-block {
+        &__list {
+          position: absolute;
+          visibility: visible;
+          width: 100%;
+          padding: 0;
+          margin: 0;
+          opacity: 1;
+          z-index: 2;
+          transition: all 0.5s;
+          background-color: #FFFFFF;
+          box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
+          top: 99%;
+        }
+      
+        &__item > span {
+          display: block;
+          font-weight: $body-weight-text;
+          font-size: $body-size-text;
+          line-height: $body-line-height;
+          color: $grey-color;
+          cursor: pointer;
+        }
+      
+        &__item:hover > span {
+          background-color: $extra-light-grey-color;
+        }
+      
+        &__item:active > span {
+          background-color: $extra-light-grey-color;
+          color: $rose-color;
+        }
+      
+        &__main > span {
+          padding: 8px 20px;
+        }
+      
+        &__usage > span, &__levels > span {
+          padding: 5px 13px;
+        }
+      }
+      
+      .invisible-block {
+        display: none;
+      }
+      
+      .form-link {
+        margin-top: 6px;
+      }
+
+		h3.title {
         margin-bottom: 30px;
     }
+
     .form-group {
         display: flex;
         align-items: center;
@@ -88,20 +189,11 @@
             margin-bottom: 0;
         }
         &__btns {
-            //margin-left: 170px;
-            margin-top: 30px;
+            margin-top: 20px;
         }
     }
-    .form-group label, .form-group__label {
-        width: 170px;
-        min-width: 170px;
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $subtitle-line-height;
-        color: $grey-color;
-    }
-    .form-group input:not([type="file"]), .form-group select {
-        //width: calc(100% - 170px);
+    
+    .form-group input:not([type="file"]), .form-group select,  .text-arear{
         font-family: $main-font-family;
         font-weight: $body-weight-text;
         font-size: $body-size-text;
@@ -111,7 +203,6 @@
         background-color: $white-color;
         border: none;
         border-radius: 10px;
-        //padding: 15px 20px;
         height: 50px;
     
         &:focus {
@@ -124,21 +215,7 @@
             color: $white-color;
         }
     }
-    // .form-group select {
-    //     appearance: none;
-    //     -webkit-appearance: none;
-    //     -moz-appearance: none;
-    //     background-image: url('../../../assets/images/arrow-select-icon.svg');
-    //     background-size: 18px 18px;
-    //     background-repeat: no-repeat;
-    //     background-position: calc(100% - 20px) center;
-    // }
-    .form-group option {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $base-line-height;
-        color: rgba($grey-color, 0.5);
-    }
+   
     .form-group input.save-btn  {
         background-color: $rose-color;
         width: 208px;
@@ -204,29 +281,16 @@
             -webkit-overflow-scrolling: touch;
             white-space: nowrap;
         }
-        // ul::-webkit-scrollbar {
-        //     width: 0;
-        //     height: 0;
-        // }
+        ul::-webkit-scrollbar {
+            width: 0;
+            height: 0;
+        }
     }
     .settings-inner {
         padding: 0;
     }
     :host ::ng-deep {
-
-        .form-group {
-            //  flex-direction: column;
-
-            &__btns {
-                margin-left: 0;
-                flex-direction: row;
-            }
-        }
-        // .form-group label, .form-group__label {
-        //     width: 100%;
-        //     min-width: 100%;
-        //     margin-bottom: 4px;
-        // }
+        
         .form-group input:not([type="file"]), .form-group select {
             width: 100%;
         }

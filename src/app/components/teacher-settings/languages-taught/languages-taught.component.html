@@ -1,0 +1,94 @@
+<div class="settings-languages__wrap">
+	<div class="settings-languages__inner">
+		<div class="settings-item__container">
+				<div class="settings-item__inner">
+						<h3 class="title">Language taught</h3>
+						<div class="form-group language-block">
+							<input (click)="showLanguageList = !showLanguageList" [value]="selectedLanguage" placeholder="Choose language" readonly required  id="text" type="text" class="form-control form-item" />
+							<div class="language-block__arrow-bottom edu-arrow"></div>
+									<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+											<li *ngFor="let item of languageList;" class="common-block__item common-block__main">
+													<span (click)="setLanguage(item.name, item.id, item.icon)">{{ item.name }}</span>
+											</li>
+									</ul>
+					</div>
+					<span (click)="getLanguageValue()" 
+								[ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" 
+											class="form-link"
+					>
+						Add language
+					</span>
+						<table class="languages-table">
+							<tbody>
+									<tr class="languages-titles">
+											<th></th>
+											<th></th>
+											<th>Edit level</th>
+											<th>Edit usage</th>
+											<th>Edit price</th>
+											<th>Delete</th>
+											<th>Create/Update</th>
+									</tr>
+									<tr *ngFor="let lng of selectedLanguageList; index as i"  class="transactions-item">
+											<td><span  class="language-list__flags" [style.background-image]="'url(' + segmentUrl + lng.icon + ')'"></span></td>
+											<td> {{lng.languageName}}</td>
+											<td>
+												<div (click)="showLevels(lng.languageId);" class="selected-language__level">
+													<img src="assets/images/{{lng.level}}.svg" alt="">
+													<ul [ngClass]="showLevelList && lng.languageId == selectLevels ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+															<li (click)="getLevelValue(lng.languageName!, level);" 
+																			*ngFor="let level of levelList" class="common-block__item common-block__levels"
+															>
+																	<span>
+																			<img src="assets/images/{{ level }}.svg" alt="">
+																	</span>
+															</li>
+													</ul>
+												</div>
+											</td>
+											<td>
+												<div class="usage-language" (click)="showUsage(lng.languageId);" >
+													<span>{{lng.usage}}</span>
+													<ul [ngClass]="showUsageList && lng.languageId == selectUsage ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+															<li (click)="getUsageValue(lng.languageName!, usage);" 
+																			*ngFor="let usage of usageList" class="common-block__item common-block__usage"
+															>
+																<span>{{ usage }}</span>
+															</li>
+													</ul>
+												</div>
+											</td>
+											<td>
+												<div class="price-language">
+													<span (click)="showPrice(lng.languageId);">${{lng.price}}</span>
+													<input  (change)="getPriceValue(lng.languageName!, $event)" *ngIf="showPriceList && lng.languageId == selectPrice" type="number" >
+												</div>
+											</td>
+											<td>
+												<div (click)="deleteItem(i, lng.languageId)" class="selected-language__cross">
+													<button class="edit-buttons delete-button">delete</button>
+												</div>
+											</td>
+											<td>
+												<div (click)="createItem(i, lng.languageId)" *ngIf="lng.create else anotherOption">
+													<button class="edit-buttons create-button">create</button>
+												</div>
+												<ng-template  #anotherOption>
+													<div (click)="updateItem(i)" *ngIf="lng.touched">
+														<button class="edit-buttons update-button">update</button>
+													</div>
+												</ng-template>
+											</td>
+									</tr>
+							</tbody>
+						</table>
+				</div>
+			</div>
+	</div>
+</div>
+
+
+
+
+
+

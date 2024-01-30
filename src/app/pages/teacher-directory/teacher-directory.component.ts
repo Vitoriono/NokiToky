@@ -220,6 +220,7 @@ export class TeacherDirectoryComponent {
   }
 
   getTeacherInfo(teacher: Teacher) {
+    localStorage.removeItem('duringLogging');
     this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
   }
 }
