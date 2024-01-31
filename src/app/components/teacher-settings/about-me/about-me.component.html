@@ -14,15 +14,17 @@
 </div>
 <div class="settings-item__container">
 	<h3 class="title">Choose you country</h3>
-	<div class="form-group language-block">
+
+	<div class="form-group language-block showing-block">
 		<input (click)="showCountryList = !showCountryList" [value]="selectedCountry" placeholder="Choose for edit" readonly required  type="text" class="form-control form-item" />
 		<div class="arrow-bottom"></div>
-		<ul [ngClass]="showCountryList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+		<ul id="dropdown" class="common-block__list common-block__item">
 			<li *ngFor="let item of countryList; let i = index" class="common-block__item common-block__main">
 				<span (click)="getCountry(item.id, item.name)">{{ item.name }}</span>
 			</li>
 		</ul>
 	</div>
+
 	<form [formGroup]="form" (ngSubmit)="onSubmit(form)" novalidate action="">
 		<h3 class="title">About me (text)</h3>
 		<div *ngIf="!takenText else anotherOption">

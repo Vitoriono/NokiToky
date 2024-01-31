@@ -3,19 +3,16 @@
 		<div class="settings-item__container">
 				<div class="settings-item__inner">
 						<h3 class="title">Language taught</h3>
-						<div class="form-group language-block">
+						<div class="form-group language-block showing-block">
 							<input (click)="showLanguageList = !showLanguageList" [value]="selectedLanguage" placeholder="Choose language" readonly required  id="text" type="text" class="form-control form-item" />
-							<div class="language-block__arrow-bottom edu-arrow"></div>
-									<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+							<div class="language-block__arrow-bottom edu-arrow "></div>
+									<ul id="dropdown" class="common-block__list common-block__item">
 											<li *ngFor="let item of languageList;" class="common-block__item common-block__main">
 													<span (click)="setLanguage(item.name, item.id, item.icon)">{{ item.name }}</span>
 											</li>
 									</ul>
-					</div>
-					<span (click)="getLanguageValue()" 
-								[ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" 
-											class="form-link"
-					>
+						</div>
+						<span (click)="getLanguageValue()" [ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" class="form-link" >
 						Add language
 					</span>
 						<table class="languages-table">
@@ -33,10 +30,10 @@
 											<td><span  class="language-list__flags" [style.background-image]="'url(' + segmentUrl + lng.icon + ')'"></span></td>
 											<td> {{lng.languageName}}</td>
 											<td>
-												<div (click)="showLevels(lng.languageId);" class="selected-language__level">
+												<div (mouseover)="showLevelItems(i)" (mouseout)="hideLevelItems(i)"  class="selected-language__level">
 													<img src="assets/images/{{lng.level}}.svg" alt="">
-													<ul [ngClass]="showLevelList && lng.languageId == selectLevels ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-															<li (click)="getLevelValue(lng.languageName!, level);" 
+													<ul id="{{i}}-lng" class="invisible-block">
+															<li (click)="getLevelValue(lng.languageName!, level, i);" 
 																			*ngFor="let level of levelList" class="common-block__item common-block__levels"
 															>
 																	<span>
@@ -47,11 +44,11 @@
 												</div>
 											</td>
 											<td>
-												<div class="usage-language" (click)="showUsage(lng.languageId);" >
+												<div class="usage-language" (mouseover)="showUsageItems(i)" (mouseout)="hideUsageItems(i)" >
 													<span>{{lng.usage}}</span>
-													<ul [ngClass]="showUsageList && lng.languageId == selectUsage ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
-															<li (click)="getUsageValue(lng.languageName!, usage);" 
-																			*ngFor="let usage of usageList" class="common-block__item common-block__usage"
+													<ul id="{{i}}-usg" class="invisible-block">
+															<li (click)="getUsageValue(lng.languageName!, usage, i);" 
+																			*ngFor="let usage of usageList" class="usage-block__item usage-block__usage"
 															>
 																<span>{{ usage }}</span>
 															</li>

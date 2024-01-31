@@ -5,6 +5,7 @@ import { SelectedLanguage } from 'src/app/interfaces/teacher-settings.interfaces
 import { segmentImgsUrl } from 'src/environments/environment';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 
 @Component({
   selector: 'app-languages-taught',
@@ -15,10 +16,13 @@ export class LanguagesTaughtComponent {
 
   constructor (
     private currentTeacherService: CurrentTeacherService,
-    private alertService: AlertService
+    private alertService: AlertService,
+    private teacherTegistartion: TeacherRegistrationService
   ) { }
 
   ngOnInit(): void {
+    this.teacherTegistartion.showOrHideList();
+
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
       let languageValue = value.languages;
       let keys = ['languageId', 'languageName', 'slug', 'icon', 'price', 'level', 'usage'];
@@ -68,22 +72,28 @@ export class LanguagesTaughtComponent {
     }
   }
 
-  getLevelValue(language: string, level: string) {
+  getLevelValue(language: string, level: string, i: number) {
     this.selectedLanguageList.find((elem) => {
       if (elem.languageName === language) {
         elem.level = level;
         elem.touched = true;
       }
     });
+
+    let elem = document.getElementById(`${i}-lng`);
+    (elem as any).classList.add('invisible-block');
   }
 
-  getUsageValue(language: string, usage: string) {
+  getUsageValue(language: string, usage: string, i: number) {
     this.selectedLanguageList.find((elem) => {
       if (elem.languageName === language) {
         elem.usage = usage;
         elem.touched = true;
       }
     });
+
+    let elem = document.getElementById(`${i}-usg`);
+    (elem as any).classList.add('invisible-block');
   }
 
   getPriceValue(language: string, event: any) {
@@ -99,6 +109,29 @@ export class LanguagesTaughtComponent {
     this.showLevelList = !this.showLevelList;
     this.selectLevels = id;
   }
+
+  showLevelItems(i: any) {
+    let elem = document.getElementById(`${i}-lng`);
+    (elem as any).classList.remove('invisible-block');
+    (elem as any).classList.add('language-block__list');
+  } 
+  
+  hideLevelItems(i: any) {
+    let elem = document.getElementById(`${i}-lng`);
+    (elem as any).classList.add('invisible-block');
+  }
+
+  showUsageItems(i: number) {
+    let elem = document.getElementById(`${i}-usg`);
+    (elem as any).classList.remove('invisible-block');
+    (elem as any).classList.add('usage-block__list');
+  } 
+  
+  hideUsageItems(i: number) {
+    let elem = document.getElementById(`${i}-usg`);
+    (elem as any).classList.add('invisible-block');
+  }
+
 
   showUsage(id: any) {
     this.showUsageList = !this.showUsageList;

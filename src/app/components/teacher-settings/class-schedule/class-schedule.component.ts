@@ -53,8 +53,8 @@ export class ClassScheduleComponent {
   showFinishList!: boolean; 
   showDeleteItem!: boolean; 
   
-  startTime: string = '';
-  finishTime: string = '';
+  startTime: string = '12:00';
+  finishTime: string = '13:00';
 
   indexStartTime!: number;
   indexScheduleItem!: number;
@@ -97,6 +97,7 @@ export class ClassScheduleComponent {
   }
 
   ngOnInit(): void {
+    this.teacherRegistrationService.showOrHideList();
     this.getSheduleList();
     this.resizeWindow = window.screen.width;
   }
@@ -104,10 +105,12 @@ export class ClassScheduleComponent {
   getStartTime(time: string, index: number){
     this.startTime = time;
     this.indexStartTime = ++index;
+
+
   }
 
   getFinishTime(time: string){
-    this.finishTime = time
+    this.finishTime = time;
   }
 
   invokeSelector(index: number){

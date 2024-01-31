@@ -3,20 +3,22 @@
 	<div class="basic-filters">
 		<div #baseFilter class="basic-filters_block">
 			<span class="basic-filters_label">I want to learn</span>
-			<div class="basic-filters__mobile">
-				<div [style.border-radius]="showLanguageList ? '10px 10px 0 0' : ''"
-					[style.width]="showDropDownList ? '100%' : ''" class="basic-filters_block-content learn-input">
+			<div class="basic-filters__mobile showing-block">
+				<div
+					[style.width]="showDropDownList ? '100%' : ''" class="basic-filters_block-content learn-input border-input">
 					<span class="basic-filters_select">{{ languageItem }}</span>
-					<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__position-basic'] : 'invisible-block'">
+
+					<ul id="dropdown" class="common-block__list common-block__position-basic">
 						<li *ngFor="let language of languageList" class="common-block__item">
 							<span (click)="setLanguageItem(language.name, language.id)">
 								{{ language.name }}
 							</span>
 						</li>
 					</ul>
+
 					<div (click)="getLanguageList()" class="filters__img-container">
-						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-							[ngClass]="{'rotate': showLanguageList}" />
+						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate"
+							 />
 					</div>
 				</div>
 				<button [style.display]="showDropDownList ? 'none' : ''" (click)="dropDownList()" class="filters-dropdown">
@@ -24,14 +26,13 @@
 			</div>
 		</div>
 		<div
-			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__second']  : ['hide-filters', 'hide-filters__second']"
-			class="basic-filters_block">
+			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__second'] : ['hide-filters', 'hide-filters__second']"
+			class="basic-filters_block showing-block">
 			<span class="basic-filters_label">Price per lesson</span>
-			<div [style.border-radius]="showPriceList ? '10px 10px 0 0' : ''"
-				class="basic-filters_block-content basic-filters_block-mobile">
+			<div 
+				class="basic-filters_block-content basic-filters_block-mobile border-input">
 				<span class="basic-filters_select">{{ priceItem }}</span>
-				<div *ngIf="resizeWindow <= 377"
-					[ngClass]="showPriceList ? ['common-block__list', 'price-filter'] : 'invisible-block'">
+				<div id="dropdown" class="common-block__list price-filter mobile-pricelist">
 					<span class="price-filter__title">50 UAH - 1100 UAH</span>
 					<div class="price-scale">
 						<img class="price-scale__black" src="assets/images/black_circle.svg" alt="">
@@ -39,8 +40,7 @@
 						<img class="price-scale__red" src="assets/images/red_circle.svg" alt="">
 					</div>
 				</div>
-				<ul *ngIf="resizeWindow > 377"
-					[ngClass]="showPriceList ? ['common-block__list', 'common-block__position-basic'] : 'invisible-block'">
+				<ul id="dropdown" class="common-block__list common-block__position-basic desctop-pricelist">
 					<li *ngFor="let price of priceList" class="common-block__item">
 						<span (click)="setPriceItem(price)">
 							{{ price }}
@@ -48,19 +48,18 @@
 					</li>
 				</ul>
 				<div (click)="getPriceList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-						[ngClass]="{'rotate': showPriceList}" />
+					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
 				</div>
 			</div>
 		</div>
 		<div
 			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__third']  : ['hide-filters', 'hide-filters__third']"
-			class="basic-filters_block">
+			class="basic-filters_block showing-block">
 			<span class="basic-filters_label">Country of birth</span>
-			<div [style.border-radius]="showCountryList ? '10px 10px 0 0' : ''"
-				class="basic-filters_block-content basic-filters_block-mobile">
+			<div
+				class="basic-filters_block-content basic-filters_block-mobile border-input">
 				<span class="basic-filters_select">{{ countryItem }}</span>
-				<ul [ngClass]="showCountryList ? ['common-block__list', 'common-block__position-basic'] : 'invisible-block'">
+				<ul id="dropdown" class="common-block__list common-block__position-basic">
 					<li *ngFor="let country of countryList" class="common-block__item">
 						<span (click)="setCountryItem(country)">
 							{{ country }}
@@ -68,19 +67,17 @@
 					</li>
 				</ul>
 				<div (click)="getCountryList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-						[ngClass]="{'rotate': showCountryList}" />
+					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate"/>
 				</div>
 			</div>
 		</div>
 		<div
 			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__fourth']  : ['hide-filters', 'hide-filters__fourth']"
-			class="basic-filters_block">
+			class="basic-filters_block showing-block">
 			<span class="basic-filters_label">I'm available</span>
-			<div [style.border-radius]="showAvailableList ? '10px 10px 0 0' : ''"
-				class="basic-filters_block-content basic-filters_block-mobile">
+			<div class="basic-filters_block-content basic-filters_block-mobile border-input">
 				<span class="basic-filters_select">{{ availableItem }}</span>
-				<ul [ngClass]="showAvailableList ? ['common-block__list', 'common-block__position-basic'] : 'invisible-block'">
+				<ul id="dropdown" class="common-block__list common-block__position-basic">
 					<li *ngFor="let time of availableList" class="common-block__item">
 						<span (click)="setAvailableItem(time)">
 							{{ time }}
@@ -88,67 +85,63 @@
 					</li>
 				</ul>
 				<div (click)="getAvailableList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-						[ngClass]="{'rotate': showAvailableList}" />
+					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
 				</div>
 			</div>
 		</div>
-		<!-- basic-filters -->
 	</div>
 	<div [ngClass]="showDropDownList ? ['show-filters', 'show-filters__fifth']  : ['hide-filters', 'hide-filters__fifth']"
 		class="secondary-filters_block">
 		<div class="secondary-filters-container">
-			<span class="basic-filters_label mobile-label">Specialities</span>
-			<div [style.border-radius]="showSpecialityList ? '10px 10px 0 0' : ''" class="secondary-filters_block-content ">
-				<span class="basic-filters_select">{{ specialityItem }}</span>
-				<ul
-					[ngClass]="showSpecialityList ? ['common-block__list', 'common-block__position-secondary'] : 'invisible-block'">
-					<li *ngFor="let speciality of specialityList" class="common-block__item">
-						<span (click)="setSpecialityItem(speciality)">
-							{{ speciality }}
-						</span>
-					</li>
-				</ul>
-				<div (click)="getSpecialityList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-						[ngClass]="{'rotate': showSpecialityList}" />
+			<div class="showing-block">
+				<span class="basic-filters_label mobile-label">Specialities</span>
+				<div class="secondary-filters_block-content border-input">
+					<span class="basic-filters_select">{{ specialityItem }}</span>
+					<ul id="dropdown" class="common-block__list common-block__position-secondary">
+						<li *ngFor="let speciality of specialityList" class="common-block__item">
+							<span (click)="setSpecialityItem(speciality)">
+								{{ speciality }}
+							</span>
+						</li>
+					</ul>
+					<div (click)="getSpecialityList()" class="filters__img-container">
+						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate"/>
+					</div>
 				</div>
 			</div>
-			<span class="basic-filters_label mobile-label">Also speaks</span>
-			<div [style.border-radius]="showAlsoSpeaksList ? '10px 10px 0 0' : ''"
-				class="also-speaks-block-content secondary-filters_block-content ">
-				<span class="basic-filters_select">{{ alsoSpeaksItem }}</span>
-				<ul
-					[ngClass]="showAlsoSpeaksList ? ['common-block__list', 'common-block__position-secondary'] : 'invisible-block'">
-					<li *ngFor="let alsoSpeaks of alsoSpeaksList" class="common-block__item">
-						<span (click)="setAlsoSpeaksItem(alsoSpeaks)">
-							{{ alsoSpeaks }}
-						</span>
-					</li>
-				</ul>
-				<div (click)="getAlsoSpeaksList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-						[ngClass]="{'rotate': showAlsoSpeaksList}" />
+			<div class="showing-block">
+				<span class="basic-filters_label mobile-label">Also speaks</span>
+				<div class="also-speaks-block-content secondary-filters_block-content border-input">
+					<span class="basic-filters_select">{{ alsoSpeaksItem }}</span>
+					<ul id="dropdown" class="common-block__list common-block__position-secondary">
+						<li *ngFor="let alsoSpeaks of alsoSpeaksList" class="common-block__item">
+							<span (click)="setAlsoSpeaksItem(alsoSpeaks)">
+								{{ alsoSpeaks }}
+							</span>
+						</li>
+					</ul>
+					<div (click)="getAlsoSpeaksList()" class="filters__img-container">
+						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
+					</div>
 				</div>
 			</div>
-			<span class="basic-filters_label mobile-label">More</span>
-			<div [style.border-radius]="showMoreInfoList ? '10px 10px 0 0' : ''"
-				class="more-block-content secondary-filters_block-content ">
-				<span class="basic-filters_select">{{ moreInfoItem }}</span>
-				<ul
-					[ngClass]="showMoreInfoList ? ['common-block__list', 'common-block__position-secondary'] : 'invisible-block'">
-					<li *ngFor="let moreInfo of moreInfoList" class="common-block__item">
-						<span (click)="setMoreInfoItem(moreInfo)">
-							{{ moreInfo }}
-						</span>
-					</li>
-				</ul>
-				<div (click)="getMoreInfoList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img"
-						[ngClass]="{'rotate': showMoreInfoList}" />
+			<div class="showing-block">
+				<span class="basic-filters_label mobile-label">More</span>
+				<div class="more-block-content secondary-filters_block-content border-input">
+					<span class="basic-filters_select">{{ moreInfoItem }}</span>
+					<ul
+						class="common-block__list common-block__position-secondary">
+						<li *ngFor="let moreInfo of moreInfoList" class="common-block__item">
+							<span (click)="setMoreInfoItem(moreInfo)">
+								{{ moreInfo }}
+							</span>
+						</li>
+					</ul>
+					<div (click)="getMoreInfoList()" class="filters__img-container">
+						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
+					</div>
 				</div>
 			</div>
-			<!-- secondary-filters-container -->
 		</div>
 		<div [ngClass]="showDropDownList ? ['show-filters', 'show-filters__first'] : ['hide-filters','hide-filters__first']"
 			class="input-container">
@@ -156,7 +149,5 @@
 			<input [formControl]="searchForm" type="text" class="search form-control" placeholder="Search by name" />
 		</div>
 		<button (click)="applyFilter()" class="apply-btn">Apply filters</button>
-		<!-- secondary-filters_block -->
 	</div>
-	<!-- filter-block -->
 </div>

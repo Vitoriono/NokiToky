@@ -1,10 +1,10 @@
 <div class="settings-item__container">
 	<div class="settings-item__inner">
 		<h3 class="title">Education</h3>
-		<div class="form-group language-block">
+		<div class="form-group language-block showing-block">
 			<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
 			<div class="language-block__arrow-bottom edu-arrow"></div>
-				<ul [ngClass]="showUniversityList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+				<ul id="dropdown" class="common-block__list common-block__item">
 					<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
 							<span (click)="getEducation(i, item.university, modalEducationTemplate)">{{ item.university }}</span>
 					</li>

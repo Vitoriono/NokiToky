@@ -58,8 +58,8 @@ export class AvailabilityComponent {
   showFinishList!: boolean; 
   showDeleteItem!: boolean; 
   
-  startTime: string = '';
-  finishTime: string = '';
+  startTime: string = '12:00';
+  finishTime: string = '13:00';
 
   indexStartTime!: number;
   indexScheduleItem!: number;
@@ -92,6 +92,7 @@ export class AvailabilityComponent {
   }
 
   ngOnInit(): void {
+    this.teacherRegistrationService.showOrHideList();
     this.setSheduleValue(); 
     this.resizeWindow = window.screen.width;
   }

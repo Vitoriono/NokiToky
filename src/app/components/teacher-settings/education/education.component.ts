@@ -45,6 +45,9 @@ export class EducationComponent {
   }
 
   ngOnInit(): void {
+    this.teacherRegistrationService.showOrHideList();
+
+
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
       this.educationList = value.educations;
     })
