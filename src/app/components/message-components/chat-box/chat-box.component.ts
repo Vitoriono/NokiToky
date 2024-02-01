@@ -54,14 +54,24 @@ export class ChatBoxComponent {
     return `${new Date().getHours()}:${new Date().getMinutes()}`
   }
 
+  moveScroll() {
+    let chatArea = document.querySelector('.chat-area');
+    chatArea?.scrollTo({
+      top: chatArea.scrollHeight,
+      behavior: "smooth"
+    })
+  }
+
   receiveMessage() {
     this.connection.on('ReceiveMessage', (message) => {
       console.log('createdMessage', message);
       
       if(this.authUserId.id === message.senderId){
-        this.chatList.push({...message, incoming: false })
+        this.chatList.push({...message, incoming: false });
+        this.moveScroll();
       } else {
-        this.chatList.push({...message, incoming: true })
+        this.chatList.push({...message, incoming: true });
+        this.moveScroll();
       }
     });
   }
@@ -72,8 +82,10 @@ export class ChatBoxComponent {
       this.subcribeToConnect(chat.conversationId);
       this.compareArr.push(chat.conversationId);
       
-      if(this.compareArr.length == 2){
-        this.unsubscribeFromConnect(this.compareArr[0])
+      if(this.compareArr[0] == this.compareArr[1]){
+        this.compareArr.pop();
+      } else if(this.compareArr.length == 2 && this.compareArr[0] !== this.compareArr[1]){
+        this.unsubscribeFromConnect(this.compareArr[0]);
         this.compareArr.shift();
       }
     })

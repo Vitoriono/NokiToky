@@ -27,8 +27,7 @@ export class CertificatesComponent {
     
     getCurrentTeacher() {
       this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-        this.currentTeacher = value.certificates;
-        
+        this.currentTeacher = value.certificates.reverse();
       })
     }
     
@@ -49,17 +48,17 @@ export class CertificatesComponent {
   loading: boolean = false;
 
 
-  deleteCertificate(item: any){
+  deleteCertificate(item: any, event: MouseEvent){
     this.currentTeacherService.deleteCertificatesItem(item.id)
         .subscribe(() => {
-          this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
-            this.currentTeacher = value.certificates;
-          })
+          this.getCurrentTeacher();
         }); 
+    event.stopPropagation();
   }
 
-  fullScreen(item: any) {
+  fullScreen(item: any, event: MouseEvent) {
     window.open(item.certificateFile, "_blank");
+    event.stopPropagation();
   }
 
   closeSettingsModals() {
@@ -138,6 +137,7 @@ export class CertificatesComponent {
 
       this.currentTeacherService.updateCertificatesItem ({id: this.selectedCertificate.id, ...updatedCertificate})
         .subscribe(() => {
+          this.getCurrentTeacher();
           this.closeSettingsModals();
         })    
     } else {
@@ -147,6 +147,7 @@ export class CertificatesComponent {
             type: this.alertTypes.success,
             text: 'Certificat updated successfully' ,
           });
+          this.getCurrentTeacher();
           this.closeSettingsModals();
         }) 
     }

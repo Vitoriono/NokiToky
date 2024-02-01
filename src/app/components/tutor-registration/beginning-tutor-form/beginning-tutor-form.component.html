@@ -2,27 +2,29 @@
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<form class="form-group" novalidate>
 		<h4>Fill the data</h4>
-		<div class="country-block">
-			<label class="label" for="country">Country</label>
-			<input [value]="selectedCountry" readonly required 
-						 id="text" 
-						 type="text" class="form-control form-item" 
-			/>
-			<div (click)="showCountryList = !showCountryList" class="arrow-bottom" ></div>
-				<ul [ngClass]="showCountryList ? ['common-block__list', 'common-block__item'] : 'invisible-block'"  >
+		<label class="label" for="country">Country</label>
+		<div class="showing-block">
+			<input  [value]="selectedCountry" readonly required 
+							id="text" 
+							type="text" class="form-control form-item" 
+				/>
+				<div class="arrow-bottom" ></div>
+				<ul id="dropdown" class="common-block__list common-block__item">
 					<li *ngFor="let country of countryList; index as i" class="common-block__item">
 						<span (click)="setCountry(country.name, country.id)">{{ country.name }}</span>
 					</li>
 				</ul>
 		</div>
-		<div class="language-block">
-			<label class="label" for="language">Language</label>
-			<input [value]="selectedLanguage" readonly required 
-				    id="text" 
-					type="text" class="form-control form-item" 
-			/>
-			<div (click)="showLanguageList = !showLanguageList" class="arrow-bottom"></div>
-			<ul [ngClass]="showLanguageList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+		<label  class="label" for="language">Language</label>
+		<div class="showing-block">
+			
+				<input [value]="selectedLanguage" readonly required 
+						id="text" 
+						type="text" class="form-control form-item" 
+				/>
+				<div class="arrow-bottom"></div>
+			
+			<ul id="dropdown" class="common-block__list common-block__item">
 				<li *ngFor="let lng of languageList; index as i" class="common-block__item">
 					<span (click)="setLanguage(lng.name, lng.id, lng.icon)">{{ lng.name }}</span>
 				</li>
@@ -36,7 +38,6 @@
 		</span>
 		<ul class="selected-language" *ngFor="let lng of selectedLanguageList; index as i">
 			<li id="flag">
-				<!-- <img class="selected-language__flag" src="assets/images/{{ lng.languageName }}.svg" alt=""> -->
 				<span  class="flags" [style.background-image]="'url(' + lng.icon + ')'"></span>
 			</li>
 			<li id="language-name">
@@ -46,11 +47,11 @@
 				<img src="assets/images/{{lng.level}}.svg" alt="">
 			</li>
 			<ng-template #anotherOption>
-				<li (click)="showLevels(i);" class="selected-language__level">
+				<li  (mouseover)="showsHover(i)" (mouseout)="showsOut(i)" class="selected-language__level">
 					<span class="form-link ">{{ languageLevelText }}</span>
-					<ul [ngClass]="i == itemId ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+					<ul id="{{i}}" class="invisible-block">
 						<li (click)="getLevelValue(lng.languageName!, level);" 
-								*ngFor="let level of levelList" class="common-block__item"
+								*ngFor="let level of levelList" class="language-block__item"
 						>
 							<span >
 								<img src="assets/images/{{ level }}.svg" alt="">
@@ -63,14 +64,16 @@
 				<img src="assets/images/delete_cross.svg" alt="">
 			</li>
 		</ul>
-		<div class="teaching-block">
-			<label [ngClass]="selectedLanguageList.length > 0 ? 'teaching-label' : 'label'" for="teaching">
-				Language for teaching
-			</label>
-			<input [value]="selectedTeaching" readonly required  id="text" type="text"
-				class="form-control form-item" placeholder="Add language before selecting"/>
-			<div (click)="showTeachingList = !showTeachingList" class="arrow-bottom"></div>
-			<ul [ngClass]="showTeachingList ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+		<label [ngClass]="selectedLanguageList.length > 0 ? 'teaching-label' : 'label'" for="teaching">
+			Language for teaching
+		</label>
+		<div class="showing-block">
+			<div class="show-teaching">
+				<input [value]="selectedTeaching" readonly required  id="text" type="text"
+					class="form-control form-item" placeholder="Add language before selecting"/>
+				<div class="arrow-bottom"></div>
+			</div>
+			<ul id="dropdown" class="common-block__list common-block__item">
 				<li *ngFor="let teach of selectedLanguageList; index as i" class="common-block__item">
 					<span (click)="setTeaching(teach.languageName!, teach.languageId)">{{ teach.languageName }}</span>
 				</li>

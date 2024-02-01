@@ -107,6 +107,8 @@ export class BeginningTutorFormComponent {
   }
 
   ngOnInit(): void {
+    this.teacherRegistrationService.showOrHideList();
+    
     this.currentTeacher.getCoutriesAll()
       .subscribe(countries => {
         this.countryList = countries
@@ -161,8 +163,23 @@ export class BeginningTutorFormComponent {
 
   itemId!: number;
 
+  showLevel: boolean = false
+
   showLevels(id: number) {
     this.itemId = id;
+    this.showLevelList = !this.showLevelList;
+  }
+  
+  showsHover(i: any) {
+    let elem = document.getElementById(`${i}`);
+    (elem as any).classList.remove('invisible-block');
+    (elem as any).classList.add('language-block__list');
+    (elem as any).classList.add('language-block__item');
+  }
+
+  showsOut(i: any) {
+    let elem = document.getElementById(`${i}`);
+    (elem as any).classList.add('invisible-block');
   }
 
   deleteItem(i: number, languageName: any) {

@@ -2,6 +2,7 @@ import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 import { Teacher } from 'src/app/interfaces/teacher.interfaces';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TeachersService } from 'src/app/services/teachers.service';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { baseURL } from 'src/environments/environment';
@@ -14,7 +15,8 @@ import { baseURL } from 'src/environments/environment';
 export class FiltersBlockComponent {
    constructor(
     private teacherServ: TeachersService, 
-    private sharedService: SharedService
+    private sharedService: SharedService,
+    private teacherRegistrateService: TeacherRegistrationService
   ) {}
 
    @ViewChild('baseFilter', { static: true }) baseFilter!: ElementRef  | undefined;
@@ -161,6 +163,8 @@ export class FiltersBlockComponent {
   }
 
   ngOnInit(): void {
+    this.teacherRegistrateService.showOrHideList();
+    
     this.sharedService.getAllLanguages().subscribe((language) => {
       this.languageList = language;
     });

@@ -53,6 +53,8 @@ export class AboutMeComponent {
   }
 
   ngOnInit(): void {
+    this.teacherRegistrationService.showOrHideList();
+
     this.currentTeacherService.getCurrentTeacherSettings()
       .subscribe(value => {
         this.savedFile = value.video;

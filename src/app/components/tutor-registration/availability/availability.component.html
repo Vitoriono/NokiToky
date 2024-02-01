@@ -24,27 +24,24 @@
 			</div>
 			<div class="button-block__vertical-border"></div>
 			<div *ngIf="showSelector" [ngStyle]="{ 'margin-top': selectorY + 'px' }" class="time-selector">
-				<div (click)="showStartList = !showStartList" class="time-selector__select-block ">
+				<div (click)="showStartList = !showStartList" class="time-selector__select-block showing-block">
 					<span class="time-selector__select-item">{{startTime | slice:0:2}}</span>
-
-					<ul class="time-selector__dropdown-time" 
-							[ngClass]="showStartList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+					<ul id="dropdown" class="time-selector__dropdown-time time-block__list time-block__item">
 						<li (click)="getStartTime(time, indexStartItem); !showStartList = showStartList" 
-						    *ngFor="let time of timeList; let indexStartItem = index" class="common-block__item"
+						    *ngFor="let time of timeList; let indexStartItem = index" class="time-block__item"
 						>
-							<span>
+							<span class="time-block__item-times">
 								{{time}}
 							</span>
 						</li>
 					</ul>
 				</div>
-				<div (click)=" showFinishList = !showFinishList" class="time-selector__select-block">
+				<div (click)=" showFinishList = !showFinishList" class="time-selector__select-block showing-block">
 					<span class="time-selector__select-item">{{finishTime | slice:0:2}}</span>
-					<ul class="time-selector__dropdown-time"
-						[ngClass]="showFinishList == true ? ['common-block__list', 'common-block__item'] : 'invisible-block'">
+					<ul id="dropdown" class="time-selector__dropdown-time time-block__list time-block__item">
 						<li (click)="getFinishTime(time); !showFinishList = showFinishList"
-							*ngFor="let time of timeList | slice:indexStartTime" class="common-block__item">
-							<span>
+							*ngFor="let time of timeList | slice:indexStartTime" class="time-block__item">
+							<span class="time-block__item-times">
 								{{time}}
 							</span>
 						</li>

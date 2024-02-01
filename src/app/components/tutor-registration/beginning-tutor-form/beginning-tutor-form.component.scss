@@ -47,25 +47,21 @@
   position: relative;
 }
 
-.country-block,
-.language-block,
-.teaching-block {
-  div:after {
-    @include arrow-bottom;
-  }
-}
-
-.teaching-block > input::placeholder {
+.show-teaching > input::placeholder {
   color: red;
   font-size: 13px;
   font-style: italic;
   opacity: 0.5;
 }
 
-.country-block:active,
-.language-block:active,
-.teaching-block:active {
-  div:after {
+.showing-block {
+  .arrow-bottom:after {
+    @include arrow-bottom;
+  }
+}
+
+.showing-block:active {
+  .arrow-bottom:after {
     background-image: $rose-arrow-bottom;
   }
 }
@@ -97,15 +93,15 @@
 .common-block {
   &__list {
     position: absolute;
-    visibility: visible;
+    visibility: hidden;
     max-width: 62%;
     padding: 0;
     margin: 0;
-    opacity: 1;
+    transition: all 0.3s;
+    opacity: 0;
     right: 0;
     left: 6%;
     z-index: 2;
-    transition: all 0.5s;
     background-color: $white-color;
     box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
   }
@@ -128,6 +124,17 @@
     background-color: $extra-light-grey-color;
     color: $rose-color;
   }
+}
+
+.showing-block:hover .common-block__list {
+  visibility: visible;
+  opacity: 1;
+}
+
+
+.hides {
+  visibility: hidden;
+  opacity: 0;
 }
 
 .invisible-block {
@@ -164,3 +171,38 @@
 #language-name {
   margin-right: 12px;
 }
+
+.language-block {
+  &__list {
+    position: absolute;
+    max-width: 62%;
+    padding: 0;
+    margin: 0;
+    transition: all 0.3s;
+    right: 0;
+    left: 6%;
+    z-index: 2;
+    background-color: $white-color;
+    box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
+  }
+
+  &__item > span {
+    display: block;
+    padding: 8px 20px;
+    font-weight: $body-weight-text;
+    font-size: $body-size-text;
+    line-height: $body-line-height;
+    color: $grey-color;
+    cursor: pointer;
+  }
+
+  &__item:hover > span {
+    background-color: $extra-light-grey-color;
+  }
+
+  &__item:active > span {
+    background-color: $extra-light-grey-color;
+    color: $rose-color;
+  }
+}
+

@@ -14,6 +14,7 @@ import { CurrentUserService } from 'src/app/services/current-user.service';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.interfaces';
 import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
+import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 
 @Component({
   selector: 'app-header',
@@ -29,6 +30,7 @@ export class HeaderComponent {
     private authService: AuthService,
     private router: Router,
     private currentUserService: CurrentUserService,
+    private teacherRegistration: TeacherRegistrationService
     ) {
       this.store$
         .select(selectCurrentUser)
@@ -63,7 +65,9 @@ export class HeaderComponent {
     this.mobMenuBgVisible = !this.mobMenuBgVisible;
   }
 
-  ngOnInit(){}
+  ngOnInit(){
+    this.teacherRegistration.showOrHideList();
+  }
   
   toggleSubMenu(menuItem: string) {
     if (this.showSubMenu === menuItem) {

@@ -44,10 +44,15 @@ export class EducationComponent {
     { validators: groupValidator });
   }
 
-  ngOnInit(): void {
+  getCurrentTeacher() {
     this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
       this.educationList = value.educations;
     })
+  }
+
+  ngOnInit(): void {
+    this.teacherRegistrationService.showOrHideList();
+    this.getCurrentTeacher();
     this.initForm(); 
   }
 
@@ -82,6 +87,12 @@ export class EducationComponent {
     this.form.reset({start: '', finish: ''});
   }
 
+  afterChanged() {
+    this.selectedUniversity = 'Choose for edit';
+    this.getCurrentTeacher();
+    this.closeSettingsModals();
+  }
+
   updateEducation() {
     this.form.value.start = this.teacherRegistrationService.formateDate(this.form.value.start);
     this.form.value.finish = this.teacherRegistrationService.formateDate(this.form.value.finish);
@@ -97,7 +108,7 @@ export class EducationComponent {
           type: this.alertTypes.success,
           text: 'Education updated successfully' ,
         });
-        this.closeSettingsModals();
+        this.afterChanged();
       })
   }
 
@@ -107,7 +118,7 @@ export class EducationComponent {
     if (this.selectedEducation && form.valid) {
       this.currentTeacherService.deleteEducationItem(+this.selectedEducation.id)
         .subscribe(() => {
-          this.closeSettingsModals();
+          this.afterChanged();
         });       
     } else if(!this.selectedEducation && form.valid) {
       form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
@@ -119,7 +130,7 @@ export class EducationComponent {
             type: this.alertTypes.success,
             text: 'Education saved successfully',
           });
-          this.closeSettingsModals();
+          this.afterChanged();
       }); 
     }
   }

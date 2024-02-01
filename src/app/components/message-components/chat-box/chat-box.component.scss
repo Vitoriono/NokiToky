@@ -35,7 +35,7 @@
   font-weight: $body-weight-text;
   line-height: $subtitle-line-height;
   overflow-y: auto;
-  padding-top: 18px;
+  padding: 18px 0 70px 0;
   height: 724px;
 
   &::-webkit-scrollbar {
@@ -69,6 +69,7 @@
   &__inner-text {
     margin-right: 10px;
     max-width: 325px;
+    overflow-wrap: break-word;
   }
 }
 

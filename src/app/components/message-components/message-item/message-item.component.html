@@ -2,7 +2,7 @@
   <div *ngFor="let item of contacts; 
     index as i" (click)="onSelectItem(item)" [class.active]="item == activeItem" class="item-container">
     <section class="inner-container">
-      <div class="avatar" [style.background-image]="'url(' + item.icon + ')'" ></div>
+    <div class="avatar" [style.background-image]="'url(' + item.icon + ')'" ></div>
       <div class="inner-container__text">
         <div class="inner-container__text-name">
           <span>{{ item.receiverName }}</span>

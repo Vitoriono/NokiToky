@@ -126,6 +126,32 @@ export class TeacherRegistrationService {
     }
   }
 
+  showOrHideList() {
+    document.querySelectorAll('#dropdown').forEach(item => {
+      document.addEventListener('click', (e) => {
+        const click = e.composedPath().includes(item as any);
+
+        if(click){
+          (item as any).classList.add('invisible-block');
+        } else {
+          (item as any).classList.remove('invisible-block');
+        }
+        
+        document.querySelectorAll('.showing-block').forEach(elem => {
+          document.addEventListener('mousemove', (e) => {
+            const hover = e.composedPath().includes(elem as any);
+      
+            if(hover)
+              (item as any).classList.remove('invisible-block');
+            })
+        })
+      })
+    });
+  }
+
+
+
+
   private handleError(error: HttpErrorResponse) {
     return throwError(() => new Error(`${error.status}, ${error.statusText}`));
   }

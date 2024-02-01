@@ -78,14 +78,16 @@ img {
   position: absolute;
   display: flex;
   align-items: center;
-  right: 10px;
+  left: 162px;
   width: 208px;
   height: 54px;
   padding-right: 4px;
   border-radius: 5px;
-  background-color: $extra-light-grey-color;
+  background-color: #e9eaea;
 
-  @media (max-width: 425px) {
+  @media (max-width: 480px) {
+		width: 170px;
+		height: 41px;
     right: 0px;
   }
 
@@ -101,7 +103,13 @@ img {
     background-position: center center;
     background-size: contain;
     cursor: pointer;
-  }
+
+		@media (max-width: 480px) {
+			top: 40%;
+    	left: 63px;
+    	height: 10px;
+		}
+	}
 
   &__dropdown-time {
     width: 75px;
@@ -112,10 +120,11 @@ img {
 
   &__select-block {
     position: relative;
-    width: 61px;
-    height: 34px;
+    width: 30%;
+    height: 63%;
     margin: 0 6px 0 10px;
     border-radius: 5px;
+    border: 1px solid $grey-color;
     background: $white-color;
     margin: 0 6px 0 10px;
 
@@ -132,14 +141,21 @@ img {
       background-size: contain;
       cursor: pointer;
       opacity: 0.5;
-    }
+
+			@media (max-width: 480px) {
+				top: 4px;
+    		left: 27px;
+    		width: 15px;
+			}
+		}
   }
 
   &__adding {
     position: relative;
-    width: 34px;
-    height: 34px;
+    width: 17%;
+    height: 63%;
     margin: 0 6px 0 10px;
+    border: 1px solid $grey-color;
     border-radius: 5px;
     background: $white-color;
 
@@ -155,6 +171,13 @@ img {
       background-position: center center;
       background-size: contain;
       cursor: pointer;
+
+			@media (max-width: 480px) {
+				top: 27%;
+				left: 22%;
+				height: 13px;
+				width: 15px;
+			}
     }
   }
 
@@ -199,22 +222,26 @@ img {
   }
 }
 
-.common-block {
+.time-block {
   &__list {
     position: absolute;
-    visibility: visible;
-    max-width: 320px;
+    visibility: hidden;
+    width: 100%;
     padding: 0;
     margin: 0;
-    opacity: 1;
-    right: 0;
-    left: 6%;
+    opacity: 0;
     z-index: 2;
     transition: all 0.5s;
-    background-color: $white-color;
+    background-color: #FFFFFF;
     box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
+    top: 99%;
+    &::-webkit-scrollbar {
+      width: 5px;               
+    }
   }
 
+
+  
   &__item > span {
     display: block;
     padding: 8px 10px;
@@ -223,6 +250,10 @@ img {
     line-height: $body-line-height;
     color: $grey-color;
     cursor: pointer;
+    
+    @media (max-width: 480px) {
+      font-size: 10px;
+    }
   }
 
   &__item:hover > span {
@@ -233,6 +264,11 @@ img {
     background-color: $extra-light-grey-color;
     color: $rose-color;
   }
+}
+
+.showing-block:hover .time-block__list {
+  visibility: visible;
+  opacity: 1;
 }
 
 .invisible-block {
