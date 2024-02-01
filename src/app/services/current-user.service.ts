@@ -9,6 +9,8 @@ import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { Store } from '@ngrx/store';
 import { catchError } from 'rxjs/operators';
 import { EMPTY } from 'rxjs';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 const USER_KEY = 'auth-user';
 
@@ -16,12 +18,14 @@ const USER_KEY = 'auth-user';
   providedIn: 'root'
 })
 export class CurrentUserService {
-
   constructor(
+    private alertService: AlertService,
     private http: HttpClient,
     private router: Router,
     private store$: Store<ChangeState>,
     ) { }
+
+  alertTypes = AlertType;
 
   checkCurentUser(){
       const storedData = sessionStorage.getItem(USER_KEY);
@@ -53,6 +57,11 @@ export class CurrentUserService {
     return this.http
       .get<UserAccountSettings>(`${baseURL}user/current`).pipe(
         catchError(error => {
+          console.error('Error fetching user settings:', error);
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          });
           return EMPTY; 
         })
       )
