@@ -59,13 +59,13 @@
             Balance:
             <span class="header-account__balance-currency">$</span>
             <span class="header-account__balance-sum">{{ currentBalance }}</span>
-          </div>
-
-          <div class="showing-block">
-
-          
-          <div class="header-account__data">
+        </div>
+        <div class="showing-block">
+        <div class="header-account__data">
             <div class="header-account__messages"></div>
+            <div *ngIf="unreadMessages != 0" class="header-account__unread message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+              <span>{{ unreadMessages }}</span>
+            </div>
             <div class="header-account__likes"></div>
             <div [style.background-image]="'url(' + avatar + ')'" 
                  class="header-account__avatar" 
@@ -73,7 +73,6 @@
             >
             </div>
           </div>
-
           <ul id="dropdown" class="header-submenu__list header-submenu__list-account hide-hover" [class.show]="accountMenuVisible">
             <li class="header-submenu__item">
               <a [routerLink]="['']">Home</a>

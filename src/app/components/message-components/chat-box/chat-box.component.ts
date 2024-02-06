@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ConversationItem, IncomingData, OutcomingData } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem } from 'src/app/interfaces/message.interfaces';
 import { MessagesService } from 'src/app/services/messages.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { urlChat } from 'src/environments/environment';
@@ -19,12 +19,13 @@ export class ChatBoxComponent {
   }
 
   form!: FormGroup;
-  chatList: Array<ConversationItem | IncomingData | OutcomingData> = [];
+  chatList: Array<ConversationItem> = [];
   private connection!: HubConnection;
   compareArr: Array<number> = [];
   currentConversation!: number;
   authUserId = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null');
-  switchContact!: Subscription
+  switchContact!: Subscription;
+  unreads!: number;
   
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
 
@@ -76,9 +77,18 @@ export class ChatBoxComponent {
     });
   }
 
+  unreadMessages(chatList: Array<ConversationItem> ) {
+    this.unreads = 0;
+    chatList.forEach(elem => {
+      elem.incoming ? this.unreads += Number(!elem.isRead) : 0;
+    })
+  }
+  
   switchingContacts() {
     this.switchContact = this.messagesService.chatValues$.subscribe((chat) => {
       this.chatList = chat.chatList
+
+      this.unreadMessages(chat.chatList);
       this.subcribeToConnect(chat.conversationId);
       this.compareArr.push(chat.conversationId);
       

@@ -7,14 +7,13 @@ import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
 import { AuthService } from 'src/app/auth-module/auth.service';
 import { Router } from '@angular/router';
-//import { ICurrentUser } from 'src/app/interfaces/current-user.interface';
 import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
 import { LogOutCurrentUser } from 'src/app/reducers/change-template/change.actions';
 import { CurrentUserService } from 'src/app/services/current-user.service';
-import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.interfaces';
 import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { MessagesService } from 'src/app/services/messages.service';
 
 @Component({
   selector: 'app-header',
@@ -30,7 +29,8 @@ export class HeaderComponent {
     private authService: AuthService,
     private router: Router,
     private currentUserService: CurrentUserService,
-    private teacherRegistration: TeacherRegistrationService
+    private teacherRegistration: TeacherRegistrationService,
+    private messagesService: MessagesService
     ) {
       this.store$
         .select(selectCurrentUser)
@@ -59,6 +59,7 @@ export class HeaderComponent {
   showSubMenu: string = '';
   accountMenuVisible: boolean = false;
   avatar: string | null | undefined;
+  unreadMessages: number = 0;
 
   toggleBurgerMenu(): void {
     this.mobMenuVisible = !this.mobMenuVisible;
@@ -67,6 +68,7 @@ export class HeaderComponent {
 
   ngOnInit(){
     this.teacherRegistration.showOrHideList();
+    this.unreadAccountMesseges();
   }
   
   toggleSubMenu(menuItem: string) {
@@ -75,6 +77,16 @@ export class HeaderComponent {
     } else {
       this.showSubMenu = menuItem;
     }
+  }
+
+  unreadAccountMesseges(){
+    this.messagesService.getAllConversations().subscribe(conversations => {
+        this.unreadMessages = 0;
+        for(let i=0; i < conversations.length; i++){
+          this.unreadMessages += conversations[i].unreadMessageCount;
+        }
+        this.messagesService.setAmountUnread(this.unreadMessages);
+    })
   }
 
   toggleAccountMenu(): void {

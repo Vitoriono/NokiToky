@@ -3,6 +3,7 @@ import { Observable, Subject, catchError, of, throwError } from 'rxjs';
 import { ChatSubscribeData, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
+import { ALL_MESSAGES, ARCHIVED_MESSAGES, UNREAD_MESSAGES } from '../constants/message-item.constants';
 
 @Injectable({
   providedIn: 'root',
@@ -23,7 +24,7 @@ export class MessagesService {
 
   getConversationItems(conversationId: number): Observable<PageConversation>{
     return this.http
-      .get<PageConversation>(`${baseURL}messages/conversation-page?conversationId=${conversationId}`)
+      .get<PageConversation>(`${baseURL}messages/conversation-page?pageSize=40&page=1&conversationId=${conversationId}`)
   }
 
   getUserIdAsTeacher(teacherId: number) {
@@ -44,11 +45,27 @@ export class MessagesService {
   setChatList(currentChat: ChatSubscribeData): void {
     this.chatList$.next(currentChat);
   }
-  
-  getContacts(arrContacts: Array<any>, id: string | null) {
-    return of(arrContacts.filter((contacts) => contacts.id == id));
+
+  private amountUnread$ = new Subject<number>();
+  public unreadValues$ = this.amountUnread$.asObservable();
+
+  setAmountUnread(amountUnread: number): void {
+    this.amountUnread$.next(amountUnread);
   }
-  
+
+  getContacts(arrContacts: Array<any>, id: string | null) {
+    switch (id) {
+      case ALL_MESSAGES:
+        return of(arrContacts);
+      case UNREAD_MESSAGES:
+        return of(arrContacts.filter((contacts) => contacts.unreadMessageCount > 0 ));
+      case ARCHIVED_MESSAGES:
+        return of(arrContacts.filter((contacts) => contacts.isArchived == true));
+      default:
+        return [];
+    }
+  }
+
   private itemChange$ = new Subject<IContact>();
   public messageItemValue$ = this.itemChange$.asObservable();
   

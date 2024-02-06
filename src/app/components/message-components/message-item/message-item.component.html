@@ -8,15 +8,15 @@
           <span>{{ item.receiverName }}</span>
         </div>
         <div class="inner-container__text-notice">
-          <span>{{ item.lastMessageText | slice:0:39 }}</span>
+          <span>{{ item.lastMessageText | slice:0:27 }}</span>
         </div>
       </div>
       <div class="inner-container__menu">
         <div class="inner-container__menu-time">
           <span>{{ item.lastMessageCreated | slice:11:16 }}</span>
         </div>
-        <div class="inner-container__menu-counter">
-          <img src="assets/images/message-counter.svg" alt="" />
+        <div *ngIf="item.unreadMessageCount !== 0 && activeItem !== item" class="inner-container__menu-counter message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+          <span>{{ item.unreadMessageCount }}</span>
         </div>
         <div id="{{ i }}" (click)="invokeArchivation(i)" class="inner-container__menu-dropdown"
           [class.active__menu-dropdown]="item == activeItem">

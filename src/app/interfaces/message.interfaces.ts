@@ -24,13 +24,13 @@ export interface Conversations {
 }
 
 export interface ConversationItem {
+  created: string,
+  file: string | null,
   id: number,
+  isRead: boolean,
   senderId: number,
   text: string,
-  file: string | null,
-  created: string,
-  isRead: boolean,
-  incoming: boolean
+  incoming?: boolean
 }
 
 export interface PageConversation {
@@ -46,21 +46,7 @@ export interface ChatSubscribeData {
   conversationId: number
 }
 
-export interface IncomingData {
-  created: string
-  file: null | string
-  id: number
-  isRead: boolean 
-  senderId: number
-  text: string,
-  incoming: boolean
-}
 
-export interface OutcomingData{
-  created?: string
-  text: string,
-  incoming: false
-}
 
 
 
