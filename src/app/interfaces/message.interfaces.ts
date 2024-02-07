@@ -11,6 +11,11 @@ export interface IMessage {
   time: string;
 }
 
+export enum MessageTabs {
+  AllMessages = 'all-message',
+  Unread = 'unread',
+  Archived = 'archived'
+}
 
 export interface Conversations {
   id?: string;

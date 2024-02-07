@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subject, catchError, of, throwError } from 'rxjs';
-import { ChatSubscribeData, Conversations, IContact, PageConversation } from '../interfaces/message.interfaces';
+import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
+import { ChatSubscribeData, Conversations, IContact, MessageTabs, PageConversation } from '../interfaces/message.interfaces';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
 import { ALL_MESSAGES, ARCHIVED_MESSAGES, UNREAD_MESSAGES } from '../constants/message-item.constants';
@@ -46,24 +46,27 @@ export class MessagesService {
     this.chatList$.next(currentChat);
   }
 
-  private amountUnread$ = new Subject<number>();
-  public unreadValues$ = this.amountUnread$.asObservable();
-
-  setAmountUnread(amountUnread: number): void {
-    this.amountUnread$.next(amountUnread);
-  }
-
-  getContacts(arrContacts: Array<any>, id: string | null) {
-    switch (id) {
-      case ALL_MESSAGES:
+  getContacts(arrContacts: Array<any>,  idParam: MessageTabs) {
+    switch (idParam) {
+      case MessageTabs.AllMessages:
         return of(arrContacts);
-      case UNREAD_MESSAGES:
+      case MessageTabs.Unread:
         return of(arrContacts.filter((contacts) => contacts.unreadMessageCount > 0 ));
-      case ARCHIVED_MESSAGES:
+      case MessageTabs.Archived:
         return of(arrContacts.filter((contacts) => contacts.isArchived == true));
       default:
         return [];
     }
+  }
+
+  calculateAmountUnreads(){
+    return this.getAllConversations().pipe(map((conversations) => {
+        let unreadMessages = 0;
+        for(let i=0; i < conversations.length; i++){
+          unreadMessages += conversations[i].unreadMessageCount;
+        }
+        return unreadMessages;
+      }))
   }
 
   private itemChange$ = new Subject<IContact>();

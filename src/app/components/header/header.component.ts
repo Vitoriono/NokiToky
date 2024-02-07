@@ -45,6 +45,10 @@ export class HeaderComponent {
           } else {
             this.avatar = "assets/images/alter_img.svg"
           }
+          this.unreadMessages = 0;
+          this.messagesService.calculateAmountUnreads().subscribe(amount => {
+            this.unreadMessages = amount;
+          })
         });
     }
     
@@ -59,7 +63,7 @@ export class HeaderComponent {
   showSubMenu: string = '';
   accountMenuVisible: boolean = false;
   avatar: string | null | undefined;
-  unreadMessages: number = 0;
+  unreadMessages!: number;
 
   toggleBurgerMenu(): void {
     this.mobMenuVisible = !this.mobMenuVisible;
@@ -68,7 +72,6 @@ export class HeaderComponent {
 
   ngOnInit(){
     this.teacherRegistration.showOrHideList();
-    this.unreadAccountMesseges();
   }
   
   toggleSubMenu(menuItem: string) {
@@ -77,16 +80,6 @@ export class HeaderComponent {
     } else {
       this.showSubMenu = menuItem;
     }
-  }
-
-  unreadAccountMesseges(){
-    this.messagesService.getAllConversations().subscribe(conversations => {
-        this.unreadMessages = 0;
-        for(let i=0; i < conversations.length; i++){
-          this.unreadMessages += conversations[i].unreadMessageCount;
-        }
-        this.messagesService.setAmountUnread(this.unreadMessages);
-    })
   }
 
   toggleAccountMenu(): void {

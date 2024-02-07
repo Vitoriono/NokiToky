@@ -35,8 +35,8 @@ export class MessagesComponent {
   ) { }
 
   ngOnInit() {
-    this.messagesService.unreadValues$.subscribe(count => {
-      this.amountCount = count
-    })
+    this.messagesService.calculateAmountUnreads().subscribe(amount => {
+      this.amountCount = amount;
+    });
   }
 }

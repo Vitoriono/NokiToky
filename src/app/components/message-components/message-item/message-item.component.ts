@@ -3,7 +3,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
-import { ConversationItem, Conversations } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem, Conversations, MessageTabs } from 'src/app/interfaces/message.interfaces';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -27,7 +27,7 @@ export class MessageItemComponent {
   activeItem!: any;
   modalState!: Modal;
   idModal: string = ID_MODAL_MESSAGE;
-  param!: string | null;
+  param!: MessageTabs;
   archived!: boolean;
   modalX?: number;
   modalY?: number;
@@ -67,13 +67,13 @@ export class MessageItemComponent {
       this.activatedRoute.paramMap
       .pipe(
         switchMap((params: ParamMap) => {
-          this.param = params.get('id-message');
-          return this.messagesService.getContacts(newConversation, params.get('id-message'));
+          this.param = (params.get('id-message') as MessageTabs);
+          return this.messagesService.getContacts(newConversation, (params.get('id-message') as MessageTabs));
         })
       )
       .subscribe((data) => {
         this.contacts = data;
-        if(this.param == 'all-message')
+        if(this.param == MessageTabs.AllMessages)
         this.onSelectItem(this.contacts[0]);
       });
     })
@@ -115,11 +115,11 @@ export class MessageItemComponent {
     this.modalY = element?.offsetTop! + 19.2;
     console.log('Y', this.modalY );
 
-    if (this.param === 'all-message') {
+    if (this.param === MessageTabs.AllMessages) {
       this.archived = true;
       this.modalX = element?.offsetLeft! - 180;
       console.log('X', this.modalX );
-    } else if (this.param === 'archived') {
+    } else if (this.param === MessageTabs.Archived) {
       this.archived = false;
       this.modalX = element?.offsetLeft! - 170;
     }

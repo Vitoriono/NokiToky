@@ -77,7 +77,7 @@ export class ChatBoxComponent {
     });
   }
 
-  unreadMessages(chatList: Array<ConversationItem> ) {
+  canculateUnreadMessages(chatList: Array<ConversationItem> ) {
     this.unreads = 0;
     chatList.forEach(elem => {
       elem.incoming ? this.unreads += Number(!elem.isRead) : 0;
@@ -88,7 +88,7 @@ export class ChatBoxComponent {
     this.switchContact = this.messagesService.chatValues$.subscribe((chat) => {
       this.chatList = chat.chatList
 
-      this.unreadMessages(chat.chatList);
+      this.canculateUnreadMessages(chat.chatList);
       this.subcribeToConnect(chat.conversationId);
       this.compareArr.push(chat.conversationId);
       
