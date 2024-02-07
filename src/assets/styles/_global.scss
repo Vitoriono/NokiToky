@@ -522,6 +522,19 @@ image-cropper {
   padding: 0 !important;
 }
 
+.message-badge {
+  display: flex;
+  position: absolute;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+
+  span {
+    color: #fff;
+  }
+}
+
+
 @media (max-width: 768px) {
   .error-tooltip {
     z-index: 1;

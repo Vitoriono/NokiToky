@@ -64,14 +64,14 @@
 }
 
 .unread-counter {
-  position: absolute;
-  top: 18px;
-  left: 195px;
+  position: relative !important;
+  width: 22px;
+  height: 22px;
+  top: -49%;
+  right: -138%;
 
-  @media (max-width: 377px) {
-    width: 18px;
-    height: 18px;
-    left: 200px;
+  span {
+    font-size: 11px;
   }
 }
 

@@ -3,12 +3,7 @@ import { ActivatedRoute, ParamMap, Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
-import {
-  MODAL_ARCHIVE_LEFT,
-  MODAL_TOP,
-  MODAL_UNARCHIVE_LEFT,
-} from 'src/app/constants/message-item.constants';
-import { ConversationItem, Conversations } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem, Conversations, MessageTabs } from 'src/app/interfaces/message.interfaces';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -32,7 +27,7 @@ export class MessageItemComponent {
   activeItem!: any;
   modalState!: Modal;
   idModal: string = ID_MODAL_MESSAGE;
-  param!: string | null;
+  param!: MessageTabs;
   archived!: boolean;
   modalX?: number;
   modalY?: number;
@@ -52,32 +47,33 @@ export class MessageItemComponent {
             return {...item, incoming: true}
           }
         });
-        this.messagesService.setChatList({chatList: this.chatList.reverse(), conversationId: item.conversationId});
+        this.messagesService.setChatList({ chatList: this.chatList.reverse(), conversationId: item.conversationId});
       })
   }
 
   getAllContacts() {
     this.messagesService.getAllConversations()
       .subscribe(conversations => {
-
+      
       let newConversation =  conversations.map(item => {
         if(!item.lastMessageText)
           item.lastMessageText = '(just created conversation)'
 
         if(!item.icon)
           item.icon = "assets/images/alter_img.svg"
-          return {...item, id: 'all-message'}
+          return item;
       })
 
       this.activatedRoute.paramMap
       .pipe(
         switchMap((params: ParamMap) => {
-          this.param = params.get('id-message');
-          return this.messagesService.getContacts(newConversation, params.get('id-message'));
+          this.param = (params.get('id-message') as MessageTabs);
+          return this.messagesService.getContacts(newConversation, (params.get('id-message') as MessageTabs));
         })
       )
       .subscribe((data) => {
         this.contacts = data;
+        if(this.param == MessageTabs.AllMessages)
         this.onSelectItem(this.contacts[0]);
       });
     })
@@ -116,14 +112,16 @@ export class MessageItemComponent {
     const element: HTMLElement | null = document.getElementById(
       index.toString()
     );
-    this.modalY = element?.offsetTop! + MODAL_TOP;
+    this.modalY = element?.offsetTop! + 19.2;
+    console.log('Y', this.modalY );
 
-    if (this.param === 'all-message') {
+    if (this.param === MessageTabs.AllMessages) {
       this.archived = true;
-      this.modalX = element?.offsetLeft! - MODAL_ARCHIVE_LEFT;
-    } else if (this.param === 'archived') {
+      this.modalX = element?.offsetLeft! - 180;
+      console.log('X', this.modalX );
+    } else if (this.param === MessageTabs.Archived) {
       this.archived = false;
-      this.modalX = element?.offsetLeft! - MODAL_UNARCHIVE_LEFT;
+      this.modalX = element?.offsetLeft! - 170;
     }
   }
 

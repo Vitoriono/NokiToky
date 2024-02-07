@@ -1,7 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { MessagesService } from 'src/app/services/messages.service';
-import { HubConnection } from '@microsoft/signalr';
-import { Router } from '@angular/router';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-messages',
@@ -11,6 +10,8 @@ import { Router } from '@angular/router';
 export class MessagesComponent {
   selectedChat: boolean = true;
   selectedMessages: boolean = true;
+  switchContact!: Subscription;
+  amountCount: number = 0;
 
   movingDOMElement(resizeWindow: number) {
     if (resizeWindow <= 377) {
@@ -33,5 +34,9 @@ export class MessagesComponent {
   private messagesService: MessagesService,
   ) { }
 
-  ngOnInit() {}
+  ngOnInit() {
+    this.messagesService.calculateAmountUnreads().subscribe(amount => {
+      this.amountCount = amount;
+    });
+  }
 }
