@@ -18,7 +18,7 @@ export class TeacherPageComponent implements OnInit {
   teachCount: number = 0;
   reservedLessons: LessonDetails [] = [];
   constructor(
-    private route: ActivatedRoute,
+    private activatedRoute: ActivatedRoute,
     private teachersService: TeachersService,
     private router: Router,
     private alertService: AlertService,
@@ -26,39 +26,28 @@ export class TeacherPageComponent implements OnInit {
     private messagesService: MessagesService
 
   ) { }
-  currentTeacher: Teacher = {
-    id: 0,
-    slug: '',
-    photo: '',
-    video: '',
-    fullName: '',
-    completedLessons: '',
-    description: '',
-    minPrice: 0,
-    teacherRait: '',
-    lessonsPrices: [],
-    languages: [],
-  };
+  currentTeacher!: Teacher;
   alertTypes = AlertType;
+  teacherId!: number;
 
   languageLevelsStyles: { [key: string]: string } =
     this.teachersService.languageLevelsStyles;
 
   ngOnInit(): void {
-    this.currentUserService.checkCurentUser()
+    this.currentUserService.checkCurentUser();
+    this.teacherId = +this.activatedRoute.snapshot.queryParamMap.get('teacher')!;
 
-    this.route.paramMap.subscribe(params => {
-      const teacherData = params.get('teacher');
-      if (teacherData) {
-        this.currentTeacher = JSON.parse(teacherData) as Teacher;
-      }
-    });
-    this.talksCount = this.currentTeacher.languages.filter(
-      (talk) => talk.usage === 'Talks'
-    ).length;
-    this.teachCount = this.currentTeacher.languages.filter(
-      (teach) => teach.usage === 'Teaches'
-    ).length;
+    this.teachersService.getTeacherById(this.teacherId)
+      .subscribe(teacher => {
+        this.currentTeacher = teacher;
+        
+        this.talksCount = teacher.languages.filter(
+          (talk) => talk.usage === 'Talks'
+        ).length;
+        this.teachCount = teacher.languages.filter(
+          (teach) => teach.usage === 'Teaches'
+        ).length;
+      })
   }
 
   updateReservedLessons(newReservedLessons: any[]) {
@@ -86,7 +75,7 @@ export class TeacherPageComponent implements OnInit {
         text: 'You should be logged in!',
       });
     } else {
-      this.messagesService.getUserIdAsTeacher(this.currentTeacher.id)
+      this.messagesService.getUserIdAsTeacher(this.teacherId)
       .subscribe(userId => {
         this.router.navigate(['personal/messages/all-message'], { queryParams: { connectId: userId }} );
       })

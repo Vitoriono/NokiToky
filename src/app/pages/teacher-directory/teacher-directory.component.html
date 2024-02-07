@@ -35,7 +35,7 @@
                 <span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span>
               </span>
             </span>
-            <a (click)="getTeacherInfo(teacher)" class="wide-btn button about-teachers__btn">About this teacher</a>
+            <a (click)="getTeacherInfo(teacher.id)" class="wide-btn button about-teachers__btn">About this teacher</a>
             <span class="teachers-item__wrapper">
               <span class="teachers-item__price">
                 <span class="teachers-item__price-subtitle">Start from</span>
