@@ -70,4 +70,8 @@ export class TeachersService {
   getPaginateParams(pageSize: number, page: number): Observable<TeacherApiResponse> {
     return this.http.get<TeacherApiResponse>(`${baseURL}teachers/page?pageSize=${pageSize}&page=${page}`);
   }
+
+  getTeacherById(teacherId: number){
+    return this.http.get<Teacher>(`${baseURL}teachers?id=${teacherId}`);
+  }
 }

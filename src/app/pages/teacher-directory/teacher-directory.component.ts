@@ -219,8 +219,8 @@ export class TeacherDirectoryComponent {
     this.setPages();
   }
 
-  getTeacherInfo(teacher: Teacher) {
+  getTeacherInfo(teacherId: number) {
     localStorage.removeItem('duringLogging');
-    this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
+    this.router.navigate(['/teacher-page'], { queryParams: { teacher: teacherId }} );
   }
 }

@@ -21,13 +21,12 @@ export class TeachersComponent {
     this.router.navigate(['/teacher-directory']);
   }
 
-  getTeacherInfo(teacher: Teacher){
+  getTeacherInfo(teacherId: number){
     localStorage.removeItem('duringLogging');
-    this.router.navigate(['/teacher-page', { teacher: JSON.stringify(teacher) }]);
+    this.router.navigate(['/teacher-page'], { queryParams: { teacher: teacherId }} );
   }
 
   ngOnInit(): void {
-
     this.teachersService.getDataTeachers().subscribe(
       (teachers) => {
         this.teachers = teachers;

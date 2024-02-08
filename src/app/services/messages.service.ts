@@ -14,7 +14,7 @@ export class MessagesService {
   constructor( private http: HttpClient ) {}
 
   private validateError(error: HttpErrorResponse) {
-    return throwError(() => new Error(`${error.error.errors.usersIds[0]}`))
+    return throwError(() => new Error(`${error.error.errors.secondUserId[0]}`))
   }
   
   getAllConversations(): Observable<Array<Conversations>>{
