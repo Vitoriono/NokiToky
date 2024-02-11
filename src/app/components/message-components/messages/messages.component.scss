@@ -28,15 +28,6 @@
   }
 }
 
-.message-box__items {
-  height: 779px;
-  overflow-y: auto;
-
-  &::-webkit-scrollbar {
-    width: 0px;
-  }
-}
-
 .chat-box {
   position: relative;
   width: 700px;

@@ -25,10 +25,12 @@ export class ChatBoxComponent {
   currentConversation!: number;
   authUserId = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null');
   switchContact!: Subscription;
-  unreads!: number;
+  unreadsCount!: number;
+  arrayOfUnreads: Array<ConversationItem> = [];
+  showAnchor: boolean = false;
+  markAsRead: Array<number> = [];
   
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
-
   movingDOMElement(resizeWindow: number) {
     this.messagesService.messageItemValue$.subscribe(() => {
       if (resizeWindow <= 377 && this.chatinput) {
@@ -55,14 +57,6 @@ export class ChatBoxComponent {
     return `${new Date().getHours()}:${new Date().getMinutes()}`
   }
 
-  moveScroll() {
-    let chatArea = document.querySelector('.chat-area');
-    chatArea?.scrollTo({
-      top: chatArea.scrollHeight,
-      behavior: "smooth"
-    })
-  }
-
   receiveMessage() {
     this.connection.on('ReceiveMessage', (message) => {
       console.log('createdMessage', message);
@@ -77,20 +71,89 @@ export class ChatBoxComponent {
     });
   }
 
-  canculateUnreadMessages(chatList: Array<ConversationItem> ) {
-    this.unreads = 0;
-    chatList.forEach(elem => {
-      elem.incoming ? this.unreads += Number(!elem.isRead) : 0;
+  moveScroll() {
+    let chatArea = document.querySelector('.chat-area');
+    chatArea?.scrollTo({
+      top: chatArea.scrollHeight,
+      behavior: "smooth"
     })
+
+    if(this.arrayOfUnreads){
+      this.markAsRead = [];
+
+      this.arrayOfUnreads.map(elem => {
+        this.markAsRead.push(elem.id);
+        this.arrayOfUnreads.shift();
+      })
+      this.unreadsCount = this.arrayOfUnreads.length;
+      this.messagesService.recanculateUnreads(1);
+      console.log({messagesIds: this.markAsRead});
+    }
+  }
+
+  showAnchorBtn() {
+    let visibleChatArea = document.getElementById('chat-scroll')?.offsetHeight,
+        wholeChatArea = document.getElementById('chat-scroll')?.scrollHeight,
+        scrollTop = Math.round(document.getElementById('chat-scroll')!.scrollTop)
+
+    let highrDifference = wholeChatArea! - scrollTop;   
+    
+    visibleChatArea! < wholeChatArea! && visibleChatArea != highrDifference 
+    ? this.showAnchor = true 
+    : this.showAnchor = false
+  }
+
+  onScroll(event: any) {
+    this.showAnchorBtn();
+
+    let visibleChatArea = document.getElementById('chat-scroll')?.offsetHeight,
+        scrollTop = Math.round(document.getElementById('chat-scroll')!.scrollTop), 
+        currentPosition = scrollTop + visibleChatArea!
+        
+    if(this.arrayOfUnreads){
+      this.arrayOfUnreads.map((elem: any) => {
+          if(elem.positionTop! < currentPosition){
+            console.log(elem.positionTop, currentPosition)
+
+
+            this.markAsRead.push(elem.id);
+            this.arrayOfUnreads.shift();
+
+            this.unreadsCount = this.arrayOfUnreads.length;
+            this.messagesService.recanculateUnreads(1);
+          }
+      });
+    }
+  }
+
+  filterUnreadChatItem(chatList: Array<ConversationItem>){
+    this.markAsRead = [];
+    this.unreadsCount = 0;
+
+    let filterUnreads =  chatList.filter(item => {
+      return item.incoming && !item.isRead
+    });
+
+    this.arrayOfUnreads = filterUnreads.map(element => {
+      return {... element, positionTop: document.getElementById( element.id.toString())?.offsetTop}
+    })
+
+    this.unreadsCount = filterUnreads.length;
+      let chatArea = document.querySelector('.chat-area');
+      chatArea?.scrollTo({
+        top: this.arrayOfUnreads[0].positionTop! ,
+        behavior: "instant"
+      })
+
   }
   
   switchingContacts() {
     this.switchContact = this.messagesService.chatValues$.subscribe((chat) => {
-      this.chatList = chat.chatList
-
-      this.canculateUnreadMessages(chat.chatList);
-      this.subcribeToConnect(chat.conversationId);
-      this.compareArr.push(chat.conversationId);
+    this.filterUnreadChatItem(chat.chatList);
+    this.chatList = chat.chatList;
+    
+    this.subcribeToConnect(chat.conversationId);
+    this.compareArr.push(chat.conversationId);
       
       if(this.compareArr[0] == this.compareArr[1]){
         this.compareArr.pop();
@@ -140,3 +203,5 @@ export class ChatBoxComponent {
     this.switchContact.unsubscribe();
   }
 }
+
+

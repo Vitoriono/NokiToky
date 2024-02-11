@@ -50,6 +50,10 @@ export class HeaderComponent {
             this.unreadMessages = amount;
           })
         });
+
+        this.messagesService.recanculateItemValue$.subscribe((item) => {
+          this.unreadMessages  = this.unreadMessages - item;
+        })
     }
     
   currentUser: UserAccountSettings | undefined;

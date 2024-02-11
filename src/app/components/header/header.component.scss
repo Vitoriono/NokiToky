@@ -190,11 +190,15 @@
         cursor: pointer;
     }
 
+    &__block-messages {
+        position: relative;
+    }
+
     &__unread {
         width: 19px;
         height: 19px;
-        top: 32.7%;
-        right: 55.5%;
+        top: 9.7%;
+        right: 0.5%;
 
         span {
           font-size: 10px;
@@ -511,7 +515,8 @@
 
 .invisible-block {
     display: none;
-  }
+}
+
 
 
 

@@ -17,9 +17,7 @@
           </li>
         </ul>
       </div>
-      <div class="message-box__items">
-        <router-outlet></router-outlet>
-      </div>
+      <router-outlet></router-outlet>
     </div>
     <div [ngStyle]="{'display':selectedChat ? '' : 'none'}" class="chat-box">
       <app-chat-box></app-chat-box>
