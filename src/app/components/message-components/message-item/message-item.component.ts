@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { ActivatedRoute, ParamMap, Router } from '@angular/router';
-import { switchMap } from 'rxjs';
+import { ActivatedRoute, Router } from '@angular/router';
 import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
 import { ConversationItem, Conversations, MessageTabs } from 'src/app/interfaces/message.interfaces';
@@ -8,6 +7,7 @@ import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { MODAL_ARCHIVE_LEFT, MODAL_UNARCHIVE_LEFT } from 'src/app/constants/message-item.constants';
 
 @Component({
   selector: 'app-message-item',
@@ -24,7 +24,7 @@ export class MessageItemComponent {
   ) {}
 
   contacts: Array<Conversations> | undefined = undefined;
-  activeItem!: any;
+  activeItem!: Conversations;
   modalState!: Modal;
   idModal: string = ID_MODAL_MESSAGE;
   param!: MessageTabs;
@@ -33,6 +33,7 @@ export class MessageItemComponent {
   modalY?: number;
   allConversation: Array<Conversations> = [];
   chatList: Array<ConversationItem> = [];
+  hideArchivator!: boolean;
   alertTypes = AlertType;
 
   onSelectItem(item: any) {
@@ -51,32 +52,36 @@ export class MessageItemComponent {
       })
   }
 
-  getAllContacts() {
-    this.messagesService.getAllConversations()
-      .subscribe(conversations => {
+  correctionConversation(conversations: Array<Conversations>) {
+    let newConversation =  conversations.map(item => {
+      if(!item.lastMessageText)
+        item.lastMessageText = '(just created conversation)'
+
+      if(!item.icon)
+        item.icon = "assets/images/alter_img.svg"
       
-      let newConversation =  conversations.map(item => {
-        if(!item.lastMessageText)
-          item.lastMessageText = '(just created conversation)'
+      if(item.isArchived && this.param == 'all-message')  
+        item.icon = "assets/images/archive-chats.svg"
+        item.lastMessageText = 'archived chat'
 
-        if(!item.icon)
-          item.icon = "assets/images/alter_img.svg"
-          return item;
-      })
-
-      this.activatedRoute.paramMap
-      .pipe(
-        switchMap((params: ParamMap) => {
-          this.param = (params.get('id-message') as MessageTabs);
-          return this.messagesService.getContacts(newConversation, (params.get('id-message') as MessageTabs));
-        })
-      )
-      .subscribe((data) => {
-        this.contacts = data;
-        if(this.param == MessageTabs.AllMessages)
-        this.onSelectItem(this.contacts[0]);
-      });
+        return item;
     })
+    return newConversation
+  }
+
+  getAllContacts() {
+    this.activatedRoute.paramMap
+      .subscribe((currentParam) => {
+        this.param = (currentParam.get('id-message') as MessageTabs);
+
+        this.messagesService.getAllConversations()
+            .subscribe(conversations => {
+                let newConversation = this.correctionConversation(conversations);
+                this.contacts = this.messagesService.getContacts(newConversation, this.param);
+                if(this.param == MessageTabs.AllMessages)
+                this.onSelectItem(this.contacts[0]);
+        })
+    });
   }
 
   createConversation(){
@@ -109,20 +114,19 @@ export class MessageItemComponent {
   }
 
   positionModal(index: number) {
-    const element: HTMLElement | null = document.getElementById(
-      index.toString()
-    );
-    this.modalY = element?.offsetTop! + 19.2;
-    console.log('Y', this.modalY );
+    let parentElement = document.getElementById('scroll-block'),
+        clickedElement: HTMLElement | null = document.getElementById( index.toString()),
+        computed = this.messagesService.computeModalGap(window?.scrollY, parentElement!.scrollTop)
+
+    this.modalY = clickedElement?.offsetTop! + computed;
 
     if (this.param === MessageTabs.AllMessages) {
       this.archived = true;
-      this.modalX = element?.offsetLeft! - 180;
-      console.log('X', this.modalX );
+      this.modalX = clickedElement?.offsetLeft! + MODAL_ARCHIVE_LEFT;
     } else if (this.param === MessageTabs.Archived) {
       this.archived = false;
-      this.modalX = element?.offsetLeft! - 170;
-    }
+      this.modalX = clickedElement?.offsetLeft! + MODAL_UNARCHIVE_LEFT;
+    } 
   }
 
   invokeArchivation(index: number) {
@@ -132,10 +136,26 @@ export class MessageItemComponent {
   }
 
   addToArchive() {
+    this.messagesService.archivateConversation(this.activeItem.conversationId)
+      .subscribe(() => {
+        this.contacts!.map(item => {
+          return item.conversationId == this.activeItem.conversationId ? item.isArchived = true : '';
+        })
+        if(this.contacts)
+        this.contacts = this.correctionConversation(this.contacts)
+      })
     this.modalState.hide();
   }
 
   extractFromArchive() {
+    this.messagesService.unarchivateConversation(this.activeItem.conversationId)
+      .subscribe(() => {
+        this.contacts!.forEach(item => {
+          item.conversationId == this.activeItem.conversationId ? item.isArchived = false : '';
+        })
+        this.contacts?.splice(this.contacts!.findIndex(el => el.isArchived == false), 1);
+        console.log(this.contacts);
+      })
     this.modalState.hide();
   }
 

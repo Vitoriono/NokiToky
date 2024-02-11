@@ -78,9 +78,9 @@
   }
 
   &__menu-counter {
-    width: 5%;
-    height: 38%;
-    top: 69%;
+    width: 20px;
+    height: 20px;
+    top: 70%;
     right: -1%;
 
     span {
@@ -158,6 +158,15 @@
   margin: 5px auto 8px auto;
   width: 45px;
   height: 45px;
+}
+
+.message-box__items {
+  height: 791px;
+  overflow-y: auto;
+
+  &::-webkit-scrollbar {
+    width: 0px;
+  }
 }
 
 .modal-dialog {

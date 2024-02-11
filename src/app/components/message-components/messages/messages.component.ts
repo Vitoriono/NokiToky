@@ -32,7 +32,11 @@ export class MessagesComponent {
 
  constructor(
   private messagesService: MessagesService,
-  ) { }
+  ) { 
+    this.switchContact = this.messagesService.recanculateItemValue$.subscribe((item) => {
+      this.amountCount  = this.amountCount - item;
+    })
+  }
 
   ngOnInit() {
     this.messagesService.calculateAmountUnreads().subscribe(amount => {
