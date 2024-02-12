@@ -19,6 +19,11 @@
 		</div>
 		<div *ngIf="showAnchor" (click)="moveScroll()" class="chat-area__footer-unchor"></div>
 	</ng-container>
+
+	<ng-container>
+		<div *ngIf="loadOldMessages > 10 && loadOldMessages != 0" (click)="getOldMessages()" class="chat-area__load-old"><span>load old</span></div>
+	</ng-container>
+
 	<ng-template  #anotherOption>
 		<div class="invite-notice">
 			<img class="invite-notice__img" src="assets/images/message.svg" alt="">
