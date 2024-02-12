@@ -3,7 +3,8 @@ import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { ChatSubscribeData, Conversations, IContact, MessageTabs, PageConversation } from '../interfaces/message.interfaces';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
-import { ALL_MESSAGES, ARCHIVED_MESSAGES, MODAL_TOP, UNREAD_MESSAGES } from '../constants/message-item.constants';
+import { MODAL_TOP } from '../constants/message-item.constants';
+import { UserAccountSettings } from '../interfaces/user-settings.interfaces';
 
 @Injectable({
   providedIn: 'root',
@@ -22,9 +23,17 @@ export class MessagesService {
       .get<Array<Conversations>>(`${baseURL}messages/conversations`)
   }
 
-  getConversationItems(conversationId: number): Observable<PageConversation>{
-    return this.http
-      .get<PageConversation>(`${baseURL}messages/conversation-page?pageSize=40&page=1&conversationId=${conversationId}`)
+  getConversationItems(conversationId: number): Observable<PageConversation>;
+  getConversationItems(conversationId: number, pageSize?: number, currentPage?: number): Observable<PageConversation>;
+
+  getConversationItems(conversationId: number, pageSize?: number, currentPage?: number): Observable<PageConversation>{
+    if(!pageSize && !currentPage){
+      return this.http
+        .get<PageConversation>(`${baseURL}messages/conversation-page?conversationId=${conversationId}`)
+    } else {
+      return this.http
+        .get<PageConversation>(`${baseURL}messages/conversation-page?pageSize=${pageSize}&page=${currentPage}&conversationId=${conversationId}`)
+    }
   }
 
   getUserIdAsTeacher(teacherId: number) {
@@ -96,6 +105,16 @@ export class MessagesService {
       default:
         return MODAL_TOP;
     }
+  }
+
+  separateMessages(pages: PageConversation, receiver: UserAccountSettings) {
+    return pages.items.map(item => {
+      if(item.senderId === receiver.id){
+        return {...item, incoming: false}
+      } else {
+        return {...item, incoming: true}
+      }
+    })
   }
 
   private itemChange$ = new Subject<IContact>();

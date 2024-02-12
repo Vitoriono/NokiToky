@@ -29,6 +29,7 @@ export class ChatBoxComponent {
   arrayOfUnreads: Array<ConversationItem> = [];
   showAnchor: boolean = false;
   markAsRead: Array<number> = [];
+  loadOldMessages: number = 0;
   
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
   movingDOMElement(resizeWindow: number) {
@@ -91,6 +92,14 @@ export class ChatBoxComponent {
     }
   }
 
+  getOldMessages() {
+    let receiver = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null');
+    this.messagesService.getConversationItems(this.currentConversation, this.loadOldMessages, 1).subscribe(chat => {
+      this.chatList = this.messagesService.separateMessages(chat, receiver);
+      this.loadOldMessages = 0;
+    })
+  }
+
   showAnchorBtn() {
     let visibleChatArea = document.getElementById('chat-scroll')?.offsetHeight,
         wholeChatArea = document.getElementById('chat-scroll')?.scrollHeight,
@@ -149,8 +158,9 @@ export class ChatBoxComponent {
   
   switchingContacts() {
     this.switchContact = this.messagesService.chatValues$.subscribe((chat) => {
-    this.filterUnreadChatItem(chat.chatList);
     this.chatList = chat.chatList;
+    this.loadOldMessages = chat.totalItems;
+    this.currentConversation = chat.conversationId;
     
     this.subcribeToConnect(chat.conversationId);
     this.compareArr.push(chat.conversationId);

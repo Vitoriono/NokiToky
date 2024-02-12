@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
-import { ConversationItem, Conversations, MessageTabs } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem, Conversations, MessageTabs, PageConversation } from 'src/app/interfaces/message.interfaces';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { MODAL_ARCHIVE_LEFT, MODAL_UNARCHIVE_LEFT } from 'src/app/constants/message-item.constants';
+import { DEFAULT_MESSAGE_COUNT, MODAL_ARCHIVE_LEFT, MODAL_UNARCHIVE_LEFT } from 'src/app/constants/message-item.constants';
 
 @Component({
   selector: 'app-message-item',
@@ -36,33 +36,34 @@ export class MessageItemComponent {
   hideArchivator!: boolean;
   alertTypes = AlertType;
 
-  onSelectItem(item: any) {
+  getLastPages(currentItem: Conversations, pageSize: number, currentPage: number) {
     let receiver = JSON.parse(window.sessionStorage.getItem('auth-user') || 'null');
-    this.activeItem = item;
-    this.messagesService.getConversationItems(item.conversationId)
+    this.messagesService.getConversationItems(currentItem.conversationId, pageSize, currentPage)
       .subscribe(pages => {
-        this.chatList = pages.items.map(item => {
-          if(item.senderId === receiver.id){
-            return {...item, incoming: false}
-          } else {
-            return {...item, incoming: true}
-          }
-        });
-        this.messagesService.setChatList({ chatList: this.chatList.reverse(), conversationId: item.conversationId});
+        this.chatList = this.messagesService.separateMessages(pages, receiver);
+        this.messagesService.setChatList({ chatList: this.chatList, conversationId: currentItem.conversationId, totalItems: pages.totalItemsCount});
       })
+  }
+
+  onSelectItem(item: any) {
+    this.activeItem = item;
+    this.messagesService.getConversationItems(item.conversationId).subscribe(pages => {
+      this.getLastPages(item, DEFAULT_MESSAGE_COUNT, pages.pageCount)
+    })
   }
 
   correctionConversation(conversations: Array<Conversations>) {
     let newConversation =  conversations.map(item => {
-      if(!item.lastMessageText)
+      if(!item.lastMessageText) 
         item.lastMessageText = '(just created conversation)'
 
       if(!item.icon)
         item.icon = "assets/images/alter_img.svg"
       
-      if(item.isArchived && this.param == 'all-message')  
+      if(item.isArchived && this.param == 'all-message'){
         item.icon = "assets/images/archive-chats.svg"
         item.lastMessageText = 'archived chat'
+      }  
 
         return item;
     })

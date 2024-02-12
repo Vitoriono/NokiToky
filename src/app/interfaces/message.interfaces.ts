@@ -49,7 +49,8 @@ export interface PageConversation {
 
 export interface ChatSubscribeData {
   chatList: Array<ConversationItem>, 
-  conversationId: number
+  conversationId: number,
+  totalItems: number
 }
 
 
