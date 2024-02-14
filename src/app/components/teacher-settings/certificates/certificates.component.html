@@ -1,10 +1,13 @@
 <div class="settings-item__container sertificate-container">
     <h3 class="title">Certificates</h3>
     <div class="certificate-box">
-			<div (click)="getCertificate(item, modalCertificateTemplate)" *ngFor="let item of currentTeacher; index as i" class="certificate-box__item">
-				<div (click)="deleteCertificate(item, $event)" class="trash-bin"></div>
-				<div (click)="fullScreen(item, $event)"  class="full-media"></div>
-				<img  src="assets/images/certificate.jpg" alt="" >
+			<div *ngFor="let item of currentTeacher; index as i">
+				<div class="certificate-box__item">
+					<div (click)="deleteCertificate(item, $event)" class="trash-bin"></div>
+					<div (click)="fullScreen(item, $event)"  class="full-media"></div>
+					<img  src="assets/images/certificate.jpg" alt="" >
+				</div>
+				<button (click)="getCertificate(item, modalCertificateTemplate)" class="create-button">show for edit</button>
 			</div>
 		</div>
     <button type="button" class="button secondary-btn" (click)="createCertificate(modalCertificateTemplate)">Add new</button>

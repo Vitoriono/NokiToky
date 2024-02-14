@@ -62,11 +62,25 @@ h3{
     &__item:hover:after {
       content: '';
       width: calc(100% - 15px);
-      height: calc(100% - 15px);
+      height: 100%;
       position: absolute;
-      top: 15px; left: 0;
+      top: 0; left: 0;
       background-color: rgba(0,0,0,0.4);
     }
+}
+
+
+.create-button {
+  margin-top: 10px;
+  padding: 5px 6px; 
+  border-radius: 4px; 
+  color: #FFF; 
+  font-weight: 500;
+  background-color: $green-color;
+  
+  &:hover {
+    background-color: #39bd79;
+  }
 }
 
 @mixin input-slash {

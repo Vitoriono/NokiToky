@@ -68,7 +68,7 @@
 											</td>
 											<td>
 												<div (click)="createItem(i, lng.languageId)" *ngIf="lng.create else anotherOption">
-													<button class="edit-buttons create-button">create</button>
+													<button class="edit-buttons create-button">save</button>
 												</div>
 												<ng-template  #anotherOption>
 													<div (click)="updateItem(i)" *ngIf="lng.touched">
