@@ -126,6 +126,9 @@ export class FiltersBlockComponent {
         distinctUntilChanged()
       )
       .subscribe((name) => {
+        if(name == ''){
+          return
+        }
         this.phraze = name;
         this.teacherServ
           .filterTeachers(name, this.languageId, this.languageLevel)
@@ -284,5 +287,20 @@ export class FiltersBlockComponent {
     this.showDropDownList = !this.showDropDownList;
     this.hideFooter(this.showDropDownList);
     this.showDropDownEvent.emit(this.showDropDownList);
+  }
+
+  resetFilters() {
+    this.teacherServ.getDataTeachers().subscribe(
+      (teachers) => {
+        this.filtersApplyEvent.emit(teachers)
+        this.languageItem = 'English';
+        this.priceItem = '0.00 USD - 3.00 USD';
+        this.countryItem = 'Any country';
+        this.availableItem = 'Any time';
+        this.specialityItem = 'Specialities';
+        this.alsoSpeaksItem = 'Also speaks';
+        this.moreInfoItem = 'more';
+        this.searchForm.setValue('');
+      })
   }
 }

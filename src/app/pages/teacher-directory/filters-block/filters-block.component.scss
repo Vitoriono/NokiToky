@@ -30,6 +30,16 @@
 		margin-bottom: 0px;
 		flex-direction: column;
 	}
+
+	&_available {
+		max-width: 200px;
+	}
+
+	&_reset-in-available {
+		display: flex; 
+		justify-content: space-between;
+		width: 270px; 
+	}
 }
 
 .basic-filters_label {
@@ -274,7 +284,41 @@ input::placeholder {
 	}
 }
 
+.reset-filters {
+	position: relative;
+	width: 50px; 
+	height: 50px; 
+	background: #FF345A; 
+	border-radius: 10px;
+	transition: all 0.5s;
+	cursor: pointer;
 
+	&:hover {
+		background: #e1274a; 
+	}
+
+	&:active {
+		background: #FF345A; 
+	}
+
+	&:before, &:after {
+		position: absolute;
+		top: 9px;
+		right: 22px;
+		content: ' ';
+		height: 33px;
+		width: 4px;
+		background-color: #fff;
+	}
+
+	&:before {
+		transform: rotate(45deg);
+	}
+	
+	&:after {
+		transform: rotate(-45deg);
+	}
+}
 
 @media (max-width: 377px) {
 	.mobile-pricelist{

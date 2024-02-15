@@ -73,20 +73,23 @@
 		</div>
 		<div
 			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__fourth']  : ['hide-filters', 'hide-filters__fourth']"
-			class="basic-filters_block showing-block">
+			class="basic-filters_block ">
 			<span class="basic-filters_label">I'm available</span>
-			<div class="basic-filters_block-content basic-filters_block-mobile border-input">
-				<span class="basic-filters_select">{{ availableItem }}</span>
-				<ul id="dropdown" class="common-block__list common-block__position-basic">
-					<li *ngFor="let time of availableList" class="common-block__item">
-						<span (click)="setAvailableItem(time)">
-							{{ time }}
-						</span>
-					</li>
-				</ul>
-				<div (click)="getAvailableList()" class="filters__img-container">
-					<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
+			<div class="basic-filters_reset-in-available">
+				<div class="basic-filters_available  basic-filters_block-content basic-filters_block-mobile border-input showing-block">
+					<span class="basic-filters_select">{{ availableItem }}</span>
+					<ul id="dropdown" class="common-block__list common-block__position-basic">
+						<li *ngFor="let time of availableList" class="common-block__item">
+							<span (click)="setAvailableItem(time)">
+								{{ time }}
+							</span>
+						</li>
+					</ul>
+					<div (click)="getAvailableList()" class="filters__img-container">
+						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
+					</div>
 				</div>
+				<div (click)="resetFilters()" class="reset-filters" title="reset filters"></div>
 			</div>
 		</div>
 	</div>
