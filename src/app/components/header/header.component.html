@@ -62,7 +62,7 @@
         </div>
         <div class="showing-block">
         <div class="header-account__data">
-            <div class="header-account__messages"></div>
+            <div class="header-account__messages" [routerLink]="['personal/messages/all-message']"></div>
             <div *ngIf="unreadMessages != 0" class="header-account__unread message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
               <span>{{ unreadMessages }}</span>
             </div>

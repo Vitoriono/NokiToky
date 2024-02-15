@@ -1,7 +1,7 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-		<h4>Description</h4>
+		<h4>About me</h4>
 		<div class="input-block upload-block" >
 			<label for="description">Description</label>
 			<input class="form-control form-item" required formControlName="description" />
@@ -25,4 +25,3 @@
 	</form>
 </div>
 
-<!-- [disabled]="disabled || form.invalid" -->

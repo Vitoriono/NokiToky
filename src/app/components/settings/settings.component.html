@@ -11,9 +11,6 @@
                 <a (click)="changeSettings('settingsPassword')" [ngClass]="{'active': selectedSettings === 'settingsPassword'}">Password</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsPayment')" [ngClass]="{'active': selectedSettings === 'settingsPayment'}">Payment methods</a>
-            </li>
-            <li class="settings-nav__item">
                 <a (click)="changeSettings('settingsBalance')" [ngClass]="{'active': selectedSettings === 'settingsBalance'}">My balance</a>
             </li>
         </ul>
@@ -27,9 +24,6 @@
         </ng-container>
         <ng-container *ngIf="selectedSettings === 'settingsPassword'">
             <app-setting-password></app-setting-password>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'settingsPayment'">
-            <app-settings-payment></app-settings-payment>
         </ng-container>
         <ng-container *ngIf="selectedSettings === 'settingsBalance'">
             <app-settings-balance></app-settings-balance>
