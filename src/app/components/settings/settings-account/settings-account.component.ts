@@ -11,6 +11,8 @@ import 'hammerjs';
 import * as intlTelInput from 'intl-tel-input';
 import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
 
 @Component({
@@ -38,12 +40,17 @@ export class SettingsAccountComponent implements OnInit {
     width: 240,
     height: 240
   };
+  phoneCodeList!: Array<Object>;
+  separatePhone: {code: string, country: string, clearPhone: string} = {code: '', country: '', clearPhone: ''};
+  invokeCode: any;
+  alertTypes = AlertType;
 
   constructor (
     private formBuilder: FormBuilder, 
     private userSettingsService: UserSettingsService, 
     private settingsModalServie: SettingsModalService,
     private currentUserService: CurrentUserService,
+    private alertService: AlertService,
   ) { }
 
   ngOnInit() {
@@ -51,7 +58,6 @@ export class SettingsAccountComponent implements OnInit {
     this.loadCurrentUserData();
     this.loadUserTimezones();
     this.loadUserLanguages();
-    this.initIntlTelInput();
   }
 
   onInputChange(value: string) {
@@ -59,18 +65,60 @@ export class SettingsAccountComponent implements OnInit {
     this.userPhone = this.countryCode + value.replace(/[ -]/g, '');
   }
 
-  initIntlTelInput() {
-    this.countryCode = '+1'
-    const phoneInput = document.querySelector('#phoneNumber')
-    if(phoneInput ){
+  getPhoneCodeList(): Array<Object> {
+    this.invokeCode = document.querySelector('#invoke-codes');
+    return (intlTelInput(this.invokeCode!) as any).countries
+  }
+
+  getSeparatedPhone(currentUser: UserAccountSettings) {
+    this.getPhoneCodeList().map(item => {
+      if( `+${(item as any).dialCode}` == currentUser.phoneNumber.slice(0, 4)) {
+        this.separatePhone = {
+          code: `+${(item as any).dialCode}`, 
+          country: (item as any).iso2, 
+          clearPhone: currentUser.phoneNumber.slice(4, currentUser.phoneNumber.length)
+        };
+      } else if( `+${(item as any).dialCode}` == currentUser.phoneNumber.slice(0, 3)){
+        this.separatePhone = {
+          code: `+${(item as any).dialCode}`, 
+          country: (item as any).iso2, 
+          clearPhone: currentUser.phoneNumber.slice(3, currentUser.phoneNumber.length)
+        };
+      } else if( `+${(item as any).dialCode}` == currentUser.phoneNumber.slice(0, 2)) {
+        this.separatePhone = {
+          code: `+${(item as any).dialCode}`, 
+          country: (item as any).iso2, 
+          clearPhone: currentUser.phoneNumber.slice(2, currentUser.phoneNumber.length)
+        };
+      }
+    })
+  }
+
+  initIntlTelInput(currentUser: UserAccountSettings) {
+    const phoneInput = document.querySelector('#phoneNumber');
+    
+    if(phoneInput && currentUser.phoneNumber == null){
+      this.countryCode = '+380'
       intlTelInput(phoneInput, {
-        initialCountry: 'us',
+        initialCountry: 'ua',
         // @ts-ignore
         showSelectedDialCode: true,
         utilsScript: '/node_modules/intl-tel-input/build/js/utils.js'
       })
+    } else if(phoneInput && currentUser.phoneNumber != null){
+
+      this.getSeparatedPhone(currentUser);
+      document.querySelector('.iti')?.remove();
+
+      this.countryCode = this.separatePhone.code;
+      intlTelInput(phoneInput, {
+        initialCountry: this.separatePhone.country,
+        // @ts-ignore
+        showSelectedDialCode: true,
+        utilsScript: '/node_modules/intl-tel-input/build/js/utils.js'
+      })
+    }
   }
-}
 
   initForm() {
     this.settingAccountForm = this.formBuilder.group({
@@ -88,6 +136,7 @@ export class SettingsAccountComponent implements OnInit {
     this.currentUserService.getCurrentUserSettings().subscribe(
       (userData) => {
         this.userAccountSettings = userData;
+        this.initIntlTelInput(userData);
         this.setFormData();
       },
       (error) => {
@@ -101,7 +150,7 @@ export class SettingsAccountComponent implements OnInit {
       this.settingAccountForm.setValue({
         userFirstName: this.userAccountSettings.firstName || '',
         userLastName: this.userAccountSettings.lastName || '',
-        userPhoneNumber: this.userAccountSettings.phoneNumber || '',
+        userPhoneNumber: this.separatePhone.clearPhone,
         userPhoneCode: null,
         userTimezone: this.userAccountSettings.timeZoneId || '',
         userLanguage: this.userAccountSettings.languages.length > 0 ? this.userAccountSettings.languages[0].languageId : null,
@@ -179,62 +228,77 @@ export class SettingsAccountComponent implements OnInit {
 
   // saving all account settings
   onSaveAccountChanges() {
-    if (this.settingAccountForm.valid) {
-      const formData = this.settingAccountForm.value;
-
-      const avatarChanged = this.isNewAvatarLoaded || this.isCroppedImage;
-
-      const currentLanguage = this.userAccountSettings.languages.length > 0
-      ? this.userAccountSettings.languages[0]
-      : { languageId: '', level: '', purpose: '' };
-
-      const currentLogins = this.userAccountSettings.logins;
-      const currentInterestIds = this.userAccountSettings.interestIds;
-
-      const updateData: UserCurrentUpdateAccount = {
-        firstName: formData.userFirstName,
-        lastName: formData.userLastName,
-        phoneNumber: this.userPhone,
-        deleteAvatar: this.isPhotoDeleted,
-
-        ...(avatarChanged
-          ? {
-              newAvatar: {
-                fileName: this.newAvatarFileName,
-                base64Content: this.base64StringWithoutPrefix,
-              },
-            }
-          : {}),
-        timeZoneId: formData.userTimezone,
-        preferredLanguage: 'uk',
-        logins: currentLogins,
-        interestIds: currentInterestIds,
-        languages: [{
-          languageId: formData.userLanguage,
-          level: currentLanguage.level,
-          purpose: currentLanguage.purpose,
-        }],
-      };
-
-      this.currentUserService
-        .updateCurrentUserAccount(updateData)
-        .pipe(
-          catchError((error) => {
-            console.error('Error updating account:', error);
-            return of(null);
-          })
-        )
-        .subscribe(
-          (response: any) => {
-            if (response) {
-              console.log('Account updated successfully:', response);
-            }
-          }
-        );
+    if(this.isNewAvatarLoaded){
+      this.alertService.setAlert({
+        type: this.alertTypes.danger,
+        text: 'You should edit the new photo!',
+      });
     } else {
-      console.log('There are errors in form validation');
-    }
+      if (this.settingAccountForm.valid) {
+        const formData = this.settingAccountForm.value;
+
+        const avatarChanged = this.isNewAvatarLoaded || this.isCroppedImage;
+
+        const currentLanguage = this.userAccountSettings.languages.length > 0
+        ? this.userAccountSettings.languages[0]
+        : { languageId: '', level: '', purpose: '' };
+
+        const currentLogins = this.userAccountSettings.logins;
+        const currentInterestIds = this.userAccountSettings.interestIds;
+
+        const updateData: UserCurrentUpdateAccount = {
+          firstName: formData.userFirstName,
+          lastName: formData.userLastName,
+          phoneNumber: this.userPhone,
+          deleteAvatar: this.isPhotoDeleted,
+
+          ...(avatarChanged
+            ? {
+                newAvatar: {
+                  fileName: this.newAvatarFileName,
+                  base64Content: this.base64StringWithoutPrefix,
+                },
+              }
+            : {}),
+          timeZoneId: formData.userTimezone,
+          preferredLanguage: 'uk',
+          logins: currentLogins,
+          interestIds: currentInterestIds,
+          languages: [{
+            languageId: formData.userLanguage,
+            level: currentLanguage.level,
+            purpose: currentLanguage.purpose,
+          }],
+        };
+
+        this.currentUserService
+          .updateCurrentUserAccount(updateData)
+          .pipe(
+            catchError((error) => {
+              console.error('Error updating account:', error);
+              return of(null);
+            })
+          )
+          .subscribe(
+            (response: any) => {
+              if (response) {
+                this.alertService.setAlert({
+                  type: this.alertTypes.success,
+                  text: 'Account updated successfully!',
+                });
+                console.log('Account updated successfully:', response);
+              }
+            }
+          );
+      } else {
+        console.log('There are errors in form validation');
+      }
+    }  
   }
+
+
+
+
   
   openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
     this.settingsModalServie.openSettingsModal(deleteAccountModal);
