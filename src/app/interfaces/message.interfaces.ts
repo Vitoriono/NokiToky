@@ -35,7 +35,8 @@ export interface ConversationItem {
   isRead: boolean,
   senderId: number,
   text: string,
-  incoming?: boolean
+  incoming?: boolean,
+  positionTop?: number
 }
 
 export interface PageConversation {
@@ -48,7 +49,8 @@ export interface PageConversation {
 
 export interface ChatSubscribeData {
   chatList: Array<ConversationItem>, 
-  conversationId: number
+  conversationId: number,
+  totalItems: number
 }
 
 

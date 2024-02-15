@@ -1,7 +1,8 @@
-<div class="chat-area">
-	<p *ngIf="chatList.length > 0" class="chat-area__when">Today</p>
+<div id="chat-scroll" class="chat-area" (scroll)="onScroll($event)">
+	<p id="today" *ngIf="chatList.length > 0" class="chat-area__when">Today</p>
+
 	<div *ngIf="chatList.length > 0; else anotherOption" class="right-align">
-			<div [ngStyle]="{'align-self': msg.incoming ? 'flex-end' : ''}" class="chat-area__message"
+			<div id="{{ msg.id }}" [ngStyle]="{'align-self': msg.incoming ? 'flex-end' : ''}" class="chat-area__message"
 				*ngFor="let msg of chatList">
 				<div class="chat-area__inner">
 					<div class="chat-area__inner-text">
@@ -11,12 +12,18 @@
 				</div>
 			</div>
 	</div>
-	<ng-container *ngIf="chatList.length != 0 && unreads != 0">
-		<div class="chat-area__unread message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
-			<span>{{ unreads }}</span>
+	
+	<ng-container >
+		<div *ngIf="chatList.length != 0 && unreadsCount != 0" class="chat-area__unread message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+			<span>{{ unreadsCount }}</span>
 		</div>
-		<div class="chat-area__footer-unchor"></div>
+		<div *ngIf="showAnchor" (click)="moveScroll()" class="chat-area__footer-unchor"></div>
 	</ng-container>
+
+	<ng-container>
+		<div *ngIf="loadOldMessages > 10 && loadOldMessages != 0" (click)="getOldMessages()" class="chat-area__load-old"><span>load old</span></div>
+	</ng-container>
+
 	<ng-template  #anotherOption>
 		<div class="invite-notice">
 			<img class="invite-notice__img" src="assets/images/message.svg" alt="">

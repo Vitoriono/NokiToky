@@ -1,63 +1,66 @@
-<ng-container *ngIf="contacts && contacts.length > 0">
-  <div *ngFor="let item of contacts; 
-    index as i" (click)="onSelectItem(item)" [class.active]="item == activeItem" class="item-container">
-    <section class="inner-container">
-    <div class="avatar" [style.background-image]="'url(' + item.icon + ')'" ></div>
-      <div class="inner-container__text">
-        <div class="inner-container__text-name">
-          <span>{{ item.receiverName }}</span>
+<div id="scroll-block" class="message-box__items">
+  <ng-container *ngIf="contacts && contacts.length > 0">
+    <div *ngFor="let item of contacts; 
+      index as i" (click)="onSelectItem(item)" [class.active]="item == activeItem" class="item-container">
+      <section id="{{ i }}" class="inner-container">
+      <div class="avatar" [style.background-image]="'url(' + item.icon + ')'" ></div>
+        <div class="inner-container__text">
+          <div class="inner-container__text-name">
+            <span>{{ item.receiverName }}</span>
+          </div>
+          <div class="inner-container__text-notice">
+            <span>{{ item.lastMessageText | slice:0:27 }}</span>
+          </div>
         </div>
-        <div class="inner-container__text-notice">
-          <span>{{ item.lastMessageText | slice:0:27 }}</span>
+        <div  class="inner-container__menu">
+          <div class="inner-container__menu-time">
+            <span>{{ item.lastMessageCreated | slice:11:16 }}</span>
+          </div>
+          <div *ngIf="item.unreadMessageCount !== 0 && activeItem !== item" class="inner-container__menu-counter message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+            <span>{{ item.unreadMessageCount }}</span>
+          </div>
+          <div (click)="invokeArchivation(i)" class="inner-container__menu-dropdown"
+            [class.active__menu-dropdown]="item == activeItem && !item.isArchived && param == 'all-message' 
+                                          || item == activeItem && item.isArchived && param == 'archived'">
+            <img src="assets/images/message-dropdown.svg" alt="" />
+          </div>
         </div>
-      </div>
-      <div class="inner-container__menu">
-        <div class="inner-container__menu-time">
-          <span>{{ item.lastMessageCreated | slice:11:16 }}</span>
-        </div>
-        <div *ngIf="item.unreadMessageCount !== 0 && activeItem !== item" class="inner-container__menu-counter message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
-          <span>{{ item.unreadMessageCount }}</span>
-        </div>
-        <div id="{{ i }}" (click)="invokeArchivation(i)" class="inner-container__menu-dropdown"
-          [class.active__menu-dropdown]="item == activeItem">
-          <img src="assets/images/message-dropdown.svg" alt="" />
-        </div>
-      </div>
-    </section>
-  </div>
-</ng-container>
-<ng-container *ngIf="!contacts">
-  <div class="loading-block">
-    <div  class="spinner-border text-secondary loading-block__spinner" role="status">
-      <span class="visually-hidden"></span>
+      </section>
     </div>
-    <span class="loading-block__notice">Your contacts are loading...</span>
-  </div>
-</ng-container>
-<ng-container *ngIf="contacts && contacts.length == 0">
-  <div class="message-box__find">
-    <img src="assets/images/message.svg" alt="" />
-    <span class="message-box__find-question">Ready to start learning?</span>
-    <span class="message-box__find-invite" id="find-invite">
-      Find a tutor and book a lesson <br />
-      to start improving your skills
-    </span>
-    <button (click)="findTeacher()" type="button" class="btn button message-box__find-button">
-      Find your teacher
-    </button>
-  </div>
-</ng-container>
-<div class="modal fade" id="{{idModal}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div [ngStyle]="{ 'margin-left': modalX + 'px', 'margin-top': modalY + 'px' }" class="modal-dialog">
-    <div [ngStyle]="archived ? { width: '133px' } : { width: '152px' }" class="modal-content">
-      <div class="modal-block" *ngIf="archived; else anotherOption">
-        <div (click)="addToArchive()" class="modal-block__inner"><span>Archive tutor</span></div>
+  </ng-container>
+  <ng-container *ngIf="!contacts">
+    <div class="loading-block">
+      <div  class="spinner-border text-secondary loading-block__spinner" role="status">
+        <span class="visually-hidden"></span>
       </div>
-      <ng-template #anotherOption>
-        <div class="modal-block">
-          <div (click)="extractFromArchive()" class="modal-block__inner"><span>Unarchive tutor</span></div>
+      <span class="loading-block__notice">Your contacts are loading...</span>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="contacts && contacts.length == 0">
+    <div class="message-box__find">
+      <img src="assets/images/message.svg" alt="" />
+      <span class="message-box__find-question">Ready to start learning?</span>
+      <span class="message-box__find-invite" id="find-invite">
+        Find a tutor and book a lesson <br />
+        to start improving your skills
+      </span>
+      <button (click)="findTeacher()" type="button" class="btn button message-box__find-button">
+        Find your teacher
+      </button>
+    </div>
+  </ng-container>
+  <div class="modal fade" id="{{idModal}}" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div [ngStyle]="{ 'margin-left': modalX + 'px', 'margin-top': modalY + 'px' }"  class="modal-dialog">
+      <div [ngStyle]="archived ? { width: '133px' } : { width: '152px' }" class="modal-content">
+        <div class="modal-block" *ngIf="archived; else anotherOption">
+          <div (click)="addToArchive()" class="modal-block__inner"><span>Archive tutor</span></div>
         </div>
-      </ng-template>
+        <ng-template #anotherOption>
+          <div class="modal-block">
+            <div (click)="extractFromArchive()" class="modal-block__inner"><span>Unarchive tutor</span></div>
+          </div>
+        </ng-template>
+      </div>
     </div>
   </div>
 </div>

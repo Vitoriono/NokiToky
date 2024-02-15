@@ -3,7 +3,8 @@ import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
 import { ChatSubscribeData, Conversations, IContact, MessageTabs, PageConversation } from '../interfaces/message.interfaces';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
-import { ALL_MESSAGES, ARCHIVED_MESSAGES, UNREAD_MESSAGES } from '../constants/message-item.constants';
+import { MODAL_TOP } from '../constants/message-item.constants';
+import { UserAccountSettings } from '../interfaces/user-settings.interfaces';
 
 @Injectable({
   providedIn: 'root',
@@ -22,9 +23,17 @@ export class MessagesService {
       .get<Array<Conversations>>(`${baseURL}messages/conversations`)
   }
 
-  getConversationItems(conversationId: number): Observable<PageConversation>{
-    return this.http
-      .get<PageConversation>(`${baseURL}messages/conversation-page?pageSize=40&page=1&conversationId=${conversationId}`)
+  getConversationItems(conversationId: number): Observable<PageConversation>;
+  getConversationItems(conversationId: number, pageSize?: number, currentPage?: number): Observable<PageConversation>;
+
+  getConversationItems(conversationId: number, pageSize?: number, currentPage?: number): Observable<PageConversation>{
+    if(!pageSize && !currentPage){
+      return this.http
+        .get<PageConversation>(`${baseURL}messages/conversation-page?conversationId=${conversationId}`)
+    } else {
+      return this.http
+        .get<PageConversation>(`${baseURL}messages/conversation-page?pageSize=${pageSize}&page=${currentPage}&conversationId=${conversationId}`)
+    }
   }
 
   getUserIdAsTeacher(teacherId: number) {
@@ -39,6 +48,22 @@ export class MessagesService {
       .pipe(catchError(this.validateError));
   }
 
+  archivateConversation(conversationId: number) {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<any>(`${baseURL}messages/archivate-conversation?conversationId=${conversationId}`,  { headers: this.headers })
+  }
+
+  unarchivateConversation(conversationId: number) {
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<any>(`${baseURL}messages/unarchivate-conversation?conversationId=${conversationId}`,  { headers: this.headers })
+  }
+
+  markAsRead(arrayOfRead: {messagesIds: Array<number>}): Observable<unknown>{
+    return this.http.post<unknown>(`${baseURL}messages/mark-read`, arrayOfRead);
+  }
+
   private chatList$ = new Subject<ChatSubscribeData>();
   public chatValues$ = this.chatList$.asObservable();
 
@@ -49,11 +74,11 @@ export class MessagesService {
   getContacts(arrContacts: Array<any>,  idParam: MessageTabs) {
     switch (idParam) {
       case MessageTabs.AllMessages:
-        return of(arrContacts);
+        return arrContacts;
       case MessageTabs.Unread:
-        return of(arrContacts.filter((contacts) => contacts.unreadMessageCount > 0 ));
+        return arrContacts.filter((contacts) => contacts.unreadMessageCount > 0 );
       case MessageTabs.Archived:
-        return of(arrContacts.filter((contacts) => contacts.isArchived == true));
+        return arrContacts.filter((contacts) => contacts.isArchived == true);
       default:
         return [];
     }
@@ -69,10 +94,40 @@ export class MessagesService {
       }))
   }
 
+  computeModalGap(windowScroll: number, parentScroll: number) {
+    switch (true){
+      case(windowScroll == 0 && parentScroll > 0):
+        return MODAL_TOP - parentScroll;
+      case (windowScroll > 0 && parentScroll == 0):
+        return MODAL_TOP - windowScroll;
+      case (windowScroll > 0 && parentScroll > 0): 
+        return MODAL_TOP - windowScroll - parentScroll;
+      default:
+        return MODAL_TOP;
+    }
+  }
+
+  separateMessages(pages: PageConversation, receiver: UserAccountSettings) {
+    return pages.items.map(item => {
+      if(item.senderId === receiver.id){
+        return {...item, incoming: false}
+      } else {
+        return {...item, incoming: true}
+      }
+    })
+  }
+
   private itemChange$ = new Subject<IContact>();
   public messageItemValue$ = this.itemChange$.asObservable();
   
   setItem(item: IContact): void {
     this.itemChange$.next(item);
+  }
+
+  private markedAsRead$ = new Subject<number>();
+  public recanculateItemValue$ = this.markedAsRead$.asObservable();
+  
+  recanculateUnreads(item: number): void {
+    this.markedAsRead$.next(item);
   }
 }
