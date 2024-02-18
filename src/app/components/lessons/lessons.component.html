@@ -2,26 +2,21 @@
     <nav class="lessons-nav">
         <ul>
             <li class="lessons-nav__item">
-                <a (click)="changeLessons('scheduledLessons')" [ngClass]="{'active': selectedLessons === 'scheduledLessons'}">Scheduled lessons</a>
+                <a [routerLink]="['sheduled']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Scheduled lessons</a>
             </li>
             <li class="lessons-nav__item">
-                <a (click)="changeLessons('completedLessons')" [ngClass]="{'active': selectedLessons === 'completedLessons'}">Completed lessons</a>
+                <a [routerLink]="['completed']" routerLinkActive="active">Completed lessons</a>
             </li>
             <li class="lessons-nav__item">
-                <a (click)="changeLessons('bookedLessons')" [ngClass]="{'active': selectedLessons === 'bookedLessons'}">Booked lessons</a>
+                <a [routerLink]="['booked']" routerLinkActive="active">Booked lessons</a>
+            </li>
+            <li class="lessons-nav__item">
+                <a [routerLink]="['saved-tutors']" routerLinkActive="active">Saved tutors</a>
             </li>
         </ul>
     </nav>
     <div class="lessons-inner">
-        <ng-container *ngIf="selectedLessons === 'scheduledLessons'">
-            <app-scheduled-lessons></app-scheduled-lessons>
-        </ng-container>
-        <ng-container *ngIf="selectedLessons === 'completedLessons'">
-            <app-completed-lessons></app-completed-lessons>
-        </ng-container>
-        <ng-container *ngIf="selectedLessons === 'bookedLessons'">
-            <app-booked-lessons></app-booked-lessons>
-        </ng-container>
+        <router-outlet></router-outlet>
     </div>
 
 

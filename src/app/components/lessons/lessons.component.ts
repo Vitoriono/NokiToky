@@ -6,11 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./lessons.component.scss']
 })
 export class LessonsComponent {
-
-  selectedLessons: string = 'scheduledLessons';
-
-
-  changeLessons(lessons: string): void {
-    this.selectedLessons = lessons;
-  }
+  constructor() { }
 }
