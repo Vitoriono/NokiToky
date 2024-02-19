@@ -60,7 +60,6 @@
             <span class="header-account__balance-currency">$</span>
             <span class="header-account__balance-sum">{{ currentBalance }}</span>
         </div>
-        <div class="showing-block">
         <div class="header-account__data">
           <div class="header-account__block-messages">
             <div class="header-account__messages" [routerLink]="['personal/messages/all-message']"></div>
@@ -68,37 +67,45 @@
               <span>{{ unreadMessages }}</span>
             </div>
           </div> 
-          <div class="header-account__likes"></div>
+          <div class="header-account__block-messages">
+            <div class="header-account__likes" [routerLink]="['/personal/lessons/saved-tutors']"></div>
+            <div *ngIf="unreadMessages != 0" class="header-account__unread header-account__heart message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+              <span>{{ unreadMessages }}</span>
+            </div>
+          </div> 
+
+          <!-- <div class="header-account__likes" [routerLink]="['/personal/lessons/saved-tutors']"></div> -->
+
+
             <div [style.background-image]="'url(' + avatar + ')'" 
-                 class="header-account__avatar" 
+                 class="header-account__avatar showing-block" 
                  (click)="toggleAccountMenu()"
             >
+              <ul id="dropdown" class="header-submenu__list header-submenu__list-account hide-hover">
+                <li class="header-submenu__item">
+                  <a [routerLink]="['']">Home</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a [routerLink]="['/personal/messages/all-message']">Messages</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a [routerLink]="['/personal/lessons']">My lessons</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a [routerLink]="['/personal/lessons/saved-tutors']">Saved tutors</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a [routerLink]="['/personal/settings']">Settings</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a [routerLink]="['/personal/teacher-settings']">Trainer settings</a>
+                </li>
+                <li class="header-submenu__item">
+                  <a (click)="logOut()">Log out</a>
+                </li>
+              </ul>
             </div>
           </div>
-          <ul id="dropdown" class="header-submenu__list header-submenu__list-account hide-hover" [class.show]="accountMenuVisible">
-            <li class="header-submenu__item">
-              <a [routerLink]="['']">Home</a>
-            </li>
-            <li class="header-submenu__item">
-              <a [routerLink]="['/personal/messages/all-message']">Messages</a>
-            </li>
-            <li class="header-submenu__item">
-              <a [routerLink]="['/personal/lessons']">My lessons</a>
-            </li>
-            <li class="header-submenu__item">
-              <a [routerLink]="['/personal/lessons/saved-tutors']">Saved tuttors</a>
-            </li>
-            <li class="header-submenu__item">
-              <a [routerLink]="['/personal/settings']">Settings</a>
-            </li>
-            <li class="header-submenu__item">
-              <a [routerLink]="['/personal/teacher-settings']">Trainer settings</a>
-            </li>
-            <li class="header-submenu__item">
-              <a (click)="logOut()">Log out</a>
-            </li>
-          </ul>
-        </div>
         </div>
       </div>
       <button class="header-menu__burger" (click)="toggleBurgerMenu()"></button>

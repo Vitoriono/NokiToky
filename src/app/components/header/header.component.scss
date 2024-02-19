@@ -125,6 +125,8 @@
     opacity: 0.5;
   }
   &__list-account {
+    position: absolute;
+    top:120%;
     min-width: 135px;
     padding: 0;
   }
@@ -209,6 +211,10 @@
         }
       }
 
+    &__heart {
+        right: -6%;
+    }  
+
     &__likes {
         display: block;
         width: 24px;
@@ -218,6 +224,7 @@
         background-position: center center;
         background-size: contain;
         margin-right: 20px;
+        cursor: pointer;
     }
     &__avatar {
         display: block;
@@ -520,6 +527,7 @@
 .invisible-block {
     display: none;
 }
+
 
 
 

@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { LessonItem } from 'src/app/interfaces/lessons.interfaces';
+import { Router } from '@angular/router';
+import { LessonItem, SavedTutorsItem } from 'src/app/interfaces/lessons.interfaces';
 import { LessonsService } from 'src/app/services/lessons.service';
 
 @Component({
@@ -8,18 +9,36 @@ import { LessonsService } from 'src/app/services/lessons.service';
   styleUrls: ['./saved-tutors.component.scss']
 })
 export class SavedTutorsComponent {
-  lessonItems: LessonItem[] = [];
+
+  savedTeachers: Array<SavedTutorsItem> | undefined = undefined;
   showModal: boolean[] = [];
   showShadowBg: boolean = false;
   selectedIndex: number = -1;
+  
+  constructor(
+    private lessonService: LessonsService,
+    private router: Router
+    ) {}
 
-  constructor(private lessonService: LessonsService) {}
-
+  getAllSaved() {
+    this.lessonService.getSavedTutors().subscribe(savedItems => {
+      this.savedTeachers = savedItems.items;
+      this.showModal = Array(savedItems.items.length).fill(false);
+    })
+  }  
+    
   ngOnInit(): void {
-    this.lessonService.getLessonsItem().subscribe((items) => {
-      this.lessonItems = items;
-      this.showModal = Array(items.length).fill(false);
-    });
+    this.getAllSaved();
+  }
+
+  findTeachers() {
+    this.router.navigate(['teacher-directory']);
+  }
+
+  removeFromPreferred(id: number) {
+    this.lessonService.deleteSavedTutor(id).subscribe(() => {
+      this.getAllSaved();
+    })
   }
 
   openModalLessonActions(index: number) {

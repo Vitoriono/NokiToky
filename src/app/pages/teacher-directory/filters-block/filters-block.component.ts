@@ -97,7 +97,7 @@ export class FiltersBlockComponent {
   searchRequest: string = `${baseURL}teachers/page?`;
 
   phraze: string = '';
-  languageId: number = 1;
+  languageId: number | string = '';
   languageLevel: string = '';
   resizeWindow: number = window.screen.width;
 
@@ -120,18 +120,20 @@ export class FiltersBlockComponent {
     this.searchForm.valueChanges
       .pipe(
         map((value) => {
+          
           return value;
         }),
         debounceTime(700),
         distinctUntilChanged()
       )
       .subscribe((name) => {
+        console.log(name);
         if(name == ''){
           return
         }
         this.phraze = name;
         this.teacherServ
-          .filterTeachers(name, this.languageId, this.languageLevel)
+          .filterTeachers(name, (this.languageId as number), this.languageLevel)
           .subscribe((teachers) => {
             this.filtersApplyEvent.emit(teachers)
           });
@@ -244,7 +246,7 @@ export class FiltersBlockComponent {
   setMoreInfoItem(moreInfo: string) {
     this.languageLevel = moreInfo;
     this.teacherServ
-      .filterTeachers(this.phraze, this.languageId, moreInfo)
+      .filterTeachers(this.phraze, (this.languageId as number), moreInfo)
       .subscribe((teachers) => {
         this.filtersApplyEvent.emit(teachers)
       });
@@ -300,6 +302,8 @@ export class FiltersBlockComponent {
         this.specialityItem = 'Specialities';
         this.alsoSpeaksItem = 'Also speaks';
         this.moreInfoItem = 'more';
+        this.languageId = '';
+        this.phraze = '';
         this.searchForm.setValue('');
       })
   }

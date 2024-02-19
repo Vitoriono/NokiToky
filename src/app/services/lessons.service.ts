@@ -1,11 +1,16 @@
 import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { LessonItem } from 'src/app/interfaces/lessons.interfaces';
+import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { Observable, catchError, of, throwError } from 'rxjs';
+import { LessonItem, SavedTutors } from 'src/app/interfaces/lessons.interfaces';
+import { baseURL } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class LessonsService {
+  constructor(
+    private http: HttpClient,
+  ) { }
 
   getLessonsItem(): Observable<LessonItem[]> {
     return of([
@@ -39,5 +44,26 @@ export class LessonsService {
       }
   ]);
   
+  }
+
+  headers = new HttpHeaders();
+
+  private validateError(error: HttpErrorResponse) {
+    return throwError(() => new Error(`${error.error.errors.teacherId[0]}`))
+  }
+
+  saveTutor(teacherId: {teacherId: number}): Observable<unknown>{
+    this.headers.append('Content-Type', 'application/json');
+    return this.http
+      .post<unknown>(`${baseURL}user-saved-teacher`, teacherId,  { headers: this.headers })
+      .pipe(catchError(this.validateError));
+  }
+
+  getSavedTutors(): Observable<SavedTutors>{
+    return this.http.get<SavedTutors>(`${baseURL}user-saved-teacher/page`);
+  }
+
+  deleteSavedTutor(teacherId: number): Observable<unknown> {
+    return this.http.delete<unknown>(`${baseURL}user-saved-teacher/${teacherId}`);
   }
 }
