@@ -1,4 +1,4 @@
-import { Component, ContentChild } from '@angular/core';
+import { Component, ContentChild, effect } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
@@ -14,6 +14,7 @@ import { TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.inte
 import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { MessagesService } from 'src/app/services/messages.service';
+import { LessonsService } from 'src/app/services/lessons.service';
 
 @Component({
   selector: 'app-header',
@@ -30,8 +31,10 @@ export class HeaderComponent {
     private router: Router,
     private currentUserService: CurrentUserService,
     private teacherRegistration: TeacherRegistrationService,
-    private messagesService: MessagesService
-    ) {
+    private messagesService: MessagesService,
+    private lessonsService: LessonsService
+    ) 
+    {
       this.store$
         .select(selectCurrentUser)
         .subscribe((value) => {
@@ -51,33 +54,45 @@ export class HeaderComponent {
           })
         });
 
-        this.messagesService.recanculateItemValue$.subscribe((item) => {
-          this.unreadMessages  = this.unreadMessages - item;
-        })
-    }
-    
+      this.messagesService.recanculateItemValue$.subscribe((item) => {
+        this.unreadMessages  = this.unreadMessages - item;
+      })
+
+    this.setAndUpdateSavedTutorsCount();
+  }
+
   currentUser: UserAccountSettings | undefined;
   isTeacher: boolean | undefined = false;
   currentAccountTeacher: TeacherAccountSettings | undefined;
   currentBalance: string = '00.00'; 
   @ContentChild(ModalComponent) Content_Modal!: ModalComponent;
-
+    
   mobMenuVisible: boolean = false;
   mobMenuBgVisible: boolean = false;
   showSubMenu: string = '';
   accountMenuVisible: boolean = false;
   avatar: string | null | undefined;
   unreadMessages!: number;
-
+  savedTeachersCount!: number;
+    
   toggleBurgerMenu(): void {
     this.mobMenuVisible = !this.mobMenuVisible;
     this.mobMenuBgVisible = !this.mobMenuBgVisible;
   }
-
+    
   ngOnInit(){
     this.teacherRegistration.showOrHideList();
   }
-  
+    
+  setAndUpdateSavedTutorsCount() {
+    this.lessonsService.getSavedTutors().subscribe(savedItems => {
+      this.lessonsService.savedTeachersCount.set(savedItems.items.length);
+    })
+    effect(() => {
+      this.savedTeachersCount = this.lessonsService.savedTeachersCount();
+    })  
+  }
+
   toggleSubMenu(menuItem: string) {
     if (this.showSubMenu === menuItem) {
       this.showSubMenu = '';

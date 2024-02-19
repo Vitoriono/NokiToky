@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { LessonItem, SavedTutorsItem } from 'src/app/interfaces/lessons.interfaces';
+import { SavedTutorsItem } from 'src/app/interfaces/lessons.interfaces';
 import { LessonsService } from 'src/app/services/lessons.service';
 
 @Component({
@@ -23,6 +23,7 @@ export class SavedTutorsComponent {
   getAllSaved() {
     this.lessonService.getSavedTutors().subscribe(savedItems => {
       this.savedTeachers = savedItems.items;
+      this.lessonService.savedTeachersCount.set(savedItems.items.length);
       this.showModal = Array(savedItems.items.length).fill(false);
     })
   }  
@@ -30,7 +31,7 @@ export class SavedTutorsComponent {
   ngOnInit(): void {
     this.getAllSaved();
   }
-
+  
   findTeachers() {
     this.router.navigate(['teacher-directory']);
   }

@@ -26,7 +26,6 @@ export class TeacherPageComponent implements OnInit {
     private currentUserService: CurrentUserService,
     private messagesService: MessagesService,
     private lessonsService: LessonsService
-
   ) { }
   currentTeacher!: Teacher;
   alertTypes = AlertType;
@@ -92,7 +91,7 @@ export class TeacherPageComponent implements OnInit {
       });
     } else {
       this.lessonsService.saveTutor({teacherId: this.teacherId}).subscribe({
-        next: () => {this.router.navigate(['/personal/lessons/saved-tutors'])},
+        next: () => { this.router.navigate(['/personal/lessons/saved-tutors']) },
         error: (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,

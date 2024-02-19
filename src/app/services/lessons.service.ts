@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, of, throwError } from 'rxjs';
 import { LessonItem, SavedTutors } from 'src/app/interfaces/lessons.interfaces';
@@ -42,11 +42,11 @@ export class LessonsService {
         photo: '../../../../assets/images/account-lesson-item-teacher-photo.png',
         flagIcon:  '../../../../assets/images/account-lesson-item-flag.svg'
       }
-  ]);
-  
+    ]);
   }
 
   headers = new HttpHeaders();
+  savedTeachersCount = signal(0);
 
   private validateError(error: HttpErrorResponse) {
     return throwError(() => new Error(`${error.error.errors.teacherId[0]}`))

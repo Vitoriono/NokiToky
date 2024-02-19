@@ -69,15 +69,11 @@
           </div> 
           <div class="header-account__block-messages">
             <div class="header-account__likes" [routerLink]="['/personal/lessons/saved-tutors']"></div>
-            <div *ngIf="unreadMessages != 0" class="header-account__unread header-account__heart message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
-              <span>{{ unreadMessages }}</span>
+            <div *ngIf="savedTeachersCount != 0" class="header-account__unread header-account__heart message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+              <span>{{ savedTeachersCount }}</span>
             </div>
           </div> 
-
-          <!-- <div class="header-account__likes" [routerLink]="['/personal/lessons/saved-tutors']"></div> -->
-
-
-            <div [style.background-image]="'url(' + avatar + ')'" 
+          <div [style.background-image]="'url(' + avatar + ')'" 
                  class="header-account__avatar showing-block" 
                  (click)="toggleAccountMenu()"
             >
