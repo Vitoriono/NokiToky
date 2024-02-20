@@ -55,6 +55,7 @@
                     (focus)="onFocus('userPhoneNumber')"
                     (blur)="onBlur('userPhoneNumber')"
                     [ngClass]="{ 'invalid': isError['userPhoneNumber'] }">
+                <input id="invoke-codes" type="hidden">    
             </div>
             <span class="error-tooltip" *ngIf="isError['userPhoneNumber']">
                 {{ getErrorMessages('userPhoneNumber').join(', ') }}
@@ -100,7 +101,6 @@
         <h3 class="title">Edit thumbnail</h3>
         <div class="edit-photo">
             <div class="edit-photo__editor">
-
                 <image-cropper
                     [imageChangedEvent]="imageChangedEvent"
                     [maintainAspectRatio]="true"
@@ -111,7 +111,6 @@
                     format="png"
                     (imageCropped)="imageCropped($event)"
                 ></image-cropper>
-
             </div>
             <p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
         </div>
