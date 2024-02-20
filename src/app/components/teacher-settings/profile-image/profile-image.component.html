@@ -26,16 +26,17 @@
 			<div class="edit-photo">
 					<div class="edit-photo__editor">
 						<image-cropper
-									[imageChangedEvent]="imageChangedEvent"
-									[maintainAspectRatio]="true"
-									[aspectRatio]="cropperFrameSize.width / cropperFrameSize.height"
-									[resizeToWidth]="cropperFrameSize.width"
-									[style.width.px]="cropperFrameSize.width"
-									[style.height.px]="cropperFrameSize.height"
-									format="png"
-									(imageCropped)="imageCropped($event)"
-							>
-							</image-cropper>
+							class="custom-cropper"
+							[imageChangedEvent]="imageChangedEvent"
+							[maintainAspectRatio]="true"
+							[aspectRatio]="cropperFrameSize.width / cropperFrameSize.height"
+							[resizeToWidth]="cropperFrameSize.width"
+							[style.width.px]="cropperFrameSize.width"
+							[style.height.px]="cropperFrameSize.height"
+							format="png"
+							(imageCropped)="imageCropped($event)"
+						>
+						</image-cropper>
 					</div>
 					<p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
 			</div>

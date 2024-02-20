@@ -6,6 +6,7 @@ import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { CurrentUserService } from 'src/app/services/current-user.service';
 import { MessagesService } from 'src/app/services/messages.service';
+import { LessonsService } from 'src/app/services/lessons.service';
 
 @Component({
   selector: 'app-teacher-page',
@@ -23,8 +24,8 @@ export class TeacherPageComponent implements OnInit {
     private router: Router,
     private alertService: AlertService,
     private currentUserService: CurrentUserService,
-    private messagesService: MessagesService
-
+    private messagesService: MessagesService,
+    private lessonsService: LessonsService
   ) { }
   currentTeacher!: Teacher;
   alertTypes = AlertType;
@@ -69,7 +70,7 @@ export class TeacherPageComponent implements OnInit {
   }
 
   sendMessage() {
-    if(!window.sessionStorage.getItem('auth-user')){
+    if(!this.currentUserService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
         text: 'You should be logged in!',
@@ -81,4 +82,26 @@ export class TeacherPageComponent implements OnInit {
       })
     }
   }
+
+  addToPreferred() {
+    if(!this.currentUserService.isLoggedIn()){
+      this.alertService.setAlert({
+        type: this.alertTypes.info,
+        text: 'You should be logged in!',
+      });
+    } else {
+      this.lessonsService.saveTutor({teacherId: this.teacherId}).subscribe({
+        next: () => { this.router.navigate(['/personal/lessons/saved-tutors']) },
+        error: (error) => {
+          this.alertService.setAlert({
+            type: this.alertTypes.danger,
+            text: error.message,
+          })
+        },
+        complete: () => {}
+      })
+    } 
+  }
 }
+
+

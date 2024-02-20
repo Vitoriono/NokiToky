@@ -54,15 +54,15 @@
          [style.margin-top]="visibleTeachers.length == 0 ? '300px' : ''"
          class="slide-controller"
     >
-      <img class="previous-slide slide-arrow" (click)="previousPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
-      <ng-container *ngIf="visiblePages.length > 0">
+      <img *ngIf="visiblePages.length > 10" class="previous-slide slide-arrow" (click)="previousPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
+      <ng-container *ngIf="visiblePages.length > 10">
         <span class="page-number" *ngFor="let page of visiblePages" 
               [class.selected-page]="currentPage === page" (click)="changePage(page)"
         >
           {{ page }}
         </span>
       </ng-container>
-      <img class="next-slide slide-arrow" (click)="nextPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
+      <img *ngIf="visiblePages.length > 10" class="next-slide slide-arrow" (click)="nextPage()" src="/assets/images/arrow-right-btn-icon.svg" alt="arrow">
     </div>
   </div>
 </section>

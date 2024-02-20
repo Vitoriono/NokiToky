@@ -102,6 +102,7 @@
         <div class="edit-photo">
             <div class="edit-photo__editor">
                 <image-cropper
+                    class="custom-cropper"
                     [imageChangedEvent]="imageChangedEvent"
                     [maintainAspectRatio]="true"
                     [aspectRatio]="cropperFrameSize.width / cropperFrameSize.height"

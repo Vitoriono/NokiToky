@@ -197,30 +197,30 @@
   }
 }
 
-.loading-block{
-  position: relative;
-  min-height: 200px;
-  top: 22.5%;
-  right: 7%;
+// .loading-block{
+//   position: relative;
+//   min-height: 200px;
+//   top: 22.5%;
+//   right: 7%;
 
-  &__spinner {
-    position: absolute;
-    margin: 0;
-    top: 33%;
-    left: 48%;
-    width: 52px;
-    height: 52px;
-    margin-right: -50%;
+//   &__spinner {
+//     position: absolute;
+//     margin: 0;
+//     top: 33%;
+//     left: 48%;
+//     width: 52px;
+//     height: 52px;
+//     margin-right: -50%;
   
-    @media (max-width: 377px) {
-      top: 30%;
-      left: 43%;
-    }
-  }
+//     @media (max-width: 377px) {
+//       top: 30%;
+//       left: 43%;
+//     }
+//   }
 
-    &__notice{
-      position: absolute;
-      top: 70%;
-      right: 25%;
-    }
-}
+//     &__notice{
+//       position: absolute;
+//       top: 70%;
+//       right: 25%;
+//     }
+// }

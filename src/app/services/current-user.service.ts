@@ -47,7 +47,6 @@ export class CurrentUserService {
   public isLoggedIn(): boolean {
     const user = window.sessionStorage.getItem(USER_KEY);
     if (!user) {
-      this.router.navigate([''])
       return false;
     }
       return true;

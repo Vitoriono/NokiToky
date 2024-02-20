@@ -67,7 +67,7 @@ import { CertificateValidateComponent } from './tutor-registration/upload-certif
 import { EducationValidateComponent } from './tutor-registration/higher-education/education-validate/education-validate.component';
 import { CertifSettingsValidComponent } from './teacher-settings/certificates/certif-settings-valid/certif-settings-valid.component';
 import { EduSettingsValidComponent } from './teacher-settings/education/edu-settings-valid/edu-settings-valid.component';
-
+import { SavedTeachersComponent } from './lessons/saved-teachers/saved-teachers.component';
 
 @NgModule({
   exports: [
@@ -139,6 +139,7 @@ import { EduSettingsValidComponent } from './teacher-settings/education/edu-sett
     EducationValidateComponent,
     CertifSettingsValidComponent,
     EduSettingsValidComponent,
+    SavedTeachersComponent,
   ],
   imports: [
     CommonModule,

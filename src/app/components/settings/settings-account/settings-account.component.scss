@@ -292,3 +292,9 @@ input {
     }
 
 }
+
+.custom-cropper:first-child {
+    width: max-content !important;
+    margin-left: 10px !important;
+    padding-right: 20px !important;
+}

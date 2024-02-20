@@ -50,7 +50,7 @@ export class TeachersService {
   
   // Method for filtration
   
-  filterTeachers(nameTeacher: string, languageId: number, languageLevel: string): Observable<Array<Teacher>> {
+  filterTeachers(nameTeacher?: string, languageId?: number, languageLevel?: string): Observable<Array<Teacher>> {
     return this.http.get<TeacherApiResponse>(
       `${baseURL}teachers/page?phraze=${nameTeacher}&languageId=${languageId}&languageLevel=${languageLevel}`
       ).pipe(
