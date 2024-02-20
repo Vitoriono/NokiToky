@@ -70,7 +70,7 @@ export class TeacherPageComponent implements OnInit {
   }
 
   sendMessage() {
-    if(!window.sessionStorage.getItem('auth-user')){
+    if(!this.currentUserService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
         text: 'You should be logged in!',
@@ -84,7 +84,7 @@ export class TeacherPageComponent implements OnInit {
   }
 
   addToPreferred() {
-    if(!window.sessionStorage.getItem('auth-user')){
+    if(!this.currentUserService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
         text: 'You should be logged in!',

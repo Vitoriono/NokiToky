@@ -6,15 +6,15 @@ export interface LessonItem {
     flagIcon: string;
 }
 
-export interface SavedTutors {
+export interface SavedTeachers {
     pageCount: number,
     pageNumber: number,
     pageSize: number,
     totalItemsCount: number,
-    items: Array<SavedTutorsItem> 
+    items: Array<SavedTeachersItem> 
 }
 
-export interface SavedTutorsItem {
+export interface SavedTeachersItem {
     id: number,
     fullName: string,
     photo: string

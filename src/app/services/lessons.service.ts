@@ -1,7 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { Observable, catchError, of, throwError } from 'rxjs';
-import { LessonItem, SavedTutors } from 'src/app/interfaces/lessons.interfaces';
+import { LessonItem, SavedTeachers } from 'src/app/interfaces/lessons.interfaces';
 import { baseURL } from 'src/environments/environment';
 
 @Injectable({
@@ -59,8 +59,8 @@ export class LessonsService {
       .pipe(catchError(this.validateError));
   }
 
-  getSavedTutors(): Observable<SavedTutors>{
-    return this.http.get<SavedTutors>(`${baseURL}user-saved-teacher/page`);
+  getSavedTutors(): Observable<SavedTeachers>{
+    return this.http.get<SavedTeachers>(`${baseURL}user-saved-teacher/page`);
   }
 
   deleteSavedTutor(teacherId: number): Observable<unknown> {

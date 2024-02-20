@@ -1,41 +1,31 @@
 import { Component, ContentChild, effect } from '@angular/core';
-import { Store } from '@ngrx/store';
-import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
-import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
-import { SharedService } from 'src/app/shared/services/shared.service';
 import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
-import { AuthService } from 'src/app/auth-module/auth.service';
 import { Router } from '@angular/router';
 import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
 import { LogOutCurrentUser } from 'src/app/reducers/change-template/change.actions';
-import { CurrentUserService } from 'src/app/services/current-user.service';
 import { TeacherAccountSettings } from 'src/app/interfaces/teacher-settings.interfaces';
 import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
-import { MessagesService } from 'src/app/services/messages.service';
-import { LessonsService } from 'src/app/services/lessons.service';
+import { UserState } from './current-user-classes/user-state';
+import { RegisterState } from './current-user-classes/register-state';
+import { LikeMessageCounter } from './current-user-classes/like-message-counters';
 
 @Component({
   selector: 'app-header',
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
+  providers: [UserState, RegisterState, LikeMessageCounter]
 })
 
 export class HeaderComponent {
   constructor(
-    private formSwichService: FormSwichService,
-    private sharedService: SharedService,
-    private store$: Store<ChangeState>,
-    private authService: AuthService,
     private router: Router,
-    private currentUserService: CurrentUserService,
-    private teacherRegistration: TeacherRegistrationService,
-    private messagesService: MessagesService,
-    private lessonsService: LessonsService
-    ) 
+    private registrateState: RegisterState,
+    private userState: UserState,
+    private likeMessageCounter: LikeMessageCounter
+  ) 
     {
-      this.store$
+      this.userState.globalStore
         .select(selectCurrentUser)
         .subscribe((value) => {
           this.currentUser = value
@@ -49,12 +39,12 @@ export class HeaderComponent {
             this.avatar = "assets/images/alter_img.svg"
           }
           this.unreadMessages = 0;
-          this.messagesService.calculateAmountUnreads().subscribe(amount => {
+          this.likeMessageCounter.messageCounter.calculateAmountUnreads().subscribe(amount => {
             this.unreadMessages = amount;
           })
         });
 
-      this.messagesService.recanculateItemValue$.subscribe((item) => {
+        this.likeMessageCounter.messageCounter.recanculateItemValue$.subscribe((item) => {
         this.unreadMessages  = this.unreadMessages - item;
       })
 
@@ -81,15 +71,15 @@ export class HeaderComponent {
   }
     
   ngOnInit(){
-    this.teacherRegistration.showOrHideList();
+    this.registrateState.registration.showOrHideList();
   }
     
   setAndUpdateSavedTutorsCount() {
-    this.lessonsService.getSavedTutors().subscribe(savedItems => {
-      this.lessonsService.savedTeachersCount.set(savedItems.items.length);
+    this.likeMessageCounter.lessonCounter.getSavedTutors().subscribe(savedItems => {
+      this.likeMessageCounter.lessonCounter.savedTeachersCount.set(savedItems.items.length);
     })
     effect(() => {
-      this.savedTeachersCount = this.lessonsService.savedTeachersCount();
+      this.savedTeachersCount = this.likeMessageCounter.lessonCounter.savedTeachersCount();
     })  
   }
 
@@ -107,7 +97,7 @@ export class HeaderComponent {
 
   
   ngAfterContentInit(){
-    this.sharedService.contentModal = this.Content_Modal;
+    this.registrateState.invokeModal.contentModal = this.Content_Modal;
   }
 
   showTeacherDectory() {
@@ -115,19 +105,19 @@ export class HeaderComponent {
   }
 
   showModal(){
-    this.Content_Modal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
+    this.Content_Modal.modal = this.registrateState.invokeModal.invokeModal(ID_MODAL_FORMS);
     this.Content_Modal.modal.show();
   }
 
   becomeTeacher(){
     this.showModal();
     if(!this.currentUser){
-      this.formSwichService.userValue$.subscribe((types) => {
+      this.userState.formSwich.userValue$.subscribe((types) => {
         this.Content_Modal.typeComponent = types;
       });
       this.Content_Modal.typeTutorComponent = undefined;
     } else {
-      this.formSwichService.tutorValue$.subscribe((types) => {
+      this.userState.formSwich.tutorValue$.subscribe((types) => {
         this.Content_Modal.typeTutorComponent = types
       })
       this.Content_Modal.typeComponent = undefined;
@@ -136,7 +126,7 @@ export class HeaderComponent {
 
   logIn() {
     this.showModal();
-    this.formSwichService.userValue$.subscribe((types) => {
+    this.userState.formSwich.userValue$.subscribe((types) => {
       this.Content_Modal.typeComponent = types;
     });
     this.Content_Modal.typeTutorComponent = undefined;
@@ -145,10 +135,10 @@ export class HeaderComponent {
   }
 
   logOut(){
-    this.authService.logOut().subscribe(() => {
+    this.registrateState.authenticate.logOut().subscribe(() => {
       this.router.navigate(['']);
-      this.store$.dispatch(new LogOutCurrentUser());
-      this.currentUserService.clearUser();
+      this.userState.globalStore.dispatch(new LogOutCurrentUser());
+      this.userState.currentUser.clearUser();
     });
     this.isTeacher = false;
 

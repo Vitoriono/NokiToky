@@ -8,7 +8,7 @@ import { SettingsComponent } from '../components/settings/settings.component';
 import { authGuard } from '../shared/services/auth.guard';
 import { TeacherSettingsComponent } from '../components/teacher-settings/teacher-settings.component';
 import { BookedLessonsComponent, CompletedLessonsComponent, ScheduledLessonsComponent } from '../components';
-import { SavedTutorsComponent } from '../components/lessons/saved-tutors/saved-tutors.component';
+import { SavedTeachersComponent } from '../components/lessons/saved-teachers/saved-teachers.component';
 
 const routes: Routes = [
   {
@@ -37,7 +37,7 @@ const routes: Routes = [
           {path: 'sheduled', component: ScheduledLessonsComponent},
           {path: 'completed', component: CompletedLessonsComponent},
           {path: 'booked', component: BookedLessonsComponent},
-          {path: 'saved-tutors', component: SavedTutorsComponent},
+          {path: 'saved-tutors', component: SavedTeachersComponent},
         ]
       },
       { path: 'settings', component: SettingsComponent },

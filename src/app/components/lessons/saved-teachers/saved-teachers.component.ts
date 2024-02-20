@@ -1,16 +1,16 @@
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { SavedTutorsItem } from 'src/app/interfaces/lessons.interfaces';
+import { SavedTeachersItem } from 'src/app/interfaces/lessons.interfaces';
 import { LessonsService } from 'src/app/services/lessons.service';
 
 @Component({
-  selector: 'app-saved-tutors',
-  templateUrl: './saved-tutors.component.html',
-  styleUrls: ['./saved-tutors.component.scss']
+  selector: 'app-saved-teachers',
+  templateUrl: './saved-teachers.component.html',
+  styleUrls: ['./saved-teachers.component.scss']
 })
-export class SavedTutorsComponent {
+export class SavedTeachersComponent {
 
-  savedTeachers: Array<SavedTutorsItem> | undefined = undefined;
+  savedTeachers: Array<SavedTeachersItem> | undefined = undefined;
   showModal: boolean[] = [];
   showShadowBg: boolean = false;
   selectedIndex: number = -1;
