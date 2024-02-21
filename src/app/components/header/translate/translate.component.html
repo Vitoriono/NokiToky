@@ -1,0 +1,14 @@
+<li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-1'">
+  <a  (click)="toggleSubMenu('item-1')">English</a>
+  <ul class="header-submenu__list">
+    <li class="header-submenu__item active-item">
+      <a>English</a>
+    </li>
+    <li class="header-submenu__item">
+      <a>Українська</a>
+    </li>
+    <li class="header-submenu__item">
+      <a>Русский</a>
+    </li>
+  </ul>
+</li>

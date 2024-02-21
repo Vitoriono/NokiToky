@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { StoreModule } from '@ngrx/store';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 import { EffectsModule } from '@ngrx/effects';
@@ -20,6 +20,8 @@ import {CookieService} from 'ngx-cookie-service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { CardNumberPipe } from './pipes/card-number.pipe';
 import { CardExpirationPipe } from './pipes/card-expiration.pipe';
+import { MissingTranslationHandler, TranslateLoader, TranslateModule } from '@ngx-translate/core';
+import { HttpLoaderFactory, MissingTranslationService } from 'src/assets/locale/configure';
 
 @NgModule({
 
@@ -44,7 +46,19 @@ import { CardExpirationPipe } from './pipes/card-expiration.pipe';
     }),
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
     EffectsModule.forRoot([ChangeEffects]),
-    StoreRouterConnectingModule.forRoot()
+    StoreRouterConnectingModule.forRoot(),
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+      missingTranslationHandler: { 
+        provide: MissingTranslationHandler, 
+        useClass: MissingTranslationService  
+      },
+      useDefaultLang: false,
+    })
   ],
   providers: [httpInterceptorProviders, BsModalService, CookieService],
   bootstrap: [AppComponent],

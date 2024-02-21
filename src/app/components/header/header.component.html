@@ -8,37 +8,8 @@
       <div class="header-menu" [class.show]="mobMenuVisible">
         <button class="header-menu__burger-close" (click)="toggleBurgerMenu()"></button>
         <ul class="header-menu__list">
-          <li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-1'">
-            <a href="#" (click)="toggleSubMenu('item-1')">English</a>
-            <ul class="header-submenu__list">
-              <li class="header-submenu__item active-item">
-                <a href="#">English</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">Українська</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">Русский</a>
-              </li>
-            </ul>
-          </li>
-          <li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-2'">
-            <a href="#" (click)="toggleSubMenu('item-2')">USD</a>
-            <ul class="header-submenu__list">
-              <li class="header-submenu__item active-item">
-                <a href="#">USD</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">UAH</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">EUR</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">GBP</a>
-              </li>
-            </ul>
-          </li>
+          <app-translate></app-translate>
+          <app-currency></app-currency>
           <li class="header-menu__item">
             <a (click)="showTeacherDectory()">Find teacher</a>
           </li>
