@@ -1,0 +1,482 @@
+{
+
+  "LANGUAGES": {
+    "EN": "English",
+    "JP": "Japanese",
+    "ES": "Spanish",
+    "CN": "Chinese",
+    "DE": "German",
+    "IT": "Italian",
+    "FR": "French"
+  },
+
+  "COMMON_BTNS": {
+    "SAVE_CHANGES": "Save changes",
+    "UPLOAD_PHOTO": "Upload photo",
+    "ADD_NEW": "Add new"
+  },
+
+  "COMMON_TEXT": {
+    "DELETE_PHOTO": "Delete Photo",
+    "CREATE": "Create",
+    "DELETE": "Delete",
+    "UPDATE": "Update",
+    "EDIT": "Edit",
+    "CANCEL": "Cancel",
+    "SAVE": "Save",
+    "ADD_LANGUAGE": "Add language",
+    "LIMIT_SIZE_1": "Maximum size - 2MB",
+    "LIMIT_SIZE_2": "JPG or PNG format",
+    "LOG_IN": "Log in",
+    "LOG_OUT": "Log out",
+    "SIGN_UP": "Sign up",
+    "AND": "and",
+    "NEXT": "Next",
+    "SKIP": "Skip",
+    "BACK": "Back",
+    "COMPLETE": "Complete",
+    "CONFIRM": "Confirm",
+    "ANOTHER_LNG": "Another language",
+
+    "LEVELS_LNG": {
+      "BEGINNER": "Beginner elementary",
+      "PRE_INTERM": "Pre Intermediate",
+      "INTERM": "Intermediate",
+      "UPPER_INTERM": "Upper Intermediate",
+      "ADVANCE": "Advanced",
+      "PROFICIENT": "Proficient",
+      "NATIVE": "Native"
+    }
+  },
+
+  "VALIDATE_MESSAGES":{
+    "REQUIRED": "Value is required",
+    "INCORRECT_EMAIL": "Incorrect email format",
+    "LENGTH_PASSWORD": "Length not less than {{amount}} characters",
+    "INCORRECT_DATE": "Date is the incorrect!",
+    "FUTURE_DATE": "Date in the future!",
+    "UNEXPECTED_RANGE": "Unexpected date range!",
+    "ONLY_NUMBERS": "Only numbers are allowed",
+    "INCORRECT_PHONE": "Incorrect format, format should be like this +380670000000"
+  },
+
+  "HEADER": {
+    "TRANSLATE_BTN": "English",
+    "FIND": "Find teacher",
+    "BECOME": "Become teacher",
+    "BALANCE": "Balance",
+    "ROUTES": {
+      "HOME": "Home",
+      "MESSAGES": "Messages",
+      "LESSONS": "My lessons",
+      "SAVED": "Saved teachers",
+      "SETTINGS": "Settings",
+      "TRAINTER_SETTINGS": "Trainer settings",
+      "LOG_OUT": "Log out"
+    }
+  },
+
+  "HOME": {
+    "TITLES": {
+      "LESSONS": "Online lessons with a native speaker",
+      "OFFER": "What we offer",
+      "HOW_WORK": "How it works",
+      "REVIEWS": "Reviews",
+      "FAQ": "Questions and answers"
+    },
+
+    "HOW_WORK_BLOCK": {
+      "FIND": "Find teacher",
+      "SCHEDULE": "Choose a convenient schedule",
+      "JOIN": "Join the lesson"
+    },
+
+    "CHOOSE": {
+      "CHOOSE_TEACHER": "Choose your teacher",
+      "TEACHERS": "Teachers"
+     },
+
+     "FORM_BLOCK": {
+      "FORM": "Form",
+      "CHOOSE_LANG": "Choose language",
+      "KNOWLEDGES": "Level of knowledges",
+      "MAIL": "E-mail"
+    },
+
+    "HOME_BTNS": {
+       "START": "Start now",
+       "FIND_MORE": "Find more teachers",
+       "MORE": "More",
+       "ABOUT_TEACHER": "About this teacher"
+    },
+
+    "INDIVIDUAL": "Individual lessons",
+    "GROUP": "Lessons in a group",
+    "WITH_NATIVE": "Free training with a native speaker",
+    "START_FROM": "Start from"
+  },
+
+
+
+  "FOOTER": {
+    
+    "TITLES": {
+      "TEACHERS": "Language teachers",
+      "LEARN": "Learn language",
+      "LESSONS": "Lessons",
+      "MORE": "MORE"
+    },
+
+    "TEACHERS": {
+      "EN": "English teachers",
+      "ES": "Spanish teachers",
+      "FR": "French teachers",
+      "JP": "Japanese teachers",
+      "DE": "German teachers",
+      "CN": "Chinese teachers",
+      "IT": "Italian teachers",
+      "ALL_TEACHERS": "All teachers"
+    },
+
+    "LEARN": {
+      "EN": "Learn English ",
+      "ES": "Learn Spanish ",
+      "FR": "Learn French ",
+      "JP": "Learn Japanese",
+      "DE": "Learn German ",
+      "CN": "Learn Chinese ",
+      "IT": "Learn Italian ",
+      "ALL_LANGUAGES": "All languages"
+    },
+
+    "LESSONS_BLOCK": {
+      "INDIVIDUAL": "Individual lessons",
+      "GROUP": "Lessons in a group",
+      "WITH_NATIVE": "Free training with a native speaker"
+    },
+
+    "MORE_BLOCK": {
+      "FAQ": "FAQ",
+      "SUPPORT": "Support",
+      "CONTACT": "Contact"
+    }
+  },
+
+  "FILTERS": {
+    "TITLE": "Online language teachers",
+    "NOT_MATCHES": "No matches found...",
+    "LABELS": {
+      "WANT_LEARN": "I want to learn",
+      "PRICE": "Price per lesson",
+      "COUNTRY": "Country of birth",
+      "ANY_COUNTRY": "Choose country",
+      "ANY_TIME": "Choose time",
+      "AVAILABLE": "I'm available",
+      "SPECIALITIES": "Specialities",
+      "ALSO_SPEAKS": "Also speaks",
+      "MORE_LEVELS": "More",
+      "SEARCH": "Search by name",
+      "APPLY_FILTERS": "Apply filters",
+      "RESET_FILTERS": "Reset filters"
+    }
+  },
+
+  "SUBNAVS": {
+    "HOME": "Home",
+    "MESSAGES": "Messages",
+    "LESSONS": "My lessons",
+    "SETTINGS": "Settings",
+    "TRAINER_SETTINGS": "Trainer settings"
+  }, 
+
+  "MESSAGES": {
+    "LOADING": "Your contacts are loading...",
+    "JUST_CREATED": "(just created conversation)",
+    "ARCHIVED_CHAT": "archived chat",
+    
+    "ALL": "All messages",
+    "UNREAD": "Unread",
+    "ARCHIVED": "Archived",
+    "LOAD_OLD": "Old messages",
+    "YOUR_TYPED": "Your message...",
+
+    "START_BLOCK": {
+      "START_NOTICE": "Start a conversation with the teacher",
+      "TITLE": "Ready to start learning?",
+      "TEXT_1": "Find teacher and book lesson",
+      "TEXT_2": "to start improving your skills",
+      "START_BTN": "Find your teacher"
+    },
+
+    "MODAL": {
+      "ARCHIVE": "Archive teacher",
+      "UNARCHIVE": "Unarchive teacher"
+    }
+  },
+
+  "MY_LESSONS": {
+    "SAVED_LOAD": "Your preferred are loading...",
+    "DATE": "Date",
+    "TIME": "Time",
+    "BOOK_LESSON": "Book a lesson",
+    "WRITE_TEACHER": "Write to techer",
+    "BOOKED_LESSON": "Booked lessons",
+
+    "TITLES": {
+      "SCHEDULE": "Scheduled lessons",
+      "COMPLETED": "Completed lessons",
+      "BOOKED": "Booked lessons",
+      "SAVED": "Saved teachers"
+    },
+
+    "SUGGEST_BLOCK": {
+      "NO_BOOKED": "No booked yet",
+      "TEXT": "As soon as you find a suitable teacher and book your first lesson, you'll see it here",
+      "FIND_BTN": "Find your tutor"
+    },
+
+    "SAVED_BLOCK": {
+      "NO_SAVED": "No saved yet",
+      "TEXT": "As soon as you select a prefer tutor, you'll see her/him here",
+      "FIND_BTN": "Find your tutor"
+    },
+
+    "MODAL": {
+      "SEND": "Send message",
+      "DELETE": "Delete lesson",
+      "REMOVE": "Remove"
+    }
+  },
+
+  "SETTINGS": {
+    "FILL_FIELD": "Fill the field",
+    "EDIT_THUMBNAIL": "Edit thumbnail",
+
+    "TITLES": {
+      "ACCOUNT": "Account settings",
+      "MAIL": "E-mail",
+      "PASSWORD": "Change password",
+      "BALANCE": "My balance",
+      "TRANSACTION": "Transaction Detail"
+    },
+
+    "NAV_BARS": {
+      "ACCOUNT": "Account",
+      "MAIL": "E-mail",
+      "PASSWORD": "Password",
+      "MY_BALANCE": "My balance"
+    },
+
+    "ACCOUNT_BTNS": {
+      "DELETE": "Delete account",
+      "TOP_BALANCE": "Top up the balance"
+    },
+
+    "ACCOUNT_TAB": {
+      "IMAGE": "Profile image",
+      "FIRSTNAME": "First name",
+      "LASTNAME": "Last name",
+      "PHONE": "Phone number",
+      "TIMEZONE": "Timezone",
+      "LOCALIZATION": "Localization message",
+      "LANGUAGES": "Languages",
+      "SOCIAL": "Social networks"
+    },
+
+    "PASSWORD_BLOCK": {
+      "CURRENT": "Current password",
+      "NEW": "New password",
+      "VERIFY": "Verify password"
+    },
+
+    "BALANCE_TABLE": {
+      "TIME": "Time",
+      "DESC": "Description",
+      "AMOUNT": "Amount",
+      "STATUS": "Status",
+      "ACTIONS": "Actions"
+    },
+
+    "LINES_TABLES": {
+      "PACKAGE": "Paid for package",
+      "COMPLETED": "Completed",
+      "ACTIONS": {
+        "VIEW_DETAILS": "View details",
+        "RECEIPT": "Download receipt"
+      }
+    },
+
+    "SOCIAL_BLOCK": {
+      "CONNECTED": "Connected as",
+      "DISCONNECT": "Disconnect"
+    },
+
+    "EXPRESSIONS": {
+      "FOR_PHOTO": "Drag the box to adjust the preview image. This version of profile image will appear on the site.",
+      "FOR_DELETE": "Warning! Deleting your account is not reversible once the process is complete. If you are certain you wish to delete your account, type your email address in the field below."
+    },
+
+    "MODAL_LABELS": {
+      "TRANSACTION_ID" : "Transaction ID",
+      "TIME": "Time",
+      "PACKAGE_ID": "Package ID",
+      "TEACHER": " Teacher name"
+    }
+  },
+
+
+  "TEACH_SETTINGS": {
+    "SAVE_EDIT": "Save or date",
+
+    "TITLES": {
+      "IMAGE": "Upload profile image",
+      "PROFILE_IMG": "Profile image",
+      "LANGUAGES": "Languages taught",
+      "CERTIFICATES": "Certificates",
+      "EDUCATION": "Education",
+      "ABOUT_ME": "About me",
+      "CHOOSE_COUNTRY": "Choose you country",
+      "SCHEDULE": "Class schedule"
+    },
+
+    "LANGUAGE_BLOCK": {
+      "CHOOSE": "Choose language",
+      "EDIT_1": "Edit level",
+      "EDIT_2": "Edit usage",
+      "EDIT_3": "Edit price"
+    },
+
+    "CERTIF_BLOCK": {
+      "SHOW": "Show for edit",
+      "YOUR_CERTIF": "Your certificate",
+      "REQUIRED": "*Uploading the certificate is required",
+      "NAME": "Certificate name",
+      "DESC": "Description",
+      "ISSUED": "Certificate issued",
+      "ISSUE_DATE": "Issue date",
+      "UPLOAD": "Upload a certificate" 
+    },
+
+    "EDU_BLOCK": {
+      "CHOOSE": "Choose for edit",
+      "YOUR_EDU": "Your education",
+      "UNIVERSITY": "University",
+      "DEGREE": "Degree",
+      "SPECIALITY": "Speciality",
+      "PERIOD": "Period of study",
+      "PERIOD_FROM": "Study period from",
+      "PERIOD_TO": "Study period to"
+    },
+
+    "ABOUT_BLOCK": {
+      "SAVE_VIDEO": "Save video",
+      "SAVE_DESC": "Save description",
+      "UPLOAD_VIDEO": "Upload a video",
+      "IN_BRACKETS_1": "(Video)",
+      "IN_BRACKETS_2": "(Text)",
+      "EXIT_TEXT": "Edit text"
+    },
+
+    "SCHEDULE_BLOCK": {
+      "TEXT": "Choose the days of the week and time you want to teach",
+      "DAYS": {
+        "MON": "Monday",
+        "TUE": "Tuesday",
+        "WED": "Wednesday",
+        "THU": "Thursday",
+        "FRI": "Friday",
+        "SAT": "Saturday",
+        "SUN": "Sunday"
+      }
+    }
+  },
+
+  "USER_FORM": {
+    "NAME": "Name",
+    "LASTNAME": "Last name",
+    "MAIL": "E-mail",
+    "PASSWORD": "Password",
+    "AS_STUDENT": "Sign up as a student",
+    "LOGIN_WITH_EMAIL": "Log in with E-mail",
+    "SIGNUP_WITH_EMAIL": "Sign up with E-mail",
+    "GOOGLE_AUTH": "Continue with Google",
+    "FACEBOOK_AUTH": "Continue with Facebook",
+    "FORGOT": "Forgot your password?",
+    "REMEMBER": "Remember me",
+    "RIGHTS_TEXT": "By clicking Log in or Continue with, you agree to Noki Toki ",
+    "TERMS_USE": "Terms of Use",
+    "PRIVACY": "Privacy Policy",
+    "HAVE_ACCOUNT": "Already have an account?",
+    "BACK_LOGIN": "Back to login",
+    "INPUT_EMAIL": "Input your e-mail",
+    "REQUEST_PASSWORD": "The request has been successfully sent to your email",
+    
+    "TITLES": { 
+      "WANT_STUDY": "I want to study...",
+      "MY_LEVEL": "My language level...",
+      "GOALS": "I learn language for...",
+      "INTERESTS": "I'm interested...",
+      "HAVE_FORGOT": "Forgot your password?"
+    }
+  },
+
+  "TEACHER_FORM": {
+    "COUNTRY": "Country",
+    "LANGUAGE": "Language",
+    "FOR_TEACHING": "Language for teaching",
+    "ADULT": "I'm 18 years old",
+    "NOT_CERTIF": "I don't have any certificates",
+    "NOT_EDU": "I don't have a higher certificates",
+    "ADD_CERTIF": "Add certificate",
+    "ADD_EDU": "Add education",
+    "HIDE_FORM": "Hide form",
+    "SET_PRICE": "Set the prices of a language lessons",
+    "LOADING": "Your request in processing...",
+
+    "TITLES": {
+      "REGIST": "Teacher registration",
+      "FILL_DATA": "Fill the data",
+      "EDU": "Education",
+      "UPLOAD_PHOTO": "Upload photo",
+      "UPLOAD_VIDEO":"Upload a video",
+      "YOUR_CERTIF": "Your certificates",
+      "SCHEDULE": "Lesson schedule",
+      "PRICES": "Prices"
+    }
+  },
+
+  "TEACHER_PAGE": {
+    "ENTIRE_SCHEDULE": "Entire schedule",
+    "ALL_REVIEWS": "Show all reviews",
+    "ALL_TEACHERS": "Show all techers",
+    "RATING_PLENTY": "Stars",
+    "RATING_ONE": "Star",
+
+    "HEADER": {
+      "TEACHES": "Teaches",
+      "TALKING": "Talking",
+      "COMPLETED": "Completed lessons",
+      "ABOUT": "About teacher",
+      "SCHEDULE": "Schedule",
+      "REVIEWS": "Reviews",
+      "PRICES": "Prices"
+    },
+
+    "SIDE_BLOCK": {
+      "BOOK_LESSON":"Book a lesson",
+      "SEND_MESSAGE": "Send a message",
+      "PREFERRED": "Add to preferred"
+    },
+
+    "PRICES_BLOCK": {
+      "TRIAL": "Trial lesson",
+      "LESSON_GROUP": "Lesson in a group",
+      "INDIVIDUAL": "Individual classes",
+       "ANNUAL": "Annual subscription"
+    }
+  }
+}
+
+
+   
+

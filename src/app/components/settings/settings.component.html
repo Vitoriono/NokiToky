@@ -2,16 +2,16 @@
     <nav class="settings-nav">
         <ul>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsAccount')" [ngClass]="{'active': selectedSettings === 'settingsAccount'}">Account</a>
+                <a (click)="changeSettings('settingsAccount')" [ngClass]="{'active': selectedSettings === 'settingsAccount'}">{{ 'SETTINGS.NAV_BARS.ACCOUNT' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsEmail')" [ngClass]="{'active': selectedSettings === 'settingsEmail'}">E-mail</a>
+                <a (click)="changeSettings('settingsEmail')" [ngClass]="{'active': selectedSettings === 'settingsEmail'}">{{ 'SETTINGS.NAV_BARS.MAIL' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsPassword')" [ngClass]="{'active': selectedSettings === 'settingsPassword'}">Password</a>
+                <a (click)="changeSettings('settingsPassword')" [ngClass]="{'active': selectedSettings === 'settingsPassword'}">{{ 'SETTINGS.NAV_BARS.PASSWORD' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsBalance')" [ngClass]="{'active': selectedSettings === 'settingsBalance'}">My balance</a>
+                <a (click)="changeSettings('settingsBalance')" [ngClass]="{'active': selectedSettings === 'settingsBalance'}">{{ 'SETTINGS.NAV_BARS.MY_BALANCE' | translate }}</a>
             </li>
         </ul>
     </nav>

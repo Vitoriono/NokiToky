@@ -1,30 +1,24 @@
 <nav *ngIf="!messageItem; else anotherOption" [ngClass]="{'resize': showList}" class="sub-nav">
   <div class="container">
-    <ul #subnav class="sub-nav__refs" [ngStyle]="{'max-width':isTeacher ? '752px' : '536px'}">
+    <ul #subnav class="sub-nav__refs" [ngStyle]="{'max-width':isTeacher ? [containerResize] : [containerSize] }">
       <li class="sub-nav__refs-home">
         <a [routerLink]="['/']" class="sub-nav__link" routerLinkActive="active home"
-          [routerLinkActiveOptions]="{ exact: true }">Home</a>
+          [routerLinkActiveOptions]="{ exact: true }">{{ 'SUBNAVS.HOME' | translate }}</a>
       </li>
       <li class="sub-nav__refs-message">
         <a [routerLink]="['/personal', 'messages']" class="sub-nav__link" routerLinkActive="active message"
-          [routerLinkActiveOptions]="{ exact: false }">Messages</a>
+          [routerLinkActiveOptions]="{ exact: false }">{{ 'SUBNAVS.MESSAGES' | translate }}</a>
       </li>
       <li class="sub-nav__refs-lesson">
-        <a [routerLink]="['/personal', 'lessons']" class="sub-nav__link" routerLinkActive="active lesson">My lessons</a>
+        <a [routerLink]="['/personal', 'lessons']" class="sub-nav__link" routerLinkActive="active lesson">{{ 'SUBNAVS.LESSONS' | translate }}</a>
       </li>
       <li class="sub-nav__refs-settings">
         <a [routerLink]="['/personal', 'settings']" class="sub-nav__link"
-          routerLinkActive="active settings">Settings</a>
+          routerLinkActive="active settings">{{ 'SUBNAVS.SETTINGS' | translate }}</a>
       </li>
-
-      <!-- <li class="teacher-settings" [ngStyle]="{'display':isTeacher ? '' : 'none'}">
-        <a [routerLink]="['/personal', 'teacher-settings']" class="sub-nav__link teacher-settings__link"
-          routerLinkActive="teacher-settings__active">Trainer settings</a>
-      </li> -->
-
       <li class="sub-nav__refs-teacher-settings" [ngStyle]="{'display':isTeacher ? '' : 'none'}">
         <a [routerLink]="['/personal', 'teacher-settings']" class="sub-nav__link"
-          routerLinkActive="active teacher-settings">Trainer settings</a>
+          routerLinkActive="active teacher-settings">{{ 'SUBNAVS.TRAINER_SETTINGS' | translate }}</a>
       </li>
 
     </ul>

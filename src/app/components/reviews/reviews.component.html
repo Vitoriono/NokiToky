@@ -1,6 +1,6 @@
 <section class="reviews">
   <div class="container">
-    <h2 class="title">Reviews</h2>
+    <h2 class="title">{{ 'HOME.TITLES.REVIEWS' | translate }}</h2>
 		<ul class="reviews-list">
 			<button class="prev-btn circle-button" [disabled]="edgeOfLeft" (click)="slidePrev()"></button>
 			<button class="next-btn circle-button" [disabled]="edgeOfRight" (click)="slideNext()"></button>
@@ -11,7 +11,7 @@
 							<img src="{{reviewItem.userAvatar}}" class="reviews-item__title-photo" alt="">
 							<span class="reviews-item__title-name">{{reviewItem.userName}}</span>
 						</p>
-						<p class="reviews-item__text">{{reviewItem.text}}<a href="">more</a></p>
+						<p class="reviews-item__text">{{reviewItem.text}}<a href="">{{ 'HOME.HOME_BTNS.MORE' | translate }}</a></p>
 						<div class="reviews-item__rate">
 								<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">
 								<img src="assets/images/star-red.svg" alt="" class="reviews-item__rate-star">

@@ -1,23 +1,23 @@
 <div class="forms-container modal-content">
   <section class="header">
-    <h3>Sign up as a student</h3>
-    <p> Already have an account?<span class="form-link" (click)="leadToRegistration()"> Log in</span>
+    <h3>{{ 'USER_FORM.AS_STUDENT' | translate }}</h3>
+    <p>{{ 'USER_FORM.HAVE_ACCOUNT' | translate }}<span class="form-link" (click)="leadToRegistration()"> {{ 'COMMON_TEXT.LOG_IN' | translate }}</span>
     </p>
     <div class="header__button-block">
       <button type="button" class="auth-button btn btn-google">
         <img class="social-img" src="assets/images/bi_google.svg" alt="google logo" />
-        Continue with Google
+        {{ 'USER_FORM.GOOGLE_AUTH' | translate }}
       </button>
       <button type="button" class="auth-button btn btn-facebook">
         <img class="social-img" src="assets/images/ic_round-facebook.svg" alt="facebook logo" />
-        Continue with Facebook
+        {{ 'USER_FORM.FACEBOOK_AUTH' | translate }}
       </button>
     </div>
   </section>
   <form [formGroup]="form" (ngSubmit)="onSubmit(form)" novalidate action="">
-    <h4>Log in with E-mail</h4>
+    <h4>{{ 'USER_FORM.LOGIN_WITH_EMAIL' | translate }}</h4>
     <div class="input-block">
-      <label for="name">Name</label>
+      <label for="name">{{ 'USER_FORM.NAME' | translate }}</label>
       <input
         formControlName="firstName"
         id="name"
@@ -27,7 +27,7 @@
       <app-validate-notice [formValid]="form" [controlValid]="'firstName'"></app-validate-notice>
     </div>
     <div class="input-block">
-      <label for="name">Last name</label>
+      <label for="name">{{ 'USER_FORM.LASTNAME' | translate }}</label>
       <input
         formControlName="lastName"
         id="lastName"
@@ -37,7 +37,7 @@
       <app-validate-notice [formValid]="form" [controlValid]="'lastName'"></app-validate-notice>
     </div>
     <div class="input-block">
-      <label for="email">E-mail</label>
+      <label for="email">{{ 'USER_FORM.MAIL' | translate }}</label>
       <input
         formControlName="email"
         id="email"
@@ -47,7 +47,7 @@
       <app-validate-notice [formValid]="form" [controlValid]="'email'"></app-validate-notice>
     </div>
     <div class="input-block input-password">
-      <label for="password">Password</label>
+      <label for="password">{{ 'USER_FORM.PASSWORD' | translate }}</label>
       <input
         formControlName="password"
         id="password"
@@ -67,7 +67,7 @@
         id="radio-check"
       />
       <label class="form-check-label check-block__label" for="radio-check">
-        Remember me
+        {{ 'USER_FORM.REMEMBER' | translate }}
       </label>
     </div>
     <button
@@ -75,12 +75,13 @@
       type="submit"
       class="submit-button btn submit"
     >
-      Sign up
+    {{ 'COMMON_TEXT.SIGN_UP' | translate }}
     </button>
     <section>
       <p>
-        By clicking Log in or Continue with, you agree to Noki
-        Toki <span class="form-link">Terms of Use</span> and <span class="form-link">Privacy Policy</span>
+        {{ 'USER_FORM.RIGHTS_TEXT' | translate }}
+        <span class="form-link">{{ 'USER_FORM.TERMS_USE' | translate }}</span> {{ 'COMMON_TEXT.AND' | translate }}
+        <span class="form-link">{{ 'USER_FORM.PRIVACY' | translate }}</span>
       </p>
     </section>
   </form>

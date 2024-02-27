@@ -16,4 +16,26 @@ export class FooterComponent {
       .select(selectChange)
       .subscribe((value) => (this.changeTemplate = value));
   }
+
+  languageList: Array<string> = [
+    'FOOTER.TEACHERS.EN',  
+    'FOOTER.TEACHERS.ES',  
+    'FOOTER.TEACHERS.FR',   
+    'FOOTER.TEACHERS.JP',
+    'FOOTER.TEACHERS.DE',   
+    'FOOTER.TEACHERS.CN',  
+    'FOOTER.TEACHERS.IT',
+    'FOOTER.TEACHERS.ALL_TEACHERS'
+  ];
+
+  learnList: Array<string> = [
+    'FOOTER.LEARN.EN',  
+    'FOOTER.LEARN.ES',  
+    'FOOTER.LEARN.FR',   
+    'FOOTER.LEARN.JP',
+    'FOOTER.LEARN.DE',   
+    'FOOTER.LEARN.CN',  
+    'FOOTER.LEARN.IT',
+    'FOOTER.LEARN.ALL_LANGUAGES'
+  ]
 }

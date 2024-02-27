@@ -9,86 +9,44 @@
       </div>
       <div class="footer-menu">
         <div>
-          <h3 class="footer-menu__title footer-menu__title-1">Language teachers</h3>
+          <h3 class="footer-menu__title footer-menu__title-1">{{ 'FOOTER.TITLES.TEACHERS' | translate }}</h3>
           <ul class="footer-teachers__list footer-menu__list">
-            <li>
-              <a href="#">English teachers</a>
-            </li>
-            <li>
-              <a href="#">Spanish teachers</a>
-            </li>
-            <li>
-              <a href="#">French teachers</a>
-            </li>
-            <li>
-              <a href="#">Japanese teachers</a>
-            </li>
-            <li>
-              <a href="#">German teachers</a>
-            </li>
-            <li>
-              <a href="#">Chinese teachers</a>
-            </li>
-            <li>
-              <a href="#">Italian teachers</a>
-            </li>
-            <li>
-              <a href="#">All teachers</a>
+            <li *ngFor="let teachers of languageList">
+              <a href="#">{{ teachers | translate }}</a>
             </li>
           </ul>
         </div>
         <div>
-          <h3 class="footer-menu__title">Learn language</h3>
+          <h3 class="footer-menu__title">{{ 'FOOTER.TITLES.LEARN' | translate }}</h3>
           <ul class="footer-languages__list footer-menu__list">
-            <li>
-              <a href="#">Learn English</a>
-            </li>
-            <li>
-              <a href="#">Learn Spanish</a>
-            </li>
-            <li>
-              <a href="#">Learn French</a>
-            </li>
-            <li>
-              <a href="#">Learn Japanese</a>
-            </li>
-            <li>
-              <a href="#">Learn German</a>
-            </li>
-            <li>
-              <a href="#">Learn Chinese</a>
-            </li>
-            <li>
-              <a href="#">Learn Italian</a>
-            </li>
-            <li>
-              <a href="#">All languages</a>
+            <li *ngFor="let lng of learnList">
+              <a href="#">{{ lng | translate }}</a>
             </li>
           </ul>
         </div>
         <div class="lessons_mobile">
-          <h3 class="footer-menu__title">Lessons</h3>
+          <h3 class="footer-menu__title">{{ 'FOOTER.TITLES.LESSONS' | translate }}</h3>
           <ul class="footer-lessons__list footer-menu__list">
             <li>
-              <a href="#">Individual lessons</a>
+              <a href="#">{{ 'FOOTER.LESSONS_BLOCK.INDIVIDUAL' | translate }}</a>
             </li>
             <li>
-              <a href="#">Lessons in a group</a>
+              <a href="#">{{ 'FOOTER.LESSONS_BLOCK.GROUP' | translate }}</a>
             </li>
             <li>
-              <a href="#">Free training with a native speaker</a>
+              <a href="#">{{ 'FOOTER.LESSONS_BLOCK.WITH_NATIVE' | translate }}</a>
             </li>
           </ul>
-          <h3 class="footer-menu__title">More</h3>
+          <h3 class="footer-menu__title">{{ 'FOOTER.TITLES.MORE' | translate }}</h3>
           <ul class="footer-more__list footer-menu__list">
             <li>
-              <a href="#">FAQ</a>
+              <a href="#">{{ 'FOOTER.MORE_BLOCK.FAQ' | translate }}</a>
             </li>
             <li>
-              <a href="#">Support</a>
+              <a href="#">{{ 'FOOTER.MORE_BLOCK.SUPPORT' | translate }}</a>
             </li>
             <li>
-              <a href="#">Contact</a>
+              <a href="#">{{ 'FOOTER.MORE_BLOCK.CONTACT' | translate }}</a>
             </li>
           </ul>
           <p class="footer-copyright footer-copyright-mobile">© 2023 noki toki</p>

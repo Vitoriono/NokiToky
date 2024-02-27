@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { FormGroup, FormControl, Validators, FormBuilder, FormArray } from '@angular/forms';
 import { Store } from '@ngrx/store';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
-import { LeadToFourthStep, LeadToSecondStep } from 'src/app/reducers/change-template/change.actions';
+import { LeadToFourthStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TutorFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
-import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
+import { dateValidator } from 'src/app/shared/validators/date-validator';
 
 @Component({
   selector: 'app-upload-certificate',
@@ -40,13 +40,12 @@ export class UploadCertificateComponent {
         name: new FormControl ('',[Validators.required, Validators.minLength(2)]),
         description: new FormControl ('',[Validators.required, Validators.minLength(2)]),
         authority: new FormControl ('',[Validators.required, Validators.minLength(2)]),
-        start: new FormControl ('',[Validators.required, dateValidator.dateValid]),
-        finish: new FormControl ('',[Validators.required, dateValidator.dateValid]),
+        issueDate: new FormControl ('',[Validators.required, dateValidator.dateValid]),
         certificateFile: new FormGroup ({
           fileName: new FormControl (null,Validators.required),
           base64Content: new FormControl (null,Validators.required),
         }),
-    }, {validators: groupValidator});
+    });
     this.certificates.push(this.forms);
 
     this.lastFormId = this.certificates.length - 1;
@@ -61,8 +60,7 @@ export class UploadCertificateComponent {
       }
 
       formLocalStorage.certificates?.find((elem: any) => {
-        elem.start = this.teacherRegistrationService.formateDateForShow(elem.start)
-        elem.finish = this.teacherRegistrationService.formateDateForShow(elem.finish)
+        elem.issueDate = this.teacherRegistrationService.formateDateForShow(elem.issueDate)
       });
       
       this.form.setValue({
@@ -117,11 +115,8 @@ export class UploadCertificateComponent {
   }
 
   onSubmit(form: FormGroup): void {
-
-
     form.value.certificates.find((elem: any) => {
-      elem.start = this.teacherRegistrationService.formateDate(elem.start)
-      elem.finish = this.teacherRegistrationService.formateDate(elem.finish)
+      elem.issueDate = this.teacherRegistrationService.formateDate(elem.issueDate)
     });
 
     if(!this.showBlock)

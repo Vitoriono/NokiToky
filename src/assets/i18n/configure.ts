@@ -1,9 +1,9 @@
-import { HttpClient } from "@angular/common/http";
+import { HttpBackend, HttpClient } from "@angular/common/http";
 import { MissingTranslationHandler, MissingTranslationHandlerParams, TranslateLoader } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
 
-export function HttpLoaderFactory(http: HttpClient): TranslateLoader {
-  return new TranslateHttpLoader(http, './assets/locale/', '.json');
+export function httpTranslateLoader(httpHandler: HttpBackend): TranslateHttpLoader {
+  return new TranslateHttpLoader(new HttpClient(httpHandler), './assets/i18n/', '.json');
 }
 
 export class MissingTranslationService implements MissingTranslationHandler {

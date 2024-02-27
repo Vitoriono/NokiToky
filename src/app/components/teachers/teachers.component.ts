@@ -2,6 +2,7 @@ import { Component} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { Router } from '@angular/router';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 
 @Component({
@@ -15,7 +16,12 @@ export class TeachersComponent {
   constructor(
     private teachersService: TeachersService,
     private router: Router,
-  ) {}
+    private sharedService: SharedService
+  ) {
+    this.sharedService.getCurrentLanguage().subscribe(() => {
+      this.getTecahers();
+    })
+  }
 
   showTeacherDirectory() {
     this.router.navigate(['/teacher-directory']);
@@ -26,7 +32,7 @@ export class TeachersComponent {
     this.router.navigate(['/teacher-page'], { queryParams: { teacher: teacherId }} );
   }
 
-  ngOnInit(): void {
+  getTecahers(){
     this.teachersService.getDataTeachers().subscribe(
       (teachers) => {
         this.teachers = teachers;
@@ -35,5 +41,9 @@ export class TeachersComponent {
         console.error('Error fetching teachers', error);
       }
     );
+  }
+
+  ngOnInit(): void {
+    this.getTecahers();
   }
 }

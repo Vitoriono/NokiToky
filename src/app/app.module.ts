@@ -20,8 +20,13 @@ import {CookieService} from 'ngx-cookie-service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { CardNumberPipe } from './pipes/card-number.pipe';
 import { CardExpirationPipe } from './pipes/card-expiration.pipe';
-import { MissingTranslationHandler, TranslateLoader, TranslateModule } from '@ngx-translate/core';
-import { HttpLoaderFactory, MissingTranslationService } from 'src/assets/locale/configure';
+import { MissingTranslationHandler, TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
+import { MissingTranslationService } from 'src/assets/i18n/configure';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+
+// export function httpTranslateLoader(http: HttpClient) {
+//   return new TranslateHttpLoader(http);
+// }
 
 @NgModule({
 
@@ -37,6 +42,19 @@ import { HttpLoaderFactory, MissingTranslationService } from 'src/assets/locale/
     PagesModule,
     SharedModule,
     HttpClientModule,
+    // TranslateModule.forRoot({
+    //   loader: {
+    //     provide: TranslateLoader,
+    //     useFactory: httpTranslateLoader,
+    //     deps: [HttpClient],
+    //   },
+      // missingTranslationHandler: { 
+      //   provide: MissingTranslationHandler, 
+      //   useClass: MissingTranslationService  
+      // },
+      // defaultLanguage: 'en',
+      // useDefaultLang: true,
+    // }),
     StoreModule.forRoot(reducers, {
       metaReducers,
       runtimeChecks: {
@@ -47,20 +65,9 @@ import { HttpLoaderFactory, MissingTranslationService } from 'src/assets/locale/
     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: !isDevMode() }),
     EffectsModule.forRoot([ChangeEffects]),
     StoreRouterConnectingModule.forRoot(),
-    TranslateModule.forRoot({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
-      missingTranslationHandler: { 
-        provide: MissingTranslationHandler, 
-        useClass: MissingTranslationService  
-      },
-      useDefaultLang: false,
-    })
+    
   ],
-  providers: [httpInterceptorProviders, BsModalService, CookieService],
+  providers: [httpInterceptorProviders, BsModalService, CookieService, TranslateService],
   bootstrap: [AppComponent],
 })
 export class AppModule {}

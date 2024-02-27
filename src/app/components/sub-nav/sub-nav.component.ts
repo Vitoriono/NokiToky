@@ -1,9 +1,11 @@
 import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
+import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { IContact } from 'src/app/interfaces/message.interfaces';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
 import { MessagesService } from 'src/app/services/messages.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
   selector: 'app-sub-nav',
@@ -14,6 +16,7 @@ export class SubNavComponent {
   constructor( 
     private messagesService: MessagesService,
     private store$: Store<ChangeState>,
+    private sharedService: SharedService
     ){
     this.store$
         .select(selectCurrentUser)
@@ -21,13 +24,30 @@ export class SubNavComponent {
           this.isTeacher = value?.isTeacher;
          
         });
+        
+    this.sharedService.getCurrentLanguage().subscribe((event: LangChangeEvent) => {
+      if(event.lang == 'ua') {
+        this.containerResize = '870px';
+        this.containerSize = '600px';
+      } else {
+        this.defaultSizeContainer();
+      }
+    }) 
   }
 
   showList!: boolean;
   changeNavForMessageItem!: boolean;
   messageItem!: IContact;
   isTeacher: boolean | undefined = false;
+  currentLanguage: string = 'en';
+  containerResize: string = '';
+  containerSize: string = '';
 
+  defaultSizeContainer() {
+    this.containerResize = '752px';
+    this.containerSize = '536px';
+  }
+  
   @ViewChild('subnav', { static: false }) subnav!: ElementRef | undefined;
   
   changeDOMElements(resizeWindow: number){
@@ -45,6 +65,7 @@ export class SubNavComponent {
   }
 
   ngOnInit(): void {
+    this.defaultSizeContainer();
     this.changeDOMElements(window.screen.width);
   }
 

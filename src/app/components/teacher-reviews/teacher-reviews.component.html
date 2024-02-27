@@ -1,6 +1,6 @@
 <section class="reviews" id="reviews">
   <div class="review_conteiner">
-    <h2 class="teacher-page_title">Отзывы</h2>
+    <h2 class="teacher-page_title">{{ 'TEACHER_PAGE.HEADER.REVIEWS' | translate }}</h2>
     <div class="reviews_reiting-chart-block">
       <div class="reviews_current-raiting">
         <span class="review_reiting-number">{{currentRaiting }}</span>
@@ -16,35 +16,35 @@
       <div class="review_lateral-line"></div>
       <div class="review_chart-container">
         <div class="review__chart-block">
-          <span class="review__numberof-stars">5 звёзд</span>
+          <span class="review__numberof-stars">5 {{ 'TEACHER_PAGE.RATING_PLENTY' | translate }}</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
             [style.width]="(starsQuantity[5] / allStarSum) * 100     + '%'"></div>
           </div>
           <p class="review__quantity">({{ starsQuantity[5] }})</p>
         </div>
         <div class="review__chart-block">
-          <span class="review__numberof-stars">4 звезды</span>
+          <span class="review__numberof-stars">4 {{ 'TEACHER_PAGE.RATING_PLENTY' | translate }}</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
             [style.width]="(starsQuantity[4] / allStarSum) * 100 + '%'"></div>
           </div>
           <p class="review__quantity">({{starsQuantity[4] || 0}})</p>
         </div>
         <div class="review__chart-block">
-          <span class="review__numberof-stars">3 звезды</span>
+          <span class="review__numberof-stars">3 {{ 'TEACHER_PAGE.RATING_PLENTY' | translate }}</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
             [style.width]="(starsQuantity[3] / allStarSum) * 100 + '%'"></div>
           </div>
           <p class="review__quantity">({{starsQuantity[3] || 0}})</p>
         </div>
         <div class="review__chart-block">
-          <span class="review__numberof-stars">2 звезды</span>
+          <span class="review__numberof-stars">2 {{ 'TEACHER_PAGE.RATING_PLENTY' | translate }}</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
             [style.width]="(starsQuantity[2] / allStarSum) * 100 + '%'"></div>
           </div>
           <p class="review__quantity">({{starsQuantity[2] || 0}})</p>
         </div>
         <div class="review__chart-block">
-          <span class="review__numberof-stars">1 звезда</span>
+          <span class="review__numberof-stars">1 {{ 'TEACHER_PAGE.RATING_ONE' | translate }}</span>
           <div class="review__chart-line "> <div class="review__chart-scale"
             [style.width]="(starsQuantity[1] / allStarSum) * 100 + '%'"></div>
           </div>
@@ -86,7 +86,7 @@
     </div>
     <div class="show-reviews-block">
       <button class="show-reviews-btn button secondary-btn">
-        Показать все отзывы
+        {{ 'TEACHER_PAGE.ALL_REVIEWS' | translate }}
       </button>
     </div>
   </div>

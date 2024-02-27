@@ -1,8 +1,8 @@
 <div class="settings-item__container">
 	<div class="settings-item__inner">
-		<h3 class="title">Education</h3>
+		<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.EDUCATION' | translate }}</h3>
 		<div class="form-group language-block showing-block">
-			<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="Choose for edit" readonly required  id="text" type="text" class="form-control form-item" />
+			<input (click)="showUniversityList = !showUniversityList" [value]="selectedUniversity" placeholder="{{ 'TEACH_SETTINGS.EDU_BLOCK.CHOOSE' | translate }}" readonly required  id="text" type="text" class="form-control form-item" />
 			<div class="language-block__arrow-bottom edu-arrow"></div>
 				<ul id="dropdown" class="common-block__list common-block__item">
 					<li *ngFor="let item of educationList; let i = index" class="common-block__item common-block__main">
@@ -10,33 +10,33 @@
 					</li>
 				</ul>
 		</div>
-		<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">Add new</button>
+		<button type="button" class="button secondary-btn" (click)="createEducation(modalEducationTemplate)">{{'COMMON_BTNS.ADD_NEW' | translate}}</button>
 	</div>
 </div>
 <ng-template #modalEducationTemplate>
 	<div class="settings-modal delete-acount__modal">
-		<h3 class="title">Education edit</h3>
+		<h3 class="title">{{ 'TEACH_SETTINGS.EDU_BLOCK.YOUR_EDU' | translate }}</h3>
 		<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
 			<div class="form-group__input-item input-block">
-				<label for="university">University</label>
+				<label for="university">{{ 'TEACH_SETTINGS.EDU_BLOCK.UNIVERSITY' | translate }}</label>
 				<input required formControlName="university" id="university" type="text" class="form-control form-item"/>
 				<app-edu-settings-valid [formValid]="form" [controlValid]="'university'"></app-edu-settings-valid>
 			</div>
 			<div class="form-group__input-item input-block">
-				<label for="degree">Degree</label>
+				<label for="degree">{{ 'TEACH_SETTINGS.EDU_BLOCK.DEGREE' | translate }}</label>
 				<input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
 				<app-edu-settings-valid [formValid]="form" [controlValid]="'degree'"></app-edu-settings-valid>
 			</div>
 			<div class="form-group__input-item input-block">
-				<label for="specialization">Speciality</label>
+				<label for="specialization">{{ 'TEACH_SETTINGS.EDU_BLOCK.SPECIALITY' | translate }}</label>
 				<input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
 				<app-edu-settings-valid [formValid]="form" [controlValid]="'specialty'"></app-edu-settings-valid>
 			</div>
 			<div class="form-group__input-item">
-				<label id="period-study" for="period">Period of study</label>
+				<label id="period-study" for="period">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD' | translate }}</label>
 				<div class="input-item__date">
 					<div class="input-item__date-start input-block">
-						<label id="period-from">Study period from</label>
+						<label id="period-from">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD_FROM' | translate }}</label>
 						<input
 							required
 							[style.border]="form.controls['start'].invalid && 
@@ -59,7 +59,7 @@
 						</div>
 					</div>
 					<div class="input-item__date-completion input-block">
-						<label id="period-to">Study period to</label>
+						<label id="period-to">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD_TO' | translate }}</label>
 						<input
 							required
 							[style.border]="form.controls['finish'].invalid && 
@@ -89,13 +89,13 @@
 				</div>
 			</div>
 			<div *ngIf="!selectedEducation else anotherOption" class="settings-modal__btns teacher-settings-btn">
-				<input type="submit" [disabled]="form.invalid" value="Create"  class="button settings-action-btn create-button">
-				<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+				<input type="submit" [disabled]="form.invalid" value="{{ 'COMMON_TEXT.CREATE' | translate }}"  class="button settings-action-btn create-button">
+				<button type="button" class="button settings-cancel-btn" (click)="closeSettingsModals()">{{ 'COMMON_TEXT.CANCEL' | translate }}</button>
 			</div>
 			<ng-template  #anotherOption>
 				<div class="settings-modal__btns teacher-settings-btn">
-					<input type="submit" value="Delete"  class="button settings-action-btn ">
-					<button type="button" [disabled]="form.invalid"  class="button settings-cancel-btn edit-button" (click)="updateEducation()">Edit</button>
+					<input type="submit" value="{{ 'COMMON_TEXT.DELETE' | translate }}"  class="button settings-action-btn ">
+					<button type="button" [disabled]="form.invalid"  class="button settings-cancel-btn edit-button" (click)="updateEducation()">{{ 'COMMON_TEXT.EDIT' | translate }}</button>
 				</div>
 			</ng-template>
 		</form>

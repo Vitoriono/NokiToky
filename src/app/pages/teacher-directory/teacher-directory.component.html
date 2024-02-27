@@ -1,6 +1,6 @@
 
 <section class="derictory-title-section">
-  <h2 class="derictory-title">Online English tutors</h2>
+  <h2 class="derictory-title">{{ 'FILTERS.TITLE' | translate }}</h2>
 </section>
 <section [style.height]="hideCatalogue ? '343px' : ''"  class="derictory-section">
   <div  class="container">
@@ -14,7 +14,7 @@
       </app-filters-block>
     </div>
     <ng-container *ngIf="visibleTeachers.length == 0 && completedRequest">
-      <h2 class="nomatches-text">No matches found...</h2>
+      <h2 class="nomatches-text">{{ 'FILTERS.NOT_MATCHES' | translate }}</h2>
     </ng-container>
     <ng-container *ngIf="visibleTeachers.length == 0 && !completedRequest">
       <div class="spinner-border text-secondary spinner" role="status">
@@ -35,14 +35,14 @@
                 <span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span>
               </span>
             </span>
-            <a (click)="getTeacherInfo(teacher.id)" class="wide-btn button about-teachers__btn">About this teacher</a>
+            <a (click)="getTeacherInfo(teacher.id)" class="wide-btn button about-teachers__btn">{{ 'HOME.HOME_BTNS.ABOUT_TEACHER' | translate }}</a>
             <span class="teachers-item__wrapper">
               <span class="teachers-item__price">
-                <span class="teachers-item__price-subtitle">Start from</span>
+                <span class="teachers-item__price-subtitle">{{ 'HOME.START_FROM' | translate }}</span>
                 <span class="teachers-item__price-title">{{ teacher.minPrice | number:'1.2-2' }} USD</span>
               </span>
               <span class="teachers-item__reviews">
-                <span class="teachers-item__reviews-subtitle">Reviews</span>
+                <span class="teachers-item__reviews-subtitle">{{ 'HOME.TITLES.REVIEWS' | translate }}</span>
                 <span class="teachers-item__reviews-title"><img src="/assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
               </span>
             </span>

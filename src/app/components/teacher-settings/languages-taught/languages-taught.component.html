@@ -2,9 +2,9 @@
 	<div class="settings-languages__inner">
 		<div class="settings-item__container">
 				<div class="settings-item__inner">
-						<h3 class="title">Language taught</h3>
+						<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.LANGUAGES' | translate }}</h3>
 						<div class="form-group language-block showing-block">
-							<input (click)="showLanguageList = !showLanguageList" [value]="selectedLanguage" placeholder="Choose language" readonly required  id="text" type="text" class="form-control form-item" />
+							<input (click)="showLanguageList = !showLanguageList" [value]="selectedLanguage" placeholder="{{ 'TEACH_SETTINGS.LANGUAGE_BLOCK.CHOOSE' | translate }}" readonly required  id="text" type="text" class="form-control form-item" />
 							<div class="language-block__arrow-bottom edu-arrow "></div>
 									<ul id="dropdown" class="common-block__list common-block__item">
 											<li *ngFor="let item of languageList;" class="common-block__item common-block__main">
@@ -13,18 +13,18 @@
 									</ul>
 						</div>
 						<span (click)="getLanguageValue()" [ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" class="form-link" >
-						Add language
+						{{ 'COMMON_TEXT.ADD_LANGUAGE' | translate }}
 					</span>
 						<table class="languages-table">
 							<tbody>
 									<tr class="languages-titles">
 											<th></th>
 											<th></th>
-											<th>Edit level</th>
-											<th>Edit usage</th>
-											<th>Edit price</th>
-											<th>Delete</th>
-											<th>Create/Update</th>
+											<th>{{ 'TEACH_SETTINGS.LANGUAGE_BLOCK.EDIT_1' | translate }}</th>
+											<th>{{ 'TEACH_SETTINGS.LANGUAGE_BLOCK.EDIT_2' | translate }}</th>
+											<th>{{ 'TEACH_SETTINGS.LANGUAGE_BLOCK.EDIT_3' | translate }}</th>
+											<th>{{ 'COMMON_TEXT.DELETE' | translate }}</th>
+											<th>{{ 'COMMON_TEXT.CREATE' | translate }}/{{ 'COMMON_TEXT.UPDATE' | translate }}</th>
 									</tr>
 									<tr *ngFor="let lng of selectedLanguageList; index as i"  class="transactions-item">
 											<td><span  class="language-list__flags" [style.background-image]="'url(' + segmentUrl + lng.icon + ')'"></span></td>
@@ -63,16 +63,16 @@
 											</td>
 											<td>
 												<div (click)="deleteItem(i, lng.languageId)" class="selected-language__cross">
-													<button class="edit-buttons delete-button">delete</button>
+													<button class="edit-buttons delete-button">{{ 'COMMON_TEXT.DELETE' | translate }}</button>
 												</div>
 											</td>
 											<td>
 												<div (click)="createItem(i, lng.languageId)" *ngIf="lng.create else anotherOption">
-													<button class="edit-buttons create-button">save</button>
+													<button class="edit-buttons create-button">{{ 'COMMON_TEXT.SAVE' | translate }}</button>
 												</div>
 												<ng-template  #anotherOption>
 													<div (click)="updateItem(i)" *ngIf="lng.touched">
-														<button class="edit-buttons update-button">update</button>
+														<button class="edit-buttons update-button">{{ 'COMMON_TEXT.UPDATE' | translate }}</button>
 													</div>
 												</ng-template>
 											</td>

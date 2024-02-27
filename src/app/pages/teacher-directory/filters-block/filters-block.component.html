@@ -2,11 +2,11 @@
 <div [ngClass]="showDropDownList ? '' : 'cut-dropdown'" class="filter-block">
 	<div class="basic-filters">
 		<div #baseFilter class="basic-filters_block">
-			<span class="basic-filters_label">I want to learn</span>
+			<span class="basic-filters_label">{{ 'FILTERS.LABELS.WANT_LEARN' | translate }}</span>
 			<div class="basic-filters__mobile showing-block">
 				<div
 					[style.width]="showDropDownList ? '100%' : ''" class="basic-filters_block-content learn-input border-input">
-					<span class="basic-filters_select">{{ languageItem }}</span>
+					<span class="basic-filters_select">{{showLanguageList ? (languageItem | translate) : languageItem}}</span>
 
 					<ul id="dropdown" class="common-block__list common-block__position-basic">
 						<li *ngFor="let language of languageList" class="common-block__item">
@@ -28,7 +28,7 @@
 		<div
 			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__second'] : ['hide-filters', 'hide-filters__second']"
 			class="basic-filters_block showing-block">
-			<span class="basic-filters_label">Price per lesson</span>
+			<span class="basic-filters_label">{{ 'FILTERS.LABELS.PRICE' | translate }}</span>
 			<div 
 				class="basic-filters_block-content basic-filters_block-mobile border-input">
 				<span class="basic-filters_select">{{ priceItem }}</span>
@@ -55,14 +55,14 @@
 		<div
 			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__third']  : ['hide-filters', 'hide-filters__third']"
 			class="basic-filters_block showing-block">
-			<span class="basic-filters_label">Country of birth</span>
+			<span class="basic-filters_label">{{ 'FILTERS.LABELS.COUNTRY' | translate }}</span>
 			<div
 				class="basic-filters_block-content basic-filters_block-mobile border-input">
-				<span class="basic-filters_select">{{ countryItem }}</span>
+				<span class="basic-filters_select">{{showCountryList ? (countryItem | translate) : countryItem}}</span>
 				<ul id="dropdown" class="common-block__list common-block__position-basic">
 					<li *ngFor="let country of countryList" class="common-block__item">
-						<span (click)="setCountryItem(country)">
-							{{ country }}
+						<span (click)="setCountryItem(country.name)">
+							{{ country.name }}
 						</span>
 					</li>
 				</ul>
@@ -74,10 +74,10 @@
 		<div
 			[ngClass]="showDropDownList ? ['show-filters', 'show-filters__fourth']  : ['hide-filters', 'hide-filters__fourth']"
 			class="basic-filters_block ">
-			<span class="basic-filters_label">I'm available</span>
+			<span class="basic-filters_label">{{ 'FILTERS.LABELS.AVAILABLE' | translate }}</span>
 			<div class="basic-filters_reset-in-available">
 				<div class="basic-filters_available  basic-filters_block-content basic-filters_block-mobile border-input showing-block">
-					<span class="basic-filters_select">{{ availableItem }}</span>
+					<span class="basic-filters_select">{{showAvailableList ? (availableItem | translate) : availableItem}}</span>
 					<ul id="dropdown" class="common-block__list common-block__position-basic">
 						<li *ngFor="let time of availableList" class="common-block__item">
 							<span (click)="setAvailableItem(time)">
@@ -89,7 +89,7 @@
 						<img src="/assets/images/arrow-right-btn-icon.svg" alt="arrow" class="basic-filters_img rotate" />
 					</div>
 				</div>
-				<div (click)="resetFilters()" class="reset-filters" title="reset filters"></div>
+				<div (click)="resetFilters()" class="reset-filters" title="{{ 'FILTERS.LABELS.RESET_FILTERS' | translate }}"></div>
 			</div>
 		</div>
 	</div>
@@ -97,13 +97,13 @@
 		class="secondary-filters_block">
 		<div class="secondary-filters-container">
 			<div class="showing-block">
-				<span class="basic-filters_label mobile-label">Specialities</span>
+				<span class="basic-filters_label mobile-label">{{ 'FILTERS.LABELS.SPECIALITIES' | translate }}</span>
 				<div class="secondary-filters_block-content border-input">
-					<span class="basic-filters_select">{{ specialityItem }}</span>
+					<span class="basic-filters_select">{{showSpecialityList ? (specialityItem | translate) : specialityItem}}</span>
 					<ul id="dropdown" class="common-block__list common-block__position-secondary">
 						<li *ngFor="let speciality of specialityList" class="common-block__item">
-							<span (click)="setSpecialityItem(speciality)">
-								{{ speciality }}
+							<span (click)="setSpecialityItem(speciality.name)">
+								{{ speciality.name }}
 							</span>
 						</li>
 					</ul>
@@ -113,13 +113,13 @@
 				</div>
 			</div>
 			<div class="showing-block">
-				<span class="basic-filters_label mobile-label">Also speaks</span>
+				<span class="basic-filters_label mobile-label">{{ 'FILTERS.LABELS.ALSO_SPEAKS' | translate }}</span>
 				<div class="also-speaks-block-content secondary-filters_block-content border-input">
-					<span class="basic-filters_select">{{ alsoSpeaksItem }}</span>
+					<span class="basic-filters_select">{{showAlsoSpeaksList ? (alsoSpeaksItem | translate) : alsoSpeaksItem}}</span>
 					<ul id="dropdown" class="common-block__list common-block__position-secondary">
 						<li *ngFor="let alsoSpeaks of alsoSpeaksList" class="common-block__item">
-							<span (click)="setAlsoSpeaksItem(alsoSpeaks)">
-								{{ alsoSpeaks }}
+							<span (click)="setAlsoSpeaksItem(alsoSpeaks.name)">
+								{{ alsoSpeaks.name }}
 							</span>
 						</li>
 					</ul>
@@ -129,9 +129,9 @@
 				</div>
 			</div>
 			<div class="showing-block">
-				<span class="basic-filters_label mobile-label">More</span>
+				<span class="basic-filters_label mobile-label">{{ 'FILTERS.LABELS.MORE_LEVELS' | translate }}</span>
 				<div class="more-block-content secondary-filters_block-content border-input">
-					<span class="basic-filters_select">{{ moreInfoItem }}</span>
+					<span class="basic-filters_select">{{showMoreInfoList ? (moreInfoItem | translate) : moreInfoItem}}</span>
 					<ul
 						class="common-block__list common-block__position-secondary">
 						<li *ngFor="let moreInfo of moreInfoList" class="common-block__item">
@@ -148,9 +148,9 @@
 		</div>
 		<div [ngClass]="showDropDownList ? ['show-filters', 'show-filters__first'] : ['hide-filters','hide-filters__first']"
 			class="input-container">
-			<span class="basic-filters_label mobile-label">Search by name</span>
-			<input [formControl]="searchForm" type="text" class="search form-control" placeholder="Search by name" />
+			<span class="basic-filters_label mobile-label">{{ 'FILTERS.LABELS.SEARCH' | translate }}</span>
+			<input [formControl]="searchForm" type="text" class="search form-control" placeholder="{{ 'FILTERS.LABELS.SEARCH' | translate }}" />
 		</div>
-		<button (click)="applyFilter()" class="apply-btn">Apply filters</button>
+		<button (click)="applyFilter()" class="apply-btn">{{ 'FILTERS.LABELS.APPLY_FILTERS' | translate }}</button>
 	</div>
 </div>

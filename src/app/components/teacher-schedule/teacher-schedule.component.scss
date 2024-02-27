@@ -94,17 +94,20 @@
 
 .gmt-list {
   z-index: 1;
-  margin: 0;
-  padding: 0;
-  background-color: #fff;
-  visibility: hidden;
-  position: absolute;
-  transition: all 0.2s;
-  border-radius: 13px;
-  border: 2px solid $extra-light-grey-color;
-  width: 300px;
-  opacity: 0.3;
-  top: 110%;
+    margin: 0;
+    padding: 0;
+    background-color: #fff;
+    visibility: hidden;
+    position: absolute;
+    transition: all 0.2s;
+    border-radius: 13px;
+    border: 2px solid #F2F4F8;
+    width: 300px;
+    opacity: 0.3;
+    top: 110%;
+    max-height: 300px;
+    overflow-y: scroll;
+    width: 100%;
 }
 
 .teacher-schedule-timezone:hover .gmt-list {
