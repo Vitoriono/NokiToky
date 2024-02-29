@@ -1,0 +1,27 @@
+@import 'variables';
+
+.verify-notice {
+  display: none;
+  max-width: 1210px; 
+  margin: 15px auto 0 auto; 
+  padding: 19px;
+  background-color: #fff;
+  opacity: 0.7;
+  box-shadow: 0px 0px 16px -4px rgba(0, 0, 0, 0.16);
+
+  @media (max-width: 1240px) {
+    max-width: 97%; 
+  }
+
+  &__text {
+    text-align: center;
+    font-size: 23px;
+    color: $rose-color;
+    font-style: italic;
+    letter-spacing: .1em;
+    
+    @media (max-width: 550px) {
+      font-size: calc(17px + 2 * (100vw / 1920));
+    }
+  }
+}
