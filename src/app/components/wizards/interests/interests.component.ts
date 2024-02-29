@@ -1,6 +1,6 @@
 import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
 import { AuthService } from 'src/app/auth-module/auth.service';
-import { SUCCESS_REGIST_ALERT } from 'src/app/constants/ids-modal-constants';
+import { SUCCESS } from 'src/app/constants/ids-modal-constants';
 import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -68,7 +68,7 @@ export class InterestsComponent {
         () => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: SUCCESS_REGIST_ALERT
+            text: SUCCESS
           })
             localStorage.clear();
             this.newItemEvent.emit();

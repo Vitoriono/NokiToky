@@ -8,6 +8,7 @@ import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { SAVED, UPDATED } from 'src/app/constants/ids-modal-constants';
 
 @Component({
   selector: 'app-education',
@@ -106,7 +107,7 @@ export class EducationComponent {
       .subscribe(() => {
         this.alertService.setAlert({
           type: this.alertTypes.success,
-          text: 'Education updated successfully' ,
+          text: UPDATED,
         });
         this.afterChanged();
       })
@@ -128,7 +129,7 @@ export class EducationComponent {
         .subscribe(() => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: 'Education saved successfully',
+            text: SAVED,
           });
           this.afterChanged();
       }); 

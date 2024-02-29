@@ -9,6 +9,7 @@ import { TeacherRegistrationService } from 'src/app/services/teacher-registratio
 import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { SAVED, UPDATED } from 'src/app/constants/ids-modal-constants';
 
 @Component({
   selector: 'app-certificates',
@@ -145,7 +146,7 @@ export class CertificatesComponent {
         .subscribe(() => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: 'Certificat updated successfully' ,
+            text: UPDATED,
           });
           this.getCurrentTeacher();
           this.closeSettingsModals();
@@ -170,7 +171,7 @@ export class CertificatesComponent {
         .subscribe(() => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: 'Certificat saved successfully',
+            text: SAVED,
           });
           this.getCurrentTeacher();
           this.closeSettingsModals();

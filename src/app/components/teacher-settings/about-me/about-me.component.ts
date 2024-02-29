@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { fromEvent } from 'rxjs';
+import { SAVED } from 'src/app/constants/ids-modal-constants';
 import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
@@ -110,7 +111,7 @@ export class AboutMeComponent {
         this.descripDisabled = false;
         this.alertService.setAlert({
           type: this.alertTypes.success,
-          text: 'Description saved successfully' ,
+          text: SAVED,
         });
         console.log('Description updated');
     })
@@ -129,7 +130,7 @@ export class AboutMeComponent {
       .subscribe(() => {
         this.alertService.setAlert({
           type: this.alertTypes.success,
-          text: 'Video saved successfully' ,
+          text: SAVED,
         });
         this.videoDisabled = false;
         console.log('Video updated')

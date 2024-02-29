@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { SUCCESS_PASS_CHANGE } from 'src/app/constants/ids-modal-constants';
+import { SUCCESS } from 'src/app/constants/ids-modal-constants';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -30,7 +30,7 @@ export class SettingPasswordComponent implements OnInit {
         (data) => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: SUCCESS_PASS_CHANGE ,
+            text: SUCCESS ,
           });
         }
       );

@@ -1,11 +1,7 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { NgxIndexedDBService } from 'ngx-indexed-db';
-import { SUCCESS_REGIST_ALERT } from 'src/app/constants/ids-modal-constants';
-import {
-  SHIFT_PRICE_INPUT,
-  SHIFT_PRICE_REMOVE,
-} from 'src/app/constants/tutor-registration.constants';
+import { SUCCESS } from 'src/app/constants/ids-modal-constants';
 import { ITeacherRegistartion } from 'src/app/interfaces/teacher-registration.interface';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
@@ -98,7 +94,7 @@ export class PricesTutorFormComponent {
           () => {
             this.alertService.setAlert({
               type: this.alertTypes.success,
-              text: SUCCESS_REGIST_ALERT,
+              text: SUCCESS,
             });
             this.loading = false;
             this.teacherRegistrationService.removeFromLocalStorage();

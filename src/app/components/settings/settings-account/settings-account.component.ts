@@ -13,6 +13,7 @@ import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { UPDATED } from 'src/app/constants/ids-modal-constants';
 
 
 @Component({
@@ -284,7 +285,7 @@ export class SettingsAccountComponent implements OnInit {
               if (response) {
                 this.alertService.setAlert({
                   type: this.alertTypes.success,
-                  text: 'Account updated successfully!',
+                  text: UPDATED,
                 });
                 console.log('Account updated successfully:', response);
               }
