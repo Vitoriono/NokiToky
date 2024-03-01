@@ -10,7 +10,7 @@ import { AlertService } from './services/alert.service';
   templateUrl: './alert.component.html',
   styleUrls: ['./alert.component.scss'],
 })
-export class AlertComponent implements OnInit, OnDestroy {
+export class AlertComponent implements OnInit {
   constructor(
     private alertService: AlertService,
   ) {}
@@ -22,18 +22,10 @@ export class AlertComponent implements OnInit, OnDestroy {
     this.alertService.value$.subscribe((alert) => {
       this.alert = alert;
       this.typeAlert = alert.type;
-      this.resetTimer();
     });
   }
 
-  resetTimer(): void {
-    if (this.timeoutId) {
-      window.clearTimeout(this.timeoutId);
-    }
-    this.timeoutId = window.setTimeout(() => {
-      this.alert = undefined;
-    }, 2700);
+  hideAlert() {
+    this.alert = undefined;
   }
-
-  ngOnDestroy() {}
 }

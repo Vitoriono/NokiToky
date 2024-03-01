@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Modal } from 'bootstrap';
-import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 import { TutorFormList, UserFormList } from 'src/app/shared/form-switch/form-list.enum';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
@@ -13,7 +13,7 @@ export class ModalComponent {
   constructor(private formSwichService: FormSwichService) {}
 
   modal!: Modal;
-  idModal: string = ID_MODAL_FORMS;
+  idModal: string = ModalProperties.idModalForms;
   typeComponent!: string | undefined;
   typeTutorComponent!: string | undefined;
 

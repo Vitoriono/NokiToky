@@ -7,6 +7,7 @@ import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 
 @Component({
   selector: 'app-profile-image',
@@ -129,7 +130,7 @@ export class ProfileImageComponent {
         this.isNewAvatarLoaded = false;
         this.alertService.setAlert({
           type: this.alertTypes.success,
-          text: 'Avatar saved successfully' ,
+          text: ModalProperties.saved,
         });
       },
       (error) => {
