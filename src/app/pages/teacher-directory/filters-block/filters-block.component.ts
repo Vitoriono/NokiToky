@@ -17,7 +17,12 @@ export class FiltersBlockComponent {
     private teacherServ: TeachersService, 
     private sharedService: SharedService,
     private teacherRegistrateService: TeacherRegistrationService
-  ) {}
+  ) {
+
+    this.sharedService.getCurrentLanguage().subscribe(() => {
+      this.getAllDatas();
+    })
+  }
 
    @ViewChild('baseFilter', { static: true }) baseFilter!: ElementRef  | undefined;
 
@@ -38,7 +43,10 @@ export class FiltersBlockComponent {
     '200.00 USD - 500.00 USD',
   ];
 
-  countryList: Array<string> = ['Ukraine', 'Spanish', 'Japanese'];
+  countryList!: Array<{
+    id: number,
+    name: string
+  }>;
 
   availableList: Array<string> = [
     '07:00',
@@ -59,36 +67,37 @@ export class FiltersBlockComponent {
     '22:00',
   ];
 
-  specialityList: Array<string> = [
-    'English',
-    'Polish',
-    'Spanish',
-    'Japanese',
-    'Chinese',
-    'German',
-    'French',
-    'Italian',
-  ];
+  specialityList!: Array<{
+    id: number;
+    name: string;
+    slug: string;
+    icon: string;
+  }>;
 
-  alsoSpeaksList: Array<string> = ['English', 'Polish', 'German', 'French'];
+  alsoSpeaksList!: Array<{
+    id: number;
+    name: string;
+    slug: string;
+    icon: string;
+  }>;
 
   moreInfoList: Array<string> = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2', 'Native'];
 
-  languageItem: string = 'English';
+  languageItem: string = 'LANGUAGES.EN';
   priceItem: string = '0.00 USD - 3.00 USD';
-  countryItem: string = 'Any country';
-  availableItem: string = 'Any time';
-  specialityItem: string = 'Specialities';
-  alsoSpeaksItem: string = 'Also speaks';
-  moreInfoItem: string = 'more';
+  countryItem: string = 'FILTERS.LABELS.ANY_COUNTRY';
+  availableItem: string = 'FILTERS.LABELS.ANY_TIME';
+  specialityItem: string = 'FILTERS.LABELS.SPECIALITIES';
+  alsoSpeaksItem: string = 'FILTERS.LABELS.ALSO_SPEAKS';
+  moreInfoItem: string = 'FILTERS.LABELS.MORE_LEVELS';
 
-  showLanguageList!: boolean;
+  showLanguageList: boolean = true;
   showPriceList!: boolean;
-  showCountryList!: boolean;
-  showAvailableList!: boolean;
-  showSpecialityList!: boolean;
-  showAlsoSpeaksList!: boolean;
-  showMoreInfoList!: boolean;
+  showCountryList: boolean = true;
+  showAvailableList: boolean = true;
+  showSpecialityList: boolean = true;
+  showAlsoSpeaksList: boolean = true;
+  showMoreInfoList: boolean = true;
 
   hideCatalogue!: boolean;
   showDropDownList!: boolean;
@@ -127,7 +136,6 @@ export class FiltersBlockComponent {
         distinctUntilChanged()
       )
       .subscribe((name) => {
-        console.log(name);
         if(name == ''){
           return
         }
@@ -167,12 +175,24 @@ export class FiltersBlockComponent {
     }
   }
 
-  ngOnInit(): void {
-    this.teacherRegistrateService.showOrHideList();
-    
+  getAllDatas() {
+    this.teacherServ.getDataTeachers().subscribe(
+      (teachers) => {
+        this.filtersApplyEvent.emit(teachers);
+    })
     this.sharedService.getAllLanguages().subscribe((language) => {
       this.languageList = language;
+      this.specialityList = language;
+      this.alsoSpeaksList = language;
     });
+    this.sharedService.getAllCountries().subscribe((countries) => {
+      this.countryList = countries;
+    })
+  };
+
+  ngOnInit(): void {
+    this.teacherRegistrateService.showOrHideList();
+    this.getAllDatas();
     this.searchByName();
     this.resizePage();
   }
@@ -295,16 +315,23 @@ export class FiltersBlockComponent {
     this.teacherServ.getDataTeachers().subscribe(
       (teachers) => {
         this.filtersApplyEvent.emit(teachers)
-        this.languageItem = 'English';
+        this.languageItem = 'LANGUAGES.EN';
         this.priceItem = '0.00 USD - 3.00 USD';
-        this.countryItem = 'Any country';
-        this.availableItem = 'Any time';
-        this.specialityItem = 'Specialities';
-        this.alsoSpeaksItem = 'Also speaks';
-        this.moreInfoItem = 'more';
+        this.countryItem = 'FILTERS.LABELS.ANY_COUNTRY';
+        this.availableItem = 'FILTERS.LABELS.ANY_TIME';
+        this.specialityItem = 'FILTERS.LABELS.SPECIALITIES';
+        this.alsoSpeaksItem = 'FILTERS.LABELS.ALSO_SPEAKS';
+        this.moreInfoItem = 'FILTERS.LABELS.MORE_LEVELS';
         this.languageId = '';
         this.phraze = '';
         this.searchForm.setValue('');
+
+        this.showLanguageList = true;
+        this.showCountryList = true;
+        this.showAvailableList = true;
+        this.showSpecialityList = true;
+        this.showAlsoSpeaksList = true;
+        this.showMoreInfoList = true;
       })
   }
 }

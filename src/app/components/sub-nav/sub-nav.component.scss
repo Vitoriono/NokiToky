@@ -23,7 +23,7 @@
 }
 
 .container {
-  @media (max-width: 377px) {
+  @media (max-width: 480px) {
     margin: 0 5px 0 5px;
   }
 }
@@ -44,10 +44,15 @@
   background-color: $extra-light-grey-color;
   transition: 0.4s all ease-out;
 
-  @media (max-width: 377px) {
+  @media (max-width: 770px) {
+    overflow-x: auto;
+  }  
+
+  @media (max-width: 480px) {
     width: 100%;
     height: 50px;
     margin-top: 4px;
+    overflow-x: unset;
   }
 
   &__link {
@@ -57,7 +62,11 @@
     opacity: 0.5;
     color: $light-grey-color;
 
-    @media (max-width: 377px) {
+    @media (max-width: 770px) {
+      font-size: 15px;
+    }
+
+    @media (max-width: 480px) {
       font-size: $body-size-text;
       font-weight: $body-weight-text;
     }
@@ -70,17 +79,23 @@
     height: 33px;
     margin: 3px 0 0 10px;
 
-    @media (max-width: 377px) {
+    @media (max-width: 770px) {
+      justify-content: space-around;
+      min-width: 680px;
+    }
+
+    @media (max-width: 480px) {
       flex-direction: column;
       margin: 0px;
       height: 18px;
+      min-width: 100%;
       overflow: hidden;
       transition: 0.4s all ease-out;
     }
   }
 }
 
-@media (max-width: 377px) {
+@media (max-width: 480px) {
   .resize {
     height: 152px;
   }
@@ -94,7 +109,7 @@
   display: none;
 }
 
-@media (max-width: 377px) {
+@media (max-width: 480px) {
   .arrow-toggle {
     top: 16px;
     left: 107px;
@@ -116,7 +131,7 @@
   color: $grey-color;
   opacity: 1;
 
-  @media (max-width: 377px) {
+  @media (max-width: 480px) {
     font-weight: $subtitle-weight-text;
   }
 }
@@ -126,7 +141,7 @@
     right: 3%;
     @include underline;
 
-    @media (max-width: 377px) {
+    @media (max-width: 480px) {
       display: none;
     }
   }
@@ -137,7 +152,7 @@
     left: 17%;
     @include underline;
 
-    @media (max-width: 377px) {
+    @media (max-width: 480px) {
       display: none;
     }
   }
@@ -148,7 +163,7 @@
     left: 20%;
     @include underline;
 
-    @media (max-width: 377px) {
+    @media (max-width: 480px) {
       display: none;
     }
   }
@@ -159,7 +174,7 @@
     left: 10%;
     @include underline;
 
-    @media (max-width: 377px) {
+    @media (max-width: 480px) {
       display: none;
     }
   }
@@ -170,7 +185,7 @@
     left: 25%;
     @include underline;
 
-    @media (max-width: 377px) {
+    @media (max-width: 480px) {
       display: none;
     }
   }

@@ -6,7 +6,7 @@ import { CurrentTeacherService } from 'src/app/services/current-teacher.service'
 import { TeacherAccountCertificates, TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
 import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
 import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
-import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
+import { dateValidator } from 'src/app/shared/validators/date-validator';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 
@@ -63,7 +63,7 @@ export class CertificatesComponent {
 
   closeSettingsModals() {
     this.settingsModalService.closeSettingsModal();
-    this.form.reset({start: '', finish: ''});
+    this.form.reset({issueDate: ''});
   }
 
   initForm() {
@@ -71,13 +71,12 @@ export class CertificatesComponent {
       name: new FormControl('', [Validators.required, Validators.minLength(2)]),
       description: new FormControl('', [Validators.required, Validators.minLength(2)]),
       authority: new FormControl('', [Validators.required, Validators.minLength(2)]),
-      start: new FormControl('', [Validators.required, dateValidator.dateValid ]),
-      finish: new FormControl('', [Validators.required, dateValidator.dateValid ]),
+      issueDate: new FormControl('', [Validators.required, dateValidator.dateValid ]),
       certificateFile: new FormGroup({
         fileName: new FormControl (null,Validators.required),
         base64Content: new FormControl (null,Validators.required),
       })
-    }, {validators: groupValidator});
+    });
   }
 
   getCertificate(certificate: any, modalCertificateTemplate: TemplateRef<any>) {
@@ -92,8 +91,7 @@ export class CertificatesComponent {
         name: this.selectedCertificate.name || '',
         description: this.selectedCertificate.description || '',
         authority: this.selectedCertificate.authority || '',
-        start: this.teacherRegistrationService.formateDateForShow(this.selectedCertificate.start) || '',
-        finish: this.teacherRegistrationService.formateDateForShow(this.selectedCertificate.finish) || '',
+        issueDate: this.teacherRegistrationService.formateDateForShow(this.selectedCertificate.issueDate) || '',
         certificateFile: {
           fileName:  '',
           base64Content: ''
@@ -124,12 +122,11 @@ export class CertificatesComponent {
   createCertificate(modalEducationTemplate: TemplateRef<any>) {
     this.settingsModalService.openEducationModal(modalEducationTemplate);
     this.selectedCertificate = undefined;
-    this.form.reset({start: '', finish: ''});
+    this.form.reset({issueDate: ''});
   }
 
   updateCertificate() {
-    this.form.value.start = this.teacherRegistrationService.formateDate(this.form.value.start);
-    this.form.value.finish = this.teacherRegistrationService.formateDate(this.form.value.finish);
+    this.form.value.issueDate = this.teacherRegistrationService.formateDate(this.form.value.issueDate);
   
   if(!this.form.value.certificateFile.fileName) {
       let updatedCertificate = {...this.form.value}
@@ -163,8 +160,7 @@ export class CertificatesComponent {
           this.closeSettingsModals();
         });       
     } else {
-      form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
-      form.value.finish = this.teacherRegistrationService.formateDate(form.value.finish);
+      form.value.issueDate = this.teacherRegistrationService.formateDate(form.value.issueDate);
 
       this.currentTeacherService.createCertificatesItem(form.value)
         .subscribe(() => {

@@ -1,15 +1,14 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<div class="selector-group">
-		<h4>Availability</h4>
+		<h4>{{ 'TEACHER_FORM.TITLES.SCHEDULE' | translate }}</h4>
 		<span class="suggestion-text">
-			Select the days of the week and time you want <br />
-			to teach
+			{{ 'TEACH_SETTINGS.SCHEDULE_BLOCK.TEXT' | translate }}
 		</span>
 		<div class="button-block">
 			<div *ngFor="let item of schedule; let scheduleItemIndex = index" class="button-block__list-days">
 				<div class="btn button">
-					{{ resizeWindow <= 425 ? (item.dayOfWeek | slice:0:3) : item.dayOfWeek}}
+					{{ resizeWindow <= 480 ? (item.dayOfWeek | slice:0:3) : item.dayOfWeek }}
 				</div>
 				<div class="button-block__list-times">
 					<div class="button-block__item-time" *ngFor="let elem of item.time; let timeItemIndex = index">
@@ -52,15 +51,15 @@
 			<div *ngIf="showDeleteItem" (click)="deleteTime()" class="delete-item"
 				[ngStyle]="{ 'margin-left': deleteItemX + 'px', 'margin-top': deleteItemY + 'px' }">
 				<span>
-					Delete
+					{{ 'COMMON_TEXT.DELETE' | translate }}
 				</span>
 			</div>
 		</div>
 		<div class="submit-block">
 			<button [disabled]="disabled" (click)="complete()" type="submit" class="submit-button btn">
-				Next
+				{{ 'COMMON_TEXT.NEXT' | translate }}
 			</button>
-			<span (click)="backToPrevious()" class="form-link">Back</span>
+			<span (click)="backToPrevious()" class="form-link">{{ 'COMMON_TEXT.BACK' | translate }}</span>
 		</div>
 	</div>
 </div>

@@ -8,9 +8,11 @@
           <div class="inner-container__text-name">
             <span>{{ item.receiverName }}</span>
           </div>
+
           <div class="inner-container__text-notice">
             <span>{{ item.lastMessageText | slice:0:27 }}</span>
           </div>
+          
         </div>
         <div  class="inner-container__menu">
           <div class="inner-container__menu-time">
@@ -33,19 +35,19 @@
       <div  class="spinner-border text-secondary loading-block__spinner" role="status">
         <span class="visually-hidden"></span>
       </div>
-      <span class="loading-block__notice">Your contacts are loading...</span>
+      <span class="loading-block__notice">{{ 'MESSAGES.LOADING' | translate }}</span>
     </div>
   </ng-container>
   <ng-container *ngIf="contacts && contacts.length == 0">
     <div class="message-box__find">
       <img src="assets/images/message.svg" alt="" />
-      <span class="message-box__find-question">Ready to start learning?</span>
+      <span class="message-box__find-question">{{ 'MESSAGES.START_BLOCK.TITLE' | translate }}</span>
       <span class="message-box__find-invite" id="find-invite">
-        Find a tutor and book a lesson <br />
-        to start improving your skills
+        {{ 'MESSAGES.START_BLOCK.TEXT_1' | translate }} <br />
+        {{ 'MESSAGES.START_BLOCK.TEXT_2' | translate }}
       </span>
       <button (click)="findTeacher()" type="button" class="btn button message-box__find-button">
-        Find your teacher
+        {{ 'MESSAGES.START_BLOCK.START_BTN' | translate }}
       </button>
     </div>
   </ng-container>
@@ -53,11 +55,11 @@
     <div [ngStyle]="{ 'margin-left': modalX + 'px', 'margin-top': modalY + 'px' }"  class="modal-dialog">
       <div [ngStyle]="archived ? { width: '133px' } : { width: '152px' }" class="modal-content">
         <div class="modal-block" *ngIf="archived; else anotherOption">
-          <div (click)="addToArchive()" class="modal-block__inner"><span>Archive tutor</span></div>
+          <div (click)="addToArchive()" class="modal-block__inner"><span>{{ 'MESSAGES.MODAL.ARCHIVE' | translate }}</span></div>
         </div>
         <ng-template #anotherOption>
           <div class="modal-block">
-            <div (click)="extractFromArchive()" class="modal-block__inner"><span>Unarchive tutor</span></div>
+            <div (click)="extractFromArchive()" class="modal-block__inner"><span>{{ 'MESSAGES.MODAL.UNARCHIVE' | translate }}</span></div>
           </div>
         </ng-template>
       </div>

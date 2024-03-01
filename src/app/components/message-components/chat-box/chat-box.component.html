@@ -21,13 +21,15 @@
 	</ng-container>
 
 	<ng-container>
-		<div *ngIf="loadOldMessages > 10 && loadOldMessages != 0" (click)="getOldMessages()" class="chat-area__load-old"><span>load old</span></div>
+		<div *ngIf="loadOldMessages > 10 && loadOldMessages != 0" (click)="getOldMessages()" class="chat-area__load-old">
+			<span>{{ 'MESSAGES.LOAD_OLD' | translate }}</span>
+		</div>
 	</ng-container>
 
 	<ng-template  #anotherOption>
 		<div class="invite-notice">
 			<img class="invite-notice__img" src="assets/images/message.svg" alt="">
-			<span class="invite-notice__text" >Start a conversation with the teacher</span>
+			<span class="invite-notice__text" >{{ 'MESSAGES.START_BLOCK.START_NOTICE' | translate }}</span>
 		</div>
 	</ng-template>
 </div>
@@ -38,7 +40,7 @@
 			formControlName="text" 
 			id="email" type="text" 
 			class="form-item" 
-			placeholder="Your message..."
+			placeholder="{{ 'MESSAGES.YOUR_TYPED' | translate }}"
 		/>
 		<div #chatinput class="chat-input__footer">
 			<img class="smile" src="assets/images/mdi_emoji.svg" alt="" class="chat-input__footer-emoji">

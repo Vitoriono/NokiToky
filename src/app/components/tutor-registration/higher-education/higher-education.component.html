@@ -1,14 +1,14 @@
 <div  class="forms-container modal-content">
   <app-header-tutor-forms></app-header-tutor-forms>
   <form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-  <h4>Education</h4>
+  <h4>{{ 'TEACHER_FORM.TITLES.EDU' | translate }}</h4>
     <ng-container formArrayName="educations">
       <ng-container *ngFor="let certificateForm of educations.controls; let i = index">
         <div [formGroupName]="i">
           <div *ngIf="i == 0" class="check-block">
             <input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
             <label class="form-check-label check-block__label" for="radio-check">
-              I don't have a higher education
+              {{ 'TEACHER_FORM.NOT_EDU' | translate }}
             </label>
           </div>
           <div
@@ -17,7 +17,7 @@
             class="form-group__input-block"
           >
             <div class="form-group__input-item input-block">
-              <label for="university">University</label>
+              <label for="university">{{ 'TEACH_SETTINGS.EDU_BLOCK.UNIVERSITY' | translate }}</label>
               <input required formControlName="university" id="university" type="text" class="form-control form-item"/>
               <app-education-validate [formArrayValid]="form" 
                                       [arrayControlValid]="'educations'"
@@ -27,7 +27,7 @@
               </app-education-validate>
             </div>
             <div class="form-group__input-item input-block">
-              <label for="degree">Degree</label>
+              <label for="degree">{{ 'TEACH_SETTINGS.EDU_BLOCK.DEGREE' | translate }}</label>
               <input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
               <app-education-validate [formArrayValid]="form" 
                                       [arrayControlValid]="'educations'"
@@ -37,7 +37,7 @@
               </app-education-validate>
             </div>
             <div class="form-group__input-item input-block">
-              <label for="specialization">Speciality</label>
+              <label for="specialization">{{ 'TEACH_SETTINGS.EDU_BLOCK.SPECIALITY' | translate }}</label>
               <input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
               <app-education-validate [formArrayValid]="form" 
                                       [arrayControlValid]="'educations'"
@@ -47,10 +47,10 @@
               </app-education-validate>
             </div>
             <div class="form-group__input-item">
-              <label id="period-study" for="period">Period of study</label>
+              <label id="period-study" for="period">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD' | translate }}</label>
               <div class="input-item__date">
                 <div class="input-item__date-start input-block">
-                  <label id="period-from">Study period from</label>
+                  <label id="period-from">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD_FROM' | translate }}</label>
                   <input
                     required
                     [style.border]="form.controls['educations'].controls[i].get('start')?.invalid && 
@@ -68,12 +68,12 @@
                   <div *ngIf="form.controls['educations'].controls[i].get('start')?.hasError('dateValidator') && 
                                     	form.controls['educations'].controls[i].get('start')?.touched">
                     <span class="form-link error-education">
-                      {{ form.controls['educations'].controls[i].get('start')?.errors!['dateValidator'].value }}
+                      {{ form.controls['educations'].controls[i].get('start')?.errors!['dateValidator'].value | translate }}
                     </span>
                   </div>
                 </div>
                 <div class="input-item__date-completion input-block">
-                  <label id="period-to">Study period to</label>
+                  <label id="period-to">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD_TO' | translate }}</label>
                   <input
                     required
                     [style.border]="form.controls['educations'].controls[i].get('finish')?.invalid && 
@@ -91,12 +91,12 @@
                   <div *ngIf="form.controls['educations'].controls[i].get('finish')?.hasError('dateValidator') && 
                   	form.controls['educations'].controls[i].get('finish')?.touched">
                     <span class="form-link error-education">
-                      {{ form.controls['educations'].controls[i].get('finish')?.errors!['dateValidator'].value }}
+                      {{ form.controls['educations'].controls[i].get('finish')?.errors!['dateValidator'].value | translate }}
                     </span>
                   </div>
                   <div *ngIf="form.controls['educations'].controls[i].hasError('rangeValidate')">
                     <span class="form-link error-education">
-                      {{ form.controls['educations'].controls[i].errors!['rangeValidate'].value }}
+                      {{ form.controls['educations'].controls[i].errors!['rangeValidate'].value | translate }}
                     </span>
                   </div>
                 </div>
@@ -107,8 +107,8 @@
       </ng-container>
     </ng-container>
     <div class="adding-block">
-			<span *ngIf="showBlock" (click)="addEducation()" class="form-link adding-block__add">Add education</span>
-			<span *ngIf="this.educations.length > 1" (click)="hideForm()" class="form-link adding-block__hide">Hide form</span>
+			<span *ngIf="showBlock" (click)="addEducation()" class="form-link adding-block__add">{{ 'TEACHER_FORM.ADD_EDU' | translate }}</span>
+			<span *ngIf="this.educations.length > 1" (click)="hideForm()" class="form-link adding-block__hide">{{ 'TEACHER_FORM.HIDE_FORM' | translate }}</span>
 		</div>
     <div class="submit-block">
       <button
@@ -117,9 +117,9 @@
         type="submit"
         class="submit-button btn"
       >
-        Next
+        {{ 'COMMON_TEXT.NEXT' | translate }}
       </button>
-      <span (click)="backToPrevious()" class="form-link">Back</span>
+      <span (click)="backToPrevious()" class="form-link">{{ 'COMMON_TEXT.BACK' | translate }}</span>
     </div>
   </form>
 </div>

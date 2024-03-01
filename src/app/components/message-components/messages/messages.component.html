@@ -4,16 +4,16 @@
       <div class="message-box__navblock">
         <ul class="message-box__refs">
           <li id="all-message">
-            <a [routerLink]="['all-message']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">All messages</a>
+            <a [routerLink]="['all-message']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'MESSAGES.ALL' | translate }}</a>
           </li>
           <li id="unread">
-            <a [routerLink]="['unread']" routerLinkActive="active">Unread</a>
+            <a [routerLink]="['unread']" routerLinkActive="active">{{ 'MESSAGES.UNREAD' | translate }}</a>
             <div *ngIf="amountCount != 0" class="unread-counter message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
               <span>{{ this.amountCount }}</span>
             </div>
           </li>
           <li>
-            <a [routerLink]="['archived']" routerLinkActive="active">Archived</a>
+            <a [routerLink]="['archived']" routerLinkActive="active">{{ 'MESSAGES.ARCHIVED' | translate }}</a>
           </li>
         </ul>
       </div>

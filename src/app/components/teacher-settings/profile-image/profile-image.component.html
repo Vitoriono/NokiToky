@@ -1,28 +1,28 @@
 <div class="settings-item__container">
-	<h3 class="title">Upload profile image</h3>
+	<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.IMAGE' | translate }}</h3>
 	<form >
 			<div class="form-group form-group__file">
 				<div class="form-group__file-inner">
 						<div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + (userAccountSettings.avatar || userDefaultAvatar) + ')'" *ngIf="userAccountSettings || isCroppedImage || isPhotoDeleted">
-							<span class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)" *ngIf="isNewAvatarLoaded">Edit</span>
+							<span class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)" *ngIf="isNewAvatarLoaded">{{ 'COMMON_TEXT.EDIT' | translate }}</span>
 						</div>
 						<div class="form-group__file-input">
-							<label for="userPhoto">Upload photo <img src="assets/images/icon-upload-file.svg" alt=""></label>
+							<label for="userPhoto">{{ 'COMMON_BTNS.UPLOAD_PHOTO' | translate }}<img src="assets/images/icon-upload-file.svg" alt=""></label>
 							<input type="file" id="userPhoto" (change)="onFileSelected($event)" accept=".jpg, .png">
-							<span class="form-group__file-descr">Maximum size - 2MB.</span>
-							<span class="form-group__file-descr">JPG or PNG format.</span>
-							<button class="link-btn" (click)="deleteUploadedPhoto()">Delete Photo</button>
+							<span class="form-group__file-descr">{{ 'COMMON_TEXT.LIMIT_SIZE_1' | translate }}.</span>
+							<span class="form-group__file-descr">{{ 'COMMON_TEXT.LIMIT_SIZE_2' | translate }}.</span>
+							<button class="link-btn" (click)="deleteUploadedPhoto()">{{ 'COMMON_TEXT.DELETE_PHOTO' | translate }}</button>
 						</div>
 					</div>
 			</div>
 			<div class="form-group form-group__btns">
-				<input [disabled]="!isNewAvatarLoaded" (click)="openEditPhotoModal(editPhotoTemplate)" type="submit" value="Save or edit" class="button save-btn">
+				<input [disabled]="!isNewAvatarLoaded" (click)="openEditPhotoModal(editPhotoTemplate)" type="submit" value="{{ 'TEACH_SETTINGS.SAVE_EDIT' | translate }}" class="button save-btn">
 			</div>
 	</form>
 </div>
 <ng-template #editPhotoTemplate>
 	<div class="settings-modal edit-photo__modal">
-			<h3 class="title">Edit thumbnail</h3>
+			<h3 class="title">{{ 'SETTINGS.EDIT_THUMBNAIL' | translate }}</h3>
 			<div class="edit-photo">
 					<div class="edit-photo__editor">
 						<image-cropper
@@ -38,11 +38,11 @@
 						>
 						</image-cropper>
 					</div>
-					<p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
+					<p class="edit-photo__descr">{{ 'SETTINGS.EXPRESSIONS.FOR_PHOTO' | translate }}</p>
 			</div>
 			<div class="settings-modal__btns">
-					<button class="button settings-action-btn" (click)="saveCroppedImage(); closeSettingsModals()">Save</button>
-					<button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+					<button class="button settings-action-btn" (click)="saveCroppedImage(); closeSettingsModals()">{{ 'COMMON_TEXT.SAVE' | translate }}</button>
+					<button class="button settings-cancel-btn" (click)="closeSettingsModals()">{{ 'COMMON_TEXT.CANCEL' | translate }}</button>
 			</div>
 	</div>
 </ng-template>

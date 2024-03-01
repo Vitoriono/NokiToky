@@ -1,14 +1,14 @@
 <span class="input-correct" *ngIf="formValid.controls[controlValid].valid"></span>
 <div class="error-block" *ngIf="formValid.controls[controlValid].invalid && formValid.controls[controlValid].touched">
 	<span *ngIf="formValid.controls[controlValid].errors?.['required'] else anotherOption" class="form-link error-block__notice">
-			Value is required
+		{{ 'VALIDATE_MESSAGES.REQUIRED' | translate }}
 	</span>
 	<ng-template  #anotherOption>
 		<span *ngIf="formValid.controls[controlValid].hasError('emailIncorrect')" class="form-link error-block__notice">
-				{{ formValid.controls[controlValid].errors!['emailIncorrect'].value }}
+			{{ formValid.controls[controlValid].errors!['emailIncorrect'].value | translate }}
 		</span>
 	</ng-template>
 	<span *ngIf="formValid.controls[controlValid].errors?.['minlength']" class="form-link error-block__notice">
-			Length not less than {{formValid.controls[controlValid].errors?.['minlength'].requiredLength}} characters 
+		{{ 'VALIDATE_MESSAGES.LENGTH_PASSWORD' | translate: { amount: formValid.controls[controlValid].errors?.['minlength'].requiredLength } }} 
 	</span>
 </div>

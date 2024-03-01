@@ -69,14 +69,17 @@ h3{
     }
 }
 
-
 .create-button {
-  margin-top: 10px;
   padding: 5px 6px; 
-  border-radius: 4px; 
+  border-radius: 10px; 
   color: #FFF; 
   font-weight: 500;
   background-color: $green-color;
+
+  &.show-button{
+    margin-top: 10px !important;
+    border-radius: 4px !important;
+  }
   
   &:hover {
     background-color: #39bd79;
@@ -139,20 +142,6 @@ label {
 }
 
 .input-item {
-  &__date {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    max-width: 410px;
-
-    @media (max-width: 480px) {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      max-width: 410px;
-    }
-  }
-
   &__date-start {
     position: relative;
 
@@ -184,20 +173,6 @@ label {
       left: 105px;
     }
   }
-
-  &__date-item {
-    width: 195px;
-
-    @media (max-width: 480px) {
-      width: 100%;
-      padding-left: 30px;
-    }
-  }
-}
-
-#period-from,
-#period-to {
-  display: none;
 }
 
 .upload {
@@ -235,15 +210,6 @@ label {
 }
 
 @media (max-width: 480px) {
-  #period-study {
-    display: none;
-  }
-
-  #period-from,
-  #period-to {
-    display: block;
-  }
-
   .form-link {
     margin-top: 50px;
     display: block;
@@ -252,13 +218,13 @@ label {
   .input-item__date-start {
     &:before {
       @include input-slash;
-      top: 35px;
+      top: 13px;
       left: 60px;
     }
 
     &:after {
       @include input-slash;
-      top: 35px;
+      top: 13px;
       left: 125px;
     }
   }

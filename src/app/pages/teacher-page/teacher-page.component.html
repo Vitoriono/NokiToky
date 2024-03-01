@@ -16,7 +16,7 @@
         </li>
         <div class="teacher-data__block-list-mobile">
         <li class="teacher-data__block-list">
-          Преподаёт:
+          {{ 'TEACHER_PAGE.HEADER.TEACHES' | translate }}:
           <span *ngFor="let teach of currentTeacher.languages; let last = last;">
             <ng-container *ngIf="teach.usage === 'Teaches'">
               <span class="teacher-data__language-name">{{ teach.name }}</span>
@@ -28,7 +28,7 @@
           </span>
         </li>
         <li class="teacher-data__block-list">
-          Разговаривает:
+          {{ 'TEACHER_PAGE.HEADER.TALKING' | translate }}:
           <span *ngFor="let talk of currentTeacher.languages; let i = index; let last = last">
             <ng-container *ngIf="talk.usage === 'Talks'">
               <span class="teacher-data__language-name">{{ talk.name }}</span>
@@ -42,22 +42,22 @@
           </span>
         </li>
         <li class="teacher-data__block-list">
-          Проведено уроков:<span class="teacher-data__language-name">{{
-            currentTeacher.completedLessons
-          }}</span>
+          {{ 'TEACHER_PAGE.HEADER.COMPLETED' | translate }}:<span class="teacher-data__language-name">
+            {{ currentTeacher.completedLessons }}
+          </span>
         </li>
       </div>
       </ul>
     </div>
     <ul class="connection-info connection-info_mobile">
       <li class="connection-info_list">
-        <span class="connection-info_title">Start from</span
-        ><span class="connection-info_value"
+        <span class="connection-info_title">{{ 'HOME.START_FROM' | translate }}</span>
+        <span class="connection-info_value"
           >{{ currentTeacher.minPrice | number : "1.2-2" }} USD</span
         >
       </li>
       <li class="connection-info_list">
-        <span class="connection-info_title">Reviews</span
+        <span class="connection-info_title">{{ 'TEACHER_PAGE.HEADER.REVIEWS' | translate }}</span
         ><span class="connection-info_value"
           ><img
             src="/assets/images/star-red.svg"
@@ -75,7 +75,7 @@
         <a
           href="/teacher-page#about-teacher"
           class="about-teacher-navigate_title"
-          >Про учителя</a
+          >{{ 'TEACHER_PAGE.HEADER.ABOUT' | translate }}</a
         >
         <img
           src="/assets/images/underline.svg"
@@ -87,7 +87,7 @@
         <a
           href="/teacher-page#teacher-schedule"
           class="about-teacher-navigate_title"
-          >Расписание</a
+          >{{ 'TEACHER_PAGE.HEADER.SCHEDULE' | translate }}</a
         ><img
           src="/assets/images/underline.svg"
           alt="line"
@@ -96,7 +96,7 @@
       </li>
       <li class="about-teacher-navigate_container">
         <a href="/teacher-page#reviews" class="about-teacher-navigate_title"
-          >Отзывы</a
+          >{{ 'TEACHER_PAGE.HEADER.REVIEWS' | translate }}</a
         ><img
           src="/assets/images/underline.svg"
           alt="line"
@@ -107,7 +107,7 @@
         <a
           href="/teacher-page#lesson-price"
           class="about-teacher-navigate_title"
-          >Цены</a
+          >{{ 'TEACHER_PAGE.HEADER.PRICES' | translate }}</a
         ><img
           src="/assets/images/underline.svg"
           alt="line"
@@ -130,7 +130,7 @@
     <div class="section-group">
       <section class="about-teacher" id="about-teacher">
         <div class="about-teacher-block">
-          <h2 class="teacher-page_title">Про учителя</h2>
+          <h2 class="teacher-page_title">{{ 'TEACHER_PAGE.HEADER.ABOUT' | translate }}</h2>
           <p class="about-teacher_content">
             {{ currentTeacher.description }}
           </p>
@@ -144,22 +144,22 @@
 
       <section class="lesson-price" id="lesson-price">
         <div class="lesson-price-block">
-          <h2 class="teacher-page_title">Цены</h2>
+          <h2 class="teacher-page_title">{{ 'TEACHER_PAGE.HEADER.PRICES' | translate }}</h2>
           <ul class="lesson-price_list">
             <li class="lesson-price-unit">
-              <span class="lesson-price-name">Пробный урок</span>
+              <span class="lesson-price-name">{{ 'TEACHER_PAGE.PRICES_BLOCK.TRIAL' | translate }}</span>
               <span class="lesson-price-unit">$ 10</span>
             </li>
             <li class="lesson-price-unit">
-              <span class="lesson-price-name">Занятия в группе</span>
+              <span class="lesson-price-name">{{ 'TEACHER_PAGE.PRICES_BLOCK.LESSON_GROUP' | translate }}</span>
               <span class="lesson-price-unit">$ 15</span>
             </li>
             <li class="lesson-price-unit">
-              <span class="lesson-price-name">Индивидуальные занятия</span>
+              <span class="lesson-price-name">{{ 'TEACHER_PAGE.PRICES_BLOCK.INDIVIDUAL' | translate }}</span>
               <span class="lesson-price-unit">$ 25</span>
             </li>
             <li class="lesson-price-unit">
-              <span class="lesson-price-name">Годовой абонемент</span>
+              <span class="lesson-price-name">{{ 'TEACHER_PAGE.PRICES_BLOCK.ANNUAL' | translate }}</span>
               <span class="lesson-price-unit">$ 130</span>
             </li>
             <!-- <li *ngFor="let lesson of currentTeacher.lessonsPrices" class="lesson-price-unit">
@@ -173,11 +173,11 @@
                 src="/assets/images/light-gray.svg"
                 alt="light"
                 class="img-light"
-              />Забронировать урок
+              />{{ 'TEACHER_PAGE.SIDE_BLOCK.BOOK_LESSON' | translate }}
             </button>
             <button (click)="sendMessage()" class="lesson-price_btn">
-              <img src="/assets/images/message.svg" alt="chat" />Отправить
-              сообщение
+              <img src="/assets/images/message.svg" alt="chat" />
+              {{ 'TEACHER_PAGE.SIDE_BLOCK.SEND_MESSAGE' | translate }}
             </button>
           </div>
         </div>
@@ -185,15 +185,15 @@
 
       <div class="show-all-teachers">
         <button (click)="showAllTeachers()" class="secondary-btn button">
-          Показать всех преподователей
+          {{ 'TEACHER_PAGE.ALL_TEACHERS' | translate }}
         </button>
       </div>
         <div class="connection-mobile-block">
             <div class="connection-mobile__btn-block connection-mobile__btn-heart"><img src="../assets/images/heart.svg" alt="heart"></div>
             <div class="connection-mobile__btn-block"><img src="../assets/images/message.svg" alt="message"></div>
               <button class="connection-info-btn-mob">
-                          <img class="img-light"
-                            src="/assets/images/light-gray.svg" alt="light"/>Book lesson
+                <img class="img-light" src="/assets/images/light-gray.svg" alt="light"/>
+                {{ 'TEACHER_PAGE.SIDE_BLOCK.BOOK_LESSON' | translate }}
               </button>
       </div>
     </div>
@@ -202,13 +202,13 @@
       <div class="connection">
         <ul class="connection-info">
           <li class="connection-info_list">
-            <span class="connection-info_title">Start from</span
+            <span class="connection-info_title">{{ 'HOME.START_FROM' | translate }}</span
             ><span class="connection-info_value"
               >{{ currentTeacher.minPrice | number : "1.2-2" }} USD</span
             >
           </li>
           <li class="connection-info_list">
-            <span class="connection-info_title">Reviews</span
+            <span class="connection-info_title">{{ 'TEACHER_PAGE.HEADER.REVIEWS' | translate }}</span
             ><span class="connection-info_value"
               ><img
                 src="/assets/images/star-red.svg"
@@ -226,13 +226,15 @@
             class="img-light"
             src="/assets/images/light-gray.svg"
             alt="light"
-          />Забронировать урок
+          />{{ 'TEACHER_PAGE.SIDE_BLOCK.BOOK_LESSON' | translate }}
         </button>
         <button (click)="sendMessage()" class="connection-info-btn">
-          <img src="/assets/images/message.svg" alt="chat" />Отправить сообщение
+          <img src="/assets/images/message.svg" alt="chat" />
+          {{ 'TEACHER_PAGE.SIDE_BLOCK.SEND_MESSAGE' | translate }}
         </button>
         <button (click)="addToPreferred()" class="connection-info-btn">
-          <img src="/assets/images/heart.svg" alt="heart" />Добавить в избранное
+          <img src="/assets/images/heart.svg" alt="heart" />
+          {{ 'TEACHER_PAGE.SIDE_BLOCK.PREFERRED' | translate }}
         </button>
       </div>
     </div>

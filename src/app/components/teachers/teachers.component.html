@@ -9,20 +9,20 @@
                     <span class="teachers-item__lang">
                         <span class="teachers-item__lang-name" *ngFor="let lang of teacher.languages">{{ lang.name }}<span class="teachers-item__lang-level level-{{ lang.level | lowercase }}">{{ lang.level }}</span></span>
                     </span>
-                    <a (click)="getTeacherInfo(teacher.id)" class="wide-btn button about-teachers__btn">About this teacher</a>
+                    <a (click)="getTeacherInfo(teacher.id)" class="wide-btn button about-teachers__btn">{{ 'HOME.HOME_BTNS.ABOUT_TEACHER' | translate }}</a>
                     <span class="teachers-item__wrapper">
                         <span class="teachers-item__price">
-                            <span class="teachers-item__price-subtitle">Start from</span>
+                            <span class="teachers-item__price-subtitle">{{ 'HOME.START_FROM' | translate }}</span>
                             <span class="teachers-item__price-title">{{ teacher.minPrice | number:'1.2-2' }} USD</span>
                         </span>
                         <span class="teachers-item__reviews">
-                            <span class="teachers-item__reviews-subtitle">Reviews</span>
+                            <span class="teachers-item__reviews-subtitle">{{ 'HOME.TITLES.REVIEWS' | translate }}</span>
                             <span class="teachers-item__reviews-title"><img src="../assets/images/star-red.svg" alt="">4.8/5 <span class="teachers-item__reviews-number">(18)</span></span>
                         </span>
                     </span>
                 </span>
             </li>
         </ul>
-        <a class="teachers-more secondary-btn button" (click)="showTeacherDirectory()">Find more teachers</a>
+        <a class="teachers-more secondary-btn button" (click)="showTeacherDirectory()">{{ 'HOME.HOME_BTNS.FIND_MORE' | translate }}</a>
     </div>
 </section>

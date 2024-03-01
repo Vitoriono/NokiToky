@@ -8,47 +8,18 @@
       <div class="header-menu" [class.show]="mobMenuVisible">
         <button class="header-menu__burger-close" (click)="toggleBurgerMenu()"></button>
         <ul class="header-menu__list">
-          <li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-1'">
-            <a href="#" (click)="toggleSubMenu('item-1')">English</a>
-            <ul class="header-submenu__list">
-              <li class="header-submenu__item active-item">
-                <a href="#">English</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">Українська</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">Русский</a>
-              </li>
-            </ul>
-          </li>
-          <li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-2'">
-            <a href="#" (click)="toggleSubMenu('item-2')">USD</a>
-            <ul class="header-submenu__list">
-              <li class="header-submenu__item active-item">
-                <a href="#">USD</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">UAH</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">EUR</a>
-              </li>
-              <li class="header-submenu__item">
-                <a href="#">GBP</a>
-              </li>
-            </ul>
-          </li>
+          <app-translate></app-translate>
+          <app-currency></app-currency>
           <li class="header-menu__item">
-            <a (click)="showTeacherDectory()">Find teacher</a>
+            <a (click)="showTeacherDectory()">{{ 'HEADER.FIND' | translate }}</a>
           </li>
           <li id="become-teacher" class="header-menu__item" [ngStyle]="{'display':!isTeacher ? '' : 'none'}">
-            <a (click)="becomeTeacher()">Become Teacher</a>
+            <a (click)="becomeTeacher()">{{ 'HEADER.BECOME' | translate }}</a>
           </li>            
         </ul>
         <a (click)="logIn()" 
            class="account-btn button" 
-           [ngStyle]="{'display':!!currentUser == false ? '' : 'none'}">Log in<span class="animated-el-1"></span></a>
+           [ngStyle]="{'display':!!currentUser == false ? '' : 'none'}">{{ 'COMMON_TEXT.LOG_IN' | translate }}<span class="animated-el-1"></span></a>
         <div class="header-account" [ngStyle]="{'display':!!currentUser == false ? 'none' : 'flex'}">
           <div class="header-account__balance">
             <img
@@ -56,7 +27,7 @@
               alt=""
               class="header-account__balance-img"
             />
-            Balance:
+            {{ 'HEADER.BALANCE' | translate }}:
             <span class="header-account__balance-currency">$</span>
             <span class="header-account__balance-sum">{{ currentBalance }}</span>
         </div>
@@ -79,25 +50,25 @@
             >
               <ul id="dropdown" class="header-submenu__list header-submenu__list-account hide-hover">
                 <li class="header-submenu__item">
-                  <a [routerLink]="['']">Home</a>
+                  <a [routerLink]="['']">{{ 'HEADER.ROUTES.HOME' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/messages/all-message']">Messages</a>
+                  <a [routerLink]="['/personal/messages/all-message']">{{ 'HEADER.ROUTES.MESSAGES' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/lessons']">My lessons</a>
+                  <a [routerLink]="['/personal/lessons']">{{ 'HEADER.ROUTES.LESSONS' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/lessons/saved-tutors']">Saved tutors</a>
+                  <a [routerLink]="['/personal/lessons/saved-tutors']">{{ 'HEADER.ROUTES.SAVED' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/settings']">Settings</a>
+                  <a [routerLink]="['/personal/settings']">{{ 'HEADER.ROUTES.SETTINGS' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/teacher-settings']">Trainer settings</a>
+                  <a [routerLink]="['/personal/teacher-settings']">{{ 'HEADER.ROUTES.TRAINTER_SETTINGS' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a (click)="logOut()">Log out</a>
+                  <a (click)="logOut()">{{ 'HEADER.ROUTES.LOG_OUT' | translate }}</a>
                 </li>
               </ul>
             </div>

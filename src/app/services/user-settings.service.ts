@@ -27,20 +27,20 @@ export class UserSettingsService {
       { 
         transactionID: 'C1125643575474623',
         time: new Date("2023-04-07"),
-        description: 'Paid for package',
+        description: 'SETTINGS.LINES_TABLES.PACKAGE',
         packageID: 123265142,
         teacherName: 'Angela Camindo',
         amount: 70,
-        status: 'Completed'
+        status: 'SETTINGS.LINES_TABLES.COMPLETED'
       },
       { 
         transactionID: 'C1125643575474654',
         time: new Date("2023-04-07"),
-        description: 'Paid for package',
+        description: 'SETTINGS.LINES_TABLES.PACKAGE',
         packageID: 123265143,
         teacherName: 'Cristina Novak',
         amount: 70,
-        status: 'Completed'
+        status: 'SETTINGS.LINES_TABLES.COMPLETED'
       }
     ]
   }
