@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import { fromEvent } from 'rxjs';
-import { WARNING_UPLOAD_FILE } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 import { LeadToThirdStep } from 'src/app/reducers/change-template/change.actions';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { CurrentUserService } from 'src/app/services/current-user.service';
@@ -79,7 +79,7 @@ export class UploadPhotoComponent {
       if (fileSize > 2) {
         this.alertService.setAlert({
           type: this.alertTypes.warning,
-          text: WARNING_UPLOAD_FILE,
+          text: ModalProperties.warningUploadFile,
         });
       } else {
         this.fileName = file.name;

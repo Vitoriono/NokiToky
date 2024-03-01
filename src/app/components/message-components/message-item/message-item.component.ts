@@ -4,7 +4,7 @@ import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
 import { ConversationItem, Conversations, MessageTabs, PageConversation } from 'src/app/interfaces/message.interfaces';
 import { SharedService } from 'src/app/shared/services/shared.service';
-import { ID_MODAL_MESSAGE } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { DEFAULT_MESSAGE_COUNT, MODAL_ARCHIVE_LEFT, MODAL_UNARCHIVE_LEFT } from 'src/app/constants/message-item.constants';
@@ -26,7 +26,7 @@ export class MessageItemComponent {
   contacts: Array<Conversations> | undefined = undefined;
   activeItem!: Conversations;
   modalState!: Modal;
-  idModal: string = ID_MODAL_MESSAGE;
+  idModal: string = ModalProperties.idModalMessage;
   param!: MessageTabs;
   archived!: boolean;
   modalX?: number;
@@ -132,7 +132,7 @@ export class MessageItemComponent {
 
   invokeArchivation(index: number) {
     this.positionModal(index);
-    this.modalState = this.sharedService.invokeModal(ID_MODAL_MESSAGE);
+    this.modalState = this.sharedService.invokeModal(ModalProperties.idModalMessage);
     this.modalState.show();
   }
 

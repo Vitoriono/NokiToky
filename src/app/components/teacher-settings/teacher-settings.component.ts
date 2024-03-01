@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 import { SharedService } from 'src/app/shared/services/shared.service';
 
@@ -21,7 +21,7 @@ export class TeacherSettingsComponent {
   }
 
   showModal(){
-    this.sharedService.contentModal.modal = this.sharedService.invokeModal(ID_MODAL_FORMS);
+    this.sharedService.contentModal.modal = this.sharedService.invokeModal(ModalProperties.idModalForms);
     this.sharedService.contentModal.modal.show();
   }
 }

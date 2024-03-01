@@ -9,7 +9,7 @@ import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
-import { SUCCESS_AUTH_ALERT } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 import { Router } from '@angular/router';
 
 @Component({
@@ -60,7 +60,7 @@ export class AuthComponent implements OnInit {
         () => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
-            text: SUCCESS_AUTH_ALERT,
+            text: ModalProperties.successAuthAlert,
           });
           this.store$.dispatch(new ChangeTurnOnAction());
           this.newItemEvent.emit();

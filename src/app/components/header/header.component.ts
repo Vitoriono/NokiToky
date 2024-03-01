@@ -1,6 +1,6 @@
 import { Component, ContentChild, effect } from '@angular/core';
 import { ModalComponent } from 'src/app/pages/modal/modal.component';
-import { ID_MODAL_FORMS } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 import { Router } from '@angular/router';
 import { selectCurrentUser } from 'src/app/reducers/change-template/change.selectors';
 import { LogOutCurrentUser } from 'src/app/reducers/change-template/change.actions';
@@ -105,7 +105,7 @@ export class HeaderComponent {
   }
 
   showModal(){
-    this.Content_Modal.modal = this.registrateState.invokeModal.invokeModal(ID_MODAL_FORMS);
+    this.Content_Modal.modal = this.registrateState.invokeModal.invokeModal(ModalProperties.idModalForms);
     this.Content_Modal.modal.show();
   }
 

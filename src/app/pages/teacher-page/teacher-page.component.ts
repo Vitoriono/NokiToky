@@ -7,7 +7,7 @@ import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { CurrentUserService } from 'src/app/services/current-user.service';
 import { MessagesService } from 'src/app/services/messages.service';
 import { LessonsService } from 'src/app/services/lessons.service';
-import { SHOULD_LOGGED } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 
 @Component({
   selector: 'app-teacher-page',
@@ -74,7 +74,7 @@ export class TeacherPageComponent implements OnInit {
     if(!this.currentUserService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
-        text: SHOULD_LOGGED,
+        text: ModalProperties.shouldLogged,
       });
     } else {
       this.messagesService.getUserIdAsTeacher(this.teacherId)
@@ -88,7 +88,7 @@ export class TeacherPageComponent implements OnInit {
     if(!this.currentUserService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
-        text: SHOULD_LOGGED,
+        text: ModalProperties.shouldLogged,
       });
     } else {
       this.lessonsService.saveTutor({teacherId: this.teacherId}).subscribe({
