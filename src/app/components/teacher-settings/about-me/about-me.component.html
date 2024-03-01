@@ -1,22 +1,22 @@
 <div class="settings-item__container">
 	<div class="settings-item__inner">
-		<h3 class="title">About me (video)</h3>
+		<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.ABOUT_ME' | translate }}{{ 'TEACH_SETTINGS.ABOUT_BLOCK.IN_BRACKETS_1' | translate }}</h3>
 			<div class="descr-video">
 				<video class="descr-video__resource" [src]="savedFile" controls></video>
-				<button (click)="handlingPick()" type="button" class="descr-video__upload">Upload a video</button>
+				<button (click)="handlingPick()" type="button" class="descr-video__upload">{{ 'TEACH_SETTINGS.ABOUT_BLOCK.UPLOAD_VIDEO' | translate }}</button>
 				<input class="hidden" id="file" type="file" accept=".mp4" #file>
-				<span class="descr-video__size-limit">Maximum size - 2MB. MP4 format.</span>
+				<span class="descr-video__size-limit">{{ 'COMMON_TEXT.LIMIT_SIZE_1' | translate }}.</span>
 			</div>
 			<div class="form-group form-group__btns">
-        <input (click)="submitVideo()" [disabled]="!fileName || videoDisabled" type="submit" value="Save video" class="button save-btn">
+        <input (click)="submitVideo()" [disabled]="!fileName || videoDisabled" type="submit" value="{{ 'TEACH_SETTINGS.ABOUT_BLOCK.SAVE_VIDEO' | translate }}" class="button save-btn">
       </div>
 	</div>
 </div>
 <div class="settings-item__container">
-	<h3 class="title">Choose you country</h3>
+	<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.CHOOSE_COUNTRY' | translate }}</h3>
 
 	<div class="form-group language-block showing-block">
-		<input (click)="showCountryList = !showCountryList" [value]="selectedCountry" placeholder="Choose for edit" readonly required  type="text" class="form-control form-item" />
+		<input (click)="showCountryList = !showCountryList" [value]="selectedCountry" placeholder="{{ 'TEACH_SETTINGS.EDU_BLOCK.CHOOSE' | translate }}" readonly required  type="text" class="form-control form-item" />
 		<div class="arrow-bottom"></div>
 		<ul id="dropdown" class="common-block__list common-block__item">
 			<li *ngFor="let item of countryList; let i = index" class="common-block__item common-block__main">
@@ -26,16 +26,16 @@
 	</div>
 
 	<form [formGroup]="form" (ngSubmit)="onSubmit(form)" novalidate action="">
-		<h3 class="title">About me (text)</h3>
+		<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.ABOUT_ME' | translate }}{{ 'TEACH_SETTINGS.ABOUT_BLOCK.IN_BRACKETS_2' | translate }}</h3>
 		<div *ngIf="!takenText else anotherOption">
 			<span class="suggestion-text">{{descrText}}</span>
-			<span class="form-link" (click)="getTextArea()">Edit text</span>
+			<span class="form-link" (click)="getTextArea()">{{ 'TEACH_SETTINGS.ABOUT_BLOCK.EXIT_TEXT' | translate }}</span>
 		</div>
 		<ng-template  #anotherOption>
 			<textarea formControlName="description"  [value]="takenText" class="text-arear" maxlength="1000"></textarea>
 		</ng-template>
 		<div class="form-group form-group__btns">
-			<input type="submit" [disabled]="descripDisabled" value="Save description" class="button save-btn">
+			<input type="submit" [disabled]="descripDisabled" value="{{ 'TEACH_SETTINGS.ABOUT_BLOCK.SAVE_DESC' | translate }}" class="button save-btn">
 		</div>
 	</form>
 </div>

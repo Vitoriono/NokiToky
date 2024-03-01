@@ -2,16 +2,16 @@
     <nav class="lessons-nav">
         <ul>
             <li class="lessons-nav__item">
-                <a [routerLink]="['sheduled']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Scheduled lessons</a>
+                <a [routerLink]="['sheduled']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'MY_LESSONS.TITLES.SCHEDULE' | translate }}</a>
             </li>
             <li class="lessons-nav__item">
-                <a [routerLink]="['completed']" routerLinkActive="active">Completed lessons</a>
+                <a [routerLink]="['completed']" routerLinkActive="active">{{ 'MY_LESSONS.TITLES.COMPLETED' | translate }}</a>
             </li>
             <li class="lessons-nav__item">
-                <a [routerLink]="['booked']" routerLinkActive="active">Booked lessons</a>
+                <a [routerLink]="['booked']" routerLinkActive="active">{{ 'MY_LESSONS.TITLES.BOOKED' | translate }}</a>
             </li>
             <li class="lessons-nav__item">
-                <a [routerLink]="['saved-tutors']" routerLinkActive="active">Saved tutors</a>
+                <a [routerLink]="['saved-tutors']" routerLinkActive="active">{{ 'MY_LESSONS.TITLES.SAVED' | translate }}</a>
             </li>
         </ul>
     </nav>
@@ -20,9 +20,9 @@
     </div>
     <div class="lessons-empty">
         <div class="lessons-empty__icon"></div>
-        <h4 class="title">No lessons yet</h4>
-        <p class="lessons-empty__text">As soon as you find a suitable tutor and book your first lesson, you'll see it here</p>
-        <a href="#" class="button wide-btn">Find your tutor</a>
+        <h4 class="title">{{ 'MY_LESSONS.SUGGEST_BLOCK.NO_BOOKED' | translate }}</h4>
+        <p class="lessons-empty__text">{{ 'MY_LESSONS.SUGGEST_BLOCK.TEXT' | translate }}</p>
+        <a href="#" class="button wide-btn">{{ 'MY_LESSONS.SUGGEST_BLOCK.FIND_BTN' | translate }}</a>
     </div>
 </section>
 

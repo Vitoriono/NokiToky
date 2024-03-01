@@ -1,23 +1,23 @@
 <div class="settings-item__container">
-    <h3 class="title">Account Settings</h3>
+    <h3 class="title">{{ 'SETTINGS.TITLES.ACCOUNT' | translate }}</h3>
     <form [formGroup]="settingAccountForm" (ngSubmit)="onSaveAccountChanges()">
         <div class="form-group form-group__file">
-            <span class="form-group__label">Profile image</span>
+            <span class="form-group__label">{{ 'SETTINGS.ACCOUNT_TAB.IMAGE' | translate }}</span>
             <div class="form-group__file-inner">
                 <div class="form-group__file-photo" [style.background-image]="isCroppedImage ? 'url(' + croppedImage + ')' : 'url(' + (userAccountSettings.avatar || userDefaultAvatar) + ')'" *ngIf="userAccountSettings || isCroppedImage || isPhotoDeleted">
-                    <span class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)" *ngIf="isNewAvatarLoaded">Edit</span>
+                    <span class="form-group__file-edit" (click)="openEditPhotoModal(editPhotoTemplate)" *ngIf="isNewAvatarLoaded">{{ 'COMMON_TEXT.EDIT' | translate }}</span>
                 </div>
                 <div class="form-group__file-input">
-                    <label for="userPhoto">Upload photo <img src="assets/images/icon-upload-file.svg" alt=""></label>
+                    <label for="userPhoto">{{ 'COMMON_BTNS.UPLOAD_PHOTO' | translate }}<img src="assets/images/icon-upload-file.svg" alt=""></label>
                     <input type="file" id="userPhoto" (change)="onFileSelected($event)" accept=".jpg, .png">
-                    <span class="form-group__file-descr">Maximum size - 2MB.</span>
-                    <span class="form-group__file-descr">JPG or PNG format.</span>
-                    <button class="link-btn" (click)="deleteUploadedPhoto()">Delete Photo</button>
+                    <span class="form-group__file-descr">{{ 'COMMON_TEXT.LIMIT_SIZE_1' | translate }}.</span>
+                    <span class="form-group__file-descr">{{ 'COMMON_TEXT.LIMIT_SIZE_2' | translate }}.</span>
+                    <button class="link-btn" (click)="deleteUploadedPhoto()">{{ 'COMMON_TEXT.DELETE_PHOTO' | translate }}</button>
                 </div>
             </div>
         </div>
         <div class="form-group">
-            <label for="firstName">First name</label>
+            <label for="firstName">{{ 'SETTINGS.ACCOUNT_TAB.FIRSTNAME' | translate }}</label>
             <input 
             type="text" 
             id="firstName" 
@@ -27,11 +27,11 @@
             [ngClass]="{ 'invalid': isError['userFirstName'] }"
             >
             <span class="error-tooltip" *ngIf="isError['userFirstName']">
-                {{ getErrorMessages('userFirstName').join(', ') }}
+                {{ getErrorMessages('userFirstName').join(', ') | translate }}
             </span>
         </div>
         <div class="form-group">
-            <label for="userLastName">Last name</label>
+            <label for="userLastName">{{ 'SETTINGS.ACCOUNT_TAB.LASTNAME' | translate }}</label>
             <input 
             type="text" 
             id="userLastName" 
@@ -41,11 +41,11 @@
             [ngClass]="{ 'invalid': isError['userLastName'] }"
             >
             <span class="error-tooltip" *ngIf="isError['userLastName']">
-                {{ getErrorMessages('userLastName').join(', ') }}
+                {{ getErrorMessages('userLastName').join(', ') | translate }}
             </span>
         </div>
         <div class="form-group">
-            <label for="phoneNumber">Phone number</label>
+            <label for="phoneNumber">{{ 'SETTINGS.ACCOUNT_TAB.PHONE' | translate }}</label>
             <div class="select-phone">
                 <input #phoneInput 
                     type="tel" 
@@ -58,11 +58,11 @@
                 <input id="invoke-codes" type="hidden">    
             </div>
             <span class="error-tooltip" *ngIf="isError['userPhoneNumber']">
-                {{ getErrorMessages('userPhoneNumber').join(', ') }}
+                {{ getErrorMessages('userPhoneNumber').join(', ') | translate }}
             </span>
         </div>
         <div class="form-group">
-            <label for="userTimezone">Timezone</label>
+            <label for="userTimezone">{{ 'SETTINGS.ACCOUNT_TAB.TIMEZONE' | translate }}</label>
             <select type="text" id="userTimezone" formControlName="userTimezone">
               <ng-container *ngFor="let userTimezone of userTimezones">
                 <option [value]="userTimezone.id">{{ userTimezone.displayName }}</option>
@@ -70,7 +70,15 @@
             </select>
         </div>
         <div class="form-group">
-            <label for="userLanguage">Languages</label>
+            <label for="localizationMessage">{{ 'SETTINGS.ACCOUNT_TAB.LOCALIZATION' | translate }}</label>
+            <select type="text" id="localizationMessage" formControlName="localizationMessage">
+              <ng-container *ngFor="let local of preferredLanguageList">
+                <option [value]="local">{{ local }}</option>
+              </ng-container>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="userLanguage">{{ 'SETTINGS.ACCOUNT_TAB.LANGUAGES' | translate }}</label>
             <select type="text" id="userLanguage" formControlName="userLanguage">
               <ng-container *ngFor="let userLanguage of userLanguages">
                 <option [value]="userLanguage.id">{{ userLanguage.name }}</option>
@@ -78,27 +86,27 @@
             </select>
         </div>
         <div class="form-group form-group__networks">
-            <span class="form-group__label">Social networks</span>
+            <span class="form-group__label">{{ 'SETTINGS.ACCOUNT_TAB.SOCIAL' | translate }}</span>
             <div class="form-group__networks-inner">
                 <ul class="form-group__networks-list">
                     <li class="form-group__networks-item">
-                        <span><img src="assets/images/icon-google.svg" alt="">Connected as </span>
-                        <button class="link-btn">Disconnect</button>
+                        <span><img src="assets/images/icon-google.svg" alt="">{{ 'SETTINGS.SOCIAL_BLOCK.CONNECTED' | translate }} </span>
+                        <button class="link-btn">{{ 'SETTINGS.SOCIAL_BLOCK.DISCONNECT' | translate }}</button>
                     </li>
                 </ul>
-                <button class="button secondary-btn">Add new</button>
+                <button class="button secondary-btn">{{ 'COMMON_BTNS.ADD_NEW' | translate }}</button>
             </div>
         </div>
         <div class="form-group form-group__btns">
-            <input type="submit" value="Save changes" class="button save-btn" [disabled]="!isSubmitSettingAccount()">
-            <input type="submit" value="Delete account" (click)="openDeleteAccountModal(deleteAccountTemplate)" class="button delete-btn">
+            <input type="submit" value="{{ 'COMMON_BTNS.SAVE_CHANGES' | translate }}" class="button save-btn" [disabled]="!isSubmitSettingAccount()">
+            <input type="submit" value="{{ 'SETTINGS.ACCOUNT_BTNS.DELETE' | translate }}" (click)="openDeleteAccountModal(deleteAccountTemplate)" class="button delete-btn">
         </div>
     </form>
 </div>
 
 <ng-template #editPhotoTemplate>
     <div class="settings-modal edit-photo__modal">
-        <h3 class="title">Edit thumbnail</h3>
+        <h3 class="title">{{ 'SETTINGS.EDIT_THUMBNAIL' | translate }}</h3>
         <div class="edit-photo">
             <div class="edit-photo__editor">
                 <image-cropper
@@ -113,27 +121,27 @@
                     (imageCropped)="imageCropped($event)"
                 ></image-cropper>
             </div>
-            <p class="edit-photo__descr">Drag the box to adjust the preview image. This version of profile image will appear on the site.</p>
+            <p class="edit-photo__descr">{{ 'SETTINGS.EXPRESSIONS.FOR_PHOTO' | translate }}</p>
         </div>
         <div class="settings-modal__btns">
-            <button class="button settings-action-btn" (click)="saveCroppedImage(); closeSettingsModals()">Save</button>
-            <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+            <button class="button settings-action-btn" (click)="saveCroppedImage(); closeSettingsModals()">{{ 'COMMON_TEXT.SAVE' | translate }}</button>
+            <button class="button settings-cancel-btn" (click)="closeSettingsModals()">{{ 'COMMON_TEXT.CANCEL' | translate }}</button>
         </div>
     </div>
 </ng-template>
 
 <ng-template #deleteAccountTemplate>
     <div class="settings-modal delete-acount__modal">
-        <h3 class="title">Delete account</h3>
-        <p class="delete-acount__modal-descr">Warning! Deleting your account is not reversible once the process is complete. If you are certain you wish to delete your account, type your email address in the field below.</p>
+        <h3 class="title">{{ 'SETTINGS.ACCOUNT_BTNS.DELETE' | translate }}</h3>
+        <p class="delete-acount__modal-descr">{{ 'SETTINGS.EXPRESSIONS.FOR_DELETE' | translate }}</p>
         <form (ngSubmit)="onDeleteAccount()" #deleteAccountForm="ngForm">
             <div class="form-froup">
-                <label for="email">Email</label>
+                <label for="email">{{ 'SETTINGS.TITLES.MAIL' | translate }}</label>
                 <input type="email" id="email" name="email" ngModel required>
               </div>
             <div class="settings-modal__btns">
-                <input type="submit" value="Delete" [disabled]="deleteAccountForm.invalid" class="button settings-action-btn">
-                <button class="button settings-cancel-btn" (click)="closeSettingsModals()">Cancel</button>
+                <input type="submit" value="{{ 'COMMON_TEXT.DELETE' | translate }}" [disabled]="deleteAccountForm.invalid" class="button settings-action-btn">
+                <button class="button settings-cancel-btn" (click)="closeSettingsModals()">{{ 'COMMON_TEXT.CANCEL' | translate }}</button>
             </div>
         </form>
     </div>

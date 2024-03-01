@@ -1,0 +1,11 @@
+<li class="header-menu__item has-children" [class.show]="showSubMenu === 'item-1'">
+  <a  (click)="toggleSubMenu('item-1')">{{ 'HEADER.TRANSLATE_BTN' | translate }}</a>
+  <ul class="header-submenu__list">
+    <li class="header-submenu__item active-item">
+      <a (click)="translate.use('en')">English</a>
+    </li>
+    <li class="header-submenu__item">
+      <a (click)="translate.use('ua')">Українська</a>
+    </li>
+  </ul>
+</li>

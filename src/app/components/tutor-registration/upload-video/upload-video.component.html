@@ -1,9 +1,9 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
-		<h4>About me</h4>
+		<h4>{{ 'TEACH_SETTINGS.TITLES.ABOUT_ME' | translate }}</h4>
 		<div class="input-block upload-block" >
-			<label for="description">Description</label>
+			<label for="description">{{ 'TEACH_SETTINGS.CERTIF_BLOCK.DESC' | translate }}</label>
 			<input class="form-control form-item" required formControlName="description" />
 			<span class="input-correct upload-correct" *ngIf="form.controls['description'].valid"></span>
 			<div class="error-block" *ngIf="form.controls['description'].invalid && form.controls['description'].touched">
@@ -15,12 +15,12 @@
 				</span>
 			</div>
 		</div>
-		<h4>Upload a video</h4>
-		<button (click)="handlingPick()" type="button" class="upload">Upload a video</button>
+		<h4>{{ 'TEACHER_FORM.TITLES.UPLOAD_VIDEO' | translate }}</h4>
+		<button (click)="handlingPick()" type="button" class="upload">{{ 'TEACH_SETTINGS.ABOUT_BLOCK.UPLOAD_VIDEO' | translate }}</button>
 		<input class="hidden" id="file" type="file" accept=".mp4" #file>
 		<div class="submit-block">
-			<button [disabled]="disabled || form.invalid"  type="submit" class="submit-button btn">Next</button>
-			<span (click)="backToPrevious()" class="form-link">Back</span>
+			<button [disabled]="disabled || form.invalid"  type="submit" class="submit-button btn">{{ 'COMMON_TEXT.NEXT' | translate }}</button>
+			<span (click)="backToPrevious()" class="form-link">{{ 'COMMON_TEXT.BACK' | translate }}</span>
 		</div>
 	</form>
 </div>

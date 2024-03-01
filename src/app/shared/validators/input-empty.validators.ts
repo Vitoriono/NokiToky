@@ -5,7 +5,7 @@ export function inputEmptyValidator(): ValidatorFn {
     const value = control.value;
 
     if (!value) {
-      return { required: 'Field is required' };
+      return { required: 'VALIDATE_MESSAGES.REQUIRED' };
     }
 
     return null;

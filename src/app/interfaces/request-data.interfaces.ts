@@ -9,3 +9,8 @@ export interface IRequestInterests {
 	id: number; 
 	name: string;
 }
+
+export interface IRequestCountries {
+	id: number;
+	name: string;
+}

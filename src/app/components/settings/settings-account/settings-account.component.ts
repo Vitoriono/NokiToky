@@ -26,6 +26,7 @@ export class SettingsAccountComponent implements OnInit {
   settingAccountForm: FormGroup = new FormGroup({});
   userTimezones: TimezoneData[] = [];
   userLanguages: LanguageData[] = [];
+  preferredLanguageList: string[] = ['en', 'uk'];
   userDefaultAvatar: string = 'assets/images/user-avatar.png'
   newAvatarFileName: string = '';
   countryCode: string | undefined | null;
@@ -128,6 +129,7 @@ export class SettingsAccountComponent implements OnInit {
       userPhoneNumber: ['', [Validators.required, phoneValidator()]],
       userPhoneCode: [null],
       userTimezone: [''],
+      localizationMessage: [''],
       userLanguage: [''],
       userPhoto: [''],
     });
@@ -154,6 +156,7 @@ export class SettingsAccountComponent implements OnInit {
         userPhoneNumber: this.separatePhone.clearPhone,
         userPhoneCode: null,
         userTimezone: this.userAccountSettings.timeZoneId || '',
+        localizationMessage: this.userAccountSettings.preferredLanguage || 'en',
         userLanguage: this.userAccountSettings.languages.length > 0 ? this.userAccountSettings.languages[0].languageId : null,
         userPhoto: this.userAccountSettings.avatar || '',
       });
@@ -262,7 +265,7 @@ export class SettingsAccountComponent implements OnInit {
               }
             : {}),
           timeZoneId: formData.userTimezone,
-          preferredLanguage: 'uk',
+          preferredLanguage: formData.localizationMessage,
           logins: currentLogins,
           interestIds: currentInterestIds,
           languages: [{
@@ -271,6 +274,8 @@ export class SettingsAccountComponent implements OnInit {
             purpose: currentLanguage.purpose,
           }],
         };
+
+        console.log('UPDATE', updateData);
 
         this.currentUserService
           .updateCurrentUserAccount(updateData)

@@ -4,22 +4,22 @@
     <nav class="settings-nav">
         <ul>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">Profile image</a>
+                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">{{ 'TEACH_SETTINGS.TITLES.PROFILE_IMG' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('languagesTaught')" [ngClass]="{'active': selectedSettings === 'languagesTaught'}">Languages taught</a>
+                <a (click)="changeSettings('languagesTaught')" [ngClass]="{'active': selectedSettings === 'languagesTaught'}">{{ 'TEACH_SETTINGS.TITLES.LANGUAGES' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('certificates')" [ngClass]="{'active': selectedSettings === 'certificates'}">Certificates</a>
+                <a (click)="changeSettings('certificates')" [ngClass]="{'active': selectedSettings === 'certificates'}">{{ 'TEACH_SETTINGS.TITLES.CERTIFICATES' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('education')" [ngClass]="{'active': selectedSettings === 'education'}">Education</a>
+                <a (click)="changeSettings('education')" [ngClass]="{'active': selectedSettings === 'education'}">{{ 'TEACH_SETTINGS.TITLES.EDUCATION' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('aboutMe')" [ngClass]="{'active': selectedSettings === 'aboutMe'}">About me</a>
+                <a (click)="changeSettings('aboutMe')" [ngClass]="{'active': selectedSettings === 'aboutMe'}">{{ 'TEACH_SETTINGS.TITLES.ABOUT_ME' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('classSchedule')" [ngClass]="{'active': selectedSettings === 'classSchedule'}">Class schedule</a>
+                <a (click)="changeSettings('classSchedule')" [ngClass]="{'active': selectedSettings === 'classSchedule'}">{{ 'TEACH_SETTINGS.TITLES.SCHEDULE' | translate }}</a>
             </li>
         </ul>
     </nav>

@@ -1,31 +1,31 @@
 <div class="settings-item__container">
-    <h3 class="title">My balance</h3>
+    <h3 class="title">{{ 'SETTINGS.TITLES.BALANCE' | translate }}</h3>
     <p class="settings-balance">$ 40.59</p>
-    <button class="button settings-action-btn">Top up the balance</button>
+    <button class="button settings-action-btn">{{ 'SETTINGS.ACCOUNT_BTNS.TOP_BALANCE' | translate }}</button>
 </div>
 <div class="settings-balance__wrap">
     <div class="settings-balance__inner">
         <div class="settings-item__container">
             <div class="settings-item__inner">
-                <h3 class="title">Transaction Detail</h3>
+                <h3 class="title">{{ 'SETTINGS.TITLES.TRANSACTION' | translate }}</h3>
                 <table class="transactions">
                     <tbody>
                         <tr class="transactions-titles">
-                            <th>Time</th>
-                            <th>Description</th>
-                            <th>Amount (USD)</th>
-                            <th>Status</th>
-                            <th>Actions</th>
+                            <th>{{ 'SETTINGS.BALANCE_TABLE.TIME' | translate }}</th>
+                            <th>{{ 'SETTINGS.BALANCE_TABLE.DESC' | translate }}</th>
+                            <th>{{ 'SETTINGS.BALANCE_TABLE.AMOUNT' | translate }} (USD)</th>
+                            <th>{{ 'SETTINGS.BALANCE_TABLE.STATUS' | translate }}</th>
+                            <th>{{ 'SETTINGS.BALANCE_TABLE.ACTIONS' | translate }}</th>
                         </tr>
                         <tr *ngFor="let transaction of transactions" class="transactions-item">
                             <td>{{ transaction.time | date: 'MMM d, y HH:mm' }}</td>
-                            <td>{{ transaction.description }}</td>
+                            <td>{{ transaction.description | translate }}</td>
                             <td>{{ transaction.amount| number: '1.2-2'}}</td>
-                            <td>{{ transaction.status }}</td>
+                            <td>{{ transaction.status | translate }}</td>
                             <td>
-                                <button (click)="openTransactionDetailsModal(transactionDetailsModal, transaction)" class="link-btn">View details</button>
+                                <button (click)="openTransactionDetailsModal(transactionDetailsModal, transaction)" class="link-btn">{{ 'SETTINGS.LINES_TABLES.ACTIONS.VIEW_DETAILS' | translate }}</button>
                                 <br>
-                                <a href="#" class="link-btn">Download Receipt</a>
+                                <a href="#" class="link-btn">{{ 'SETTINGS.LINES_TABLES.ACTIONS.RECEIPT' | translate }}</a>
                             </td>
                         </tr>
                     </tbody>
@@ -37,35 +37,35 @@
 
 <ng-template #transactionDetailsModal>
     <div class="settings-modal transaction__modal">
-        <h3 class="title">Transaction Detail</h3>
+        <h3 class="title">{{ 'SETTINGS.TITLES.TRANSACTION' | translate }}</h3>
         <ul class="transaction-details">
             <li>
-                <p>Transaction ID</p>
+                <p>{{ 'SETTINGS.MODAL_LABELS.TRANSACTION_ID' | translate }}</p>
                 <p class="transaction-value">{{ selectedTransaction?.transactionID }}</p>
             </li>
             <li>
-                <p>Time</p>
+                <p>{{ 'SETTINGS.MODAL_LABELS.TIME' | translate }}</p>
                 <p class="transaction-value">{{ selectedTransaction?.time | date: 'MMM d, y HH:mm' }}</p>
             </li>
             <li>
-                <p>Description</p>
-                <p class="transaction-value">{{ selectedTransaction?.description }}</p>
+                <p>{{ 'SETTINGS.BALANCE_TABLE.DESC' | translate }}</p>
+                <p class="transaction-value">{{ selectedTransaction!.description | translate }}</p>
             </li>
             <li>
-                <p>Package ID</p>
+                <p>{{ 'SETTINGS.MODAL_LABELS.PACKAGE_ID' | translate }}</p>
                 <p class="transaction-value">{{ selectedTransaction?.packageID }}</p>
             </li>
             <li>
-                <p>Teacher Name</p>
+                <p>{{ 'SETTINGS.MODAL_LABELS.TEACHER' | translate }}</p>
                 <p class="transaction-value">{{ selectedTransaction?.teacherName }}</p>
             </li>
             <li>
-                <p>Amount (USD)</p>
+                <p>{{ 'SETTINGS.BALANCE_TABLE.AMOUNT' | translate }} (USD)</p>
                 <p class="transaction-value">{{ selectedTransaction?.amount | number: '1.2-2'}} USD</p>
             </li>
             <li>
-                <p>Status</p>
-                <p class="transaction-value">{{ selectedTransaction?.status }}</p>
+                <p>{{ 'SETTINGS.BALANCE_TABLE.STATUS' | translate }}</p>
+                <p class="transaction-value">{{ selectedTransaction!.status | translate }}</p>
             </li>
         </ul>
         <div class="settings-modal__btns">

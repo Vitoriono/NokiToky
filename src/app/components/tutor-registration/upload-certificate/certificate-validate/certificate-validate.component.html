@@ -6,12 +6,12 @@
   <span *ngIf="formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['required']" 
 				 class="form-link error-block__notice"
 	>
-		Value is required
+		{{ 'VALIDATE_MESSAGES.REQUIRED' | translate }}
 	</span>
 	<span *ngIf="formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['minlength']" 
 				class="form-link error-block__notice"
 	>
-		Length not less than {{formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['minlength'].requiredLength}} characters 
+		{{ 'VALIDATE_MESSAGES.LENGTH_PASSWORD' | translate: { amount: formArrayValid.controls[arrayControlValid].controls[formId].get(controlValid)?.errors?.['minlength'].requiredLength } }} 
 	</span>
 </div>
 

@@ -1,8 +1,8 @@
 <div class="forms-container modal-content">
 	<app-header-tutor-forms></app-header-tutor-forms>
 	<form class="form-group" novalidate>
-		<h4>Fill the data</h4>
-		<label class="label" for="country">Country</label>
+		<h4>{{ 'TEACHER_FORM.TITLES.FILL_DATA' | translate }}</h4>
+		<label class="label" for="country">{{ 'TEACHER_FORM.COUNTRY' | translate }}</label>
 		<div class="showing-block">
 			<input  [value]="selectedCountry" readonly required 
 							id="text" 
@@ -15,7 +15,7 @@
 					</li>
 				</ul>
 		</div>
-		<label  class="label" for="language">Language</label>
+		<label  class="label" for="language">{{ 'TEACHER_FORM.LANGUAGE' | translate }}</label>
 		<div class="showing-block">
 			
 				<input [value]="selectedLanguage" readonly required 
@@ -34,7 +34,7 @@
 		      [ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" 
 					class="form-link add-language-link"
 		>
-			Add language
+		{{ 'COMMON_TEXT.ADD_LANGUAGE' | translate }}
 		</span>
 		<ul class="selected-language" *ngFor="let lng of selectedLanguageList; index as i">
 			<li id="flag">
@@ -65,7 +65,7 @@
 			</li>
 		</ul>
 		<label [ngClass]="selectedLanguageList.length > 0 ? 'teaching-label' : 'label'" for="teaching">
-			Language for teaching
+			{{ 'TEACHER_FORM.FOR_TEACHING' | translate }}
 		</label>
 		<div class="showing-block">
 			<div class="show-teaching">
@@ -82,11 +82,11 @@
 		<div (click)="checkBox()" class="check-block">
 			<input class="form-check-input check-block__input" type="checkbox" id="radio-check"/>
 			<label class="label" class="form-check-label check-block__label" for="radio-check"> 
-				I'm 18 years old 
+				{{ 'TEACHER_FORM.ADULT' | translate }}
 			</label>
 		</div>
 		<button [disabled]="disabled || !selectedCountry || !selectedTeaching"  (click)="teacherSubmit()"  type="submit" class="submit-button btn">
-			Next
+			{{ 'COMMON_TEXT.NEXT' | translate }}
 		</button>
 	</form>
 </div>

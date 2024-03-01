@@ -5,19 +5,19 @@ export function phoneValidator(): ValidatorFn {
     const phoneNumber = control.value;
 
     if (Validators.required(control) !== null) {
-      return { required: 'Field is required' };
+      return { required: 'VALIDATE_MESSAGES.REQUIRED' };
     }
 
     const numericRegex = /^\s*\d[\s\-\d]*\s*$/
 
     if (!numericRegex.test(phoneNumber)) {
-      return { formatError: 'Only numbers are allowed' };
+      return { formatError: 'VALIDATE_MESSAGES.ONLY_NUMBERS' };
     }
 
     const formatRegex = /^[\d -]{9,13}$/;
 
     if (!formatRegex.test(phoneNumber)) {
-      return { formatError: 'Incorrect format, format should be like this +380670000000' };
+      return { formatError: 'VALIDATE_MESSAGES.INCORRECT_PHONE' };
     }
 
     return null;

@@ -2,14 +2,14 @@
 	<div class="settings-languages__inner">
 		<div class="settings-item__container">
 			<div class="settings-item__inner">
-				<h3 class="title">Class schedule</h3>
+				<h3 class="title">{{ 'TEACH_SETTINGS.TITLES.SCHEDULE' | translate }}</h3>
 				<span class="suggestion-text">
-					Select the days of the week and time you want to teach
+					{{ 'TEACH_SETTINGS.SCHEDULE_BLOCK.TEXT' | translate }}
 				</span>
 				<div class="button-block">
 					<div *ngFor="let item of schedule; let scheduleItemIndex = index" class="button-block__list-days">
 						<div class="btn button">
-							{{ resizeWindow <= 480 ? (item.dayOfWeek | slice:0:3) : item.dayOfWeek}}
+							{{ resizeWindow <= 480 ? (item.dayOfWeek | slice:0:3) : item.dayOfWeek }}
 						</div>
 						<div class="button-block__list-times">
 							<div class="button-block__item-time" *ngFor="let elem of item.time; let timeItemIndex = index">

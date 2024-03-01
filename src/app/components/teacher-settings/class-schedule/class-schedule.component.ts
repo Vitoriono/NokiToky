@@ -13,7 +13,7 @@ export class ClassScheduleComponent {
     private teacherRegistrationService: TeacherRegistrationService,
     private currentTeacherService: CurrentTeacherService
   ) {}
-
+  
   resizeWindow!: number; 
   timeList: Array<string> = [
     '07:00',

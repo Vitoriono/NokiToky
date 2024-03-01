@@ -59,7 +59,7 @@ export class HeaderComponent {
     
   mobMenuVisible: boolean = false;
   mobMenuBgVisible: boolean = false;
-  showSubMenu: string = '';
+  // showSubMenu: string = '';
   accountMenuVisible: boolean = false;
   avatar: string | null | undefined;
   unreadMessages!: number;
@@ -83,13 +83,13 @@ export class HeaderComponent {
     })  
   }
 
-  toggleSubMenu(menuItem: string) {
-    if (this.showSubMenu === menuItem) {
-      this.showSubMenu = '';
-    } else {
-      this.showSubMenu = menuItem;
-    }
-  }
+  // toggleSubMenu(menuItem: string) {
+  //   if (this.showSubMenu === menuItem) {
+  //     this.showSubMenu = '';
+  //   } else {
+  //     this.showSubMenu = menuItem;
+  //   }
+  // }
 
   toggleAccountMenu(): void {
     this.accountMenuVisible = !this.accountMenuVisible;

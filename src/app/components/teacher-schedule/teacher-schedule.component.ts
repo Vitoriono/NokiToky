@@ -4,6 +4,8 @@ import { TeachersService } from 'src/app/services/teachers.service';
 import { LessonDetails, ScheduleItem, TimeSlot} from '../../interfaces/teacher.interfaces';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute } from '@angular/router';
+import { UserSettingsService } from 'src/app/services/user-settings.service';
+import { TimezoneData } from 'src/app/interfaces/user-settings.interfaces';
 
 
 @Component({
@@ -18,6 +20,7 @@ export class TeacherScheduleComponent implements OnInit {
   selectedLanguage: string = '';
   currentScheduleArray: ScheduleItem [] = [];
   schedule: Date [] = [];
+  userTimezones: TimezoneData[] = [];
   languageId: number = 0;
   formattedData: any;
   currentUserId: number | undefined;
@@ -35,15 +38,39 @@ export class TeacherScheduleComponent implements OnInit {
     languages: [],
   };
 
+  daysOfWeek: Array<string> = [
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.MON',
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.TUE',
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.WED',
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.THU',
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.FRI',
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.SAT',
+    'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.SUN'
+  ]
+
   constructor(
     private route: ActivatedRoute,
     private elRef: ElementRef,
     private renderer: Renderer2,
     private teachersService: TeachersService,
-    private currentUserService: CurrentUserService
+    private currentUserService: CurrentUserService,
+    private userSettingsService: UserSettingsService,
   ) {}
 
+
+  loadUserTimezones() {
+    this.userSettingsService.getUserTimezones().subscribe(
+      (timezonesData) => {
+        this.userTimezones = timezonesData;
+      },
+      (error) => {
+        console.error('Failed to load user languages:', error);
+      }
+    );
+  }
+
   ngOnInit(): void {
+    this.loadUserTimezones();
     this.route.paramMap.subscribe(params => {
       const teacherData = params.get('teacher');
       if (teacherData) {

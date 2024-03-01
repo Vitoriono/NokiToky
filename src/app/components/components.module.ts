@@ -69,6 +69,8 @@ import { CertifSettingsValidComponent } from './teacher-settings/certificates/ce
 import { EduSettingsValidComponent } from './teacher-settings/education/edu-settings-valid/edu-settings-valid.component';
 import { SavedTeachersComponent } from './lessons/saved-teachers/saved-teachers.component';
 import { VerifyNoticeComponent } from './teacher-settings/verify-notice/verify-notice.component';
+import { TranslateComponent } from './header/translate/translate.component';
+import { CurrencyComponent } from './header/currency/currency.component';
 
 @NgModule({
   exports: [
@@ -142,6 +144,8 @@ import { VerifyNoticeComponent } from './teacher-settings/verify-notice/verify-n
     EduSettingsValidComponent,
     SavedTeachersComponent,
     VerifyNoticeComponent,
+    TranslateComponent,
+    CurrencyComponent,
   ],
   imports: [
     CommonModule,

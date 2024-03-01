@@ -1,4 +1,4 @@
-<h3 class="title">Scheduled lessons</h3>
+<h3 class="title">{{ 'MY_LESSONS.TITLES.SCHEDULE' | translate }}</h3>
 <ul class="lessons-list">
     <li class="lessons-item" *ngFor="let lessonItem of lessonItems; let i = index" (click)="openModalLessonActions(i)">
         <div class="lessons-item__photo" style="background-image: url('{{ lessonItem.photo }}');"></div>
@@ -10,11 +10,11 @@
                 </span>
                 <span class="lessons-item__wrap">
                     <span class="lessons-item__date">
-                        <span class="lessons-item__date-title">Date:</span>
+                        <span class="lessons-item__date-title">{{ 'MY_LESSONS.DATE' | translate }}:</span>
                         <span class="lessons-item__date-text">{{ lessonItem.date | date:'dd.MM.yy' }}</span>
                     </span>
                     <span class="lessons-item__time">
-                        <span class="lessons-item__time-title">Time:</span>
+                        <span class="lessons-item__time-title">{{ 'MY_LESSONS.TIME' | translate }}:</span>
                         <span class="lessons-item__time-text">{{ lessonItem.time }}</span>
                     </span>
                 </span>
@@ -25,8 +25,8 @@
                 </div>
                 <div class="lessons-modal" [ngClass]="{'show': showModal[i]}" [attr.id]="'modal' + i" tabindex="-1" role="dialog">
                     <ul class="lessons-modal__list">
-                        <li class="lessons-modal__item"><a href="#">Send message</a></li>
-                        <li class="lessons-modal__item"><a href="#">Delete lesson</a></li>
+                        <li class="lessons-modal__item"><a href="#">{{ 'MY_LESSONS.MODAL.SEND' | translate }}</a></li>
+                        <li class="lessons-modal__item"><a href="#">{{ 'MY_LESSONS.MODAL.DELETE' | translate }}</a></li>
                     </ul>
                 </div>
             </div>

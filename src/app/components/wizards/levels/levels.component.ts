@@ -15,12 +15,12 @@ export class LevelsComponent implements OnInit {
   disabled: boolean = true;
 
   levelList: Array<{ img: string; item: string }> = [
-    { img: 'assets/images/A1.svg', item: 'Beginner elementary' },
-    { img: 'assets/images/A2.svg', item: 'Pre Intermediate' },
-    { img: 'assets/images/B1.svg', item: 'Intermediate' },
-    { img: 'assets/images/B2.svg', item: 'Upper Intermediate' },
-    { img: 'assets/images/C1.svg', item: 'Advanced' },
-    { img: 'assets/images/C2.svg', item: 'Proficient' },
+    { img: 'assets/images/A1.svg', item: 'COMMON_TEXT.LEVELS_LNG.BEGINNER' },
+    { img: 'assets/images/A2.svg', item: 'COMMON_TEXT.LEVELS_LNG.PRE_INTERM' },
+    { img: 'assets/images/B1.svg', item: 'COMMON_TEXT.LEVELS_LNG.INTERM' },
+    { img: 'assets/images/B2.svg', item: 'COMMON_TEXT.LEVELS_LNG.UPPER_INTERM' },
+    { img: 'assets/images/C1.svg', item: 'COMMON_TEXT.LEVELS_LNG.ADVANCE' },
+    { img: 'assets/images/C2.svg', item: 'COMMON_TEXT.LEVELS_LNG.PROFICIENT' },
   ];
 
   ngOnInit(): void {}

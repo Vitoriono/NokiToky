@@ -55,6 +55,7 @@ export interface LanguageData {
     slug: string;
     icon: string;
 }
+
 export interface LanguagesAccountSettings {
     languageId: number;
     level: string;

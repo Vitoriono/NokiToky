@@ -1,6 +1,6 @@
 <section class="teacher-schedule" id="teacher-schedule">
   <div class="teacher-schedule-block">
-    <h2 class="teacher-page_title">Расписание</h2>
+    <h2 class="teacher-page_title">{{ 'TEACHER_PAGE.HEADER.SCHEDULE' | translate }}</h2>
     <div class="teacher-schedule_date-container">
       <div class="teacher-schedule_date-view">
         <div class="teacher-schedule_img-container">
@@ -44,14 +44,10 @@
           >США/Нью-Йорк GMT +10:00</span
         >
         <ul class="gmt-list">
-          <li class="gmt-list-item">Еврропа/Лондон GMT +7:00</li>
-          <li class="gmt-list-item">США/Нью-Йорк GMT +10:00</li>
-          <li class="gmt-list-item">Еврропа/Лондон GMT +7:00</li>
-          <li class="gmt-list-item">США/Нью-Йорк GMT +10:00</li>
-          <li class="gmt-list-item">Еврропа/Лондон GMT +7:00</li>
-          <li class="gmt-list-item">США/Нью-Йорк GMT +10:00</li>
+          <li *ngFor="let timeSone of userTimezones" class="gmt-list-item">
+            {{ timeSone.displayName }}
+          </li>
         </ul>
-
         <div class="teacher-schedule__img-container">
           <img
             src="/assets/images/arrow-right-btn-icon.svg"
@@ -117,13 +113,13 @@
           />
         </th>
         <tr>
-          <td class="teacher-table_day-numb">Пн</td>
-          <td class="teacher-table_day-numb">Вт</td>
+          <td *ngFor="let day of daysOfWeek" class="teacher-table_day-numb">{{ day | translate | slice:0:3 }}</td>
+          <!-- <td class="teacher-table_day-numb">Вт</td>
           <td class="teacher-table_day-numb">Ср</td>
           <td class="teacher-table_day-numb">Чт</td>
           <td class="teacher-table_day-numb">Пт</td>
           <td class="teacher-table_day-numb">Сб</td>
-          <td class="teacher-table_day-numb">Вс</td>
+          <td class="teacher-table_day-numb">Вс</td> -->
         </tr>
         <tr>
           <td *ngFor="let day of this.schedule " class="teacher-table_day-numb">{{day | date: 'd'}}</td>
@@ -142,7 +138,7 @@
       </div>
     </div>
     <div class="full-schedule-block">
-      <button class="full-schedule-btn button secondary-btn">Полное расписание</button>
+      <button class="full-schedule-btn button secondary-btn">{{ 'TEACHER_PAGE.ENTIRE_SCHEDULE' | translate }}</button>
     </div>
   </div>
 </section>
