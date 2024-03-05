@@ -75,6 +75,9 @@
   margin-right: 15px;
 }
 .teacher-data__greating-video {
+  // position: fixed;
+  // right: 1.7%;
+  // z-index: 100;
   margin-bottom: auto;
   width: 370px;
   height: 208px;
@@ -131,6 +134,8 @@
 }
 
 .connection-block {
+  // position: fixed;
+  // right: 1.7%;
   background-color: #fff;
   width: 370px;
   height: 297px;
@@ -583,3 +588,14 @@
   }
 
 }
+
+.teachers-item__photo, 
+.teachers-item__photo:after, 
+.descr-video__resource {
+  min-height: 210px;
+} 
+
+.descr-video__resource {
+    width: 100%;
+}
+

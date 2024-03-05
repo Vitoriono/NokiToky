@@ -3,7 +3,8 @@ import {
   LanguageLevels,
   TeacherApiResponse,
   Teacher,
-  LessonDetails
+  LessonDetails,
+  ScheduleItem
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -30,8 +31,8 @@ export class TeachersService {
     return this.http.post(`${baseURL}lessons/book`, lesson, {});
   }
 
-  getSchedule(teacherId: number){
-    return this.http.get(`${baseURL}teachers/schedule?id=${teacherId}`);
+  getSchedule(teacherId: number, currentWeek: Array<any>){
+    return this.http.get(`${baseURL}teachers/schedule?id=${teacherId}&from=${currentWeek[0].date}&to=${currentWeek[6].date}`);
   }
 
   getDataTeachers(): Observable<Teacher[]> {
@@ -72,6 +73,38 @@ export class TeachersService {
   }
 
   getTeacherById(teacherId: number){
-    return this.http.get<Teacher>(`${baseURL}teachers?id=${teacherId}`);
+    return this.http.get<Teacher>(`${baseURL}teachers?id=${teacherId}`)
+      .pipe(
+        map((response) => {
+            const minPrice = Math.min(
+              ...response.languages.map((lang) => lang.price)
+            );
+            return { ...response, minPrice };
+        })
+      )
+  }
+
+
+
+  scheduleList( daysWeek: number, outPutArray: ScheduleItem [], endWeekUTC?: Date) {
+    if(endWeekUTC){
+      for(let i=0; i<= daysWeek; daysWeek--){
+        let days = new Date((endWeekUTC as any) - (8.64 * Math.pow(10, 7) * (daysWeek)))
+            .toJSON().slice(0, 10);
+              outPutArray.push({date: days, timeSlots: []})  
+      }
+    } else {
+      for(let i=0; i<= daysWeek; daysWeek--){
+        let days = new Date((new Date() as any) - (8.64 * Math.pow(10, 7) * (daysWeek)))
+            .toJSON().slice(0, 10);
+
+          if(daysWeek == 0) {
+            outPutArray.push({date: days, timeSlots: []})
+          } else {
+            outPutArray.push({date: days, pastDay: true, timeSlots: []})
+          }
+      }
+    }
+    return outPutArray;
   }
 }

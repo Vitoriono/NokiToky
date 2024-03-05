@@ -119,9 +119,14 @@
   <div class="teacher-data__greating-video">
     <div class="teacher-data__greating-video  teachers-item">
       <span
+        (click)="watchVideo()"
+        *ngIf="!showVideo && currentTeacher.photo; else anotherOption"
         class="teachers-item__photo"
-        [style.background-image]="'url(' + currentTeacher.video + ')'"
+        [style.background-image]="'url(' + currentTeacher.photo + ')'"
       ></span>
+      <ng-template  #anotherOption>
+        <video class="descr-video__resource" [src]="currentTeacher.video" autoplay controls></video>
+      </ng-template>  
     </div>
   </div>
 </section>
@@ -197,7 +202,6 @@
               </button>
       </div>
     </div>
-
     <div class="connection-block">
       <div class="connection">
         <ul class="connection-info">

@@ -64,6 +64,7 @@ export interface TimeSlot {
 
 export interface ScheduleItem {
   date: string;
+  pastDay?: boolean;
   timeSlots: TimeSlot[];
 }
 

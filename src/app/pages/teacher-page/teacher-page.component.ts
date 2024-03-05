@@ -31,18 +31,18 @@ export class TeacherPageComponent implements OnInit {
   currentTeacher!: Teacher;
   alertTypes = AlertType;
   teacherId!: number;
+  showVideo: boolean = false;
 
   languageLevelsStyles: { [key: string]: string } =
     this.teachersService.languageLevelsStyles;
 
   ngOnInit(): void {
-    this.currentUserService.checkCurentUser();
     this.teacherId = +this.activatedRoute.snapshot.queryParamMap.get('teacher')!;
 
     this.teachersService.getTeacherById(this.teacherId)
       .subscribe(teacher => {
         this.currentTeacher = teacher;
-        
+
         this.talksCount = teacher.languages.filter(
           (talk) => talk.usage === 'Talks'
         ).length;
@@ -50,6 +50,10 @@ export class TeacherPageComponent implements OnInit {
           (teach) => teach.usage === 'Teaches'
         ).length;
       })
+  }
+
+  watchVideo() {
+    this.showVideo = true;
   }
 
   updateReservedLessons(newReservedLessons: any[]) {

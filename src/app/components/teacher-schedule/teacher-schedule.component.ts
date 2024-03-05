@@ -14,6 +14,16 @@ import { TimezoneData } from 'src/app/interfaces/user-settings.interfaces';
   styleUrls: ['./teacher-schedule.component.scss'],
 })
 export class TeacherScheduleComponent implements OnInit {
+
+  constructor(
+    private route: ActivatedRoute,
+    private elRef: ElementRef,
+    private renderer: Renderer2,
+    private teachersService: TeachersService,
+    private currentUserService: CurrentUserService,
+    private userSettingsService: UserSettingsService,
+  ) {}
+
   @Output() reservedLessonsChanged = new EventEmitter<any[]>();
   @Input() reservedLessons: LessonDetails [] = [];
   currentTeacherID: number | undefined;
@@ -38,6 +48,18 @@ export class TeacherScheduleComponent implements OnInit {
     languages: [],
   };
 
+  currentMonth!: string;
+  rangeWeek!: string;
+  endWeekUTC!: Date;
+
+  teacherId!: number;
+
+  weekCounter: number = 0;
+  nextInvoke: boolean = true;
+  concatSheduleArray: ScheduleItem [] = []; 
+
+  
+  
   daysOfWeek: Array<string> = [
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.MON',
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.TUE',
@@ -46,17 +68,78 @@ export class TeacherScheduleComponent implements OnInit {
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.FRI',
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.SAT',
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.SUN'
+  ];
+
+  monthNames = [
+    'MONTH_NAMES.JAN',
+    'MONTH_NAMES.FEB',
+    'MONTH_NAMES.MAR',
+    'MONTH_NAMES.APR',
+    'MONTH_NAMES.MAY',
+    'MONTH_NAMES.JUN',
+    'MONTH_NAMES.JUL',
+    'MONTH_NAMES.AUG',
+    'MONTH_NAMES.SEP',
+    'MONTH_NAMES.OCT',
+    'MONTH_NAMES.NOV',
+    'MONTH_NAMES.DEC',
   ]
 
-  constructor(
-    private route: ActivatedRoute,
-    private elRef: ElementRef,
-    private renderer: Renderer2,
-    private teachersService: TeachersService,
-    private currentUserService: CurrentUserService,
-    private userSettingsService: UserSettingsService,
-  ) {}
+  getMonthAndWeek(beginDate: Date, weekList: Array<ScheduleItem>) {
+    this.currentMonth = this.monthNames[beginDate.getMonth()];
+    this.rangeWeek = `${weekList[0].date.slice(-2)}-${weekList[6].date.slice(-2)}, 
+                      ${weekList[0].date.slice(0, 4)}
+                      `
+  }
 
+  getCurrentSchedule(currentRange: ScheduleItem []) {
+    this.teachersService.getSchedule(this.teacherId, currentRange).subscribe((schedule: any) => {
+      this.currentScheduleArray.map(elem => {
+          schedule.map((x: any) => {
+            if(elem.date == x.date && !elem.pastDay){
+              elem.timeSlots = x.timeSlots
+            }
+          })
+        })
+      this.prepareData(this.currentScheduleArray);
+      });
+      this.getMonthAndWeek(this.endWeekUTC, this.currentScheduleArray);
+  }
+
+  getNextWeek() {
+    this.weekCounter++
+    
+    let backDays,
+        daysWeek = 7;
+
+    if(this.nextInvoke == true){
+      backDays = 8
+      this.nextInvoke = false;
+    } else {
+      backDays = 7
+    }
+
+    this.currentScheduleArray = [];
+    this.endWeekUTC = new Date((this.endWeekUTC as any) - (8.64 * Math.pow(10, 7) * -(backDays)));
+    this.teachersService.scheduleList(daysWeek, this.currentScheduleArray, this.endWeekUTC);
+    this.getCurrentSchedule( this.currentScheduleArray);
+  }
+
+  getPreviousWeek() {
+    this.weekCounter--
+    let backDays = 7;
+
+    this.endWeekUTC = new Date((this.endWeekUTC as any) - (8.64 * Math.pow(10, 7) * backDays));
+    this.currentScheduleArray = [];
+
+    if(this.weekCounter == 0){
+      this.currentScheduleArray = this.concatSheduleArray;
+      this.getCurrentSchedule( this.currentScheduleArray);
+    } else {
+      this.teachersService.scheduleList(backDays, this.currentScheduleArray, this.endWeekUTC);
+      this.getCurrentSchedule( this.currentScheduleArray);
+    }
+  }
 
   loadUserTimezones() {
     this.userSettingsService.getUserTimezones().subscribe(
@@ -71,69 +154,53 @@ export class TeacherScheduleComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadUserTimezones();
-    this.route.paramMap.subscribe(params => {
-      const teacherData = params.get('teacher');
-      if (teacherData) {
-        this.currentTeacher = JSON.parse(teacherData) as Teacher;
-      }
-    });
-    this.teachersService.getDataTeachers().subscribe((teacher: any)=> {
+    this.teacherId = +this.route.snapshot.queryParamMap.get('teacher')!;
 
-    })
-    this.teachersService.getSchedule(this.currentTeacher.id).subscribe((data: any) => {
-      this.currentScheduleArray = data;
+    this.getCurrentSchedule(this.getCurrentWeek());
 
-    this.processScheduleDates()
-    this.prepareData(this.currentScheduleArray);
-    });
-
-    
-    this.currentUserService.getCurrentUserSettings().subscribe((user: any) => {
-      this.currentUserId = user.id;
-    });
-    
-    const languagesTaught = this.currentTeacher.languages.filter(lang =>lang.usage == 'Teaches' ) 
-    if (languagesTaught.length !== 0){
-    this.languageId = languagesTaught[0].id;
-    this.selectedLanguage = languagesTaught[0].name;
-  }
-  }
-
-  processScheduleDates() {
-    const today = new Date();
-    this.currentScheduleArray = this.currentScheduleArray.filter(obj => {
-      const dateParts = obj.date.split('-');
-      const objDate = new Date(`${dateParts[0]}-${dateParts[2]}-${dateParts[1]}`);
-      return objDate >= today;
-    });
-  
-    const schedule  = [];
-    for (let i = 0; i <= 6; i++) {
-      const nextDay = new Date();
-      nextDay.setDate(today.getDate() + i);
-      schedule .push(nextDay);
-      this.schedule .push(nextDay)
+    let currentUser = JSON.parse(sessionStorage.getItem('auth-user') || 'null' );
+    if(currentUser !== null){
+      this.currentUserId = currentUser.id;
     }
-  
-    schedule .forEach(date => {
-      const dateStr = this.getFormattedDateString(date);
 
-      if (!this.currentScheduleArray.find(obj => obj.date === dateStr) ) {
-        this.currentScheduleArray.push({
-          date: dateStr,
-          timeSlots: []
-        });
-      }
-    });
-  
-    this.currentScheduleArray.sort((a, b) => {
-      const dateA = new Date(`${a.date.split('-')[0]}-${a.date.split('-')[2]}-${a.date.split('-')[1]}`);
-      const dateB = new Date(`${b.date.split('-')[0]}-${b.date.split('-')[2]}-${b.date.split('-')[1]}`);
-      return dateA.getTime() - dateB.getTime();
-    });
-    return this.currentScheduleArray;
+    const languagesTaught = this.currentTeacher.languages.filter(lang =>lang.usage == 'Teaches' ); 
+    if (languagesTaught.length !== 0){
+      this.languageId = languagesTaught[0].id;
+      this.selectedLanguage = languagesTaught[0].name;
+    }
   }
-  
+
+  getCurrentWeek() {
+    let today = new Date().getDay();
+    if(today == 0)
+      today = 7;
+
+    let backDays = today - 1,
+      forwardDays = 7 - today, 
+      backDaysList: Array<{date: string, timeSlots: Array<any>}> = [],
+      forwardDaysList: Array<{date: string, timeSlots: Array<any>}> = []
+
+    this.endWeekUTC = new Date((new Date() as any) - (8.64 * Math.pow(10, 7) * -(forwardDays)));
+
+    // Get the days before
+    this.teachersService.scheduleList( backDays, backDaysList);  
+      
+    // Get the days after
+    for(let i=0; i<= forwardDays && forwardDays !== 0; forwardDays--){
+      let forward = new Date((new Date() as any) - (8.64 * Math.pow(10, 7) * -(forwardDays)))
+        .toJSON().slice(0, 10);
+      forwardDaysList.push({date: forward, timeSlots: []});
+    }
+
+    forwardDaysList.reverse();
+
+    this.concatSheduleArray = [...backDaysList, ...forwardDaysList];
+
+    this.currentScheduleArray = this.concatSheduleArray;
+    return [...backDaysList, ...forwardDaysList];
+  }
+
+
   getFormattedDateString(date: Date): string {
     const year = date.getFullYear();
     const month = (date.getMonth() + 1).toString().padStart(2, '0');
@@ -151,6 +218,7 @@ export class TeacherScheduleComponent implements OnInit {
     let scrollIndicator = this.elRef.nativeElement.querySelector('.scroll');
     this.renderer.setStyle(scrollIndicator, 'left', `${scrollProgress}%`);
   }
+  
 
   bookLesson(event: Event, timeSlot: TimeSlot, selectedDate: Date) {
     const lessonStart = timeSlot.start.slice(0,11);
@@ -170,11 +238,12 @@ export class TeacherScheduleComponent implements OnInit {
       } else {
         clickedElement.classList.toggle('select-by-current-user');
       }
-      this.reservedLessonsChanged.emit([...this.reservedLessons]);;
+      this.reservedLessonsChanged.emit([...this.reservedLessons]);
     }
   }
 
   prepareData(currentScheduleArray: any[]) {
+    
     while (currentScheduleArray.length > 7){
       currentScheduleArray.pop()
     }

@@ -18,12 +18,7 @@ export class InterestsComponent {
     private renderer: Renderer2,
     private alertService: AlertService,
     private sharedService: SharedService,
-    // private translate: TranslateService
-    ) {
-      // this.translate.onLangChange.subscribe((event: LangChangeEvent) => {
-      //   console.log('Current Language', event.lang);
-      // }) 
-    }
+    ) { }
 
    alertTypes = AlertType;  
   selectedInterests: Array<number> = [];

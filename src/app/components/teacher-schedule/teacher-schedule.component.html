@@ -2,25 +2,35 @@
   <div class="teacher-schedule-block">
     <h2 class="teacher-page_title">{{ 'TEACHER_PAGE.HEADER.SCHEDULE' | translate }}</h2>
     <div class="teacher-schedule_date-container">
+
+
       <div class="teacher-schedule_date-view">
-        <div class="teacher-schedule_img-container">
+
+        <button [disabled]="weekCounter == 0" (click)="getPreviousWeek()" class="teacher-schedule_img-container">
           <img
             src="/assets/images/arrow-right-btn-icon.svg"
             alt="arrow"
             class="teacher-schedule_back-arrow"
           />
-        </div>
-        <div class="teacher-schedule_img-container">
+        </button>
+
+        <button (click)="getNextWeek()" class="teacher-schedule_img-container">
           <img
             src="/assets/images/arrow-right-btn-icon.svg"
             alt="arrow"
             class="teacher-next-arrow"
           />
-        </div>
-        <p class="teacher-schedule_date">Август 15 – 21, 2023</p>
+        </button>
+
+        <p class="teacher-schedule_date">{{ currentMonth | translate }} {{ rangeWeek }}</p>
       </div>
 
+
+
+
+
       <div class="teacher-schedule-lang">
+
         <ng-container *ngIf="currentTeacher">
           <span class="teacher-schedule-lang_select">{{selectedLanguage}}</span>
 
@@ -56,84 +66,52 @@
           />
         </div>
       </div>
+
     </div>
     <div>
       <div class="scrollbar">
         <div class="scroll"></div>
       </div>
+
       <div class="table-container" (scroll)="onScroll($event)">
         <table  class="teacher-schedule-table">
-        <th>
-          <img
+        <th *ngFor="let item of currentScheduleArray">
+
+          <img *ngIf="item.timeSlots.length == 0; else anotherOption" 
             src="/assets/images/table-line-gray.svg"
             alt="underline"
             class="teacher_underline_passive"
           />
-        </th>
-        <th>
-          <img
+
+          <ng-template  #anotherOption>
+            <img
             src="/assets/images/table-line.svg"
             alt="underline"
             class="teacher_underline"
           />
+          </ng-template> 
         </th>
-        <th>
-          <img
-            src="/assets/images/table-line.svg"
-            alt="underline"
-            class="teacher_underline"
-          />
-        </th>
-        <th>
-          <img
-            src="/assets/images/table-line.svg"
-            alt="underline"
-            class="teacher_underline"
-          />
-        </th>
-        <th>
-          <img
-            src="/assets/images/table-line.svg"
-            alt="underline"
-            class="teacher_underline"
-          />
-        </th>
-        <th>
-          <img
-            src="/assets/images/table-line.svg"
-            alt="underline"
-            class="teacher_underline"
-          />
-        </th>
-        <th>
-          <img
-            src="/assets/images/table-line.svg"
-            alt="underline"
-            class="teacher_underline"
-          />
-        </th>
+
+        
+
         <tr>
           <td *ngFor="let day of daysOfWeek" class="teacher-table_day-numb">{{ day | translate | slice:0:3 }}</td>
-          <!-- <td class="teacher-table_day-numb">Вт</td>
-          <td class="teacher-table_day-numb">Ср</td>
-          <td class="teacher-table_day-numb">Чт</td>
-          <td class="teacher-table_day-numb">Пт</td>
-          <td class="teacher-table_day-numb">Сб</td>
-          <td class="teacher-table_day-numb">Вс</td> -->
         </tr>
         <tr>
-          <td *ngFor="let day of this.schedule " class="teacher-table_day-numb">{{day | date: 'd'}}</td>
+          <td *ngFor="let day of currentScheduleArray " class="teacher-table_day-numb">{{day.date | date: 'dd'}}</td>
         </tr>
+
           <tr *ngFor="let row of formattedData">
             <ng-container *ngFor="let timeSlot of row; let i = index">
               <td
                 class="teacher-table_time"
                 (click)="bookLesson($event, timeSlot, schedule[i])"
               >
-                {{ timeSlot.start | slice: 0:5 }} - {{ timeSlot.finish | slice: 0:5 }}
+                {{ timeSlot.start | slice: 0:5 }} <span *ngIf="timeSlot.start !== ''">-</span> {{ timeSlot.finish | slice: 0:5 }}
               </td>
             </ng-container>
           </tr>
+          
       </table>
       </div>
     </div>
