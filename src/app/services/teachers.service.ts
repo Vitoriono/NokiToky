@@ -84,8 +84,6 @@ export class TeachersService {
       )
   }
 
-
-
   scheduleList( daysWeek: number, outPutArray: ScheduleItem [], endWeekUTC?: Date) {
     if(endWeekUTC){
       for(let i=0; i<= daysWeek; daysWeek--){

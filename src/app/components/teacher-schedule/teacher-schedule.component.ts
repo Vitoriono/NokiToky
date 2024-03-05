@@ -58,8 +58,6 @@ export class TeacherScheduleComponent implements OnInit {
   nextInvoke: boolean = true;
   concatSheduleArray: ScheduleItem [] = []; 
 
-  
-  
   daysOfWeek: Array<string> = [
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.MON',
     'TEACH_SETTINGS.SCHEDULE_BLOCK.DAYS.TUE',

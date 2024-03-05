@@ -8,6 +8,7 @@ export interface TeacherAccountSettings {
 	photo: string,
 	video: string,
 	countryId: number,
+	isApproved: boolean,
 	languages: Array<TeacherAccountLanguages>,
 	certificates: Array<TeacherAccountCertificates>,
 	educations: Array<TeacherAccountEducation>,
