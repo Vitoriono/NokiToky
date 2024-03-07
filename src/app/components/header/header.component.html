@@ -21,16 +21,7 @@
            class="account-btn button" 
            [ngStyle]="{'display':!!currentUser == false ? '' : 'none'}">{{ 'COMMON_TEXT.LOG_IN' | translate }}<span class="animated-el-1"></span></a>
         <div class="header-account" [ngStyle]="{'display':!!currentUser == false ? 'none' : 'flex'}">
-          <div class="header-account__balance">
-            <img
-              src="assets/images/balance-icon.svg"
-              alt=""
-              class="header-account__balance-img"
-            />
-            {{ 'HEADER.BALANCE' | translate }}:
-            <span class="header-account__balance-currency">$</span>
-            <span class="header-account__balance-sum">{{ currentBalance }}</span>
-        </div>
+        <app-balance></app-balance>
         <div class="header-account__data">
           <div class="header-account__block-messages">
             <div class="header-account__messages" [routerLink]="['personal/messages/all-message']"></div>

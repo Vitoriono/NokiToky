@@ -78,4 +78,8 @@ export class CurrentUserService {
   changeAvatarCurrentUser(changeAvatarData: UserCurrentChangeAvatar): Observable<UserCurrentChangeAvatar> {
     return this.http.put<UserCurrentChangeAvatar>(`${baseURL}user/change-avatar`, changeAvatarData);
   }
+
+  getBalanceCurrentUser(): Observable<number>{
+    return this.http.get<number>(`${baseURL}user-balance`);
+  }
 }

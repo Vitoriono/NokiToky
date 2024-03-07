@@ -107,25 +107,6 @@
     align-items: center;
     position: relative;
 
-    &__balance {
-        display: flex;
-        align-items: center;
-        padding: 15px 20px;
-        border-left: 1px solid rgba(91, 101, 116, 0.2);
-    }
-    &__balance-img {
-        max-height: 24px;
-        margin-right: 10px;
-    }
-    &__balance {
-        font-weight: $body-weight-text;
-        font-size: $body-size-text;
-        line-height: $body-line-height;
-        color: $grey-color;
-    }
-    &__balance-currency {
-        margin: 0 5px;
-    }
     &__data {
         display: flex;
         position: relative;

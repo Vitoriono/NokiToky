@@ -71,6 +71,7 @@ import { SavedTeachersComponent } from './lessons/saved-teachers/saved-teachers.
 import { VerifyNoticeComponent } from './teacher-settings/verify-notice/verify-notice.component';
 import { TranslateComponent } from './header/translate/translate.component';
 import { CurrencyComponent } from './header/currency/currency.component';
+import { BalanceComponent } from './header/balance/balance.component';
 
 @NgModule({
   exports: [
@@ -146,6 +147,7 @@ import { CurrencyComponent } from './header/currency/currency.component';
     VerifyNoticeComponent,
     TranslateComponent,
     CurrencyComponent,
+    BalanceComponent,
   ],
   imports: [
     CommonModule,
