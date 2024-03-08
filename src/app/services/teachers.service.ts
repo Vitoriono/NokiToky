@@ -4,7 +4,6 @@ import {
   TeacherApiResponse,
   Teacher,
   LessonDetails,
-  ScheduleItem
 } from '../interfaces/teacher.interfaces';
 import { HttpClient } from '@angular/common/http';
 import { map } from 'rxjs/operators';
@@ -83,26 +82,4 @@ export class TeachersService {
         })
       )
   }
-
-  // scheduleList( daysWeek: number, outPutArray: ScheduleItem [], endWeekUTC?: Date) {
-  //   if(endWeekUTC){
-  //     for(let i=0; i<= daysWeek; daysWeek--){
-  //       let days = new Date((endWeekUTC as any) - (8.64 * Math.pow(10, 7) * (daysWeek)))
-  //           .toJSON().slice(0, 10);
-  //             outPutArray.push({date: days, timeSlots: []})  
-  //     }
-  //   } else {
-  //     for(let i=0; i<= daysWeek; daysWeek--){
-  //       let days = new Date((new Date() as any) - (8.64 * Math.pow(10, 7) * (daysWeek)))
-  //           .toJSON().slice(0, 10);
-
-  //         if(daysWeek == 0) {
-  //           outPutArray.push({date: days, timeSlots: []})
-  //         } else {
-  //           outPutArray.push({date: days, pastDay: true, timeSlots: []})
-  //         }
-  //     }
-  //   }
-  //   return outPutArray;
-  // }
 }
