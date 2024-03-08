@@ -1,7 +1,7 @@
 import { Component, TemplateRef } from '@angular/core';
-import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { CardNumberPipe } from 'src/app/pipes/card-number.pipe';
 import { CardExpirationPipe } from 'src/app/pipes/card-expiration.pipe';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
   selector: 'app-settings-payment',
@@ -10,7 +10,10 @@ import { CardExpirationPipe } from 'src/app/pipes/card-expiration.pipe';
   providers: [CardNumberPipe, CardExpirationPipe]
 })
 export class SettingsPaymentComponent {
-  constructor(private settingsModalServie: SettingsModalService, private cardNumberPipe: CardNumberPipe) { }
+  constructor(
+    private sharedService: SharedService, 
+    private cardNumberPipe: CardNumberPipe
+    ) { }
 
   expirationDate: string = '';
 
@@ -21,15 +24,15 @@ export class SettingsPaymentComponent {
   };
 
   openAddCardModal(addCardModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(addCardModal);
+    this.sharedService.openSettingsModal(addCardModal);
   }
 
   openRemoveCardModal(removeCardModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(removeCardModal);
+    this.sharedService.openSettingsModal(removeCardModal);
   }
 
   closeSettingsModals() {
-    this.settingsModalServie.closeSettingsModal();
+    this.sharedService.closeSettingsModal();
   }
 
   onSaveCard() {

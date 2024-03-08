@@ -6,10 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./settings.component.scss']
 })
 export class SettingsComponent {
-
-  selectedSettings: string = 'settingsAccount';
-
-  changeSettings(settings: string): void {
-    this.selectedSettings = settings;
-  }
+  constructor() {}
 }

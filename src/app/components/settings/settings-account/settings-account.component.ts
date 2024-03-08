@@ -1,9 +1,12 @@
 import { Component, OnInit, TemplateRef } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { UserAccountSettings, UserCurrentUpdateAccount, UserCurrentChangeAvatar, LanguageData, TimezoneData } from 'src/app/interfaces/user-settings.interfaces';; 
-import { UserSettingsService } from 'src/app/services/user-settings.service';
-import { SettingsModalService } from 'src/app/services/settings-modal.service';
-import { CurrentUserService } from 'src/app/services/current-user.service';
+import { UserAccountSettings, 
+         UserCurrentUpdateAccount, 
+         UserCurrentChangeAvatar, 
+         LanguageData, 
+         TimezoneData 
+        } from 'src/app/interfaces/user-settings.interfaces';
+import { UserService } from 'src/app/services/user.service';
 import { phoneValidator } from 'src/app/shared/validators/phone.validator';
 import { inputEmptyValidator } from 'src/app/shared/validators/input-empty.validators';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
@@ -13,7 +16,8 @@ import { catchError } from 'rxjs/operators';
 import { of } from 'rxjs';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 
 @Component({
@@ -49,9 +53,8 @@ export class SettingsAccountComponent implements OnInit {
 
   constructor (
     private formBuilder: FormBuilder, 
-    private userSettingsService: UserSettingsService, 
-    private settingsModalServie: SettingsModalService,
-    private currentUserService: CurrentUserService,
+    private sharedService: SharedService,
+    private userService: UserService,
     private alertService: AlertService,
   ) { }
 
@@ -136,7 +139,7 @@ export class SettingsAccountComponent implements OnInit {
   }
 
   loadCurrentUserData() {
-    this.currentUserService.getCurrentUserSettings().subscribe(
+    this.userService.getCurrentUserSettings().subscribe(
       (userData) => {
         this.userAccountSettings = userData;
         this.initIntlTelInput(userData);
@@ -209,7 +212,7 @@ export class SettingsAccountComponent implements OnInit {
   }
 
   loadUserTimezones() {
-    this.userSettingsService.getUserTimezones().subscribe(
+    this.userService.getUserTimezones().subscribe(
       (timezonesData) => {
         this.userTimezones = timezonesData;
       },
@@ -220,7 +223,7 @@ export class SettingsAccountComponent implements OnInit {
   }
 
   loadUserLanguages() {
-    this.userSettingsService.getUserLanguages().subscribe(
+    this.userService.getUserLanguages().subscribe(
       (langData) => {
         this.userLanguages = langData;
       },
@@ -277,7 +280,7 @@ export class SettingsAccountComponent implements OnInit {
 
         console.log('UPDATE', updateData);
 
-        this.currentUserService
+        this.userService
           .updateCurrentUserAccount(updateData)
           .pipe(
             catchError((error) => {
@@ -307,11 +310,11 @@ export class SettingsAccountComponent implements OnInit {
 
   
   openDeleteAccountModal(deleteAccountModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(deleteAccountModal);
+    this.sharedService.openSettingsModal(deleteAccountModal);
   }
 
   closeSettingsModals() {
-    this.settingsModalServie.closeSettingsModal();
+    this.sharedService.closeSettingsModal();
   }
 
   onDeleteAccount() {
@@ -345,7 +348,7 @@ export class SettingsAccountComponent implements OnInit {
   }
 
   openEditPhotoModal(editPhotoModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(editPhotoModal);
+    this.sharedService.openSettingsModal(editPhotoModal);
     this.clearCroppedImage();
   }
 
@@ -387,7 +390,7 @@ export class SettingsAccountComponent implements OnInit {
 
   };
 
-  this.currentUserService.changeAvatarCurrentUser(changeAvatarData)
+  this.userService.changeAvatarCurrentUser(changeAvatarData)
     .subscribe(
       (response) => {
         console.log('Avatar changed successfully:', response);

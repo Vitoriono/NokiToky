@@ -1,7 +1,7 @@
 import { Component, TemplateRef } from '@angular/core';
 import { UserTransaction } from 'src/app/interfaces/user-settings.interfaces';
-import { SettingsModalService } from 'src/app/services/settings-modal.service'
-import { UserSettingsService } from 'src/app/services/user-settings.service';
+import { UserService } from 'src/app/services/user.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
   selector: 'app-settings-balance',
@@ -10,23 +10,23 @@ import { UserSettingsService } from 'src/app/services/user-settings.service';
 })
 export class SettingsBalanceComponent {
   constructor(
-    private transactionModalService: SettingsModalService,
-    private userSettingsService: UserSettingsService
+    private sharedService: SharedService,
+    private userService: UserService
   ) {}
 
   transactions: UserTransaction[] = [];
   selectedTransaction: UserTransaction | null = null;
 
   ngOnInit() {
-    this.transactions = this.userSettingsService.getUserTransactions();
+    this.transactions = this.userService.getUserTransactions();
   }
 
   openTransactionDetailsModal(template: TemplateRef<any>, transaction: UserTransaction) {
     this.selectedTransaction = transaction;
-    this.transactionModalService.openTransactionModal(template, transaction);
+    this.sharedService.openSettingsModal(template, transaction);
   }
 
   closeTransactionDetailsModal() {
-    this.transactionModalService.closeTransactionModal();
+    this.sharedService.closeSettingsModal();
   }
 }

@@ -8,7 +8,7 @@ export enum UserFormList {
   goals = 'goals',
 }
 
-export enum TutorFormList {
+export enum TeacherFormList {
   beginningForm = 'beginning-form',
   uploadPhoto = 'upload-photo',
   uploadCertificate = 'upload-certificate',

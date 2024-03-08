@@ -52,18 +52,18 @@ export class LessonsService {
     return throwError(() => new Error(`${error.error.errors.teacherId[0]}`))
   }
 
-  saveTutor(teacherId: {teacherId: number}): Observable<unknown>{
+  saveTeacher(teacherId: {teacherId: number}): Observable<unknown>{
     this.headers.append('Content-Type', 'application/json');
     return this.http
       .post<unknown>(`${baseURL}user-saved-teacher`, teacherId,  { headers: this.headers })
       .pipe(catchError(this.validateError));
   }
 
-  getSavedTutors(): Observable<SavedTeachers>{
+  getSavedTeachers(): Observable<SavedTeachers>{
     return this.http.get<SavedTeachers>(`${baseURL}user-saved-teacher/page`);
   }
 
-  deleteSavedTutor(teacherId: number): Observable<unknown> {
+  deleteSavedTeacher(teacherId: number): Observable<unknown> {
     return this.http.delete<unknown>(`${baseURL}user-saved-teacher/${teacherId}`);
   }
 }

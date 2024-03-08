@@ -2,39 +2,26 @@
     <nav class="settings-nav">
         <ul>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsAccount')" [ngClass]="{'active': selectedSettings === 'settingsAccount'}">{{ 'SETTINGS.NAV_BARS.ACCOUNT' | translate }}</a>
+                <a [routerLink]="['account']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'SETTINGS.NAV_BARS.ACCOUNT' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsEmail')" [ngClass]="{'active': selectedSettings === 'settingsEmail'}">{{ 'SETTINGS.NAV_BARS.MAIL' | translate }}</a>
+                <a [routerLink]="['email']" routerLinkActive="active">{{ 'SETTINGS.NAV_BARS.MAIL' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsPassword')" [ngClass]="{'active': selectedSettings === 'settingsPassword'}">{{ 'SETTINGS.NAV_BARS.PASSWORD' | translate }}</a>
+                <a [routerLink]="['password']" routerLinkActive="active">{{ 'SETTINGS.NAV_BARS.PASSWORD' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('settingsBalance')" [ngClass]="{'active': selectedSettings === 'settingsBalance'}">{{ 'SETTINGS.NAV_BARS.MY_BALANCE' | translate }}</a>
+                <a [routerLink]="['balance']" routerLinkActive="active">{{ 'SETTINGS.NAV_BARS.MY_BALANCE' | translate }}</a>
             </li>
         </ul>
     </nav>
     <div class="settings-inner">
-        <ng-container *ngIf="selectedSettings === 'settingsAccount'">
-            <app-settings-account></app-settings-account>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'settingsEmail'">
-            <app-settings-email></app-settings-email>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'settingsPassword'">
-            <app-setting-password></app-setting-password>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'settingsBalance'">
-            <app-settings-balance></app-settings-balance>
-        </ng-container>
+        <router-outlet></router-outlet>
     </div>
-
-
-    <!-- <div class="lessons-empty">
+    <div class="lessons-empty">
         <div class="lessons-empty__icon"></div>
-        <h4 class="title">No lessons yet</h4>
-        <p class="lessons-empty__text">As soon as you find a suitable tutor and book your first lesson, you'll see it here</p>
-        <a href="#" class="button wide-btn">Find your tutor</a>
-    </div> -->
+        <h4 class="title">{{ 'MY_LESSONS.SAVED_BLOCK.NO_SAVED' | translate }}</h4>
+        <p class="lessons-empty__text">{{ 'MY_LESSONS.SAVED_BLOCK.TEXT' | translate }}</p>
+        <a href="#" class="button wide-btn">{{ 'MY_LESSONS.SAVED_BLOCK.FIND_BTN' | translate }}</a>
+    </div>
 </section>

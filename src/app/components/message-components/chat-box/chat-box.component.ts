@@ -4,7 +4,7 @@ import { ConversationItem } from 'src/app/interfaces/message.interfaces';
 import { MessagesService } from 'src/app/services/messages.service';
 import { HubConnection, HubConnectionBuilder } from '@microsoft/signalr';
 import { urlChat } from 'src/environments/environment';
-import { Subscription } from 'rxjs';
+import { Subject, Subscription, takeUntil } from 'rxjs';
 
 @Component({
   selector: 'app-chat-box',
@@ -30,7 +30,7 @@ export class ChatBoxComponent {
   showAnchor: boolean = false;
   markAsRead: Array<number> = [];
   loadOldMessages: number = 0;
-  
+
   @ViewChild('chatinput', { static: false }) chatinput!: ElementRef | undefined;
   movingDOMElement(resizeWindow: number) {
     this.messagesService.messageItemValue$.subscribe(() => {
@@ -157,7 +157,8 @@ export class ChatBoxComponent {
   }
   
   switchingContacts() {
-    this.switchContact = this.messagesService.chatValues$.subscribe((chat) => {
+    this.switchContact = this.messagesService.chatValues$
+      .subscribe((chat) => {
     this.chatList = chat.chatList;
     this.loadOldMessages = chat.totalItems;
     this.currentConversation = chat.conversationId;
@@ -209,8 +210,9 @@ export class ChatBoxComponent {
   }
 
   ngOnDestroy() {
-    this.unsubscribeFromConnect(this.compareArr[0]);
-    this.switchContact.unsubscribe();
+    this.unsubscribeFromConnect(this.compareArr[0]).then(() => {
+      this.switchContact.unsubscribe();
+    });
   }
 }
 

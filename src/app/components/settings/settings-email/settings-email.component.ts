@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { CurrentUserService } from 'src/app/services/current-user.service';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-settings-email',
@@ -12,14 +12,14 @@ export class SettingsEmailComponent {
 
   currentUserEmail!: string;
 
-  constructor(private formBuilder: FormBuilder, private currentUserService: CurrentUserService) { 
+  constructor(private formBuilder: FormBuilder, private userService: UserService) { 
     this.settingEmailForm = this.formBuilder.group ({
       userEmail: ['', [Validators.required, Validators.email]]
     });
   }
 
   ngOnInit() {
-    this.currentUserService.getCurrentUserSettings().subscribe(
+    this.userService.getCurrentUserSettings().subscribe(
       (userData) => {
         this.currentUserEmail = userData.email;
         this.settingEmailForm.patchValue({ userEmail: this.currentUserEmail });
@@ -34,7 +34,7 @@ export class SettingsEmailComponent {
     if (this.settingEmailForm.valid) {
       const newEmail = this.settingEmailForm.value.userEmail;
 
-      this.currentUserService.updateCurrentUserEmail(newEmail).subscribe(
+      this.userService.updateCurrentUserEmail(newEmail).subscribe(
         (response) => {
           console.log('Email updated successfully:', response);
           this.currentUserEmail = newEmail;

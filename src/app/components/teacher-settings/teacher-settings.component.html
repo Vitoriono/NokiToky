@@ -4,44 +4,27 @@
     <nav class="settings-nav">
         <ul>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('profileImage')" [ngClass]="{'active': selectedSettings === 'profileImage'}">{{ 'TEACH_SETTINGS.TITLES.PROFILE_IMG' | translate }}</a>
+                <a [routerLink]="['profile-image']" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">{{ 'TEACH_SETTINGS.TITLES.PROFILE_IMG' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('languagesTaught')" [ngClass]="{'active': selectedSettings === 'languagesTaught'}">{{ 'TEACH_SETTINGS.TITLES.LANGUAGES' | translate }}</a>
+                <a [routerLink]="['language-taught']" routerLinkActive="active">{{ 'TEACH_SETTINGS.TITLES.LANGUAGES' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('certificates')" [ngClass]="{'active': selectedSettings === 'certificates'}">{{ 'TEACH_SETTINGS.TITLES.CERTIFICATES' | translate }}</a>
+                <a [routerLink]="['certificates']" routerLinkActive="active">{{ 'TEACH_SETTINGS.TITLES.CERTIFICATES' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('education')" [ngClass]="{'active': selectedSettings === 'education'}">{{ 'TEACH_SETTINGS.TITLES.EDUCATION' | translate }}</a>
+                <a [routerLink]="['education']" routerLinkActive="active">{{ 'TEACH_SETTINGS.TITLES.EDUCATION' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('aboutMe')" [ngClass]="{'active': selectedSettings === 'aboutMe'}">{{ 'TEACH_SETTINGS.TITLES.ABOUT_ME' | translate }}</a>
+                <a [routerLink]="['about-me']" routerLinkActive="active">{{ 'TEACH_SETTINGS.TITLES.ABOUT_ME' | translate }}</a>
             </li>
             <li class="settings-nav__item">
-                <a (click)="changeSettings('classSchedule')" [ngClass]="{'active': selectedSettings === 'classSchedule'}">{{ 'TEACH_SETTINGS.TITLES.SCHEDULE' | translate }}</a>
+                <a [routerLink]="['schedule']" routerLinkActive="active">{{ 'TEACH_SETTINGS.TITLES.SCHEDULE' | translate }}</a>
             </li>
         </ul>
     </nav>
     <div class="settings-inner">
-        <ng-container *ngIf="selectedSettings === 'profileImage'">
-            <app-profile-image></app-profile-image>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'languagesTaught'">
-            <app-languages-taught></app-languages-taught>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'certificates'">
-            <app-certificates></app-certificates>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'education'">
-            <app-education></app-education>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'aboutMe'">
-            <app-about-me></app-about-me>
-        </ng-container>
-        <ng-container *ngIf="selectedSettings === 'classSchedule'">
-            <app-class-schedule></app-class-schedule>
-        </ng-container>
+        <router-outlet></router-outlet>
     </div>
 </section>
 

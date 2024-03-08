@@ -197,7 +197,7 @@
     "ALL": "All messages",
     "UNREAD": "Unread",
     "ARCHIVED": "Archived",
-    "LOAD_OLD": "Old messages",
+    "LOAD_OLD": "Old",
     "YOUR_TYPED": "Your message...",
 
     "START_BLOCK": {
@@ -232,13 +232,13 @@
     "SUGGEST_BLOCK": {
       "NO_BOOKED": "No booked yet",
       "TEXT": "As soon as you find a suitable teacher and book your first lesson, you'll see it here",
-      "FIND_BTN": "Find your tutor"
+      "FIND_BTN": "Find your teacher"
     },
 
     "SAVED_BLOCK": {
       "NO_SAVED": "No saved yet",
-      "TEXT": "As soon as you select a prefer tutor, you'll see her/him here",
-      "FIND_BTN": "Find your tutor"
+      "TEXT": "As soon as you select a prefer teacher, you'll see her/him here",
+      "FIND_BTN": "Find your teacher"
     },
 
     "MODAL": {

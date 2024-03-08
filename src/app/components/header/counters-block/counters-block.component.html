@@ -1,0 +1,14 @@
+<div class="counters">
+  <div class="counters__block-messages">
+    <div class="counters__messages" [routerLink]="['personal/messages/all-message']"></div>
+    <div *ngIf="unreadMessages != 0" class="counters__unread message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+      <span>{{ unreadMessages }}</span>
+    </div>
+  </div> 
+  <div class="counters__block-messages">
+    <div class="counters__likes" [routerLink]="['/personal/lessons/saved-teachers']"></div>
+    <div *ngIf="savedTeachersCount != 0" class="counters__unread counters__heart message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
+      <span>{{ savedTeachersCount }}</span>
+    </div>
+  </div> 
+</div>

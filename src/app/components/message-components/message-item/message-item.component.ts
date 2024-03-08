@@ -2,12 +2,12 @@ import { Component } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MessagesService } from 'src/app/services/messages.service';
 import { Modal } from 'bootstrap';
-import { ConversationItem, Conversations, MessageTabs, PageConversation } from 'src/app/interfaces/message.interfaces';
+import { ConversationItem, Conversations, MessageTabs } from 'src/app/interfaces/message.interfaces';
 import { SharedService } from 'src/app/shared/services/shared.service';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { DEFAULT_MESSAGE_COUNT, MODAL_ARCHIVE_LEFT, MODAL_UNARCHIVE_LEFT } from 'src/app/constants/message-item.constants';
+import { ModalsPosition } from 'src/app/constants/modals-position';
 
 @Component({
   selector: 'app-message-item',
@@ -48,7 +48,7 @@ export class MessageItemComponent {
   onSelectItem(item: any) {
     this.activeItem = item;
     this.messagesService.getConversationItems(item.conversationId).subscribe(pages => {
-      this.getLastPages(item, DEFAULT_MESSAGE_COUNT, pages.pageCount)
+      this.getLastPages(item, ModalsPosition.defaultMessageCount, pages.pageCount)
     })
   }
 
@@ -123,10 +123,10 @@ export class MessageItemComponent {
 
     if (this.param === MessageTabs.AllMessages) {
       this.archived = true;
-      this.modalX = clickedElement?.offsetLeft! + MODAL_ARCHIVE_LEFT;
+      this.modalX = clickedElement?.offsetLeft! + ModalsPosition.archivedLeft;
     } else if (this.param === MessageTabs.Archived) {
       this.archived = false;
-      this.modalX = clickedElement?.offsetLeft! + MODAL_UNARCHIVE_LEFT;
+      this.modalX = clickedElement?.offsetLeft! + ModalsPosition.unarchivedLeft;
     } 
   }
 

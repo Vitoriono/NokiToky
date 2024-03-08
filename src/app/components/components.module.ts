@@ -36,8 +36,8 @@ import {
   MessageItemComponent,
   LessonsComponent,
   ChatBoxComponent,
-  HeaderTutorFormsComponent,
-  BeginningTutorFormComponent,
+  HeaderTeacherFormsComponent,
+  BeginningTeacherFormComponent,
   UploadPhotoComponent,
   UploadCertificateComponent,
   HigherEducationComponent,
@@ -48,7 +48,7 @@ import {
   ScheduledLessonsComponent,
   CompletedLessonsComponent,
   BookedLessonsComponent,
-  PricesTutorFormComponent,
+  PricesTeacherFormComponent,
   SettingsComponent,      
   SettingsAccountComponent,
   SettingsEmailComponent,  
@@ -63,8 +63,8 @@ import { CertificatesComponent } from './teacher-settings/certificates/certifica
 import { EducationComponent } from './teacher-settings/education/education.component';
 import { AboutMeComponent } from './teacher-settings/about-me/about-me.component';
 import { ClassScheduleComponent } from './teacher-settings/class-schedule/class-schedule.component';
-import { CertificateValidateComponent } from './tutor-registration/upload-certificate/certificate-validate/certificate-validate.component';
-import { EducationValidateComponent } from './tutor-registration/higher-education/education-validate/education-validate.component';
+import { CertificateValidateComponent } from './teacher-registration/upload-certificate/certificate-validate/certificate-validate.component';
+import { EducationValidateComponent } from './teacher-registration/higher-education/education-validate/education-validate.component';
 import { CertifSettingsValidComponent } from './teacher-settings/certificates/certif-settings-valid/certif-settings-valid.component';
 import { EduSettingsValidComponent } from './teacher-settings/education/edu-settings-valid/edu-settings-valid.component';
 import { SavedTeachersComponent } from './lessons/saved-teachers/saved-teachers.component';
@@ -72,6 +72,7 @@ import { VerifyNoticeComponent } from './teacher-settings/verify-notice/verify-n
 import { TranslateComponent } from './header/translate/translate.component';
 import { CurrencyComponent } from './header/currency/currency.component';
 import { BalanceComponent } from './header/balance/balance.component';
+import { CountersBlockComponent } from './header/counters-block/counters-block.component';
 
 @NgModule({
   exports: [
@@ -89,14 +90,14 @@ import { BalanceComponent } from './header/balance/balance.component';
     SubNavComponent,
     MessagesComponent,
     LessonsComponent,
-    HeaderTutorFormsComponent,
-    BeginningTutorFormComponent,
+    HeaderTeacherFormsComponent,
+    BeginningTeacherFormComponent,
     UploadPhotoComponent,
     UploadCertificateComponent,
     HigherEducationComponent,
     UploadVideoComponent,
     AvailabilityComponent,
-    PricesTutorFormComponent
+    PricesTeacherFormComponent
   ],
   declarations: [
     FaqComponent,
@@ -115,8 +116,8 @@ import { BalanceComponent } from './header/balance/balance.component';
     MessageItemComponent,
     LessonsComponent,
     ChatBoxComponent,
-    HeaderTutorFormsComponent,
-    BeginningTutorFormComponent,
+    HeaderTeacherFormsComponent,
+    BeginningTeacherFormComponent,
     UploadPhotoComponent,
     UploadCertificateComponent,
     HigherEducationComponent,
@@ -125,7 +126,7 @@ import { BalanceComponent } from './header/balance/balance.component';
     ScheduledLessonsComponent,
     CompletedLessonsComponent,
     BookedLessonsComponent,
-    PricesTutorFormComponent,
+    PricesTeacherFormComponent,
     SettingsComponent,
     SettingsAccountComponent,
     SettingsEmailComponent,
@@ -148,6 +149,7 @@ import { BalanceComponent } from './header/balance/balance.component';
     TranslateComponent,
     CurrencyComponent,
     BalanceComponent,
+    CountersBlockComponent,
   ],
   imports: [
     CommonModule,

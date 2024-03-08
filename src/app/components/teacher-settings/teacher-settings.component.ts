@@ -1,6 +1,5 @@
 import { Component } from '@angular/core';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
-import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+import { ModalProperties } from 'src/app/constants/alert-messages';
 import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
@@ -9,16 +8,7 @@ import { SharedService } from 'src/app/shared/services/shared.service';
   styleUrls: ['./teacher-settings.component.scss']
 })
 export class TeacherSettingsComponent {
-  constructor(
-    private formSwichService: FormSwichService,
-    private sharedService: SharedService,
-  ){}
-
-  selectedSettings: string = 'profileImage';
-
-  changeSettings(settings: string): void {
-    this.selectedSettings = settings;
-  }
+  constructor(private sharedService: SharedService){}
 
   showModal(){
     this.sharedService.contentModal.modal = this.sharedService.invokeModal(ModalProperties.idModalForms);

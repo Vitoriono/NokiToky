@@ -1,15 +1,15 @@
 
 import { Component, TemplateRef } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
-import { SettingsModalService } from 'src/app/services/settings-modal.service';
-import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherAccountCertificates, TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
-import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { ModalsPosition } from 'src/app/constants/modals-position';
 import { dateValidator } from 'src/app/shared/validators/date-validator';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { TeachersService } from 'src/app/services/teachers.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
   selector: 'app-certificates',
@@ -20,14 +20,14 @@ export class CertificatesComponent {
   
   constructor (
     private formBuilder: FormBuilder, 
-    private currentTeacherService: CurrentTeacherService,
-    private settingsModalService: SettingsModalService,
-    private teacherRegistrationService: TeacherRegistrationService,
-    private alertService: AlertService
+    private teachersService: TeachersService,
+    private sharedService: SharedService,
+    private alertService: AlertService,
+    private authService: AuthService
     ) { }
     
     getCurrentTeacher() {
-      this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+      this.teachersService.getCurrentTeacherSettings().subscribe(value => {
         this.currentTeacher = value.certificates.reverse();
       })
     }
@@ -38,7 +38,7 @@ export class CertificatesComponent {
     }
     
   form: FormGroup = new FormGroup({});
-  dateMask = `00${DIVIDER}00${DIVIDER}0000`;
+  dateMask = `00${ModalsPosition.inputDivider}00${ModalsPosition.inputDivider}0000`;
   educationList: Array<TeacherAccountEducation> = [];
   currentTeacher!: Array<TeacherAccountCertificates>;  
   selectedCertificate: any;
@@ -50,7 +50,7 @@ export class CertificatesComponent {
 
 
   deleteCertificate(item: any, event: MouseEvent){
-    this.currentTeacherService.deleteCertificatesItem(item.id)
+    this.teachersService.deleteCertificatesItem(item.id)
         .subscribe(() => {
           this.getCurrentTeacher();
         }); 
@@ -63,7 +63,7 @@ export class CertificatesComponent {
   }
 
   closeSettingsModals() {
-    this.settingsModalService.closeSettingsModal();
+    this.sharedService.closeSettingsModal();
     this.form.reset({issueDate: ''});
   }
 
@@ -81,7 +81,7 @@ export class CertificatesComponent {
   }
 
   getCertificate(certificate: any, modalCertificateTemplate: TemplateRef<any>) {
-      this.settingsModalService.openEducationModal(modalCertificateTemplate);
+      this.sharedService.openSettingsModal(modalCertificateTemplate);
       this.selectedCertificate = certificate;
       this.setFormData();
   }
@@ -92,7 +92,7 @@ export class CertificatesComponent {
         name: this.selectedCertificate.name || '',
         description: this.selectedCertificate.description || '',
         authority: this.selectedCertificate.authority || '',
-        issueDate: this.teacherRegistrationService.formateDateForShow(this.selectedCertificate.issueDate) || '',
+        issueDate: this.authService.formateDateForShow(this.selectedCertificate.issueDate) || '',
         certificateFile: {
           fileName:  '',
           base64Content: ''
@@ -111,7 +111,7 @@ export class CertificatesComponent {
     let target = event?.target as HTMLInputElement;
     let file = (target.files! as FileList)[0];
 
-    this.teacherRegistrationService.fromBlobToBase64(file)
+    this.authService.fromBlobToBase64(file)
         .subscribe(converted => {
           this.form.controls['certificateFile'].setValue({
             fileName:  file.name,
@@ -121,25 +121,25 @@ export class CertificatesComponent {
   }
 
   createCertificate(modalEducationTemplate: TemplateRef<any>) {
-    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.sharedService.openSettingsModal(modalEducationTemplate);
     this.selectedCertificate = undefined;
     this.form.reset({issueDate: ''});
   }
 
   updateCertificate() {
-    this.form.value.issueDate = this.teacherRegistrationService.formateDate(this.form.value.issueDate);
+    this.form.value.issueDate = this.authService.formateDate(this.form.value.issueDate);
   
   if(!this.form.value.certificateFile.fileName) {
       let updatedCertificate = {...this.form.value}
         delete updatedCertificate.certificateFile;
 
-      this.currentTeacherService.updateCertificatesItem ({id: this.selectedCertificate.id, ...updatedCertificate})
+      this.teachersService.updateCertificatesItem ({id: this.selectedCertificate.id, ...updatedCertificate})
         .subscribe(() => {
           this.getCurrentTeacher();
           this.closeSettingsModals();
         })    
     } else {
-      this.currentTeacherService.updateCertificatesItem ({id: this.selectedCertificate.id, ...this.form.value})
+      this.teachersService.updateCertificatesItem ({id: this.selectedCertificate.id, ...this.form.value})
         .subscribe(() => {
           this.alertService.setAlert({
             type: this.alertTypes.success,
@@ -155,15 +155,15 @@ export class CertificatesComponent {
 
   onSubmit(form: FormGroup){
     if (this.selectedCertificate) {
-      this.currentTeacherService.deleteCertificatesItem(+this.selectedCertificate.id)
+      this.teachersService.deleteCertificatesItem(+this.selectedCertificate.id)
         .subscribe(() => {
           this.getCurrentTeacher();
           this.closeSettingsModals();
         });       
     } else {
-      form.value.issueDate = this.teacherRegistrationService.formateDate(form.value.issueDate);
+      form.value.issueDate = this.authService.formateDate(form.value.issueDate);
 
-      this.currentTeacherService.createCertificatesItem(form.value)
+      this.teachersService.createCertificatesItem(form.value)
         .subscribe(() => {
           this.alertService.setAlert({
             type: this.alertTypes.success,

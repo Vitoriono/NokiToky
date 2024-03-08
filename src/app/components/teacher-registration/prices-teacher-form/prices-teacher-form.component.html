@@ -1,0 +1,25 @@
+<div class="forms-container modal-content">
+	<app-header-teacher-forms></app-header-teacher-forms>
+	<form  class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+		<ng-container *ngIf="!loading">
+			<h4>{{ 'TEACHER_FORM.TITLES.PRICES' | translate }}</h4>
+			<span class="notice-text">{{ 'TEACHER_FORM.SET_PRICE' | translate }}</span>
+			<div class="border-input">
+				<input type="number" required formControlName="price" id="email" class="form-item" />
+				<span class="currency">UAH/hour</span>
+			</div>
+		</ng-container>
+		<ng-container *ngIf="loading">
+			<div class="loading-block">
+				<div  class="spinner-border text-secondary loading-block__spinner" role="status">
+					<span class="visually-hidden"></span>
+				</div>
+				<span class="loading-block__notice">{{ 'TEACHER_FORM.LOADING' | translate }}</span>
+			</div>
+		</ng-container>
+		<div class="submit-block">
+			<button [disabled]="disabled || form.invalid" id="upload" type="submit" class="submit-button btn">{{ 'COMMON_TEXT.COMPLETE' | translate }}</button>
+			<span (click)="backToPrevious()" class="form-link">{{ 'COMMON_TEXT.BACK' | translate }}</span>
+		</div>
+	</form>
+</div>

@@ -21,21 +21,10 @@
            class="account-btn button" 
            [ngStyle]="{'display':!!currentUser == false ? '' : 'none'}">{{ 'COMMON_TEXT.LOG_IN' | translate }}<span class="animated-el-1"></span></a>
         <div class="header-account" [ngStyle]="{'display':!!currentUser == false ? 'none' : 'flex'}">
-        <app-balance></app-balance>
-        <div class="header-account__data">
-          <div class="header-account__block-messages">
-            <div class="header-account__messages" [routerLink]="['personal/messages/all-message']"></div>
-            <div *ngIf="unreadMessages != 0" class="header-account__unread message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
-              <span>{{ unreadMessages }}</span>
-            </div>
-          </div> 
-          <div class="header-account__block-messages">
-            <div class="header-account__likes" [routerLink]="['/personal/lessons/saved-tutors']"></div>
-            <div *ngIf="savedTeachersCount != 0" class="header-account__unread header-account__heart message-badge translate-middle p-2 bg-danger border border-light rounded-circle">
-              <span>{{ savedTeachersCount }}</span>
-            </div>
-          </div> 
-          <div [style.background-image]="'url(' + avatar + ')'" 
+          <app-balance></app-balance>
+          <div class="header-account__data">
+            <app-counters-block></app-counters-block>
+            <div [style.background-image]="'url(' + avatar + ')'" 
                  class="header-account__avatar showing-block" 
                  (click)="toggleAccountMenu()"
             >
@@ -50,7 +39,7 @@
                   <a [routerLink]="['/personal/lessons']">{{ 'HEADER.ROUTES.LESSONS' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
-                  <a [routerLink]="['/personal/lessons/saved-tutors']">{{ 'HEADER.ROUTES.SAVED' | translate }}</a>
+                  <a [routerLink]="['/personal/lessons/saved-teachers']">{{ 'HEADER.ROUTES.SAVED' | translate }}</a>
                 </li>
                 <li class="header-submenu__item">
                   <a [routerLink]="['/personal/settings']">{{ 'HEADER.ROUTES.SETTINGS' | translate }}</a>

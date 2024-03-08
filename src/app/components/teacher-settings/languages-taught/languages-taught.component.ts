@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { LanguageUsage } from 'src/app/interfaces/teacher-registration.interface';
-import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { SelectedLanguage } from 'src/app/interfaces/teacher-settings.interfaces';
 import { segmentImgsUrl } from 'src/environments/environment';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { TeachersService } from 'src/app/services/teachers.service';
 
 @Component({
   selector: 'app-languages-taught',
@@ -15,21 +15,21 @@ import { TeacherRegistrationService } from 'src/app/services/teacher-registratio
 export class LanguagesTaughtComponent {
 
   constructor (
-    private currentTeacherService: CurrentTeacherService,
+    private teacherService: TeachersService,
     private alertService: AlertService,
-    private teacherTegistartion: TeacherRegistrationService
+    private authService: AuthService
   ) { }
 
   ngOnInit(): void {
-    this.teacherTegistartion.showOrHideList();
+    this.authService.showOrHideList();
 
-    this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+    this.teacherService.getCurrentTeacherSettings().subscribe(value => {
       let languageValue = value.languages;
       let keys = ['languageId', 'languageName', 'slug', 'icon', 'price', 'level', 'usage'];
       (this.selectedLanguageList as any) = languageValue.map((n: any) => Object.fromEntries(Object.values(n).map((v, i) => [ keys[i], v ])));
     })
 
-    this.currentTeacherService.getLanguagesAll().subscribe(value => {
+    this.teacherService.getLanguagesAll().subscribe(value => {
       this.languageList = value;
     })
   }
@@ -154,13 +154,13 @@ formatForRequest(languageItem: SelectedLanguage){
   
   deleteItem(i: number, lngId: number) {
     this.selectedLanguageList.splice(i, 1);
-    this.currentTeacherService.deleteLanguageItem(lngId).subscribe(item => {
+    this.teacherService.deleteLanguageItem(lngId).subscribe(item => {
       console.log('Language deleted: ', item);
     })
   }
 
   createItem(i: number, lngId: number) {
-    this.currentTeacherService.createLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
+    this.teacherService.createLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
       .subscribe(() => {
         this.selectedLanguageList.find((elem) => {
           if (elem.languageId === lngId) {
@@ -176,7 +176,7 @@ formatForRequest(languageItem: SelectedLanguage){
   }
 
   updateItem(i: number) {
-    this.currentTeacherService.updateLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
+    this.teacherService.updateLanguageItem(this.formatForRequest({...this.selectedLanguageList[i]}))
       .subscribe(item => {
         this.alertService.setAlert({
           type: this.alertTypes.success,

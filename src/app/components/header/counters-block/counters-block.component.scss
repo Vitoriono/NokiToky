@@ -1,0 +1,49 @@
+@import 'variables';
+
+.counters {
+  display: flex;
+  flex-direction: row;
+
+  &__messages {
+      display: block;
+      width: 24px;
+      height: 24px;
+      background-image: url("/assets/images/header-messages-icon.svg");
+      background-repeat: no-repeat no-repeat;
+      background-position: center center;
+      background-size: contain;
+      margin-right: 20px;
+      cursor: pointer;
+  }
+
+  &__block-messages {
+      position: relative;
+  }
+
+  &__unread {
+      width: 19px;
+      height: 19px;
+      top: 9.7%;
+      right: 0.5%;
+
+      span {
+        font-size: 10px;
+      }
+    }
+
+  &__heart {
+      right: -6%;
+  }  
+
+  &__likes {
+      display: block;
+      width: 24px;
+      height: 24px;
+      background-image: url("/assets/images/header-likes-icon.svg");
+      background-repeat: no-repeat no-repeat;
+      background-position: center center;
+      background-size: contain;
+      margin-right: 20px;
+      cursor: pointer;
+  }
+}

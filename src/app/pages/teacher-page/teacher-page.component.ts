@@ -4,10 +4,10 @@ import { Teacher, LessonDetails } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { CurrentUserService } from 'src/app/services/current-user.service';
+import { UserService } from 'src/app/services/user.service';
 import { MessagesService } from 'src/app/services/messages.service';
 import { LessonsService } from 'src/app/services/lessons.service';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
 
 @Component({
   selector: 'app-teacher-page',
@@ -24,7 +24,7 @@ export class TeacherPageComponent implements OnInit {
     private teachersService: TeachersService,
     private router: Router,
     private alertService: AlertService,
-    private currentUserService: CurrentUserService,
+    private userService: UserService,
     private messagesService: MessagesService,
     private lessonsService: LessonsService
   ) { }
@@ -36,7 +36,7 @@ export class TeacherPageComponent implements OnInit {
     this.teachersService.languageLevelsStyles;
 
   ngOnInit(): void {
-    this.currentUserService.checkCurentUser();
+    this.userService.checkCurentUser();
     this.teacherId = +this.activatedRoute.snapshot.queryParamMap.get('teacher')!;
 
     this.teachersService.getTeacherById(this.teacherId)
@@ -71,7 +71,7 @@ export class TeacherPageComponent implements OnInit {
   }
 
   sendMessage() {
-    if(!this.currentUserService.isLoggedIn()){
+    if(!this.userService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
         text: ModalProperties.shouldLogged,
@@ -85,14 +85,14 @@ export class TeacherPageComponent implements OnInit {
   }
 
   addToPreferred() {
-    if(!this.currentUserService.isLoggedIn()){
+    if(!this.userService.isLoggedIn()){
       this.alertService.setAlert({
         type: this.alertTypes.info,
         text: ModalProperties.shouldLogged,
       });
     } else {
-      this.lessonsService.saveTutor({teacherId: this.teacherId}).subscribe({
-        next: () => { this.router.navigate(['/personal/lessons/saved-tutors']) },
+      this.lessonsService.saveTeacher({teacherId: this.teacherId}).subscribe({
+        next: () => { this.router.navigate(['/personal/lessons/saved-teachers']) },
         error: (error) => {
           this.alertService.setAlert({
             type: this.alertTypes.danger,

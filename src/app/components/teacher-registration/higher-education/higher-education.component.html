@@ -1,0 +1,127 @@
+<div  class="forms-container modal-content">
+  <app-header-teacher-forms></app-header-teacher-forms>
+  <form class="form-group" novalidate [formGroup]="form" (ngSubmit)="onSubmit(form)">
+  <h4>{{ 'TEACHER_FORM.TITLES.EDU' | translate }}</h4>
+    <ng-container formArrayName="educations">
+      <ng-container *ngFor="let certificateForm of educations.controls; let i = index">
+        <div [formGroupName]="i">
+          <div *ngIf="i == 0" class="check-block">
+            <input (click)="checkBox()" class="form-check-input check-block__input" type="checkbox" id="radio-check" />
+            <label class="form-check-label check-block__label" for="radio-check">
+              {{ 'TEACHER_FORM.NOT_EDU' | translate }}
+            </label>
+          </div>
+          <div
+            [ngClass]="i == 0 ? '' : 'upper-gap'"
+            [ngStyle]="{ display: showBlock == true ? 'flex' : 'none' }"
+            class="form-group__input-block"
+          >
+            <div class="form-group__input-item input-block">
+              <label for="university">{{ 'TEACH_SETTINGS.EDU_BLOCK.UNIVERSITY' | translate }}</label>
+              <input required formControlName="university" id="university" type="text" class="form-control form-item"/>
+              <app-education-validate [formArrayValid]="form" 
+                                      [arrayControlValid]="'educations'"
+                                      [formId]="i"
+                                      [controlValid]="'university'"
+              >
+              </app-education-validate>
+            </div>
+            <div class="form-group__input-item input-block">
+              <label for="degree">{{ 'TEACH_SETTINGS.EDU_BLOCK.DEGREE' | translate }}</label>
+              <input required formControlName="degree" id="degree" type="text" class="form-control form-item" />
+              <app-education-validate [formArrayValid]="form" 
+                                      [arrayControlValid]="'educations'"
+                                      [formId]="i"
+                                      [controlValid]="'degree'"
+              >
+              </app-education-validate>
+            </div>
+            <div class="form-group__input-item input-block">
+              <label for="specialization">{{ 'TEACH_SETTINGS.EDU_BLOCK.SPECIALITY' | translate }}</label>
+              <input required formControlName="specialty" id="specialization" type="text" class="form-control form-item"/>
+              <app-education-validate [formArrayValid]="form" 
+                                      [arrayControlValid]="'educations'"
+                                      [formId]="i"
+                                      [controlValid]="'specialty'"
+              >
+              </app-education-validate>
+            </div>
+            <div class="form-group__input-item">
+              <label id="period-study" for="period">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD' | translate }}</label>
+              <div class="input-item__date">
+                <div class="input-item__date-start input-block">
+                  <label id="period-from">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD_FROM' | translate }}</label>
+                  <input
+                    required
+                    [style.border]="form.controls['educations'].controls[i].get('start')?.invalid && 
+                                    form.controls['educations'].controls[i].get('start')?.touched ||
+                                    form.controls['educations'].controls[i].hasError('rangeValidate') ? 
+                                    '2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+                                    form.controls['educations'].controls[i].get('start')?.valid ?
+                                    '2.5px solid rgba(10, 102, 24, 0.4)' :
+                                    ''
+                                    "
+                    formControlName="start"
+                    [mask]="dateMask"
+                    class="form-control form-item input-item__date-item period-froms"
+                  />
+                  <div *ngIf="form.controls['educations'].controls[i].get('start')?.hasError('dateValidator') && 
+                                    	form.controls['educations'].controls[i].get('start')?.touched">
+                    <span class="form-link error-education">
+                      {{ form.controls['educations'].controls[i].get('start')?.errors!['dateValidator'].value | translate }}
+                    </span>
+                  </div>
+                </div>
+                <div class="input-item__date-completion input-block">
+                  <label id="period-to">{{ 'TEACH_SETTINGS.EDU_BLOCK.PERIOD_TO' | translate }}</label>
+                  <input
+                    required
+                    [style.border]="form.controls['educations'].controls[i].get('finish')?.invalid && 
+                                    form.controls['educations'].controls[i].get('finish')?.touched ||
+                                    form.controls['educations'].controls[i].hasError('rangeValidate') ? 
+                                    '2.5px solid rgba( 255, 52, 90, 0.4)'  : 
+                                    form.controls['educations'].controls[i].get('finish')?.valid ?
+                                    '2.5px solid rgba(10, 102, 24, 0.4)' :
+                                    ''
+                                    "
+                    formControlName="finish"
+                    [mask]="dateMask"
+                    class="form-control form-item input-item__date-item"
+                  />
+                  <div *ngIf="form.controls['educations'].controls[i].get('finish')?.hasError('dateValidator') && 
+                  	form.controls['educations'].controls[i].get('finish')?.touched">
+                    <span class="form-link error-education">
+                      {{ form.controls['educations'].controls[i].get('finish')?.errors!['dateValidator'].value | translate }}
+                    </span>
+                  </div>
+                  <div *ngIf="form.controls['educations'].controls[i].hasError('rangeValidate')">
+                    <span class="form-link error-education">
+                      {{ form.controls['educations'].controls[i].errors!['rangeValidate'].value | translate }}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </ng-container>
+    <div class="adding-block">
+			<span *ngIf="showBlock" (click)="addEducation()" class="form-link adding-block__add">{{ 'TEACHER_FORM.ADD_EDU' | translate }}</span>
+			<span *ngIf="this.educations.length > 1" (click)="hideForm()" class="form-link adding-block__hide">{{ 'TEACHER_FORM.HIDE_FORM' | translate }}</span>
+		</div>
+    <div class="submit-block">
+      <button
+        [disabled]="showBlock ? form.invalid : false"
+        [ngStyle]="{ 'margin-top': showBlock == true ? '' : '0px' }"
+        type="submit"
+        class="submit-button btn"
+      >
+        {{ 'COMMON_TEXT.NEXT' | translate }}
+      </button>
+      <span (click)="backToPrevious()" class="form-link">{{ 'COMMON_TEXT.BACK' | translate }}</span>
+    </div>
+  </form>
+</div>
+
+

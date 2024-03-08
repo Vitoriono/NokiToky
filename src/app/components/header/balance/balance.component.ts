@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { Observable } from 'rxjs';
-import { CurrentUserService } from 'src/app/services/current-user.service';
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-balance',
@@ -8,7 +8,7 @@ import { CurrentUserService } from 'src/app/services/current-user.service';
   styleUrls: ['./balance.component.scss']
 })
 export class BalanceComponent {
-  constructor(private userService: CurrentUserService) {}
+  constructor(private userService: UserService) {}
 
   currentBalance$!: Observable<number>;
   

@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
+import { BsModalRef, BsModalService } from 'ngx-bootstrap/modal';
 import { Observable } from 'rxjs';
 import { IRequestCountries, IRequestInterests, IRequestLanguages } from 'src/app/interfaces/request-data.interfaces';
 import { baseURL } from 'src/environments/environment';
@@ -12,10 +13,12 @@ export class SharedService {
 
   constructor(
     private http: HttpClient,
-    private translate: TranslateService
+    private translate: TranslateService,
+    private modalService: BsModalService
     ) {}
 
   contentModal!: any;
+  modalRefs: BsModalRef[] = [];
 
   invokeModal(id: string) {
     return new window.bootstrap.Modal(
@@ -40,5 +43,17 @@ export class SharedService {
 
   getCurrentLanguage(): Observable<LangChangeEvent> {
     return this.translate.onLangChange;
+  }
+
+  openSettingsModal(template: any, data?: any) {
+    const modalRef = this.modalService.show(template);
+    this.modalRefs.push(modalRef);
+  }
+
+  closeSettingsModal() {
+    const modalRef = this.modalRefs.pop();
+    if (modalRef) {
+      modalRef.hide();
+    }
   }
 }

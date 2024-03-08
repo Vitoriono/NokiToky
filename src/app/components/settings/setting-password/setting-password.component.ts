@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
-import { UserSettingsService } from 'src/app/services/user-settings.service';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import { UserService } from 'src/app/services/user.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
-
 
 @Component({
   selector: 'app-setting-password',
@@ -19,14 +18,14 @@ export class SettingPasswordComponent implements OnInit {
   alertTypes = AlertType;
 
   constructor(
-    private settingsServise: UserSettingsService,
+    private userServise: UserService,
     private alertService: AlertService
   ) {}
 
   onSavePassword(settingPasswordForm: FormGroup): void {
     const newPassword = { ...settingPasswordForm.value };
     if (this.settingPasswordForm.valid) {
-      this.settingsServise.changePassword(newPassword).subscribe(
+      this.userServise.changePassword(newPassword).subscribe(
         (data) => {
           this.alertService.setAlert({
             type: this.alertTypes.success,

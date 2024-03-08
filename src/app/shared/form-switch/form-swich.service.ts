@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
-import { TutorFormList, UserFormList } from './form-list.enum';
+import { TeacherFormList, UserFormList } from './form-list.enum';
 
 @Injectable({
   providedIn: 'root',
@@ -16,10 +16,10 @@ export class FormSwichService {
     this.formsUser$.next(forms);
   }
 
-  private formsTutor$ = new BehaviorSubject<TutorFormList>( TutorFormList.beginningForm );
-  public tutorValue$ = this.formsTutor$.asObservable();
+  private formsTeacher$ = new BehaviorSubject<TeacherFormList>( TeacherFormList.beginningForm );
+  public teacherValue$ = this.formsTeacher$.asObservable();
 
-  setFormTutor(forms: TutorFormList): void {
-    this.formsTutor$.next(forms);
+  setFormTeacher(forms: TeacherFormList): void {
+    this.formsTeacher$.next(forms);
   }
 }

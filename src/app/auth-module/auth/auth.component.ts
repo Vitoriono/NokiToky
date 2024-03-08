@@ -9,7 +9,7 @@ import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { Store } from '@ngrx/store';
 import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
 import { ChangeTurnOnAction } from 'src/app/reducers/change-template/change.actions';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
 import { Router } from '@angular/router';
 
 @Component({

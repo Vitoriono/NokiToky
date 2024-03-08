@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Output, Renderer2 } from '@angular/core';
 import { LangChangeEvent, TranslateService } from '@ngx-translate/core';
 import { AuthService } from 'src/app/auth-module/auth.service';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
 import { IRegistration, Levels } from 'src/app/interfaces/auth.interfaces';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
@@ -18,14 +18,9 @@ export class InterestsComponent {
     private renderer: Renderer2,
     private alertService: AlertService,
     private sharedService: SharedService,
-    // private translate: TranslateService
-    ) {
-      // this.translate.onLangChange.subscribe((event: LangChangeEvent) => {
-      //   console.log('Current Language', event.lang);
-      // }) 
-    }
+  ) { }
 
-   alertTypes = AlertType;  
+  alertTypes = AlertType;  
   selectedInterests: Array<number> = [];
   disabled: boolean = true;
   registration!: IRegistration;

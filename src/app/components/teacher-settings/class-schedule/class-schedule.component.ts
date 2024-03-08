@@ -1,7 +1,7 @@
 import { Component, HostListener } from '@angular/core';
-import { SELECTOR_TIME_TOP, DELETE_SIGN_TOP, DELETE_SIGN_LEFT } from 'src/app/constants/tutor-registration.constants';
-import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { ModalsPosition } from 'src/app/constants/modals-position';
+import { TeachersService } from 'src/app/services/teachers.service';
 
 @Component({
   selector: 'app-class-schedule',
@@ -10,8 +10,8 @@ import { TeacherRegistrationService } from 'src/app/services/teacher-registratio
 })
 export class ClassScheduleComponent {
   constructor(
-    private teacherRegistrationService: TeacherRegistrationService,
-    private currentTeacherService: CurrentTeacherService
+    private teachersService: TeachersService,
+    private authService: AuthService
   ) {}
   
   resizeWindow!: number; 
@@ -83,7 +83,7 @@ export class ClassScheduleComponent {
   }
 
   getSheduleList() {
-    this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+    this.teachersService.getCurrentTeacherSettings().subscribe(value => {
       this.newSchedule = value.schedule;
       this.formatTime();
       this.newSchedule.map((item: any) => {
@@ -97,7 +97,7 @@ export class ClassScheduleComponent {
   }
 
   ngOnInit(): void {
-    this.teacherRegistrationService.showOrHideList();
+    this.authService.showOrHideList();
     this.getSheduleList();
     this.resizeWindow = window.screen.width;
   }
@@ -105,8 +105,6 @@ export class ClassScheduleComponent {
   getStartTime(time: string, index: number){
     this.startTime = time;
     this.indexStartTime = ++index;
-
-
   }
 
   getFinishTime(time: string){
@@ -118,22 +116,22 @@ export class ClassScheduleComponent {
       index.toString()
     );
 
-    this.selectorY = element?.offsetTop! + SELECTOR_TIME_TOP;
+    this.selectorY = element?.offsetTop! + ModalsPosition.selectorTimeTop;
     this.showSelector = true;
     this.indexScheduleItem = index;
   }
 
   addTime(){
     ++this.addCount;
-    this.disabled = this.teacherRegistrationService
+    this.disabled = this.authService
               .validExistItem(this.addCount, this.deleteCount);
 
     let dayOfWeek = this.schedule[this.indexScheduleItem].dayOfWeek;
     let time = {start: this.startTime, finish: this.finishTime};
 
-    this.currentTeacherService.createScheduleItem({dayOfWeek, time})
+    this.teachersService.createScheduleItem({dayOfWeek, time})
       .subscribe(() => {
-        this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+        this.teachersService.getCurrentTeacherSettings().subscribe(value => {
             this.newSchedule = value.schedule;
             this.formatTime()
       
@@ -162,8 +160,8 @@ export class ClassScheduleComponent {
       indexScheduleItem.toString()
     );
 
-    this.deleteItemY = elementSchedule?.offsetTop! + DELETE_SIGN_TOP;
-    this.deleteItemX = elementTime?.offsetLeft! - DELETE_SIGN_LEFT;
+    this.deleteItemY = elementSchedule?.offsetTop! + ModalsPosition.deleteSignTop;
+    this.deleteItemX = elementTime?.offsetLeft! - ModalsPosition.deleteSignLeft;
     this.indexDeleteTime = indexTimeItem;
     this.indexScheduleItem = indexScheduleItem;
     this.showDeleteItem = true;
@@ -171,11 +169,11 @@ export class ClassScheduleComponent {
 
   deleteTime(){
     ++this.deleteCount;
-    this.disabled = this.teacherRegistrationService
+    this.disabled = this.authService
               .validExistItem(this.addCount, this.deleteCount);
 
     let itemSchedule =  this.schedule[this.indexScheduleItem].time;
-    this.currentTeacherService.deleteScheduleItem(itemSchedule[this.indexDeleteTime].id) 
+    this.teachersService.deleteScheduleItem(itemSchedule[this.indexDeleteTime].id) 
       .subscribe(() => {
         itemSchedule.splice(this.indexDeleteTime, 1);
       })

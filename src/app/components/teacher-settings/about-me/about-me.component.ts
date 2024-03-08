@@ -1,9 +1,9 @@
 import { Component, ElementRef, ViewChild } from '@angular/core';
 import { FormGroup, FormControl, Validators } from '@angular/forms';
 import { fromEvent } from 'rxjs';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
-import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import { TeachersService } from 'src/app/services/teachers.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 
@@ -14,9 +14,9 @@ import { AlertService } from 'src/app/shared/alert/services/alert.service';
 })
 export class AboutMeComponent {
   constructor(
-    private teacherRegistrationService: TeacherRegistrationService,
-    private currentTeacherService: CurrentTeacherService,
-    private alertService: AlertService
+    private teachersService: TeachersService,
+    private alertService: AlertService,
+    private authService: AuthService
   ) {}
 
   @ViewChild('file', { static: true }) inputUpload!: ElementRef;
@@ -54,16 +54,16 @@ export class AboutMeComponent {
   }
 
   ngOnInit(): void {
-    this.teacherRegistrationService.showOrHideList();
+    this.authService.showOrHideList();
 
-    this.currentTeacherService.getCurrentTeacherSettings()
+    this.teachersService.getCurrentTeacherSettings()
       .subscribe(value => {
         this.savedFile = value.video;
         this.descrText = value.description;
         this.countryId = value.countryId;
         this.setFormData();
         
-        this.currentTeacherService.getCoutriesAll()
+        this.teachersService.getCoutriesAll()
           .subscribe(elem => {
           this.countryList = elem;
           this.selectedCountry = elem.filter((elem) => elem.id == value.countryId)[0].name 
@@ -93,7 +93,7 @@ export class AboutMeComponent {
       let target = event?.target as HTMLInputElement;
       let file = (target.files as FileList)[0];
 
-      this.teacherRegistrationService
+      this.authService
         .fromBlobToBase64(file)
         .subscribe((converted) => {
           this.savedFile = converted;
@@ -106,7 +106,7 @@ export class AboutMeComponent {
   onSubmit(form: FormGroup) {
     this.descripDisabled = true;
 
-    this.currentTeacherService.updateDescriptionItem({...form.value, countryId: this.countryId })
+    this.teachersService.updateDescriptionItem({...form.value, countryId: this.countryId })
       .subscribe(() => {
         this.descripDisabled = false;
         this.alertService.setAlert({
@@ -126,7 +126,7 @@ export class AboutMeComponent {
       }
     }
             
-    this.currentTeacherService.updateVideoItem(newVideo)
+    this.teachersService.updateVideoItem(newVideo)
       .subscribe(() => {
         this.alertService.setAlert({
           type: this.alertTypes.success,

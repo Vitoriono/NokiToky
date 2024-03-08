@@ -1,10 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Observable, Subject, catchError, map, of, throwError } from 'rxjs';
-import { ChatSubscribeData, Conversations, IContact, MessageTabs, PageConversation } from '../interfaces/message.interfaces';
+import { Observable, Subject, catchError, map, throwError } from 'rxjs';
+import { ChatSubscribeData, Conversations, IContact, MessageTabs, PageConversation } from 'src/app/interfaces/message.interfaces';
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { baseURL } from 'src/environments/environment';
-import { MODAL_TOP } from '../constants/message-item.constants';
-import { UserAccountSettings } from '../interfaces/user-settings.interfaces';
+import { ModalsPosition } from 'src/app/constants/modals-position';
+import { UserAccountSettings } from 'src/app/interfaces/user-settings.interfaces';
 
 @Injectable({
   providedIn: 'root',
@@ -97,13 +97,13 @@ export class MessagesService {
   computeModalGap(windowScroll: number, parentScroll: number) {
     switch (true){
       case(windowScroll == 0 && parentScroll > 0):
-        return MODAL_TOP - parentScroll;
+        return ModalsPosition.modalTop - parentScroll;
       case (windowScroll > 0 && parentScroll == 0):
-        return MODAL_TOP - windowScroll;
+        return ModalsPosition.modalTop - windowScroll;
       case (windowScroll > 0 && parentScroll > 0): 
-        return MODAL_TOP - windowScroll - parentScroll;
+        return ModalsPosition.modalTop - windowScroll - parentScroll;
       default:
-        return MODAL_TOP;
+        return ModalsPosition.modalTop;
     }
   }
 

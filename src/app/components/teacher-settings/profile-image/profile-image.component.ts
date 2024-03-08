@@ -1,13 +1,13 @@
 
 import { Component, TemplateRef } from '@angular/core';
 import { UserAccountSettings, UserCurrentChangeAvatar } from 'src/app/interfaces/user-settings.interfaces';
-import { SettingsModalService } from 'src/app/services/settings-modal.service';
-import { CurrentUserService } from 'src/app/services/current-user.service';
+import { UserService } from 'src/app/services/user.service';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
 import 'hammerjs';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
   selector: 'app-profile-image',
@@ -33,8 +33,8 @@ export class ProfileImageComponent {
   };
 
   constructor ( 
-    private settingsModalServie: SettingsModalService,
-    private currentUserService: CurrentUserService,
+    private sharedService: SharedService,
+    private userService: UserService,
     private alertService: AlertService
   ) { }
 
@@ -43,7 +43,7 @@ export class ProfileImageComponent {
   }
 
   loadCurrentUserData() {
-    this.currentUserService.getCurrentUserSettings().subscribe(
+    this.userService.getCurrentUserSettings().subscribe(
       (userData) => {
         this.userAccountSettings = userData;
         
@@ -55,7 +55,7 @@ export class ProfileImageComponent {
   }
 
   closeSettingsModals() {
-    this.settingsModalServie.closeSettingsModal();
+    this.sharedService.closeSettingsModal();
   }
 
   onFileSelected(event: any): void {
@@ -84,7 +84,7 @@ export class ProfileImageComponent {
   }
 
   openEditPhotoModal(editPhotoModal: TemplateRef<any>) {
-    this.settingsModalServie.openSettingsModal(editPhotoModal);
+    this.sharedService.openSettingsModal(editPhotoModal);
     this.clearCroppedImage();
   }
 
@@ -122,7 +122,7 @@ export class ProfileImageComponent {
     }
   };
 
-  this.currentUserService.changeAvatarCurrentUser(changeAvatarData)
+  this.userService.changeAvatarCurrentUser(changeAvatarData)
     .subscribe(
       (response) => {
         console.log('Avatar changed successfully:', response);

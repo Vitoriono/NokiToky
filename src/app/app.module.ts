@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 import { StoreModule } from '@ngrx/store';
 import { StoreDevtoolsModule } from '@ngrx/store-devtools';
 import { EffectsModule } from '@ngrx/effects';
@@ -20,16 +20,10 @@ import {CookieService} from 'ngx-cookie-service';
 import { BsModalService } from 'ngx-bootstrap/modal';
 import { CardNumberPipe } from './pipes/card-number.pipe';
 import { CardExpirationPipe } from './pipes/card-expiration.pipe';
-import { MissingTranslationHandler, TranslateLoader, TranslateModule, TranslateService } from '@ngx-translate/core';
-import { MissingTranslationService } from 'src/assets/i18n/configure';
-import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { TranslateService } from '@ngx-translate/core';
 
-// export function httpTranslateLoader(http: HttpClient) {
-//   return new TranslateHttpLoader(http);
-// }
 
 @NgModule({
-
   declarations: [AppComponent, CardNumberPipe, CardExpirationPipe],
   imports: [
     BrowserModule,
@@ -42,19 +36,6 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
     PagesModule,
     SharedModule,
     HttpClientModule,
-    // TranslateModule.forRoot({
-    //   loader: {
-    //     provide: TranslateLoader,
-    //     useFactory: httpTranslateLoader,
-    //     deps: [HttpClient],
-    //   },
-      // missingTranslationHandler: { 
-      //   provide: MissingTranslationHandler, 
-      //   useClass: MissingTranslationService  
-      // },
-      // defaultLanguage: 'en',
-      // useDefaultLang: true,
-    // }),
     StoreModule.forRoot(reducers, {
       metaReducers,
       runtimeChecks: {

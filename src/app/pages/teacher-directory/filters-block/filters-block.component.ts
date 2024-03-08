@@ -1,8 +1,8 @@
 import { Component, ElementRef, EventEmitter, Input, Output, ViewChild } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { debounceTime, distinctUntilChanged, map } from 'rxjs';
+import { AuthService } from 'src/app/auth-module/auth.service';
 import { Teacher } from 'src/app/interfaces/teacher.interfaces';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
 import { TeachersService } from 'src/app/services/teachers.service';
 import { SharedService } from 'src/app/shared/services/shared.service';
 import { baseURL } from 'src/environments/environment';
@@ -16,7 +16,7 @@ export class FiltersBlockComponent {
    constructor(
     private teacherServ: TeachersService, 
     private sharedService: SharedService,
-    private teacherRegistrateService: TeacherRegistrationService
+    private authService: AuthService
   ) {
 
     this.sharedService.getCurrentLanguage().subscribe(() => {
@@ -191,7 +191,7 @@ export class FiltersBlockComponent {
   };
 
   ngOnInit(): void {
-    this.teacherRegistrateService.showOrHideList();
+    this.authService.showOrHideList();
     this.getAllDatas();
     this.searchByName();
     this.resizePage();

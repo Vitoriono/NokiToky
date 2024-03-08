@@ -1,10 +1,9 @@
 import { Component, ElementRef, Renderer2, OnInit, EventEmitter, Output, Input} from '@angular/core';
-import { CurrentUserService } from 'src/app/services/current-user.service';
+import { UserService } from 'src/app/services/user.service';
 import { TeachersService } from 'src/app/services/teachers.service';
-import { LessonDetails, ScheduleItem, TimeSlot} from '../../interfaces/teacher.interfaces';
-import { Teacher } from '../../interfaces/teacher.interfaces';
+import { LessonDetails, ScheduleItem, TimeSlot} from 'src/app/interfaces/teacher.interfaces';
+import { Teacher } from 'src/app/interfaces/teacher.interfaces';
 import { ActivatedRoute } from '@angular/router';
-import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { TimezoneData } from 'src/app/interfaces/user-settings.interfaces';
 
 
@@ -53,13 +52,12 @@ export class TeacherScheduleComponent implements OnInit {
     private elRef: ElementRef,
     private renderer: Renderer2,
     private teachersService: TeachersService,
-    private currentUserService: CurrentUserService,
-    private userSettingsService: UserSettingsService,
+    private userService: UserService,
   ) {}
 
 
   loadUserTimezones() {
-    this.userSettingsService.getUserTimezones().subscribe(
+    this.userService.getUserTimezones().subscribe(
       (timezonesData) => {
         this.userTimezones = timezonesData;
       },
@@ -88,7 +86,7 @@ export class TeacherScheduleComponent implements OnInit {
     });
 
     
-    this.currentUserService.getCurrentUserSettings().subscribe((user: any) => {
+    this.userService.getCurrentUserSettings().subscribe((user: any) => {
       this.currentUserId = user.id;
     });
     

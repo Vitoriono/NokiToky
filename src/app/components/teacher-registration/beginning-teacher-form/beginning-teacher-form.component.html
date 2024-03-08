@@ -1,0 +1,93 @@
+<div class="forms-container modal-content">
+	<app-header-teacher-forms></app-header-teacher-forms>
+	<form class="form-group" novalidate>
+		<h4>{{ 'TEACHER_FORM.TITLES.FILL_DATA' | translate }}</h4>
+		<label class="label" for="country">{{ 'TEACHER_FORM.COUNTRY' | translate }}</label>
+		<div class="showing-block">
+			<input  [value]="selectedCountry" readonly required 
+							id="text" 
+							type="text" class="form-control form-item" 
+				/>
+				<div class="arrow-bottom" ></div>
+				<ul id="dropdown" class="common-block__list common-block__item">
+					<li *ngFor="let country of countryList; index as i" class="common-block__item">
+						<span (click)="setCountry(country.name, country.id)">{{ country.name }}</span>
+					</li>
+				</ul>
+		</div>
+		<label  class="label" for="language">{{ 'TEACHER_FORM.LANGUAGE' | translate }}</label>
+		<div class="showing-block">
+			
+				<input [value]="selectedLanguage" readonly required 
+						id="text" 
+						type="text" class="form-control form-item" 
+				/>
+				<div class="arrow-bottom"></div>
+			
+			<ul id="dropdown" class="common-block__list common-block__item">
+				<li *ngFor="let lng of languageList; index as i" class="common-block__item">
+					<span (click)="setLanguage(lng.name, lng.id, lng.icon)">{{ lng.name }}</span>
+				</li>
+			</ul>
+		</div>
+		<span (click)="getLanguageValue()" 
+		      [ngStyle]="{'display':!!selectedLanguage ? 'block' : 'none'}" 
+					class="form-link add-language-link"
+		>
+		{{ 'COMMON_TEXT.ADD_LANGUAGE' | translate }}
+		</span>
+		<ul class="selected-language" *ngFor="let lng of selectedLanguageList; index as i">
+			<li id="flag">
+				<span  class="flags" [style.background-image]="'url(' + lng.icon + ')'"></span>
+			</li>
+			<li id="language-name">
+				{{lng.languageName}}
+			</li>
+			<li *ngIf="!!lng.level; else anotherOption">
+				<img src="assets/images/{{lng.level}}.svg" alt="">
+			</li>
+			<ng-template #anotherOption>
+				<li  (mouseover)="showsHover(i)" (mouseout)="showsOut(i)" class="selected-language__level">
+					<span class="form-link ">{{ languageLevelText }}</span>
+					<ul id="{{i}}" class="invisible-block">
+						<li (click)="getLevelValue(lng.languageName!, level);" 
+								*ngFor="let level of levelList" class="language-block__item"
+						>
+							<span >
+								<img src="assets/images/{{ level }}.svg" alt="">
+							</span>
+						</li>
+					</ul>
+				</li>
+			</ng-template>
+			<li (click)="deleteItem(i, lng.languageName)" class="selected-language__cross">
+				<img src="assets/images/delete_cross.svg" alt="">
+			</li>
+		</ul>
+		<label [ngClass]="selectedLanguageList.length > 0 ? 'teaching-label' : 'label'" for="teaching">
+			{{ 'TEACHER_FORM.FOR_TEACHING' | translate }}
+		</label>
+		<div class="showing-block">
+			<div class="show-teaching">
+				<input [value]="selectedTeaching" readonly required  id="text" type="text"
+					class="form-control form-item" placeholder="Add language before selecting"/>
+				<div class="arrow-bottom"></div>
+			</div>
+			<ul id="dropdown" class="common-block__list common-block__item">
+				<li *ngFor="let teach of selectedLanguageList; index as i" class="common-block__item">
+					<span (click)="setTeaching(teach.languageName!, teach.languageId)">{{ teach.languageName }}</span>
+				</li>
+			</ul>
+		</div>
+		<div (click)="checkBox()" class="check-block">
+			<input class="form-check-input check-block__input" type="checkbox" id="radio-check"/>
+			<label class="label" class="form-check-label check-block__label" for="radio-check"> 
+				{{ 'TEACHER_FORM.ADULT' | translate }}
+			</label>
+		</div>
+		<button [disabled]="disabled || !selectedCountry || !selectedTeaching"  (click)="teacherSubmit()"  type="submit" class="submit-button btn">
+			{{ 'COMMON_TEXT.NEXT' | translate }}
+		</button>
+	</form>
+</div>
+

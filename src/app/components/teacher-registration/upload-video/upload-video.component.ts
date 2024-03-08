@@ -1,0 +1,121 @@
+import { Component, ElementRef, ViewChild } from '@angular/core';
+import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Store } from '@ngrx/store';
+import { NgxIndexedDBService } from 'ngx-indexed-db';
+import { fromEvent } from 'rxjs';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import {  LeadToSixStep } from 'src/app/reducers/change-template/change.actions';
+import { ChangeState } from 'src/app/reducers/change-template/change.reducer';
+import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
+import { AlertService } from 'src/app/shared/alert/services/alert.service';
+import { TeacherFormList } from 'src/app/shared/form-switch/form-list.enum';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
+
+@Component({
+  selector: 'app-upload-video',
+  templateUrl: './upload-video.component.html',
+  styleUrls: ['./upload-video.component.scss'],
+})
+export class UploadVideoComponent {
+  constructor(
+    private formSwichService: FormSwichService,
+    private store$: Store<ChangeState>,
+    private alertService: AlertService,
+    private dbService: NgxIndexedDBService,
+    private authService: AuthService
+  ) {}
+
+  @ViewChild('file', { static: true }) inputUpload!: ElementRef;
+  savedFile!: string;
+  fileName!: string;
+  form!: FormGroup;
+  alertTypes = AlertType;
+  disabled: boolean = true;
+  addCount: number = 0;
+
+  setFromStorage() {
+    this.dbService.getByKey('Videos', 1).subscribe((video) => {
+      if(video){
+        this.form.setValue({
+          description: (video as any).description
+        })
+
+        this.fileName = (video as any).video.fileName;
+        this.savedFile = (video as any).video.base64Content;
+        this.disabled = false;
+      } 
+    });
+  }
+  
+  ngOnInit(): void {
+    
+    this.setDescription();
+    this.getForm();
+    this.setFromStorage();
+  }
+
+  getForm(): void {
+    this.form = new FormGroup({
+      description: new FormControl(null, [
+        Validators.required,
+        Validators.minLength(2),
+      ]),
+    });
+  }
+
+  private get fileInput(): HTMLInputElement {
+    return this.inputUpload.nativeElement;
+  }
+
+  handlingPick() {
+    this.inputUpload.nativeElement.click();
+  }
+
+  setDescription() {
+    fromEvent(this.fileInput, 'change').subscribe((event) => {
+      let target = event?.target as HTMLInputElement;
+      let file = (target.files as FileList)[0];
+
+      this.authService
+        .fromBlobToBase64(file)
+        .subscribe((converted) => {
+          this.savedFile = converted;
+        });
+
+      this.fileName = file.name;
+      
+      if (this.fileName) {
+        this.alertService.setAlert({
+          type: this.alertTypes.success,
+          text:  ModalProperties.successUploadFile,
+        });
+        this.disabled = false;
+      }
+    });
+  }
+
+  backToPrevious(){
+    this.formSwichService.setFormTeacher(TeacherFormList.higherEducation);
+  }
+
+  onSubmit(form: FormGroup) {
+
+    this.dbService
+      .update('Videos', { 
+        id: 1, ...form.value, video: {fileName: this.fileName, base64Content: this.savedFile} 
+      })
+      .subscribe((key) => {
+        console.log('key: ', key);
+      });
+
+    this.store$.dispatch(new LeadToSixStep());
+    this.formSwichService.setFormTeacher(TeacherFormList.availability);
+  }
+}
+
+
+
+
+
+

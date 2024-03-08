@@ -1,7 +1,5 @@
 import { Component } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { CurrentUserService } from 'src/app/services/current-user.service';
-
+import { UserService } from 'src/app/services/user.service';
 
 @Component({
   selector: 'app-main-page',
@@ -11,11 +9,11 @@ import { CurrentUserService } from 'src/app/services/current-user.service';
 export class MainPageComponent {
   scrollingLanguages = false;
   constructor(
-    private currentUserService: CurrentUserService,
+    private userService: UserService,
   ) { }
 
   ngOnInit(){
-    this.currentUserService.checkCurentUser()
+    this.userService.checkCurentUser()
   }
 
   onScroll() {

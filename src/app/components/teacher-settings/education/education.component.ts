@@ -1,14 +1,14 @@
 import { Component, TemplateRef } from '@angular/core';
-import { CurrentTeacherService } from 'src/app/services/current-teacher.service';
 import { TeacherAccountEducation } from 'src/app/interfaces/teacher-settings.interfaces';
-import { SettingsModalService } from 'src/app/services/settings-modal.service';
 import { FormBuilder, FormControl, FormGroup, Validators } from '@angular/forms';
 import { dateValidator, groupValidator } from 'src/app/shared/validators/date-validator';
-import { DIVIDER } from 'src/app/constants/tutor-registration.constants';
-import { TeacherRegistrationService } from 'src/app/services/teacher-registration.service';
+import { ModalsPosition } from 'src/app/constants/modals-position';
 import { AlertService } from 'src/app/shared/alert/services/alert.service';
 import { AlertType } from 'src/app/shared/alert/interfaces/alert.enam';
-import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { ModalProperties } from 'src/app/constants/alert-messages';
+import { AuthService } from 'src/app/auth-module/auth.service';
+import { TeachersService } from 'src/app/services/teachers.service';
+import { SharedService } from 'src/app/shared/services/shared.service';
 
 @Component({
   selector: 'app-education',
@@ -18,14 +18,14 @@ import { ModalProperties } from 'src/app/constants/ids-modal-constants';
 export class EducationComponent {
   constructor (
     private formBuilder: FormBuilder, 
-    private currentTeacherService: CurrentTeacherService,
-    private settingsModalService: SettingsModalService,
-    private teacherRegistrationService: TeacherRegistrationService,
-    private alertService: AlertService
+    private teacherService: TeachersService,
+    private sharedService: SharedService,
+    private alertService: AlertService,
+    private authService: AuthService
   ) { }
 
   form: FormGroup = new FormGroup({});
-  dateMask = `00${DIVIDER}00${DIVIDER}0000`;
+  dateMask = `00${ModalsPosition.inputDivider}00${ModalsPosition.inputDivider}0000`;
   educationList: Array<TeacherAccountEducation> = [];
   selectedUniversity: string = '';
   showUniversityList: boolean = false;
@@ -46,24 +46,24 @@ export class EducationComponent {
   }
 
   getCurrentTeacher() {
-    this.currentTeacherService.getCurrentTeacherSettings().subscribe(value => {
+    this.teacherService.getCurrentTeacherSettings().subscribe(value => {
       this.educationList = value.educations;
     })
   }
 
   ngOnInit(): void {
-    this.teacherRegistrationService.showOrHideList();
+    this.authService.showOrHideList();
     this.getCurrentTeacher();
     this.initForm(); 
   }
 
   closeSettingsModals() {
-    this.settingsModalService.closeSettingsModal();
+    this.sharedService.closeSettingsModal();
     this.form.reset({start: '', finish: ''});
   }
 
   getEducation(i: number, university: string, modalEducationTemplate: TemplateRef<any>) {
-    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.sharedService.openSettingsModal(modalEducationTemplate);
     this.selectedUniversity = university;
     this.showUniversityList = false;
     this.selectedEducation = this.educationList[i];
@@ -76,14 +76,14 @@ export class EducationComponent {
         university: this.selectedEducation.university || '',
         degree: this.selectedEducation.degree || '',
         specialty: this.selectedEducation.specialty || '',
-        start: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.start) || '',
-        finish: this.teacherRegistrationService.formateDateForShow(this.selectedEducation.finish) || '',
+        start: this.authService.formateDateForShow(this.selectedEducation.start) || '',
+        finish: this.authService.formateDateForShow(this.selectedEducation.finish) || '',
       });
     }
   }
   
   createEducation(modalEducationTemplate: TemplateRef<any>) {
-    this.settingsModalService.openEducationModal(modalEducationTemplate);
+    this.sharedService.openSettingsModal(modalEducationTemplate);
     this.selectedEducation = undefined;
     this.form.reset({start: '', finish: ''});
   }
@@ -95,15 +95,15 @@ export class EducationComponent {
   }
 
   updateEducation() {
-    this.form.value.start = this.teacherRegistrationService.formateDate(this.form.value.start);
-    this.form.value.finish = this.teacherRegistrationService.formateDate(this.form.value.finish);
+    this.form.value.start = this.authService.formateDate(this.form.value.start);
+    this.form.value.finish = this.authService.formateDate(this.form.value.finish);
 
     let updateForm = {
       id: this.selectedEducation?.id,
       ...this.form.value
     }
 
-    this.currentTeacherService.updateEducationItem(updateForm)
+    this.teacherService.updateEducationItem(updateForm)
       .subscribe(() => {
         this.alertService.setAlert({
           type: this.alertTypes.success,
@@ -117,15 +117,15 @@ export class EducationComponent {
 
   onSubmit(form: FormGroup){
     if (this.selectedEducation && form.valid) {
-      this.currentTeacherService.deleteEducationItem(+this.selectedEducation.id)
+      this.teacherService.deleteEducationItem(+this.selectedEducation.id)
         .subscribe(() => {
           this.afterChanged();
         });       
     } else if(!this.selectedEducation && form.valid) {
-      form.value.start = this.teacherRegistrationService.formateDate(form.value.start);
-      form.value.finish = this.teacherRegistrationService.formateDate(form.value.finish);
+      form.value.start = this.authService.formateDate(form.value.start);
+      form.value.finish = this.authService.formateDate(form.value.finish);
 
-      this.currentTeacherService.createEducationItem(form.value)
+      this.teacherService.createEducationItem(form.value)
         .subscribe(() => {
           this.alertService.setAlert({
             type: this.alertTypes.success,

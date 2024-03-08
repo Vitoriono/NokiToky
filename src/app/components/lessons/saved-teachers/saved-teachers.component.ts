@@ -21,7 +21,7 @@ export class SavedTeachersComponent {
     ) {}
 
   getAllSaved() {
-    this.lessonService.getSavedTutors().subscribe(savedItems => {
+    this.lessonService.getSavedTeachers().subscribe(savedItems => {
       this.savedTeachers = savedItems.items;
       this.lessonService.savedTeachersCount.set(savedItems.items.length);
       this.showModal = Array(savedItems.items.length).fill(false);
@@ -37,7 +37,7 @@ export class SavedTeachersComponent {
   }
 
   removeFromPreferred(id: number) {
-    this.lessonService.deleteSavedTutor(id).subscribe(() => {
+    this.lessonService.deleteSavedTeacher(id).subscribe(() => {
       this.getAllSaved();
     })
   }
