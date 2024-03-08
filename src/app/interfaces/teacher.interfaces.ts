@@ -68,4 +68,9 @@ export interface ScheduleItem {
   timeSlots: TimeSlot[];
 }
 
+export enum WhenDay {
+  After = 'After',
+  Before = 'Before'
+}
+
 

@@ -1,12 +1,12 @@
 import { Component, ElementRef, Renderer2, OnInit, EventEmitter, Output, Input} from '@angular/core';
 import { CurrentUserService } from 'src/app/services/current-user.service';
 import { TeachersService } from 'src/app/services/teachers.service';
-import { LessonDetails, ScheduleItem, TimeSlot} from '../../interfaces/teacher.interfaces';
+import { LessonDetails, ScheduleItem, TimeSlot, WhenDay} from '../../interfaces/teacher.interfaces';
 import { Teacher } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute } from '@angular/router';
 import { UserSettingsService } from 'src/app/services/user-settings.service';
 import { TimezoneData } from 'src/app/interfaces/user-settings.interfaces';
-
+import { DateService } from 'src/app/services/date-service.service';
 
 @Component({
   selector: 'app-teacher-schedule',
@@ -20,7 +20,7 @@ export class TeacherScheduleComponent implements OnInit {
     private elRef: ElementRef,
     private renderer: Renderer2,
     private teachersService: TeachersService,
-    private currentUserService: CurrentUserService,
+    private dateService: DateService,
     private userSettingsService: UserSettingsService,
   ) {}
 
@@ -118,8 +118,9 @@ export class TeacherScheduleComponent implements OnInit {
     }
 
     this.currentScheduleArray = [];
-    this.endWeekUTC = new Date((this.endWeekUTC as any) - (8.64 * Math.pow(10, 7) * -(backDays)));
-    this.teachersService.scheduleList(daysWeek, this.currentScheduleArray, this.endWeekUTC);
+    this.endWeekUTC = this.dateService.getAftreOrBeforeUTC(backDays, WhenDay.After, this.endWeekUTC);
+
+    this.dateService.scheduleList(daysWeek, WhenDay.Before, this.currentScheduleArray, this.endWeekUTC);
     this.getCurrentSchedule( this.currentScheduleArray);
   }
 
@@ -127,14 +128,14 @@ export class TeacherScheduleComponent implements OnInit {
     this.weekCounter--
     let backDays = 7;
 
-    this.endWeekUTC = new Date((this.endWeekUTC as any) - (8.64 * Math.pow(10, 7) * backDays));
+    this.endWeekUTC = this.dateService.getAftreOrBeforeUTC(backDays, WhenDay.Before, this.endWeekUTC);
     this.currentScheduleArray = [];
 
     if(this.weekCounter == 0){
       this.currentScheduleArray = this.concatSheduleArray;
       this.getCurrentSchedule( this.currentScheduleArray);
     } else {
-      this.teachersService.scheduleList(backDays, this.currentScheduleArray, this.endWeekUTC);
+      this.dateService.scheduleList(backDays, WhenDay.Before, this.currentScheduleArray, this.endWeekUTC);
       this.getCurrentSchedule( this.currentScheduleArray);
     }
   }
@@ -178,17 +179,13 @@ export class TeacherScheduleComponent implements OnInit {
       backDaysList: Array<{date: string, timeSlots: Array<any>}> = [],
       forwardDaysList: Array<{date: string, timeSlots: Array<any>}> = []
 
-    this.endWeekUTC = new Date((new Date() as any) - (8.64 * Math.pow(10, 7) * -(forwardDays)));
+    this.endWeekUTC = this.dateService.getAftreOrBeforeUTC(forwardDays, WhenDay.After);
 
     // Get the days before
-    this.teachersService.scheduleList( backDays, backDaysList);  
+    this.dateService.scheduleList( backDays, WhenDay.Before, backDaysList);  
       
     // Get the days after
-    for(let i=0; i<= forwardDays && forwardDays !== 0; forwardDays--){
-      let forward = new Date((new Date() as any) - (8.64 * Math.pow(10, 7) * -(forwardDays)))
-        .toJSON().slice(0, 10);
-      forwardDaysList.push({date: forward, timeSlots: []});
-    }
+    this.dateService.scheduleList( forwardDays, WhenDay.After, forwardDaysList); 
 
     forwardDaysList.reverse();
 
