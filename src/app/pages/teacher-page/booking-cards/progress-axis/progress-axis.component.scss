@@ -1,0 +1,41 @@
+@import "variables";
+
+.header {
+  width: 30%;
+  padding: 0 30px 0 30px;
+  margin: auto;
+  
+  @media (max-width: 425px) {
+    padding: 0px 20px 0px 20px;
+  }
+}
+
+h3 {
+  text-align: center;
+  margin: 50px 0 30px 0;
+}
+
+.progress-axis {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 24px;
+
+  &__inner {
+    height: 24px;
+    width: 24px;
+    z-index: 2;
+  }
+
+  &__line {
+    position: absolute;
+
+    @media (max-width: 425px) {
+      width: 330px;
+    }
+
+    @media (max-width: 375px) {
+      width: 275px;
+    }
+  }
+}

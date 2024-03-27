@@ -1,0 +1,108 @@
+<div class="modal-content">
+  <section class="header">
+    <app-progress-axis></app-progress-axis>
+  </section>
+  <section >
+    <section class="teacher-schedule" id="teacher-schedule">
+      <div class="teacher-schedule-block">
+        <h4 class="teacher-page_title">Дата та час проведення уроку</h4>
+        <div class="teacher-schedule_date-container">
+          <div class="teacher-schedule_date-view">
+            <button [disabled]="weekCounter == 0" (click)="getPreviousWeek()" class="teacher-schedule_img-container">
+              <img
+                src="/assets/images/arrow-right-btn-icon.svg"
+                alt="arrow"
+                class="teacher-schedule_back-arrow"
+              />
+            </button>
+            <button (click)="getNextWeek()" class="teacher-schedule_img-container">
+              <img
+                src="/assets/images/arrow-right-btn-icon.svg"
+                alt="arrow"
+                class="teacher-next-arrow"
+              />
+            </button>
+            <p class="teacher-schedule_date">{{ currentMonth | translate }} {{ rangeWeek }}</p>
+          </div>
+          <div class="teacher-schedule-timezone">
+            <span class="teacher-schedule-timezone_select"
+              >США/Нью-Йорк GMT +10:00</span
+            >
+            <ul class="gmt-list">
+              <li *ngFor="let timeSone of userTimezones" class="gmt-list-item">
+                {{ timeSone.displayName }}
+              </li>
+            </ul>
+            <div class="teacher-schedule__img-container">
+              <img
+                src="/assets/images/arrow-right-btn-icon.svg"
+                alt="arrow"
+                class="teacher-schedule-timezone_img"
+              />
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="scrollbar">
+            <div class="scroll"></div>
+          </div>
+          <div class="table-container" (scroll)="onScroll($event)">
+            <table class="chedule-table-times">
+              <tr class="chedule-table-times__tr">
+                <td class="chedule-table-times__td teacher-table_day-numb">GMT +3:00</td>
+              </tr>
+              <tr *ngFor="let time of timeList">
+                <td class="teacher-table_day-numb body-time__td">{{ time }}</td>
+              </tr>
+            </table>
+            <table  class="teacher-schedule-table">
+              <tr class="table-day-name__tr" >
+                <td *ngFor="let day of resultDayList" class="teacher-table_day-numb table-day-name__td">
+                  {{ day.dayName | translate | slice:0:3 }}, {{ day.dayNumber }}
+                </td>
+              </tr>
+              <tr class="body-table__tr"  *ngFor="let row of formattedData; let rowId = index">
+                <ng-container *ngFor="let timeSlot of row; let timeId = index">
+                  <td class="body-table__td teacher-table_time" 
+                    (click)="bookLesson(rowId, timeId)"
+                    class="{{ timeSlot.id }}"
+                    id="item_{{rowId}}_{{timeId}}"
+                  >
+                  </td>
+                </ng-container>
+              </tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="legend-calendar">
+      <div class="legend-calendar__item">
+        <div class="legend-calendar__square" style=" background-image: url( 'assets/images/green_square.svg' );"></div>
+        <span style="display: block;">Заброньовано Вами</span>
+      </div>
+      <div class="legend-calendar__item">
+        <div class="legend-calendar__square" style=" background-image: url( 'assets/images/empty_square.svg' );"></div>
+        <span style="display: block;">Вільно</span>
+      </div>
+      <div class="legend-calendar__item">
+        <div class="legend-calendar__square" style=" background-image: url( 'assets/images/gray_square.svg' );"></div>
+        <span style="display: block;">Зайнято</span>
+      </div>
+      <div class="legend-calendar__item">
+        <div class="legend-calendar__square" style=" background-image: url( 'assets/images/shaded_square.svg' );"></div>
+        <span style="display: block;">Недоступно</span>
+      </div>
+    </div>
+  </section>
+  <div class="block-btn">
+    <button (click)="previewModal()" class="full-schedule-btn button secondary-btn">
+      Повернутися назад
+    </button>
+    <button (click)="nextModal()"  class="secondary-btn button invoke-next-btn">
+      Далі
+    </button>
+  </div>
+</div>
+
+

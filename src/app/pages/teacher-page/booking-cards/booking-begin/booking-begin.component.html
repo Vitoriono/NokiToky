@@ -1,0 +1,48 @@
+<div class="modal-content">
+  <section class="header">
+    <app-progress-axis></app-progress-axis>
+  </section>
+  <section class="main-block">
+    <h4>Мова викладання</h4>
+    <div class="form-group language-block showing-block">
+      <input (click)="showLanguageList = !showLanguageList" [value]="selectedLanguage" placeholder="{{ 'TEACH_SETTINGS.LANGUAGE_BLOCK.CHOOSE' | translate }}" readonly required  id="text" type="text" class="form-control form-item" />
+      <div class="language-block__arrow-bottom edu-arrow "></div>
+      <ul id="dropdown" class="common-block__list common-block__item">
+          <li *ngFor="let item of languageList;" class="common-block__item common-block__main">
+              <span (click)="setLanguage(item.name, item.id, item.icon)">{{ item.name }}</span>
+          </li>
+      </ul>
+    </div>
+    <div class="input-block">
+      <h4>Тип уроку</h4>
+      <div id="trial" [ngClass]="currentType == 'trial' ? 'active_type' : ''"  class="trial types-btn form-item">
+        <span [ngClass]="currentType == 'trial' ? 'active_desc' : ''" class="type-lesson">Пробний урок</span>
+        <span class="price-lesson">Безкоштовно</span>
+      </div>
+      <div id="individual" [ngClass]="currentType == 'individual' ? 'active_type' : ''" class="types-btn form-item">
+        <span [ngClass]="currentType == 'individual' ? 'active_desc' : ''" class="type-lesson">Індивідуальний урок</span>
+        <span class="price-lesson">$4 per hour</span>
+      </div>
+      <div id="group" [ngClass]="currentType == 'group' ? 'active_type' : ''"  class="types-btn form-item">
+        <span [ngClass]="currentType == 'group' ? 'active_desc' : ''" class="type-lesson">Груповий урок</span>
+        <span class="price-lesson">$2 per hour</span>
+      </div>
+    </div>
+    <h4>Месенджер для зв'язку</h4>
+    <div class="input-block social-block">
+      <div [ngClass]="currentMessenger == 'telegram' ? 'active_type' : ''"  class="social_btn form-item">
+        <span id="telegram" [ngClass]="currentMessenger == 'telegram' ? 'active_desc' : ''" class="type-lesson social-block__network logo__telegram">Telegram</span>
+      </div>
+      <div [ngClass]="currentMessenger == 'zoom' ? 'active_type' : ''" class="social_btn form-item">
+        <span id="zoom" [ngClass]="currentMessenger == 'zoom' ? 'active_desc' : ''" class="type-lesson social-block__network logo__individual">Zoom</span>
+      </div>
+      <div [ngClass]="currentMessenger == 'skype' ? 'active_type' : ''"  class="social_btn form-item">
+        <span id="skype" [ngClass]="currentMessenger == 'skype' ? 'active_desc' : ''" class="type-lesson social-block__network logo__group">Skype</span>
+      </div>
+    </div>
+    <button (click)="nextModal()"  class="secondary-btn button invoke-next-btn">
+      Далі
+    </button>
+  </section>
+</div>
+

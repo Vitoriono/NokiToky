@@ -1,0 +1,12 @@
+@import "variables";
+
+.modal {
+  
+  @media (min-width: 795px) {
+    --bs-modal-width: 770px !important;
+  }
+
+  @media (max-width: 795px) {
+    --bs-modal-width: 600 !important;
+  }
+}

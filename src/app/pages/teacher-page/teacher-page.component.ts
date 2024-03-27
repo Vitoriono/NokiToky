@@ -1,4 +1,4 @@
-import { Component, OnInit} from '@angular/core';
+import { Component, OnInit, ViewChild} from '@angular/core';
 import { TeachersService } from '../../services/teachers.service';
 import { Teacher, LessonDetails } from '../../interfaces/teacher.interfaces';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -8,6 +8,9 @@ import { CurrentUserService } from 'src/app/services/current-user.service';
 import { MessagesService } from 'src/app/services/messages.service';
 import { LessonsService } from 'src/app/services/lessons.service';
 import { ModalProperties } from 'src/app/constants/ids-modal-constants';
+import { SharedService } from 'src/app/shared/services/shared.service';
+import { BookingModalComponent } from './booking-modal/booking-modal.component';
+import { FormSwichService } from 'src/app/shared/form-switch/form-swich.service';
 
 @Component({
   selector: 'app-teacher-page',
@@ -26,15 +29,18 @@ export class TeacherPageComponent implements OnInit {
     private alertService: AlertService,
     private currentUserService: CurrentUserService,
     private messagesService: MessagesService,
-    private lessonsService: LessonsService
+    private lessonsService: LessonsService,
+    private sharedService: SharedService,
+    private formSwichService: FormSwichService,
   ) { }
   currentTeacher!: Teacher;
   alertTypes = AlertType;
   teacherId!: number;
   showVideo: boolean = false;
-
   languageLevelsStyles: { [key: string]: string } =
     this.teachersService.languageLevelsStyles;
+
+  @ViewChild(BookingModalComponent) bookingModal!: BookingModalComponent;
 
   ngOnInit(): void {
     this.teacherId = +this.activatedRoute.snapshot.queryParamMap.get('teacher')!;
@@ -60,18 +66,32 @@ export class TeacherPageComponent implements OnInit {
     this.reservedLessons = newReservedLessons;
   }
 
-  bookLesson() {
-    this.reservedLessons.forEach((element: LessonDetails) => {
-      this.teachersService.bookLesson(element).subscribe((data) => {});
-    });
-  }
-
   getClass(prop: any) {
     return this.languageLevelsStyles[prop] || 'level-a-1';
   }
 
   showAllTeachers() {
     this.router.navigate(['/teacher-directory']);
+  }
+
+  showModal(){
+    this.bookingModal.modal = this.sharedService.invokeModal(ModalProperties.idBookingModal);
+    this.bookingModal.modal.show();
+  }
+
+  bookLesson() {
+    if(!this.currentUserService.isLoggedIn()){
+      this.alertService.setAlert({
+        type: this.alertTypes.info,
+        text: ModalProperties.shouldLogged,
+      });
+    } else {
+      this.showModal();
+        this.formSwichService.bookingValue$.subscribe((types) => {
+        this.bookingModal.typeComponent = types;
+      });
+        this.bookingModal.typeTutorComponent = undefined;
+    }
   }
 
   sendMessage() {
