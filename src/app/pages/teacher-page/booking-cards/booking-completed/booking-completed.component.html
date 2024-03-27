@@ -1,0 +1,29 @@
+<div class="modal-content">
+  <section class="header">
+    <app-progress-axis></app-progress-axis>
+  </section>
+  <section class="info-booked">
+    <h3>Інформація про бронювання уроку</h3>
+      <div class="info-booked__completed">
+        <div class="lessons-item__photo" style="background-image: url('{{ userImg }}');"></div>
+        <h4>Agnes Ericson</h4>
+        <div class="info-booked__completed-types">
+          <span>{{ typeLesson }}, </span>
+          <span>{{ pricePerHour }}, </span>
+          <span>{{ messenger }}</span>
+        </div>
+        <div class="info-booked__completed-time">
+          <span>{{ dateWhenLesson }}, </span>
+          <span>{{ timeWhenLesson }}</span>
+        </div>
+      </div>
+      <div class="block-btn">
+        <button (click)="previewModal()" class="full-schedule-btn button secondary-btn">
+          Повернутися назад
+        </button>
+        <button  class="secondary-btn button booked-btn">
+          Забронювати урок
+        </button>
+      </div>
+  </section>
+</div>

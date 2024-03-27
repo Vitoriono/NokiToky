@@ -1,0 +1,9 @@
+<div   class="modal fade" id="{{idModal}}" tabindex="-1" aria-labelledby="exampleModalLabel"
+	aria-hidden="true">
+	<div [ngSwitch]="typeComponent" class=" modal-dialog modal-dialog-centered">
+		<app-booking-begin *ngSwitchCase="'begin'"></app-booking-begin>
+		<app-booking-calendar *ngSwitchCase="'calendar'"></app-booking-calendar>
+		<app-booking-completed *ngSwitchCase="'completed'"></app-booking-completed>
+	</div>
+</div>
+

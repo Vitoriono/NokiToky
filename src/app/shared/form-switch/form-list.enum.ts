@@ -17,3 +17,9 @@ export enum TutorFormList {
   availability = 'availability',
   pricesForm = 'prices-form'
 }
+
+export enum BookingList {
+  bookingBegin = 'begin',
+  bookingCalendar = 'calendar',
+  bookingCompleted = 'completed'
+}

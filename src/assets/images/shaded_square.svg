@@ -1,0 +1,17 @@
+<svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_3252_4174)">
+<rect x="0.5" y="0.5" width="14" height="14" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 -13 0)" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 -8.38086 0)" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 -3.76172 0)" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 0.855469 0)" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 5.47461 0)" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 10.0938 0)" stroke="#5B6574"/>
+<line opacity="0.5" y1="-0.5" x2="32.0468" y2="-0.5" transform="matrix(0.486426 0.873722 -0.857971 0.513698 14.7129 0)" stroke="#5B6574"/>
+</g>
+<defs>
+<clipPath id="clip0_3252_4174">
+<rect width="15" height="15" fill="white"/>
+</clipPath>
+</defs>
+</svg>

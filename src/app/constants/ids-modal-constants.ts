@@ -1,6 +1,7 @@
 export const ModalProperties = {
   idModalForms: 'forms-fade',
   idModalMessage: 'message-fade',
+  idBookingModal: 'booking-fade',
   successUploadFile: 'File uploaded',
   warningUploadFile: 'Unexpected file size',
   successAuthAlert: 'Logged in!',
