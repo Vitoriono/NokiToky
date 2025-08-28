@@ -1,5 +1,3 @@
-// Need to remove, when will be interfaces for API.
-
 export interface IContact {
   id: string;
   img: string;
@@ -12,8 +10,6 @@ export interface IMessage {
   message: string;
   time: string;
 }
-
-// Real API
 
 export interface Conversations {
   id?: string;
